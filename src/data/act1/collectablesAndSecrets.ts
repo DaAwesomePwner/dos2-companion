@@ -28,11 +28,26 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     deNotes:
       'Every party member who touches the Statue of the Seven learns Bless immediately; casting it is required for Act I secrets including the Burning Pigs, the Historian, the Armory lever, and cleansing the Band of Braccus.',
     relatedIds: [
+      'q-a1-the-voices',
+      'q-a1-the-burning-pigs',
+      'q-a1-threads-of-a-curse',
+      'q-a1-the-cursed-ring',
+      'q-a1-a-hunger-from-beyond',
       'col-a1-source-collar-removal',
       'sec-a1-braccus-vault-treasure',
       'sec-a1-feder-burning-pig',
       'sec-a1-historian-curse',
       'sec-a1-gargoyle-maze-shortcut',
+      'col-a1-purging-wands',
+      'q-a1-the-vault-of-braccus-rex',
+      'q-a1-the-armoury',
+      'q-a1-the-gargoyles-maze',
+      'u-a1-corrupted-tyrants-helm',
+      'u-a1-band-of-braccus',
+      'u-a1-the-illuminator',
+      'u-a1-devourers-claws',
+      'ach-a1-apprentice',
+      'ach-a1-abound-with-blessings',
     ],
   },
   {
@@ -59,7 +74,12 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     ],
     deNotes:
       'Pairs directly with two Definitive Edition Gift Bags: "Nine Lives" turns the Black Cat into a recruitable follower via a whistle, and "Pet Power" lets you cast Infusion spells on the Cat Familiar. (Enabling Gift Bags disables Steam achievements natively without Script Extender.)',
-    relatedIds: ['col-a1-black-cat', 'sec-a1-withermoore-hidden-hatch'],
+    relatedIds: [
+      'col-a1-black-cat',
+      'sec-a1-withermoore-hidden-hatch',
+      'q-a1-the-escape',
+      'ach-a1-cats-out-of-the-bag',
+    ],
   },
   {
     id: 'sk-a1-purge',
@@ -85,7 +105,16 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     ],
     deNotes:
       'In Definitive Edition, you can still bypass the final Shrieker barricade without spending a single Purge charge if you free Slane the Winter Dragon.',
-    relatedIds: ['col-a1-purging-wands', 'col-a1-slane-dragon-aid', 'col-a1-soul-jars'],
+    relatedIds: [
+      'col-a1-purging-wands',
+      'col-a1-slane-dragon-aid',
+      'col-a1-soul-jars',
+      'q-a1-the-purged-dragon',
+      'q-a1-the-armoury',
+      'q-a1-the-shriekers',
+      'u-a1-purging-wand',
+      'u-a1-corrupted-tyrants-helm',
+    ],
   },
   {
     id: 'sk-a1-shapeshift',
@@ -111,7 +140,14 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     ],
     deNotes:
       'Using an Elf disguise via the Mask lets non-Elf parties trigger Corpse Eater memories (such as Atusa’s Leg) and lets Undead characters like Fane walk through towns without panicking NPCs.',
-    relatedIds: ['col-a1-mask-of-the-shapeshifter', 'col-a1-face-ripper', 'col-a1-atusas-leg'],
+    relatedIds: [
+      'col-a1-mask-of-the-shapeshifter',
+      'col-a1-face-ripper',
+      'col-a1-atusas-leg',
+      'q-a1-origin-fane',
+      'u-a1-fanes-mask-of-the-shapeshifter',
+      'ach-a1-masquerade',
+    ],
   },
   {
     id: 'sk-a1-corpse-explosion',
@@ -133,7 +169,16 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Open the Crafting menu and combine the two books to produce the Corpse Explosion skillbook.',
       'Pair with Teleportation to drop corpses directly on top of high-armor enemies for one of the highest damage-per-AP bursts in Act I.',
     ],
-    relatedIds: ['sk-a1-blood-rain', 'sk-a1-throw-explosive-trap'],
+    relatedIds: [
+      'sk-a1-blood-rain',
+      'sk-a1-throw-explosive-trap',
+      'sk-a1-vacuum-touch',
+      'sk-a1-corrosive-touch',
+      'u-a1-the-reckoning',
+      'ach-a1-hammered',
+      'ach-a1-skillcrafter',
+      'ach-a1-swashbuckler',
+    ],
   },
   {
     id: 'sk-a1-throw-explosive-trap',
@@ -156,7 +201,13 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     ],
     deNotes:
       'In Definitive Edition, manually detonated Explosive Traps remain one of the strongest Act I–IV Pyrokinetic combos.',
-    relatedIds: ['sk-a1-corpse-explosion', 'sk-a1-sparking-swings', 'sk-a1-bleed-fire'],
+    relatedIds: [
+      'sk-a1-corpse-explosion',
+      'sk-a1-sparking-swings',
+      'sk-a1-bleed-fire',
+      'sk-a1-sabotage',
+      'ach-a1-skillcrafter',
+    ],
   },
   {
     id: 'sk-a1-sparking-swings',
@@ -177,7 +228,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Combine the two books in the Crafting menu to craft Sparking Swings.',
       'Use alongside AoE melee skills like Whirlwind or Bull Rush on a Fire-staff battlemage or dual-wielder—each target hit launches a separate spark.',
     ],
-    relatedIds: ['sk-a1-throw-explosive-trap', 'sk-a1-bleed-fire'],
+    relatedIds: ['sk-a1-throw-explosive-trap', 'sk-a1-bleed-fire', 'ach-a1-skillcrafter'],
   },
   {
     id: 'sk-a1-blood-rain',
@@ -198,7 +249,13 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Combine the two books in the Crafting menu to craft Blood Rain.',
       'Act I utility: Blood Rain immediately activates Elemental Affinity for Necromancers, sets up Blood-infused Incarnates, and helps create the Blood surface needed for the Historian’s Hellfire puzzle inside Gargoyle’s Maze.',
     ],
-    relatedIds: ['sec-a1-historian-curse', 'sk-a1-corpse-explosion'],
+    relatedIds: [
+      'sk-a1-corpse-explosion',
+      'sec-a1-historian-curse',
+      'sk-a1-cleanse-wounds',
+      'q-a1-the-gargoyles-maze',
+      'ach-a1-skillcrafter',
+    ],
   },
   {
     id: 'sk-a1-venom-coating',
@@ -261,7 +318,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Combine the two books in the Crafting menu to craft Cleanse Wounds.',
       'Crucial lifesaver in Act I because it removes Decaying *before* applying its heal, preventing accidental self-damage against Decaying Magisters and Kniles’s Meat Golems.',
     ],
-    relatedIds: ['sk-a1-healing-tears', 'sk-a1-blood-rain'],
+    relatedIds: ['sk-a1-healing-tears', 'sk-a1-blood-rain', 'sk-a1-vampiric-hunger'],
   },
   {
     id: 'sk-a1-bleed-fire',
@@ -282,7 +339,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Combine both books in the Crafting menu to craft Bleed Fire.',
       'Drop enemy Fire Resistance by 20% for 1 AP to amplify Fireball, Spontaneous Combustion, and Explosive Trap chains.',
     ],
-    relatedIds: ['sk-a1-throw-explosive-trap', 'sk-a1-sparking-swings'],
+    relatedIds: ['sk-a1-throw-explosive-trap', 'sk-a1-sparking-swings', 'sk-a1-healing-tears'],
   },
   {
     id: 'sk-a1-throw-dust',
@@ -303,7 +360,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Combine the two books in the Crafting menu to craft Throw Dust.',
       'Doubles as both a long-range Blind CC for magic teams and an instant hazard cleaner for smoke, poison clouds, and ground surfaces.',
     ],
-    relatedIds: ['sk-a1-oily-carapace', 'sk-a1-venom-coating'],
+    relatedIds: ['sk-a1-venom-coating', 'sk-a1-oily-carapace'],
   },
   {
     id: 'sk-a1-breathing-bubble',
@@ -345,7 +402,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Combine both books in the Crafting menu to craft Oily Carapace.',
       'Stand in Fossil Strike or an Oil Barrel puddle and cast Oily Carapace to massively over-restore Physical Armor—synergizes tightly with Bouncing Shield and Reactive Armor.',
     ],
-    relatedIds: ['sk-a1-throw-dust', 'sk-a1-venom-coating'],
+    relatedIds: ['sk-a1-venom-coating', 'sk-a1-throw-dust', 'sk-a1-corrosive-touch'],
   },
   {
     id: 'sk-a1-vampiric-hunger',
@@ -387,7 +444,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Combine both books in the Crafting menu to craft Sabotage.',
       'Advanced trick: Reverse-pickpocket a high-impact grenade (such as a Nailbomb or Tremor Grenade) into a tough enemy’s pocket before combat, then cast Sabotage on turn one.',
     ],
-    relatedIds: ['sk-a1-throw-explosive-trap', 'sk-a1-vampiric-hunger'],
+    relatedIds: ['sk-a1-vampiric-hunger', 'sk-a1-throw-explosive-trap', 'ach-a1-grenadier'],
   },
   {
     id: 'sk-a1-healing-tears',
@@ -459,7 +516,15 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     ],
     deNotes:
       'Definitive Edition Gift Bag synergy ("Nine Lives" / `nine-lives`): transforms the rescued Black Cat into a recruitable follower summoned with a whistle, gaining its own abilities and scaling. Note that enabling Gift Bags disables Steam achievements natively.',
-    relatedIds: ['sk-a1-summon-cat-familiar', 'sec-a1-withermoore-hidden-hatch'],
+    relatedIds: [
+      'q-a1-the-escape',
+      'sk-a1-summon-cat-familiar',
+      'sec-a1-withermoore-hidden-hatch',
+      'col-a1-sir-lora-quercus',
+      'u-a1-holinds-bow',
+      'ach-a1-cats-out-of-the-bag',
+      'ach-a1-the-great-escape',
+    ],
   },
   {
     id: 'col-a1-sir-lora-quercus',
@@ -485,7 +550,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     ],
     deNotes:
       'Definitive Edition exclusive DLC companion (included free with DOS2: Definitive Edition). Without Pet Pal, Sir Lora still follows you, but you miss his voiced dialogue and recipe hints.',
-    relatedIds: ['col-a1-black-cat', 'sec-a1-buddy-and-emmie'],
+    relatedIds: ['col-a1-black-cat', 'sec-a1-buddy-and-emmie', 'sec-a1-hollow-marshes-bear-cub'],
   },
   {
     id: 'col-a1-bedroll',
@@ -508,7 +573,12 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     ],
     deNotes:
       'Definitive Edition Gift Bags "From the Ashes" (auto-resurrects dead party members) and "Source Meditation" (refills Source Points on rest) both upgrade Bedroll behavior.',
-    relatedIds: ['col-a1-shovel'],
+    relatedIds: [
+      'q-a1-troubled-waters',
+      'col-a1-shovel',
+      'col-a1-deathfog-barrels',
+      'ach-a1-thunders-of-the-upper-deep',
+    ],
   },
   {
     id: 'col-a1-shovel',
@@ -530,7 +600,18 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Keep one Shovel in any character’s inventory—when your high-Wits character spots a mound, anyone carrying the shovel can click it to dig.',
       'Note: Lizard characters (such as The Red Prince or a Shapeshifted Lizard) can dig up mounds bare-handed without needing a Shovel.',
     ],
-    relatedIds: ['col-a1-bedroll', 'sec-a1-hidden-alcove', 'sec-a1-migo-beach-hidden-chest'],
+    relatedIds: [
+      'col-a1-bedroll',
+      'sec-a1-hidden-alcove',
+      'sec-a1-migo-beach-hidden-chest',
+      'ach-a1-reapers-eye',
+      'q-a1-origin-red-prince',
+      'u-a1-darling-bow',
+      'u-a1-ring-of-intelligence',
+      'u-a1-mask-of-strength',
+      'u-a1-second-skin',
+      'u-a1-captains-dextrous-heels',
+    ],
   },
   {
     id: 'col-a1-face-ripper',
@@ -554,7 +635,18 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Pick up the Face Ripper lying on the bloodstained wooden table in Kniles’s chamber.',
       'Use it on dead bodies of any of the four mortal races to harvest faces, or save it if you want to craft extra Shapeshifter Masks for multiple party members alongside Windego’s mask.',
     ],
-    relatedIds: ['col-a1-mask-of-the-shapeshifter', 'sk-a1-shapeshift', 'col-a1-atusas-leg'],
+    relatedIds: [
+      'sk-a1-shapeshift',
+      'col-a1-mask-of-the-shapeshifter',
+      'col-a1-atusas-leg',
+      'sec-a1-houndmaster-dogs-birdie',
+      'q-a1-origin-fane',
+      'q-a1-nothing-but-childs-play',
+      'u-a1-fanes-mask-of-the-shapeshifter',
+      'u-a1-chastity',
+      'u-a1-abstinence',
+      'ach-a1-masquerade',
+    ],
   },
   {
     id: 'col-a1-mask-of-the-shapeshifter',
@@ -578,7 +670,13 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Loot Fane’s Mask of the Shapeshifter from Windego’s corpse.',
       'If you ever lose it or need a second one, you can craft another Mask of the Shapeshifter by combining all four individual racial Shapeshifter Masks (made with the Face Ripper + Source Orbs).',
     ],
-    relatedIds: ['sk-a1-shapeshift', 'col-a1-face-ripper'],
+    relatedIds: [
+      'sk-a1-shapeshift',
+      'col-a1-face-ripper',
+      'q-a1-origin-fane',
+      'u-a1-fanes-mask-of-the-shapeshifter',
+      'ach-a1-masquerade',
+    ],
   },
   {
     id: 'col-a1-purging-wands',
@@ -602,7 +700,23 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Source 3 — Braccus Rex’s Armory (Decrepit Ruins): Bless the cursed lever behind the ruins where Gareth fights Magisters to unlock the Armory and claim the Corrupted Tyrant’s Helm (3 charges of Purge before unleashing a level 6 demon).',
       'Free Refills — Gratiana (Sanctuary of Amadia): After retrieving Gratiana’s Soul Jar from Braccus’s Vault and returning it to her intact, speak with her to recharge any depleted Purging Wand for free.',
     ],
-    relatedIds: ['sk-a1-purge', 'col-a1-slane-dragon-aid', 'col-a1-soul-jars', 'sk-a1-bless'],
+    relatedIds: [
+      'sk-a1-purge',
+      'col-a1-slane-dragon-aid',
+      'col-a1-soul-jars',
+      'sk-a1-bless',
+      'col-a1-source-collar-removal',
+      'sec-a1-braccus-vault-treasure',
+      'q-a1-the-purged-dragon',
+      'q-a1-the-vault-of-braccus-rex',
+      'q-a1-the-armoury',
+      'q-a1-the-eternal-worshipper',
+      'q-a1-the-shriekers',
+      'u-a1-purging-wand',
+      'u-a1-corrupted-tyrants-helm',
+      'ach-a1-villain',
+      'ach-a1-the-weird-sister',
+    ],
   },
   {
     id: 'col-a1-atusas-leg',
@@ -628,7 +742,15 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     ],
     deNotes:
       'Definitive Edition change: In older Classic patches, eating Atusa’s Leg granted the Fortify skill; in Definitive Edition it only grants the Corpse Eater lore memory and quest update, making giving it to Kniles strictly better mechanically.',
-    relatedIds: ['col-a1-face-ripper', 'sk-a1-shapeshift'],
+    relatedIds: [
+      'sk-a1-shapeshift',
+      'col-a1-face-ripper',
+      'sec-a1-houndmaster-dogs-birdie',
+      'q-a1-signs-of-resistance',
+      'q-a1-origin-sebille',
+      'u-a1-chastity',
+      'u-a1-abstinence',
+    ],
   },
   {
     id: 'col-a1-yarrow-flower',
@@ -654,7 +776,14 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     ],
     deNotes:
       'With the "Herb Gardens" Gift Bag enabled, you can also plant Yarrow Flowers in buckets, though at least two naturally spawn right inside Act I.',
-    relatedIds: ['sec-a1-migo-beach-hidden-chest', 'sec-a1-hidden-alcove'],
+    relatedIds: [
+      'sec-a1-migo-beach-hidden-chest',
+      'sec-a1-hidden-alcove',
+      'q-a1-the-murderous-gheist',
+      'u-a1-migos-ring',
+      'u-a1-migos-breastplate',
+      'ach-a1-hero',
+    ],
   },
   {
     id: 'col-a1-soul-jars',
@@ -680,10 +809,21 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Gwick, Rask & Tamsyn’s Soul Jars: Carry them into Braccus Rex’s Tower (past Gargoyle’s Maze). For maximum XP, defeat the three undead necromancers in combat first, then smash their jars afterward so they cannot resurrect.',
     ],
     relatedIds: [
+      'sk-a1-purge',
+      'col-a1-purging-wands',
       'sec-a1-withermoore-hidden-hatch',
       'sec-a1-mody-secret-hatch',
       'sec-a1-braccus-vault-treasure',
-      'col-a1-purging-wands',
+      'sec-a1-dungeon-vault-rats',
+      'q-a1-withermoores-soul-jar',
+      'q-a1-threads-of-a-curse',
+      'q-a1-the-vault-of-braccus-rex',
+      'q-a1-a-fate-worse-than-death',
+      'q-a1-the-eternal-worshipper',
+      'u-a1-tyrants-stride',
+      'u-a1-withermoores-girdle',
+      'u-a1-captains-charismatic-coat',
+      'ach-a1-villain',
     ],
   },
   {
@@ -712,7 +852,11 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     ],
     deNotes:
       'Added in Definitive Edition as part of the free "Four Relics of Rivellon" content update. Even if missed in Act I, you can still initiate the Vulture quest in Act II, but reading Orivand’s copy gives you the recipes right away.',
-    relatedIds: ['sec-a1-orivand-chamber-secret'],
+    relatedIds: [
+      'q-a1-keep-calm-and-carrion',
+      'sec-a1-orivand-chamber-secret',
+      'u-a1-magister-orivands-mace',
+    ],
   },
   {
     id: 'col-a1-source-collar-removal',
@@ -734,7 +878,23 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Return to the Sanctuary of Amadia and speak with Leya beside Duggan near the campsite; once Gareth is back (or with Beast in the party), Leya removes Source Collars from every member of your party for free.',
       'Automatic Fallback: Any remaining collars are removed automatically when Malady boards the Lady Vengeance at the end of Act I.',
     ],
-    relatedIds: ['sk-a1-bless', 'col-a1-purging-wands'],
+    relatedIds: [
+      'sk-a1-bless',
+      'col-a1-purging-wands',
+      'sec-a1-feder-burning-pig',
+      'sec-a1-fort-joy-magic-mirror',
+      'q-a1-the-voices',
+      'q-a1-the-collar',
+      'q-a1-origin-beast',
+      'q-a1-the-arena-of-fort-joy',
+      'q-a1-most-dangerous-when-cornered',
+      'u-a1-broken-source-collar-amulet',
+      'ach-a1-gladiator',
+      'ach-a1-walk-at-liberty',
+      'ach-a1-apprentice',
+      'ach-a1-a-good-and-faithful-servant',
+      'ach-a1-spira-spera',
+    ],
   },
   {
     id: 'col-a1-slane-dragon-aid',
@@ -746,6 +906,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     subCategory: 'World-State Boost',
     missable: true,
     cutoff: 'leave-reapers-eye',
+    exclusiveWith: ['ach-a1-dragonslayer', 'u-a1-fang-of-the-winter-dragon'],
     missableWarning:
       'Freeing this bound creature requires sparing him and obtaining a specific artifact before launching the final Act I assault.',
     requirements: ['combat'],
@@ -761,7 +922,12 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     ],
     deNotes:
       'Note the trade-off: killing Slane instead drops his unique level 8 sword (Fang of the Winter Dragon), whereas sparing and freeing him grants his Shrieker-clearing aid and avoids a tough fight.',
-    relatedIds: ['col-a1-purging-wands', 'sk-a1-purge'],
+    relatedIds: [
+      'sk-a1-purge',
+      'col-a1-purging-wands',
+      'q-a1-the-purged-dragon',
+      'q-a1-the-shriekers',
+    ],
   },
   {
     id: 'col-a1-deathfog-barrels',
@@ -788,7 +954,14 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     ],
     deNotes:
       'Smuggling a Deathfog Barrel into Fort Joy makes defeating Dallis at the Fort Joy front gate trivial for the "Hammered" Steam achievement (note: Dallis is immune to Deathfog, so drop the Deathfog on Alexandar or her Gheists to force her retreat!).',
-    relatedIds: ['col-a1-bedroll'],
+    relatedIds: [
+      'col-a1-bedroll',
+      'q-a1-troubled-waters',
+      'ach-a1-thunders-of-the-upper-deep',
+      'q-a1-signs-of-resistance',
+      'u-a1-the-reckoning',
+      'ach-a1-hammered',
+    ],
   },
   {
     id: 'col-a1-teleporter-pyramids',
@@ -811,7 +984,11 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Grab the Blue Teleporter Pyramid (be ready for Dallis’s pets if you enter the hidden lower room).',
       'Safety net: If you sail into Act II without picking them up, both pyramids automatically appear in your inventory upon reaching Reaper’s Coast.',
     ],
-    relatedIds: ['sec-a1-lady-vengeance-dallis-cabin'],
+    relatedIds: [
+      'sec-a1-lady-vengeance-dallis-cabin',
+      'q-a1-lady-o-war',
+      'ach-a1-scholar-of-secret-arts',
+    ],
   },
 
   // ============================================================================
@@ -843,7 +1020,12 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     ],
     deNotes:
       'Enabling the "Animal Empathy" Gift Bag grants Pet Pal to all characters automatically, though it disables Steam achievements natively.',
-    relatedIds: ['sec-a1-houndmaster-dogs-birdie', 'col-a1-sir-lora-quercus'],
+    relatedIds: [
+      'col-a1-sir-lora-quercus',
+      'sec-a1-houndmaster-dogs-birdie',
+      'q-a1-finding-emmie',
+      'u-a1-houndmasters-crossbow',
+    ],
   },
   {
     id: 'sec-a1-royal-fire-slug',
@@ -867,7 +1049,13 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'With The Red Prince in dialogue (or by passing a Persuasion check with Pet Pal), flatter her royal lineage and past connection to Braccus Rex to secure safe passage through the cavern.',
       'Walk past the slugs to reach the ladder leading directly into the Fort Joy Prison wing (bypassing the Houndmaster fight if desired).',
     ],
-    relatedIds: ['sec-a1-mody-secret-hatch', 'sec-a1-dungeon-vault-rats'],
+    relatedIds: [
+      'sec-a1-mody-secret-hatch',
+      'sec-a1-dungeon-vault-rats',
+      'q-a1-origin-beast',
+      'q-a1-the-escape',
+      'ach-a1-the-great-escape',
+    ],
   },
   {
     id: 'sec-a1-dungeon-vault-rats',
@@ -888,7 +1076,14 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Braccus Rex’s Vault (Dark Cavern): Talk to the rats patrolling near the trapped corridors and treasure room; one explains the trap floor tiles and warns you about Trompdoy’s illusions and dangerous switches.',
       'Rats frequently hint at nearby Wits checks—whenever a rat mentions a shiny button or hidden mechanism, sweep the room with your highest-Wits character.',
     ],
-    relatedIds: ['sec-a1-braccus-vault-treasure', 'col-a1-soul-jars'],
+    relatedIds: [
+      'sec-a1-royal-fire-slug',
+      'sec-a1-braccus-vault-treasure',
+      'col-a1-soul-jars',
+      'q-a1-nothing-but-childs-play',
+      'q-a1-the-vault-of-braccus-rex',
+      'ach-a1-criminal-intent',
+    ],
   },
   {
     id: 'sec-a1-hollow-marshes-bear-cub',
@@ -935,7 +1130,14 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'CRITICAL STEP: At the Sanctuary of Amadia, speak to the Goddess Statue with empathetic/respectful dialogue so the pool fills with Blessed healing water (angering the statue turns it into cursed blood, which kills Feder instantly!).',
       'Speak to Feder inside the Sanctuary and encourage her to step into the blessed pool—she reverts to human form, gifts you a choice of gear, and becomes one of the best high-level merchants in Act I.',
     ],
-    relatedIds: ['sk-a1-bless', 'col-a1-source-collar-removal'],
+    relatedIds: [
+      'sk-a1-bless',
+      'sec-a1-hollow-marshes-bear-cub',
+      'col-a1-source-collar-removal',
+      'q-a1-the-burning-pigs',
+      'u-a1-the-illuminator',
+      'ach-a1-spira-spera',
+    ],
   },
   {
     id: 'sec-a1-houndmaster-dogs-birdie',
@@ -958,7 +1160,13 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Birdie (Kniles’s Flensing Room): Inside Kniles the Flenser’s chamber, approach the locked cage holding the traumatized dog Birdie after dealing with Kniles (peacefully via Atusa’s Leg or through combat).',
       'Speak to Birdie with Pet Pal—you can unlock the cage (Thievery/key) and either comfort/calm him with Persuasion to set him free peacefully or grant him mercy, earning XP and avoiding unnecessary hostility.',
     ],
-    relatedIds: ['sec-a1-buddy-and-emmie', 'col-a1-atusas-leg', 'col-a1-face-ripper'],
+    relatedIds: [
+      'sec-a1-buddy-and-emmie',
+      'col-a1-atusas-leg',
+      'col-a1-face-ripper',
+      'q-a1-finding-emmie',
+      'u-a1-houndmasters-crossbow',
+    ],
   },
   {
     id: 'sec-a1-hidden-alcove',
@@ -982,7 +1190,16 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Lockpick the well-worn locked chest tucked nearby (X:235, Y:368) with Thievery.',
       'Return after acquiring the Gloves of Teleportation (from the Fort Joy Crocodiles) and cast Teleportation on the Ornate Chest resting under the unreachable waterfall ledge (X:294, Y:278) to pull it onto dry land.',
     ],
-    relatedIds: ['col-a1-shovel', 'col-a1-yarrow-flower'],
+    relatedIds: [
+      'col-a1-shovel',
+      'col-a1-yarrow-flower',
+      'sec-a1-migo-beach-hidden-chest',
+      'q-a1-seed-of-power',
+      'q-a1-origin-fane',
+      'u-a1-darling-bow',
+      'u-a1-turtles-claw',
+      'u-a1-vipers-tongue',
+    ],
   },
   {
     id: 'sec-a1-mody-secret-hatch',
@@ -1004,7 +1221,14 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Drop down the hatch into Lord Withermoore’s hidden chamber (small characters like Dwarves can walk through the crevice; others can crawl through the hatch/crawlspace).',
       'Pull the Spear from Withermoore’s chest (requires decent Strength or dialogue check) to gain a solid Act I weapon and learn the exact hidden button on the Fort Joy Square statue.',
     ],
-    relatedIds: ['sec-a1-withermoore-hidden-hatch', 'col-a1-soul-jars', 'sec-a1-royal-fire-slug'],
+    relatedIds: [
+      'col-a1-soul-jars',
+      'sec-a1-royal-fire-slug',
+      'sec-a1-withermoore-hidden-hatch',
+      'q-a1-withermoores-soul-jar',
+      'u-a1-spear-of-braccus-rex',
+      'u-a1-withermoores-girdle',
+    ],
   },
   {
     id: 'sec-a1-withermoore-hidden-hatch',
@@ -1026,7 +1250,17 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'A secret stone hatch opens right next to the statue—descend to enter the Holding Cells / Ancient Passage directly.',
       'This stealth entrance lets you claim Withermoore’s Soul Jar, loot Fort Joy Dungeon, and escort the Black Cat safely out of Fort Joy without alerting the main courtyard Magisters.',
     ],
-    relatedIds: ['sec-a1-mody-secret-hatch', 'col-a1-soul-jars', 'col-a1-black-cat'],
+    relatedIds: [
+      'sk-a1-summon-cat-familiar',
+      'col-a1-black-cat',
+      'col-a1-soul-jars',
+      'sec-a1-mody-secret-hatch',
+      'q-a1-withermoores-soul-jar',
+      'q-a1-the-escape',
+      'u-a1-tyrants-stride',
+      'ach-a1-cats-out-of-the-bag',
+      'ach-a1-the-great-escape',
+    ],
   },
   {
     id: 'sec-a1-migo-beach-hidden-chest',
@@ -1048,7 +1282,14 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Walk along the sandy shoreline and rocky outcrops beside Migo’s beach with your highest-Wits character to trigger perception checks on buried dirt mounds, then excavate them with a Shovel (or a Lizard).',
       'Look up toward the ruined cliff ledge / wooden platform near the beach edge (and along Gawin’s cliffside escape ledge nearby) and use Teleportation to pull the secluded chest down—or warp a party member up to loot it.',
     ],
-    relatedIds: ['col-a1-shovel', 'col-a1-yarrow-flower', 'sec-a1-hidden-alcove'],
+    relatedIds: [
+      'col-a1-shovel',
+      'col-a1-yarrow-flower',
+      'sec-a1-hidden-alcove',
+      'q-a1-the-murderous-gheist',
+      'u-a1-migos-ring',
+      'u-a1-migos-breastplate',
+    ],
   },
   {
     id: 'sec-a1-orivand-chamber-secret',
@@ -1070,7 +1311,12 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Loot the unlocked hidden chest on the exterior ledge (and note the escape ladder/vantage point overlooking the harbour/castle edge).',
       'Before leaving, grab the massive ornate paintings hanging on Orivand’s walls—they sell to Act I merchants for a hefty early-game gold windfall, or can be dropped in doorways to physically block melee enemies during the Orivand battle.',
     ],
-    relatedIds: ['col-a1-dwarven-customs-book'],
+    relatedIds: [
+      'col-a1-dwarven-customs-book',
+      'q-a1-the-escape',
+      'q-a1-keep-calm-and-carrion',
+      'u-a1-magister-orivands-mace',
+    ],
   },
   {
     id: 'sec-a1-braccus-vault-treasure',
@@ -1094,10 +1340,16 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     ],
     relatedIds: [
       'sk-a1-bless',
-      'col-a1-purging-wands',
+      'sk-a1-breathing-bubble',
       'col-a1-soul-jars',
-      'sec-a1-gargoyle-maze-shortcut',
       'sec-a1-dungeon-vault-rats',
+      'col-a1-purging-wands',
+      'sec-a1-gargoyle-maze-shortcut',
+      'q-a1-the-vault-of-braccus-rex',
+      'u-a1-band-of-braccus',
+      'u-a1-heart-of-the-tyrant',
+      'u-a1-trompdoys-hatchet',
+      'ach-a1-abound-with-blessings',
     ],
   },
   {
@@ -1122,7 +1374,14 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Mistaking you for Braccus Rex, the Gargoyle instantly teleports you straight to Braccus Rex’s Tower at the far end of the maze.',
       'Completionist trade-off: Using the ring shortcut makes the exit Gargoyle recognize you as Braccus and refuse to give you the maze-completion loot reward. If you want maximum loot AND the Historian’s portal chest, solve the maze using decaying skulls (or jump skills) instead—or backtrack into the maze after warping.',
     ],
-    relatedIds: ['sec-a1-braccus-vault-treasure', 'sec-a1-historian-curse', 'sk-a1-bless'],
+    relatedIds: [
+      'sk-a1-bless',
+      'sec-a1-braccus-vault-treasure',
+      'sec-a1-historian-curse',
+      'q-a1-the-cursed-ring',
+      'q-a1-the-gargoyles-maze',
+      'u-a1-band-of-braccus',
+    ],
   },
   {
     id: 'sec-a1-historian-curse',
@@ -1147,7 +1406,12 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Cast Bless directly on the Blood surface beneath him to turn it into Blessed Blood, which immediately extinguishes his Hellfire and cures his curse.',
       'Cured, the Historian thanks you and activates a nearby portal to a hidden chest containing a Tormented Soul, Epic gear, and a Maze skull. (Also check the cursed chest inside Braccus’s Tower nearby for the Devourer’s Claws!)',
     ],
-    relatedIds: ['sk-a1-blood-rain', 'sk-a1-bless', 'sec-a1-gargoyle-maze-shortcut'],
+    relatedIds: [
+      'sk-a1-bless',
+      'sk-a1-blood-rain',
+      'sec-a1-gargoyle-maze-shortcut',
+      'q-a1-the-gargoyles-maze',
+    ],
   },
   {
     id: 'sec-a1-lady-vengeance-dallis-cabin',
@@ -1172,7 +1436,12 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Inside the cabin: grab the Red Teleporter Pyramid from the desk, lockpick the stateroom chest (Thievery 2), and read the ship’s command song for the figurehead.',
       'Secret Room: Stand near the pressure plate beside Dallis’s bed (west side) to reveal a hidden button/bookshelf hatch leading down to her secret lower chamber—or activate the Red Teleporter Pyramid to warp straight to the Blue Teleporter Pyramid below (prepare for a fight with Dallis’s pets).',
     ],
-    relatedIds: ['col-a1-teleporter-pyramids'],
+    relatedIds: [
+      'col-a1-teleporter-pyramids',
+      'q-a1-lady-o-war',
+      'ach-a1-scholar-of-secret-arts',
+      'ach-a1-sails-that-glance-in-the-sun',
+    ],
   },
   {
     id: 'sec-a1-fort-joy-magic-mirror',
@@ -1197,6 +1466,6 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     ],
     deNotes:
       'Official Definitive Edition Gift Bag (`fort-joy-magic-mirror`). Without this Gift Bag, the Magic Mirror does not unlock until you reach the lower deck of the Lady Vengeance at the transition to Act II.',
-    relatedIds: ['col-a1-source-collar-removal'],
+    relatedIds: ['col-a1-source-collar-removal', 'q-a1-the-arena-of-fort-joy', 'ach-a1-gladiator'],
   },
 ];
