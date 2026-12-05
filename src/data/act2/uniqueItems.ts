@@ -9,7 +9,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     title: 'The Vulture’s Mask',
     subtitle: 'Relic Helmet • Level 14 (Vulture Armour Set)',
     act: 'act2',
-    region: 'stonegarden',
+    region: 'wrecker-cave',
     category: 'unique-item',
     subCategory: 'Relics of Rivellon',
     missable: true,
@@ -43,7 +43,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     title: 'The Vulture’s Mantle',
     subtitle: 'Relic Chest Armour • Level 14 (Vulture Armour Set)',
     act: 'act2',
-    region: 'stonegarden',
+    region: 'wrecker-cave',
     category: 'unique-item',
     subCategory: 'Relics of Rivellon',
     missable: true,
@@ -76,7 +76,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     title: 'The Vulture’s Claws',
     subtitle: 'Relic Gloves • Level 14 (Vulture Armour Set)',
     act: 'act2',
-    region: 'stonegarden',
+    region: 'wrecker-cave',
     category: 'unique-item',
     subCategory: 'Relics of Rivellon',
     missable: true,
@@ -109,7 +109,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     title: 'The Vulture’s Legs',
     subtitle: 'Relic Leggings • Level 14 (Vulture Armour Set)',
     act: 'act2',
-    region: 'stonegarden',
+    region: 'wrecker-cave',
     category: 'unique-item',
     subCategory: 'Relics of Rivellon',
     missable: true,
@@ -142,7 +142,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     title: 'The Vulture’s Talons',
     subtitle: 'Relic Boots • Level 14 (Vulture Armour Set)',
     act: 'act2',
-    region: 'stonegarden',
+    region: 'wrecker-cave',
     category: 'unique-item',
     subCategory: 'Relics of Rivellon',
     missable: true,
@@ -214,7 +214,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     cutoff: 'leave-reapers-coast',
     missableWarning:
       'Added in Definitive Edition (Four Relics of Rivellon). Collect before departing Reaper’s Coast to preserve the multi-act Contamination set.',
-    requirements: ['combat', 'elf'],
+    requirements: ['combat'],
     coordinates: 'X:437, Y:319',
     statsOrReward:
       'Level 14 Gloves (Req: 13 Constitution) • 56 Physical Armour, 54 Magic Armour • +15% Poison Resistance, +2 Hydrosophist, +1 Geomancer, 2 Empty Rune Slots • Grants Skill: Siphon Poison • Scales to Level 19 (186 Phys / 179 Mag Armour) when all 5 pieces are equipped in Act IV.',
@@ -223,7 +223,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Route A (Daeyena survived Act I): Travel north of Driftwood near the Elven Camp / Cloisterwood border (X:437, Y:319) where Daeyena holds Magister Carruthers captive.',
       'Speak with Daeyena; she casts Trigger Spores on Magister Carruthers, sprouting the Gauntlets of Contamination before turning hostile with dangerous Retribution-heavy spore plants.',
       'Defeat Daeyena and her summons (avoid blasting the high-Retribution plants with fragile party members) and loot Gauntlets of Contamination (plus Boots/Greaves of Contamination if you spared her in Act I).',
-      'Route B (Daeyena died in Act I): Find Magister Carruthers in the Blackpits area (around X:740, Y:174), cast Trigger Spores (learned by an Elf eating Daeyena’s/Magister’s spore-infected remains in Act I) beside his body, then interact with the corpse twice to claim Gauntlets of Contamination.',
+      'Route B (Daeyena died in Act I): Any character can learn Trigger Spores in Act II by reading the Spore Research report near Magister Herman in the Blackpits (X:739, Y:181) (or earlier in Act I by having an Elf eat spore-infected remains). Find Magister Carruthers in the Blackpits (around X:740, Y:174), cast Trigger Spores beside his body, then interact with the corpse twice to claim Gauntlets of Contamination.',
     ],
     deNotes:
       'Definitive Edition — Four Relics of Rivellon. Features 2 Rune Slots on gloves—extraordinarily rare in DOS2—and automatically jumps to Level 19 upon completing the set in Act IV.',
@@ -390,7 +390,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
   {
     id: 'u-a2-djinns-scimitar',
     title: 'Djinn’s Scimitar',
-    subtitle: 'Unique One-Handed Sword • Level 9',
+    subtitle: 'Unique One-Handed Sword • Scales to Encounter Level',
     act: 'act2',
     region: 'lady-vengeance-act2',
     category: 'unique-item',
@@ -399,21 +399,21 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     cutoff: 'leave-reapers-coast',
     exclusiveWith: ['u-a2-djinns-gift'],
     missableWarning:
-      'Mutually exclusive with Djinn’s Gift (and with fighting the lamp spirit for scaling XP). Requires specific dialogue choices and Mysticism/Persuasion.',
-    requirements: ['mystic', 'persuasion'],
+      'Mutually exclusive with Djinn’s Gift (and with fighting the lamp spirit for scaling XP). Requires passing an Intelligence/Persuasion dialogue check.',
+    requirements: ['persuasion'],
     coordinates: 'X:193, Y:14',
     statsOrReward:
-      'Level 9 One-Handed Sword (Req: 12 Strength) • Physical + Air Damage • +1 Wits, +1 Single-Handed, +1 Aerotheurge.',
+      'Scales to Encounter Level (typically Level 9+ on arrival; Req: 12 Strength at Lv9) • Physical + Air Damage • +1 Wits, +1 Single-Handed, +1 Aerotheurge.',
     hint: 'Search the sandy southwestern shoreline near the Reaper’s Coast landing point for a half-buried brass lamp.',
     walkthrough: [
       'Explore the southwestern coastal beach of Reaper’s Coast (around X:193, Y:14) and pick up the Ancient Lamp.',
-      'Rub the lamp to summon the Djinn ("Wishful Thinking").',
-      'Pass the Mystic / Persuasion dialogue checks to keep the Djinn compliant rather than hostile or tricking you.',
+      'Rub the lamp to summon the Djinn ("Wishful Thinking")—both the Djinn’s level and Djinn’s Scimitar scale to your character level when summoned.',
+      'Pass the Intelligence / Persuasion dialogue check (Mystic provides alternate dialogue flavour but is not strictly required) to keep the Djinn compliant rather than hostile or tricking you.',
       'Ask for Power (choosing the careful, non-greedy phrasing) to receive Djinn’s Scimitar peacefully.',
       'Alternative note: Asking for Wealth yields Djinn’s Gift instead; attacking the Djinn later in Act II scales his combat XP to your current level.',
     ],
     deNotes:
-      'Because choosing Power locks out Djinn’s Gift and the Djinn’s scaling kill XP, decide whether you want this early Level 9 sword, the 4,770g necklace, or a Level 15–16 XP pinata late in Act II.',
+      'Because choosing Power locks out Djinn’s Gift and the Djinn’s scaling kill XP, decide whether you want this scaling sword (delaying rubbing the lamp yields a higher-level blade!), the 4,770g necklace, or a Level 15–16 XP pinata late in Act II.',
     relatedIds: ['u-a2-djinns-gift', 'u-a2-hanal-lechet'],
   },
   {
@@ -429,14 +429,14 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     exclusiveWith: ['u-a2-djinns-scimitar'],
     missableWarning:
       'Mutually exclusive with Djinn’s Scimitar. Choosing the wrong phrasing marks the necklace as stolen and draws guard aggro!',
-    requirements: ['mystic', 'persuasion'],
+    requirements: ['persuasion'],
     coordinates: 'X:193, Y:14',
     statsOrReward:
       'Unique Amulet • No combat stats • Base vendor value: 4,770 Gold (sells for even more with high Bartering and Vendor Attitude).',
     hint: 'Wish for wealth—politely and carefully—when you rub the mysterious lamp found along the southwestern shore.',
     walkthrough: [
       'Find the Ancient Lamp on the southwestern Reaper’s Coast shoreline (X:193, Y:14) and rub it to summon the Djinn.',
-      'Pass the Mystic / Persuasion checks so the Djinn respects your authority.',
+      'Pass the Intelligence / Persuasion check (Mystic is optional, not strictly required) so the Djinn respects your authority.',
       'Select the Wealth wish with the polite/exact phrasing to receive an unstolen Djinn’s Gift necklace worth 4,770 base gold.',
       'Sell it to a 100-Attitude Driftwood merchant with your highest-Bartering character for a huge early Act II bankroll.',
     ],
@@ -769,7 +769,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     coordinates: 'X:328, Y:105',
     statsOrReward:
       'Level 9–10 Amulet • 25 Magic Armour • +2 Finesse, +1 Huntsman, +1 Loremaster, +1 Lucky Charm, +10% Poison Resistance, 1 Empty Rune Slot • Grants Skill: Gag Order • Utility: wearing it grants peaceful entry past the Lone Wolf guards at the Abandoned Sawmill.',
-    hint: 'Worn by the false merchant upstairs in the Black Bull Tavern; its mercenary emblem may open doors far to the northeast.',
+    hint: 'Carried by a guarded merchant renting a room upstairs in the Black Bull Tavern; its emblem may open doors far to the northeast.',
     walkthrough: [
       'Visit the upstairs room of the Black Bull Tavern (X:328, Y:105) where the imposter posing as Baran Levere resides.',
       'Trade with, pickpocket, or defeat the imposter in combat to obtain Lone Wolf’s Mark.',
@@ -1300,12 +1300,12 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-reapers-coast',
     missableWarning:
-      'Drops from the corrupted elven scion beneath the Stonegarden Ancestor Tree—claim before departing Reaper’s Coast.',
+      'Dropped by an enemy hidden beneath a southern Stonegarden landmark—claim before departing Reaper’s Coast.',
     requirements: ['spirit-vision', 'combat'],
     coordinates: 'X:510, Y:115',
     statsOrReward:
       'Level 11 Chest Armour (Req: 12 Intelligence) • 14 Physical Armour, 93 Magic Armour • +2 Intelligence, +1 Constitution, +1 Wits, +1 Necromancer, +1 Retribution, +10% Fire Resistance, +10% Air Resistance • Grants Skill: Bone Cage.',
-    hint: 'Cast Spirit Vision around the colossal elven tree in southern Stonegarden to discover a hidden path beneath its roots.',
+    hint: 'Cast Spirit Vision around the colossal ancient tree in southern Stonegarden to discover a hidden path beneath its roots.',
     walkthrough: [
       'Travel to the giant Elven Ancestor Tree in the southern portion of Stonegarden (around X:510, Y:115).',
       'Cast Spirit Vision to reveal the hidden spirits and access the underground root chamber.',
@@ -1380,13 +1380,13 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-reapers-coast',
     missableWarning:
-      'EXTREMELY MISSABLE & ORIGIN-LOCKED: Only spawns during The Red Prince’s graveyard ambush AND disappears if the archer dies or flees—MUST be pickpocketed mid-combat!',
+      'EXTREMELY MISSABLE & ORIGIN-LOCKED: Only spawns during a specific Origin companion encounter near Stonegarden AND vanishes if its wielder dies or flees—MUST be pickpocketed mid-combat!',
     requirements: ['origin-only', 'thievery', 'combat'],
     originLock: ['red-prince'],
     coordinates: 'X:580, Y:228',
     statsOrReward:
       'Scales to Encounter Level (Req: 12 Finesse) • Physical Damage • Permanently sets Evading (+90% Dodging!) while equipped.',
-    hint: 'Wielded by a shadowy lizard sniper who ambushes The Red Prince near the northern Stonegarden approach—nimble fingers are needed before he vanishes.',
+    hint: 'Carried by a hostile lizard marksman who confronts The Red Prince near the northern Stonegarden approach—nimble fingers are needed before he vanishes.',
     walkthrough: [
       'Bring The Red Prince in your party to the Stonegarden perimeter near X:580, Y:228 to trigger the Shadow Prince’s Lizard Assassin ambush.',
       'Do NOT kill the Lizard Assassin archer outright—the bow vanishes from his loot table upon death or retreat.',
@@ -1436,7 +1436,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     title: 'Hannag’s Ring',
     subtitle: 'Unique Ring • Level 13',
     act: 'act2',
-    region: 'cloisterwood',
+    region: 'paradise-downs-sawmill',
     category: 'unique-item',
     subCategory: 'Jewelry',
     missable: true,
@@ -1480,7 +1480,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     hint: 'Worn by the high-ranking White Magister supervising the excavation deep inside the Blackpits Mines.',
     walkthrough: [
       'Descend into the Blackpits Mines (east of Stonegarden) and push past the Shriekers and cave tunnels toward the Ancient Temple excavation site (around X:448, Y:542).',
-      'Defeat the White Magister (White Magister Jonathan / excavation leader) and his Magister squad guarding the temple entrance.',
+      'Defeat the unnamed White Magister and his Magister squad guarding the Ancient Temple entrance inside the Blackpits Mines.',
       'Loot Magister’s Cloak from the fallen White Magister’s corpse.',
     ],
     deNotes:
@@ -1600,27 +1600,28 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
   {
     id: 'u-a2-the-ravisher',
     title: 'The Ravisher',
-    subtitle: 'Unique Ring • Level 14',
+    subtitle: 'Unique Ring • Level 1',
     act: 'act2',
     region: 'paradise-downs-sawmill',
     category: 'unique-item',
     subCategory: 'Jewelry',
     missable: true,
-    cutoff: 'leave-reapers-coast',
+    cutoff: 'stonegarden-ryker-choice',
     missableWarning:
-      'Quest reward for lifting the Decay curse in Paradise Downs—complete before sailing for the Nameless Isle.',
-    requirements: ['combat'],
+      'Reward for delivering the ancient Blackpits tablet to the secluded Paradise Downs quest giver—turn the tablet in at Stonegarden FIRST so you can loot it back for this reward (or pickpocket it back if delivered in reverse)!',
+    requirements: ['combat', 'source'],
     coordinates: 'X:602, Y:445',
     statsOrReward:
-      'Level 14 Ring • 52 Magic Armour • +1 Necromancer • Grants Skill: Dominate Mind (Summoning Charm skill without investing in Summoning!).',
-    hint: 'Visit the secluded ruined cottage in northern Paradise Downs and agree to slay the monster cursing the valley.',
+      'Level 1 Ring • 2 Magic Armour • +1 Necromancer • Grants Skill: Dominate Mind (Summoning Charm skill without investing in Summoning!).',
+    hint: 'After lifting the Decay curse for the couple in northern Paradise Downs ("Unlikely Lovers"), fulfill their follow-up request for an ancient relic from the Blackpits.',
     walkthrough: [
-      'Enter the ruined cottage in Paradise Downs (around X:602, Y:445) and speak with Almira and Mihaly to begin "Almira’s Request".',
-      'Track down and defeat the Level 15 Harbinger of Doom (and its Decaying aura / zombie allies—use high ground, Bless, and ranged burst to stay out of the Decay cloud).',
-      'Return to Almira after lifting the curse on Paradise Downs to receive The Ravisher as your reward (she and Mihaly will then relocate aboard the Lady Vengeance).',
+      'Enter the ruined cottage in Paradise Downs (around X:602, Y:445) and speak with Almira and Mihaly, then defeat the Harbinger of Doom to complete "Unlikely Lovers" and unlock Almira’s follow-up quest ("Almira’s Request").',
+      'Retrieve the Ancient Stone Tablet from Eternal Aetera’s tomb inside the Blackpits Mines Ancient Temple.',
+      'Turn-In Order Warning: If you also want Ryker’s Source ritual and quest XP in Stonegarden, deliver the Ancient Stone Tablet to Ryker FIRST—he turns hostile afterward, letting you defeat him and loot the tablet straight back off his corpse. (If you turn it in to Almira first instead, you can still pickpocket it back from her.)',
+      'Deliver the Ancient Stone Tablet to Almira (in Paradise Downs or aboard the Lady Vengeance) to complete "Almira’s Request" and receive The Ravisher.',
     ],
     deNotes:
-      'Free Dominate Mind on a ring slot lets any mage charm stripped bosses without investing in Summoning or spending a memory slot.',
+      'Despite being a Level 1 ring with only 2 Magic Armour, its +1 Necromancer and free Dominate Mind make it a potent utility ring for charming Magic-Armour-stripped bosses without investing in Summoning.',
     relatedIds: ['u-a2-antique-armour', 'u-a2-ancient-stone-tablet', 'u-a2-hannags-ring'],
   },
   {
@@ -1690,7 +1691,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     cutoff: 'leave-reapers-coast',
     missableWarning:
       'Quest reward from the haunted sawmill timber—complete BEFORE turning the Lone Wolf camp permanently hostile!',
-    requirements: ['spirit-vision', 'combat'],
+    requirements: ['spirit-vision', 'shovel', 'source'],
     coordinates: 'X:498, Y:480',
     statsOrReward:
       'Level 14 Shield (Req: 14 Constitution) • High Physical & Magic Armour • 15% Blocking Chance, +1 Warfare, +1 Perseverance, 1 Empty Rune Slot • Grants Skill: Shields Up.',
@@ -1698,7 +1699,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     walkthrough: [
       'Enter the Abandoned Livewood Sawmill peacefully first (using Lone Wolf’s Mark or Ifan) and walk to the large felled livewood log near X:498, Y:480.',
       'Cast Spirit Vision to speak with the trapped elven spirit inside the log ("The Bark’s Bite"), who begs you to deal with the sawmill’s cruel foreman.',
-      'Locate and put the spirit of the Sawmill Foreman (or the living Lone Wolf logger overseer as prompted by the spirit) to rest.',
+      'Head southwest of the Sawmill bridge (around X:478, Y:374) to locate the Sawmill Foreman’s grave, dig it up with a Shovel (or Lizard claws), cast Spirit Vision to reveal the Spirit of the Sawmill Foreman, and consume his spirit with Source Vampirism.',
       'Return to the Livewood Log spirit to complete "The Bark’s Bite" and receive the Livewood Shield.',
     ],
     deNotes:
