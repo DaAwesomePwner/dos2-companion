@@ -120,14 +120,14 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     requirements: ['bless', 'source', 'combat'],
     coordinates: 'X:478, Y:225',
     statsOrReward:
-      'Level 6 Helmet • 13 Physical Armour, 2 Magic Armour • +1 Strength, -1 Leadership, Grants Purge (3 uses) • Partial-set curse: Warm • Cleansing: after 3 Purge uses, defeat the Level 7 demon Krylr the Kettlegrinder to permanently cleanse it into Tyrant’s Helm (replaces Purge with Shackles of Pain and removes the Warm curse).',
+      'Level 6 Helmet • 13 Physical Armour, 2 Magic Armour • +1 Strength, -1 Leadership, Grants Purge (3 uses) • Partial-set curse: Warm • Cleansing: after 3 Purge uses, defeat the Level 7 demon Krylr the Kettlegrinder to permanently cleanse it into Tyrant’s Helm (flips -1 Leadership to +1 Leadership, replaces Purge with Shackles of Pain, and removes the Warm curse).',
     hint: 'Search the Decrepit Ruins beneath the Ruined Castle in the Hollow Marshes once you have learned Bless.',
     walkthrough: [
       'Travel to the Ruined Castle waypoint in the Hollow Marshes (where Gareth is cornered by Magisters) and descend the stairs into the Decrepit Ruins / Braccus Rex’s Armory.',
       'Locate the cursed lever beside the sealed stone door; cast Bless on the lever to cleanse it, then pull it to open the inner vault.',
       'Grab the Corrupted Tyrant’s Helm from the pedestal inside the armory chamber.',
       'Use its Purge skill 3 times (on Shriekers or corpses). On the 3rd use, a Level 7 demon (Krylr the Kettlegrinder) erupts from the helm.',
-      'Defeat the demon to permanently cleanse the helmet—removing the Warm curse and replacing Purge with the Shackles of Pain skill.',
+      'Defeat the demon to permanently cleanse the helmet—removing the Warm curse, flipping -1 Leadership to +1 Leadership, and replacing Purge with the Shackles of Pain skill.',
     ],
     deNotes:
       'Cleansing the helm does not break the 5-piece Artefacts of the Tyrant set bonus, and lets you safely clear up to 3 Shriekers before fighting the demon.',
@@ -192,13 +192,13 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     missableWarning:
       'Added in Definitive Edition (Four Relics of Rivellon). Must be collected before sailing off Reaper’s Eye.',
     requirements: ['persuasion'],
-    coordinates: 'X:350, Y:300',
+    coordinates: 'X:600, Y:195',
     statsOrReward:
       'Level 8 Helmet (Req: 12 Finesse) • 9 Physical Armour, 24 Magic Armour • +2 Scoundrel, +2 Bartering, Immunity to Drunk • Full 3-Piece Set Bonus (Tyrant’s Charm): elevates all pieces to Level 8 and surrounds the wearer with an aura that Charms nearby enemies with 0 Magic Armour.',
-    hint: 'Find the hidden seaside cavern northeast of the icy dragon’s beach and speak the phrase hinted at in a shipwrecked captain’s log.',
+    hint: 'Find the hidden seaside cavern near Dragon’s Beach and speak the phrase hinted at in a shipwrecked captain’s log.',
     walkthrough: [
       'Begin the Definitive Edition quest "Threads of a Curse" by inspecting the cursed crate near the coastal ruins (X:535, Y:23) or finding Captain Sech Zapor’s Soul Jar in the Vault of Braccus Rex.',
-      'Travel to the secret cave entrance northeast of Dragon’s Beach (around X:350, Y:300) and pass the talking door using the phrase from the Captain’s tattered log (or Persuasion).',
+      'Travel to the Captain’s Hideaway cave entrance near Dragon’s Beach (around X:600, Y:195) and pass the talking door using the phrase from the Captain’s tattered log (or Persuasion).',
       'Inside the pirate hideout, open the display case to claim Captain’s Jaunty Hat.',
       'Pair with Captain’s Charismatic Coat and Captain’s Dextrous Heels to activate the Level 8 scaling and Tyrant’s Charm aura.',
     ],
@@ -221,7 +221,7 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-reapers-eye',
     missableWarning:
-      'Added in Definitive Edition (Four Relics of Rivellon). Obtain from the cursed captain before sailing off Reaper’s Eye; destroying his Soul Jar prematurely alters the encounter.',
+      'Added in Definitive Edition (Four Relics of Rivellon). Resolve the Captain’s Hollow Marshes questline carefully before sailing off Reaper’s Eye.',
     requirements: ['bless', 'persuasion', 'combat'],
     coordinates: 'X:535, Y:23',
     statsOrReward:
@@ -314,10 +314,10 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     cutoff: 'leave-reapers-eye',
     missableWarning:
       'Added in Definitive Edition (Four Relics of Rivellon). Only lootable in Act I if you defeat the spore-clad elf at the northern shipwreck; if spared, you can still obtain them in Act II.',
-    requirements: ['combat', 'elf'],
+    requirements: ['combat'],
     coordinates: 'X:312, Y:362',
     statsOrReward:
-      'Level 3 Boots • 4 Physical Armour, 3 Magic Armour • +1 Geomancer, +15% Poison Resistance • Multi-Act Set (Seed of Power): completing all 5 pieces in Act IV scales the entire set to Level 19, grants +75% Poison Res, Poison bleeding, toxic counterattack projectiles, and Living Wall.',
+      'Level 3 Boots • 4 Physical Armour, 3 Magic Armour • +1 Geomancer, +15% Poison Resistance • Multi-Act Set (Seed of Power): completing all 5 pieces in Act IV scales the boots to Level 19 (adding Immunity to Knocked Down / Teleported, -2 Sneaking, -0.5 Movement) and unlocks +75% Poison Res, Poison bleeding, toxic counterattack projectiles, and Living Wall.',
     hint: 'Explore the wrecked ship near the northern Fort Joy beach (past the tainted turtles) to witness an unusual confrontation between an elf and Magisters.',
     walkthrough: [
       'Travel north past the Hidden Alcove / Turtle Beach on Fort Joy’s northern shoreline to a shipwreck around X:312, Y:362.',
@@ -347,7 +347,7 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     cutoff: 'leave-reapers-eye',
     missableWarning:
       'Added in Definitive Edition (Four Relics of Rivellon). Only lootable in Act I if the spore-clad elf dies at the northern shipwreck; if spared, you can still obtain them in Act II.',
-    requirements: ['combat', 'elf'],
+    requirements: ['combat'],
     coordinates: 'X:312, Y:362',
     statsOrReward:
       'Level 3 Leggings • 4 Physical Armour, 4 Magic Armour • +1 Constitution, +15% Poison Resistance • Multi-Act Set (Seed of Power): scales to Level 19 (220 Phys / 198 Mag Armour, +3 Int, +3 Con, +15% Poison Res) when all 5 Contamination pieces are equipped in Act IV.',
@@ -544,7 +544,7 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-reapers-eye',
     missableWarning:
-      'Obtain before sailing off Reaper’s Eye (either by pickpocketing Lord Withermoore or looting his remains after freeing his soul).',
+      'Complete Withermoore’s questline and return to his resting place—or pickpocket him—before sailing off Reaper’s Eye.',
     requirements: ['thievery'],
     coordinates: 'X:486, Y:644',
     statsOrReward:
@@ -599,7 +599,7 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     requirements: ['combat'],
     coordinates: 'X:257, Y:80',
     statsOrReward:
-      'Level 4 Chest Armour (Req: 10 Strength) • 15 Physical Armour, 3 Magic Armour • +1 Strength.',
+      'Level 4 Chest Armour (Req: 11 Strength) • 15 Physical Armour, 3 Magic Armour • +1 Strength.',
     hint: 'Worn by the monstrous figure patrolling the southeastern shoreline below the Fort Joy walls.',
     walkthrough: [
       'Optional XP optimization: First give Migo a Yarrow Flower at X:257, Y:80 to get Migo’s Ring, then tell Magister Yarrow on the Fort Joy battlements so she walks down to reunite with him for full quest XP.',
@@ -1298,16 +1298,16 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-reapers-eye',
     missableWarning:
-      'Essential for bypassing Shriekers (or freeing the Winter Dragon). Obtain at least one copy before leaving Reaper’s Eye.',
+      'Essential utility item—collect and use or recharge before sailing off Reaper’s Eye.',
     requirements: ['combat'],
     coordinates: 'X:460, Y:120',
     statsOrReward:
       'Unique One-Handed Wand • 4 charges of Purge (instantly kills Shriekers and drains Source from corpses/targets) • Depleted wands can be recharged by Gratiana at Sanctuary of Amadia.',
-    hint: 'Multiple copies exist on Reaper’s Eye—held by a cave-dwelling witch, locked inside Braccus’s Vault, and stored in his Tower.',
+    hint: 'Multiple copies exist across Fort Joy Prison, a cave-dwelling witch’s lair, and Braccus’s Vault in the Hollow Marshes.',
     walkthrough: [
       'Copy 1 (Witch’s Cave): Defeat Radeka the Witch inside her Hollow Marshes cave (X:460, Y:120) and loot her Purging Wand (this is the wand Slane requests to break his chains).',
-      'Copy 2 (Vault of Braccus Rex): Found inside the inner treasury of the Dark Cavern after solving the statue riddle and defeating Trompdoy.',
-      'Copy 3 (Braccus Rex’s Tower): Found inside the armory/vault chambers of Braccus Rex’s Tower beyond Gargoyle’s Maze.',
+      'Copy 2 (Vault of Braccus Rex): Found inside the inner treasury of the Dark Cavern (alongside a drained copy) after solving the statue riddle and defeating Trompdoy.',
+      'Copy 3 (Fort Joy Prison): Found inside Kniles the Flenser’s area (Flenser’s Playground), resting on the upper-level altar next to Kniles’ Notes.',
       'Tip: When all 4 charges are spent, speak to Gratiana at the Sanctuary of Amadia—she can recharge empty Purging Wands for you in Act I.',
     ],
     deNotes:
@@ -1321,7 +1321,7 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
   {
     id: 'u-a1-fang-of-the-winter-dragon',
     title: 'Fang of the Winter Dragon',
-    subtitle: 'Unique One-Handed Sword • Level 7',
+    subtitle: 'Unique One-Handed Sword • Level 9',
     act: 'act1',
     region: 'hollow-marshes',
     category: 'unique-item',
@@ -1333,7 +1333,7 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     requirements: ['combat'],
     coordinates: 'X:548, Y:286',
     statsOrReward:
-      'Level 7 One-Handed Sword (Req: 11–12 Strength) • Physical + Water Damage • +1 Strength, +1 Intelligence, +1 Warfare, +1 Hydrosophist, +10% Critical Chance, +25% Cleave Damage, 5% chance to set Chilled (1 turn).',
+      'Level 9 One-Handed Sword (Req: 12 Strength) • Physical + Water Damage • +1 Strength, +1 Intelligence, +1 Warfare, +1 Hydrosophist, +10% Critical Chance, +25% Cleave Damage, 5% chance to set Chilled (1 turn).',
     hint: 'Found on the frozen northern coast in the possession of a chained dragon.',
     walkthrough: [
       'Travel to the icy Dragon’s Beach in the northern Hollow Marshes (X:548, Y:286) to meet Slane the Winter Dragon ("The Purged Dragon").',
@@ -1571,7 +1571,8 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Prerequisite: You MUST have already forced Dallis to retreat at the Fort Joy front gate earlier in Act I (earning The Reckoning). If you did not, forcing her retreat here drops the Level 9 version of The Reckoning instead.',
       'Before speaking to Malady on deck to set sail, prepare heavy burst damage, Teleportation, and Mass Corpse Explosion / Ballista positioning (you can even respec at the Lady Vengeance Magic Mirror below deck first!).',
       'During the naval battle ("Lady o’ War"), survive while concentrating burst damage onto Dallis (or Vredeman / all minions) to force Dallis below ~30% HP before Malady finishes her ritual.',
-      'Forcing her retreat earns the "Swashbuckler" Steam achievement and leaves both Blazing Justice and Radiant Aegis on the deck of the Lady Vengeance—loot them right after the transition cutscene!',
+      'Forcing Dallis to retreat drops both Blazing Justice and Radiant Aegis on the deck of the Lady Vengeance—loot them right after the transition cutscene! (This also triggers "Hammered" if you hadn’t already earned it at Fort Joy gate, though earning these two items requires having forced her Fort Joy retreat first.)',
+      'Achievement note: "Swashbuckler" specifically requires killing every enemy minion on deck before Malady finishes her spell—bursting Dallis early while minions are still alive ends the fight immediately and forfeits "Swashbuckler".',
     ],
     deNotes:
       'Because Blazing Justice grants +2 Str, +2 Int, +2 Memory, Phoenix Dive, and a Rune Slot, it is an extraordinary Paladin / Battlemage / Necromancer weapon—and can be leveled to 18 later via Corbin Day.',
