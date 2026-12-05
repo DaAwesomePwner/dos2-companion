@@ -25,7 +25,13 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
       'A Million of Waves unlocks automatically upon arriving at Reaper’s Coast.',
     ],
     deNotes: GIFT_BAG_ACHIEVEMENT_NOTE,
-    relatedIds: ['ach-a2-the-meistr', 'ach-a2-the-isle-of-last-resort'],
+    relatedIds: [
+      'ach-a2-the-meistr',
+      'ach-a2-the-isle-of-last-resort',
+      'q-a2-powerful-awakening',
+      'q-a1-to-the-hall-of-echoes',
+      'col-a2-magic-mirror',
+    ],
   },
   {
     id: 'ach-a2-the-isle-of-last-resort',
@@ -58,6 +64,9 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
       'ach-a2-lawyer-up',
       'ach-a2-expert',
       'ach-a2-master',
+      'q-a2-the-nameless-isle',
+      'q-a2-powerful-awakening',
+      'col-a2-source-mastery',
     ],
   },
 
@@ -87,7 +96,12 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
       'Fallback if you refused the blindfold: kill Murga in her corner outside the ring, then speak to Arran and pass a Persuasion check (Persuasion 4+) to trigger the Voidwoken championship bout.',
     ],
     deNotes: `In multiplayer co-op, you must also defeat fellow player avatars in the follow-up duel to be crowned Champion of Driftwood. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a2-kiss-of-the-spider-woman', 'ach-a2-death-in-the-pot'],
+    relatedIds: [
+      'ach-a2-kiss-of-the-spider-woman',
+      'ach-a2-death-in-the-pot',
+      'q-a2-the-driftwood-arena',
+      'sec-a2-undertavern-secret-stashes',
+    ],
   },
   {
     id: 'ach-a2-infiltration',
@@ -114,7 +128,12 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
       'Picking the skull lock opens the secret basement chamber and immediately unlocks Infiltration.',
     ],
     deNotes: `Requires Thievery 5 to pick the skull lock — using the Glowing Eye Gem opens the door but permanently misses Infiltration. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a2-technical-eggstacy'],
+    relatedIds: [
+      'ach-a2-technical-eggstacy',
+      'q-a2-shadow-over-driftwood',
+      'sec-a2-driftwood-mordus-basement-spirit',
+      'u-a2-vard-dlayal',
+    ],
   },
   {
     id: 'ach-a2-death-in-the-pot',
@@ -145,6 +164,9 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
       'ach-a2-andabata',
       'ach-a2-kiss-of-the-spider-woman',
       'ach-a2-curse-thine-enemies',
+      'q-a2-red-ink-in-the-ledger',
+      'q-a2-aggressive-takeover',
+      'sk-a2-spirit-vision',
     ],
   },
   {
@@ -171,7 +193,14 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
       'Let her transform and accept her kiss — Kiss of the Spider Woman unlocks immediately.',
     ],
     deNotes: `Each party member can receive Dorotya’s kiss once (the Chrysalis / Glowing Idol of Rebirth option is widely considered one of the strongest items in DOS2:DE — and you can pickpocket an extra Idol from her afterward). ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a2-andabata', 'ach-a2-death-in-the-pot'],
+    relatedIds: [
+      'ach-a2-andabata',
+      'ach-a2-death-in-the-pot',
+      'q-a2-a-web-of-desire',
+      'u-a2-glowing-idol-of-rebirth',
+      'col-a2-glowing-idol-of-rebirth',
+      'col-a2-spiders-kiss',
+    ],
   },
   {
     id: 'ach-a2-curse-thine-enemies',
@@ -194,7 +223,12 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
       'Alternative Act III method: Swear to the God King’s Covenant as Fane or a custom Undead Avatar on the Nameless Isle, which replaces Bless with the permanent Curse skill, then cast Curse.',
     ],
     deNotes: `Casting a crafted Curse Scroll counts for Curse Thine Enemies without having to swear to the God King or sacrifice Bless. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a2-death-in-the-pot', 'ach-a2-spirit-animal'],
+    relatedIds: [
+      'ach-a2-death-in-the-pot',
+      'ach-a2-spirit-animal',
+      'sk-a3-curse',
+      'q-a2-strange-cargo',
+    ],
   },
 
   // ─── Driftwood Fields & Western Coast ───────────────────────────────────────
@@ -227,6 +261,10 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
       'ach-a2-master',
       'ach-a2-isle-of-the-gods',
       'ach-a2-spirit-animal',
+      'q-a2-powerful-awakening',
+      'sk-a2-spirit-vision',
+      'sec-a2-ryker-siva-spirits',
+      'u-a2-executor-ninyans-axe',
     ],
   },
   {
@@ -257,6 +295,9 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
       'ach-a2-isle-of-the-gods',
       'ach-a2-the-isle-of-last-resort',
       'ach-a2-lawyer-up',
+      'q-a2-powerful-awakening',
+      'col-a2-source-mastery',
+      'sk-a2-source-vampirism',
     ],
   },
   {
@@ -287,6 +328,8 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
       'ach-a2-isle-of-the-gods',
       'ach-a2-the-isle-of-last-resort',
       'ach-a2-lawyer-up',
+      'q-a2-powerful-awakening',
+      'col-a2-source-mastery',
     ],
   },
   {
@@ -320,6 +363,10 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
       'ach-a2-master',
       'ach-a2-lawyer-up',
       'ach-a2-the-isle-of-last-resort',
+      'q-a2-powerful-awakening',
+      'q-a2-the-nameless-isle',
+      'col-a2-source-mastery',
+      'sec-a2-ryker-siva-spirits',
     ],
   },
   {
@@ -343,7 +390,15 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
       'Initiate dialogue with the glowing animal spirit using your Pet Pal character to unlock Spirit Animal immediately.',
     ],
     deNotes: `Using the Animal Empathy or Enhanced Spirit Vision Gift Bags makes this effortless, but remember Gift Bags disable Steam achievements natively unless Norbyte’s Script Extender is installed.`,
-    relatedIds: ['ach-a2-the-meistr', 'ach-a2-proud-parent', 'ach-a2-curse-thine-enemies'],
+    relatedIds: [
+      'ach-a2-the-meistr',
+      'ach-a2-proud-parent',
+      'ach-a2-curse-thine-enemies',
+      'sk-a2-spirit-vision',
+      'q-a2-powerful-awakening',
+      'sec-a2-driftwood-bears-rats-squirrels',
+      'sec-a2-andras-pet-cemetery',
+    ],
   },
   {
     id: 'ach-a2-proud-parent',
@@ -370,7 +425,12 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
       'The egg will have hatched into a chick named Peeper (with the other chickens dead). Speak to Peeper with your Pet Pal character and accept it as your follower to adopt Peeper and unlock Proud Parent.',
     ],
     deNotes: `Proud Parent unlocks as soon as Peeper imprints on you and begins following you at the coop — before you escort Peeper north to Magicockerel. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a2-spirit-animal', 'ach-a2-bridge-over-troubled-waters'],
+    relatedIds: [
+      'ach-a2-spirit-animal',
+      'ach-a2-bridge-over-troubled-waters',
+      'q-a2-counting-your-chickens',
+      'sec-a2-peeper-magicockerel',
+    ],
   },
   {
     id: 'ach-a2-bridge-over-troubled-waters',
@@ -396,7 +456,7 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
       'Eliminate every Voidwoken around the bridgehouse while keeping Mari alive, then speak with Mari afterward so she lowers the bridge and unlocks Bridge Over Troubled Waters.',
     ],
     deNotes: GIFT_BAG_ACHIEVEMENT_NOTE,
-    relatedIds: ['ach-a2-proud-parent', 'ach-a2-the-good-doctor'],
+    relatedIds: ['ach-a2-proud-parent', 'ach-a2-the-good-doctor', 'q-a2-they-shall-not-pass'],
   },
 
   // ─── Wrecker's Cave & Mordus's Lair ─────────────────────────────────────────
@@ -425,7 +485,12 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
       'Technical Eggstacy unlocks immediately the moment the very last Voidwoken egg in Wrecker’s Cave is destroyed.',
     ],
     deNotes: `Eggs that hatch into Voidwoken hatchlings during combat still count as cleared once hatched/killed, but unhatched eggs hidden on high ledges or side alcoves are the #1 reason the achievement fails to pop — double-check every upper platform with Tactical Camera (O). ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a2-infiltration'],
+    relatedIds: [
+      'ach-a2-infiltration',
+      'q-a2-shadow-over-driftwood',
+      'sec-a2-wrecker-cave-secret-hatch',
+      'u-a2-mordus-amulet',
+    ],
   },
 
   // ─── Stonegarden Graveyard & Ryker's Mansion ────────────────────────────────
@@ -454,7 +519,12 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
       'Winning the battle of wits destroys Crispin and unlocks Existential Crisis.',
     ],
     deNotes: `Warning for Honour Mode: answering Crispin incorrectly is an instant-death script on the active speaker — bring Fane / an Undead character or read all three Essence of Existence books first. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a2-a-nest-on-high', 'ach-a2-cur-of-low-degree'],
+    relatedIds: [
+      'ach-a2-a-nest-on-high',
+      'ach-a2-cur-of-low-degree',
+      'q-a2-an-existential-crisis',
+      'sec-a2-stonegarden-hidden-chests',
+    ],
   },
   {
     id: 'ach-a2-a-nest-on-high',
@@ -481,7 +551,12 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
       'Once Featherfall accepts you, A Nest on High unlocks immediately and the speaker permanently gains the Summon Condor skill.',
     ],
     deNotes: `Leave Master Awen’s corpse untouched until after Featherfall is tamed. The Pet Power Gift Bag enables elemental Infusions on the summoned Condor, but remember Gift Bags disable Steam achievements natively unless Norbyte’s Script Extender is installed.`,
-    relatedIds: ['ach-a2-existential-crisis', 'ach-a2-cur-of-low-degree'],
+    relatedIds: [
+      'ach-a2-existential-crisis',
+      'ach-a2-cur-of-low-degree',
+      'sec-a2-featherfall-condor',
+      'sk-a2-summon-condor',
+    ],
   },
   {
     id: 'ach-a2-cur-of-low-degree',
@@ -511,6 +586,8 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
       'ach-a2-existential-crisis',
       'ach-a2-a-nest-on-high',
       'ach-a2-the-good-doctor',
+      'sec-a2-andras-pet-cemetery',
+      'q-a2-all-in-the-family',
     ],
   },
   {
@@ -539,7 +616,11 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
       'Completing the surgery saves Natalie and immediately unlocks The Good Doctor.',
     ],
     deNotes: `Make a manual save right before entering Swann’s cellar — accidental lethal crits or wrong surgical choices permanently fail the operation. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a2-bridge-over-troubled-waters', 'ach-a2-cur-of-low-degree'],
+    relatedIds: [
+      'ach-a2-bridge-over-troubled-waters',
+      'ach-a2-cur-of-low-degree',
+      'q-a2-a-danger-to-herself-and-others',
+    ],
   },
 
   // ─── Cloisterwood & Paladin Bridgehead ──────────────────────────────────────
@@ -567,7 +648,12 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
       'Survive the Deathfog crossing to reach the Bloodmoon Island docks and unlock Over to the Farther Coast immediately (then discover the Bloodmoon Island Waypoint so your living party can fast travel over safely).',
     ],
     deNotes: `Teleporting across the broken bridge reaches Bloodmoon Island safely, but will NOT unlock Over to the Farther Coast — you must actually take the Ferryman’s raft. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a2-lawyer-up', 'ach-a2-whats-in-a-name'],
+    relatedIds: [
+      'ach-a2-lawyer-up',
+      'ach-a2-whats-in-a-name',
+      'q-a2-the-secrets-of-bloodmoon-island',
+      'sec-a2-bloodmoon-statue-hymn-vaults',
+    ],
   },
 
   // ─── Paradise Downs & Lone Wolf Sawmill ─────────────────────────────────────
@@ -596,7 +682,13 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
       'Setting Gareth onto the vengeance path unlocks Furious Rebuke immediately (note that this impacts Gareth’s fate and demeanor in later Acts).',
     ],
     deNotes: `Mutually exclusive with Iniquity Forgiven — if killing Jonathan yourself, make sure you do NOT pass the calming Persuasion check first. Reload your pre-dialogue hard save if you want to unlock both achievements on the same playthrough. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a2-iniquity-forgiven', 'ach-a2-a-sheep-in-wolfs-clothing'],
+    relatedIds: [
+      'ach-a2-iniquity-forgiven',
+      'ach-a2-a-sheep-in-wolfs-clothing',
+      'q-a2-burying-the-past',
+      'col-a2-gareth-fate',
+      'u-a2-jonathans-gloves',
+    ],
   },
   {
     id: 'ach-a2-iniquity-forgiven',
@@ -623,7 +715,13 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
       'Gareth relents and returns to a path of reconciliation, unlocking Iniquity Forgiven immediately.',
     ],
     deNotes: `Mutually exclusive with Furious Rebuke — sparing Jonathan at the shack keeps Gareth on his nobler Act III–IV arc, but causes Jonathan to murder Gareth’s parents at their Paradise Downs farm later in Act II. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a2-furious-rebuke', 'ach-a2-a-sheep-in-wolfs-clothing'],
+    relatedIds: [
+      'ach-a2-furious-rebuke',
+      'ach-a2-a-sheep-in-wolfs-clothing',
+      'q-a2-burying-the-past',
+      'col-a2-gareth-fate',
+      'u-a2-jonathans-gloves',
+    ],
   },
   {
     id: 'ach-a2-a-sheep-in-wolfs-clothing',
@@ -650,7 +748,13 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
       'As soon as Saheila exits the sawmill compound without entering combat with the exterior Lone Wolves during the escort, A Sheep in Wolf’s Clothing unlocks.',
     ],
     deNotes: `Fighting Roost Anlon and his bodyguards upstairs — or pre-clearing the yard before freeing Saheila — does not void the achievement; only triggering combat with the exterior Lone Wolves while actively escorting Saheila out breaks it. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a2-furious-rebuke', 'ach-a2-iniquity-forgiven'],
+    relatedIds: [
+      'ach-a2-furious-rebuke',
+      'ach-a2-iniquity-forgiven',
+      'q-a2-the-elven-seer',
+      'q-a2-origin-sebille',
+      'u-a2-spear-of-foes',
+    ],
   },
 
   // ─── Bloodmoon Island ───────────────────────────────────────────────────────
@@ -687,6 +791,9 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
       'ach-a2-the-isle-of-last-resort',
       'ach-a2-expert',
       'ach-a2-master',
+      'q-a2-the-advocate',
+      'q-a2-the-nameless-isle',
+      'q-a2-the-secrets-of-bloodmoon-island',
     ],
   },
   {
@@ -713,6 +820,13 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
       'Cast Spirit Vision to reveal the trapped spirit inside the tree and speak her true name ("Eleanessa") to awaken her, unlocking What’s in a Name? and revealing the Demon’s name for Jahan’s quest.',
     ],
     deNotes: GIFT_BAG_ACHIEVEMENT_NOTE,
-    relatedIds: ['ach-a2-over-to-the-farther-coast', 'ach-a2-lawyer-up'],
+    relatedIds: [
+      'ach-a2-over-to-the-farther-coast',
+      'ach-a2-lawyer-up',
+      'q-a2-the-secrets-of-bloodmoon-island',
+      'sec-a2-bloodmoon-ancestor-tree-spirits',
+      'sec-a2-bloodmoon-statue-hymn-vaults',
+      'q-a2-origin-lohse',
+    ],
   },
 ];

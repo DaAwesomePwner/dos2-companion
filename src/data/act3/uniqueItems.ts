@@ -30,7 +30,15 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Definitive Edition — Four Relics of Rivellon (built-in free update; achievement-safe). Grants the Picture of Health talent passively (+3% Max Vitality per Warfare point), making it one of the highest-value Strength leg pieces in DOS2:DE.',
-    relatedIds: ['u-a3-shadow-princes-signet', 'col-a3-eternal-artefacts'],
+    relatedIds: [
+      'u-a3-shadow-princes-signet',
+      'col-a3-eternal-artefacts',
+      'u-a2-devourers-steps',
+      'u-a4-devourers-heart',
+      'u-a4-devourers-maw',
+      'col-a4-devourer-rune-warning',
+      'q-a3-a-hunger-from-beyond-act3',
+    ],
     multiActSet: 'devourer-set',
   },
 
@@ -69,6 +77,11 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a3-cowl-of-true-sight',
       'u-a3-sallow-chainmail',
       'col-a3-cowl-of-true-sight-utility',
+      'sk-a3-swornbreaker',
+      'sk-a3-dispel-illusion',
+      'u-a2-ancient-stone-tablet',
+      'q-a3-the-sallow-man',
+      'q-a3-the-key-to-freedom',
     ],
     multiActSet: 'swornbreaker',
   },
@@ -100,6 +113,10 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a3-swornbreaker',
       'sec-a3-academy-proving-ground',
       'col-a3-eternal-artefacts',
+      'sk-a3-swornbreaker',
+      'u-a2-ancient-stone-tablet',
+      'q-a3-the-key-to-freedom',
+      'q-a3-proving-ground',
     ],
     multiActSet: 'swornbreaker',
   },
@@ -114,7 +131,7 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-nameless-isle',
     missableWarning:
-      'Requires assembling all three parts (Act II Tablet + Act III Haft + Act III Blade). Unrepairable with limited uses—plan who receives or uses it!',
+      'Requires assembling all three parts (Act II Tablet + Act III Haft + Act III Blade). Unrepairable with single use—plan who receives or uses it!',
     requirements: ['crafting', 'source'],
     statsOrReward:
       'Scales to Crafter Level (Two-Handed Axe; Requires [Sworn] tag to equip) • +3 Strength, +3 Intelligence, +2 Necromancer, +20% Accuracy • Unrepairable • Grants Skill: Swornbreaker (1 use — casting it once drops durability from 20/20 to 0/20 after severing a God King Covenant, yet the depleted 0/20 blade is STILL accepted for Almira, Sadha, or Windego turn-ins!).',
@@ -133,6 +150,20 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a3-blade-of-the-swornbreaker',
       'sk-a3-swornbreaker',
       'col-a3-sworn-covenant',
+      'sk-a3-curse',
+      'sec-a3-academy-proving-ground',
+      'u-a2-ancient-stone-tablet',
+      'col-a2-almira-swornbreaker-tablet',
+      'u-a4-kemms-swornbreaker',
+      'col-a4-swornbreaker-spare-uses',
+      'q-a4-almiras-request',
+      'q-a4-the-promise',
+      'q-a4-mercy-is-power',
+      'q-a3-the-key-to-freedom',
+      'q-a3-the-covenant',
+      'q-a3-proving-ground',
+      'q-a3-origin-fane',
+      'ach-a3-the-promise',
     ],
     multiActSet: 'swornbreaker',
   },
@@ -166,7 +197,7 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Top-priority candidate for the Corbin Day Act III→IV Level 18 upgrade trick for both melee battlemages and critical-strike spellcasters.',
-    relatedIds: ['col-a3-corbin-day-upgrade', 'col-a3-eternal-artefacts'],
+    relatedIds: ['col-a3-corbin-day-upgrade', 'col-a3-eternal-artefacts', 'q-a3-the-nameless-isle'],
   },
   {
     id: 'u-a3-delorus-bow',
@@ -192,7 +223,13 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Excellent Act III archer weapon (+3 Finesse, +2 Wits, +1 Ranged, free Assassinate, and a Rune Slot); scales cleanly to Level 18 via Corbin Day before Act IV.',
-    relatedIds: ['u-a3-divine-reckoning', 'u-a3-cowl-of-true-sight', 'col-a3-corbin-day-upgrade'],
+    relatedIds: [
+      'u-a3-divine-reckoning',
+      'u-a3-cowl-of-true-sight',
+      'col-a3-corbin-day-upgrade',
+      'sec-a3-temple-of-tir-cendelius-spirits',
+      'q-a3-a-familiar-face',
+    ],
   },
   {
     id: 'u-a3-divine-reckoning',
@@ -218,7 +255,16 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Being natively Level 18 in Act III makes Divine Reckoning an unusually high-level staff for Aerotheurge casters and battlemages heading into Arx.',
-    relatedIds: ['u-a3-cowl-of-true-sight', 'u-a3-alexandars-head', 'u-a3-and-stay-down'],
+    relatedIds: [
+      'u-a3-cowl-of-true-sight',
+      'u-a3-alexandars-head',
+      'u-a3-and-stay-down',
+      'u-a3-delorus-bow',
+      'sec-a3-temple-of-tir-cendelius-spirits',
+      'q-a3-seeking-revenge',
+      'q-a3-an-unlikely-patron',
+      'q-a3-origin-ifan',
+    ],
   },
   {
     id: 'u-a3-and-stay-down',
@@ -250,6 +296,9 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a3-sallow-chainmail',
       'u-a3-black-mirror',
       'col-a3-sworn-covenant',
+      'u-a3-divine-reckoning',
+      'q-a3-the-sallow-man',
+      'q-a3-thinning-the-herd',
     ],
   },
   {
@@ -274,7 +323,7 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Speak with the Black Ring Painweaver once the battle ends to receive the Black Ring Sacrificial Dagger as a reward.',
       'Its huge 25% Life Steal and +15% Accuracy make it a strong off-hand sustain dagger for Scoundrel/Necromancer hybrids.',
     ],
-    relatedIds: ['u-a3-paladin-searles-arm', 'u-a3-black-mirror'],
+    relatedIds: ['u-a3-paladin-searles-arm', 'u-a3-black-mirror', 'q-a3-invaders'],
   },
 
   // =========================================================================
@@ -306,6 +355,10 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
       'col-a3-cowl-of-true-sight-utility',
       'u-a3-divine-reckoning',
       'u-a3-haft-of-the-swornbreaker',
+      'u-a3-delorus-bow',
+      'u-a3-sallow-mans-head',
+      'q-a3-an-unlikely-patron',
+      'ach-a3-favoured-son',
     ],
   },
   {
@@ -336,6 +389,7 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a3-sallow-mans-head',
       'u-a3-sallow-mans-hand',
       'u-a3-and-stay-down',
+      'q-a3-the-sallow-man',
     ],
   },
   {
@@ -362,7 +416,7 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Provides +1 to three elemental magic schools (+1 Pyro, +1 Hydro, +1 Aero) plus triple elemental resistances—an incredible mage glove slot.',
-    relatedIds: ['u-a3-engraved-jewel', 'sec-a3-temple-of-amadia-floating'],
+    relatedIds: ['u-a3-engraved-jewel', 'sec-a3-temple-of-amadia-floating', 'q-a3-up-in-the-clouds'],
   },
   {
     id: 'u-a3-helmet-of-dunas-knight',
@@ -393,6 +447,8 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a3-fran-the-bicorne',
       'sec-a3-temple-of-duna-knight-secret',
       'col-a3-corbin-day-upgrade',
+      'q-a3-origin-beast',
+      'q-a3-the-watchers-mercy',
     ],
   },
   {
@@ -420,7 +476,12 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Arguably the premier Strength/Two-Handed boots of Act III (+3 STR, +1 Two-Handed, free Enrage)—prime target for Corbin Day’s Level 18 Act IV upgrade.',
-    relatedIds: ['sec-a3-drowned-temple-armory', 'col-a3-corbin-day-upgrade', 'col-a3-eternal-artefacts'],
+    relatedIds: [
+      'sec-a3-drowned-temple-armory',
+      'col-a3-corbin-day-upgrade',
+      'col-a3-eternal-artefacts',
+      'q-a3-the-drowned-temple',
+    ],
   },
   {
     id: 'u-a3-fran-the-bicorne',
@@ -444,7 +505,12 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Explore the temple interior with Beast to discover his signature hat, Fran the Bicorne.',
       'Equip for +6 Initiative and permanent Immunity to Terrified (also useful as a swap hat against fear-casting Act IV bosses).',
     ],
-    relatedIds: ['u-a3-helmet-of-dunas-knight', 'u-a3-watchers-amulet', 'sec-a3-temple-of-duna-knight-secret'],
+    relatedIds: [
+      'u-a3-helmet-of-dunas-knight',
+      'u-a3-watchers-amulet',
+      'sec-a3-temple-of-duna-knight-secret',
+      'q-a3-origin-beast',
+    ],
   },
   {
     id: 'u-a3-septas-shield',
@@ -503,6 +569,11 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a3-deathfog-crate',
       'sec-a3-temple-of-tir-cendelius-spirits',
       'col-a3-corbin-day-upgrade',
+      'u-a3-devourers-eminence',
+      'q-a3-the-mother-tree',
+      'q-a3-origin-sebille',
+      'q-a3-origin-red-prince',
+      'ach-a3-a-song-unsung',
     ],
   },
   {
@@ -527,7 +598,12 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Return outside and report to The Watcher to claim The Watcher’s Amulet.',
       'Features 1 Rune Slot and a free Guardian Angel skill (redirects 50% of nearby allies’ damage to the wearer), ideal for tanks or Retribution builds.',
     ],
-    relatedIds: ['u-a3-helmet-of-dunas-knight', 'u-a3-fran-the-bicorne', 'sec-a3-temple-of-duna-knight-secret'],
+    relatedIds: [
+      'u-a3-helmet-of-dunas-knight',
+      'u-a3-fran-the-bicorne',
+      'sec-a3-temple-of-duna-knight-secret',
+      'q-a3-the-watchers-mercy',
+    ],
   },
 
   // =========================================================================
@@ -554,7 +630,13 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Loot the Black Mirror from their remains.',
       'Right-click and Use the Black Mirror in your inventory to open a direct vision with The Sallow Man, receiving his bounty on Bishop Alexandar and opening his faction route.',
     ],
-    relatedIds: ['u-a3-and-stay-down', 'u-a3-alexandars-head', 'u-a3-black-ring-sacrificial-dagger'],
+    relatedIds: [
+      'u-a3-and-stay-down',
+      'u-a3-alexandars-head',
+      'u-a3-black-ring-sacrificial-dagger',
+      'q-a3-invaders',
+      'q-a3-the-sallow-man',
+    ],
   },
   {
     id: 'u-a3-imp-gem-ruby',
@@ -579,7 +661,12 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Interact with the talking Ruby in your inventory using [Mystic], [Scholar], [Noble], [Outlaw], or by grasping it firmly to teleport your party straight into Xantezza’s Pocket Realm.',
       'Note: You cannot place the Ruby back onto the empty altar outside afterward—simply keep it in your bag to enter or exit at will.',
     ],
-    relatedIds: ['col-a3-imp-pocket-realm-ruby', 'sec-a3-imp-pocket-realm', 'sec-a3-lunar-gate-puzzle'],
+    relatedIds: [
+      'col-a3-imp-pocket-realm-ruby',
+      'sec-a3-imp-pocket-realm',
+      'sec-a3-lunar-gate-puzzle',
+      'q-a3-running-like-clockwork',
+    ],
   },
   {
     id: 'u-a3-engraved-jewel',
@@ -603,7 +690,11 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Search the remains on that floating ledge to loot the Engraved Jewel.',
       'Return to the stone Face Door inside the Temple of Amadia and insert the Engraved Jewel to open the chamber and claim its treasure.',
     ],
-    relatedIds: ['u-a3-knight-of-amadias-gloves', 'sec-a3-temple-of-amadia-floating'],
+    relatedIds: [
+      'u-a3-knight-of-amadias-gloves',
+      'sec-a3-temple-of-amadia-floating',
+      'q-a3-up-in-the-clouds',
+    ],
   },
   {
     id: 'u-a3-deathfog-crate',
@@ -631,6 +722,9 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a3-shadow-princes-signet',
       'u-a3-heart-of-the-shadow-prince',
       'sec-a3-temple-of-tir-cendelius-spirits',
+      'q-a3-the-mother-tree',
+      'q-a3-origin-sebille',
+      'ach-a3-liberator',
     ],
   },
   {
@@ -660,6 +754,10 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a3-deathfog-crate',
       'sec-a3-temple-of-tir-cendelius-spirits',
       'sk-a3-corpse-eater-skills',
+      'q-a3-the-mother-tree',
+      'q-a3-origin-sebille',
+      'ach-a3-a-song-unsung',
+      'ach-a3-stay-grounded',
     ],
   },
   {
@@ -689,6 +787,11 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a3-and-stay-down',
       'u-a3-black-mirror',
       'sk-a3-corpse-eater-skills',
+      'sk-a3-annihilate',
+      'q-a3-seeking-revenge',
+      'q-a3-origin-ifan',
+      'q-a3-the-sallow-man',
+      'q-a3-thinning-the-herd',
     ],
   },
   {
@@ -714,7 +817,13 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Loot The Sallow Man’s Head (along with Sallow Chainmail and The Sallow Man’s Hand) from his corpse.',
       'Return to Bishop Alexandar at the Elven Temple to deliver the head and collect your XP and Lunar Gate solution.',
     ],
-    relatedIds: ['u-a3-sallow-chainmail', 'u-a3-sallow-mans-hand', 'u-a3-cowl-of-true-sight'],
+    relatedIds: [
+      'u-a3-sallow-chainmail',
+      'u-a3-sallow-mans-hand',
+      'u-a3-cowl-of-true-sight',
+      'q-a3-an-unlikely-patron',
+      'q-a3-the-sallow-man',
+    ],
   },
   {
     id: 'u-a3-sallow-mans-hand',
@@ -738,7 +847,13 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Loot The Sallow Man’s Hand from his body alongside Sallow Chainmail.',
       'Have an Elf party member (or any character wearing the Mask of the Shapeshifter in Elf form) consume The Sallow Man’s Hand to permanently learn Infect for free and uncover Moon-alignment clues for the Lunar Gate.',
     ],
-    relatedIds: ['sk-a3-corpse-eater-skills', 'u-a3-sallow-chainmail', 'sec-a3-lunar-gate-puzzle'],
+    relatedIds: [
+      'sk-a3-corpse-eater-skills',
+      'u-a3-sallow-chainmail',
+      'sec-a3-lunar-gate-puzzle',
+      'u-a3-sallow-mans-head',
+      'q-a3-the-sallow-man',
+    ],
   },
   {
     id: 'u-a3-paladin-searles-arm',
@@ -761,7 +876,7 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Search the area around the shrine (cast Spirit Vision to also converse with the fallen Knight of Rhalic) and pick up Paladin Searles’s Arm.',
       'Have an Elf (or any character shifted into an Elf via Mask of the Shapeshifter) eat Paladin Searles’s Arm to permanently learn Corrosive Touch without crafting a hybrid skillbook.',
     ],
-    relatedIds: ['sk-a3-corpse-eater-skills', 'u-a3-black-ring-sacrificial-dagger'],
+    relatedIds: ['sk-a3-corpse-eater-skills', 'u-a3-black-ring-sacrificial-dagger', 'q-a3-invaders'],
   },
   {
     id: 'u-a3-phase-capacitor',
@@ -790,6 +905,9 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
       'sec-a3-academy-library-and-barrier',
       'col-a3-eternal-artefacts',
       'u-a3-eternal-artefact-act3',
+      'q-a3-the-nameless-isle',
+      'q-a3-the-academy',
+      'q-a3-unscholarly-pursuits',
     ],
   },
   {
@@ -813,6 +931,11 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Other reliable Act III Eternal Artefact locations include: buried dig mound in the southeast corner of the Drowned Temple of Vrogir, chest inside the Eternal Stormblade cave, hidden dig mound near the Place of Longing, hidden dig mound in the far southeastern Lava Fields (requires Jump/Flight), Academy Library desk, chest beside the Proving Ground portal, and an Eternal Sentinel inside the Proving Ground.',
       'Save your Eternal Artefacts to permanently enchant Level 18–20 Arx endgame gear—standouts include Belts (+2 Strength, +1 Warfare!), Helmets (+2 Finesse, +1 Huntsman!), Boots (+1 Thievery!), Amulets (+2% Crit, +5% Dodging!), and non-staff/wand Weapons (+25% Air Damage!).',
     ],
-    relatedIds: ['col-a3-eternal-artefacts', 'u-a3-phase-capacitor', 'sec-a3-arena-of-the-one-tactics'],
+    relatedIds: [
+      'col-a3-eternal-artefacts',
+      'u-a3-phase-capacitor',
+      'sec-a3-arena-of-the-one-tactics',
+      'q-a3-the-arena-of-the-one',
+    ],
   },
 ];

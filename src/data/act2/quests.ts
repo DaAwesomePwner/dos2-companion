@@ -42,6 +42,20 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'q-a2-unlikely-lovers',
       'q-a2-the-elven-seer',
       'q-a2-the-advocate',
+      'q-a2-the-barks-bite',
+      'ach-a2-a-million-of-waves',
+      'ach-a2-the-isle-of-last-resort',
+      'ach-a2-the-meistr',
+      'ach-a2-expert',
+      'ach-a2-master',
+      'ach-a2-isle-of-the-gods',
+      'ach-a2-spirit-animal',
+      'sk-a2-spirit-vision',
+      'sk-a2-source-vampirism',
+      'col-a2-source-mastery',
+      'col-a2-magic-mirror',
+      'sec-a2-ryker-siva-spirits',
+      'u-a2-executor-ninyans-axe',
     ],
   },
   {
@@ -73,6 +87,13 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'q-a2-the-advocate',
       'q-a2-all-in-the-family',
       'q-a2-press-ganged',
+      'q-a3-the-nameless-isle',
+      'ach-a3-island-hopper',
+      'ach-a2-the-isle-of-last-resort',
+      'ach-a2-isle-of-the-gods',
+      'ach-a2-lawyer-up',
+      'col-a2-source-mastery',
+      'col-a2-source-orbs-and-runes-setup',
     ],
   },
   {
@@ -97,7 +118,13 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Report the fate of the caravan to Magister Julian inside the Driftwood Magister Barracks (or Paladin Thom Hardwin at the Paladin Bridgehead) to resolve the quest for early Act II XP.',
     ],
     statsOrReward: 'Early Act II exploration XP (~2,500+ XP) and early gear/orders linking into Driftwood’s Magister storylines.',
-    relatedIds: ['q-a2-the-law-of-the-order', 'q-a2-dark-dealings-in-the-blackpits'],
+    relatedIds: [
+      'q-a2-the-law-of-the-order',
+      'q-a2-dark-dealings-in-the-blackpits',
+      'q-a2-hide-and-seek',
+      'u-a2-hanal-lechet',
+      'u-a2-fingal-boyds-limited-edition',
+    ],
   },
 
   // =========================================================================
@@ -136,6 +163,21 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'q-a2-the-law-of-the-order',
       'q-a2-a-taste-of-freedom',
       'q-a2-origin-beast',
+      'q-a2-a-web-of-desire',
+      'q-a2-drowning-her-sorrows',
+      'q-a2-the-burning-prophet',
+      'ach-a2-infiltration',
+      'ach-a2-technical-eggstacy',
+      'u-a2-lohars-two-handed-source-hammer',
+      'u-a2-fancy-dagger',
+      'u-a2-mordus-amulet',
+      'u-a2-vard-dlayal',
+      'u-a2-miserys-mirror',
+      'u-a2-excruciating-echo',
+      'u-a2-stormforger',
+      'sec-a2-driftwood-mordus-basement-spirit',
+      'sec-a2-wrecker-cave-secret-hatch',
+      'sec-a2-undertavern-secret-stashes',
     ],
   },
   {
@@ -162,7 +204,17 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
     statsOrReward: 'Quest XP, Magister reward item choice, and resolution of the Driftwood Magister-Dwarf investigation.',
     deNotes:
       'If you want Lohar’s Source Hammer AND Julian’s reward, deliver Mordus’s Amulet to Lohar first, collect the hammer, and only then decide whether to turn the Deathfog letter over to Julian.',
-    relatedIds: ['q-a2-shadow-over-driftwood', 'q-a2-missing-magisters', 'q-a2-the-wrecked-caravan', 'q-a2-origin-beast'],
+    relatedIds: [
+      'q-a2-shadow-over-driftwood',
+      'q-a2-missing-magisters',
+      'q-a2-the-wrecked-caravan',
+      'q-a2-origin-beast',
+      'q-a2-strange-cargo',
+      'q-a2-a-taste-of-freedom',
+      'q-a2-window-of-opportunity',
+      'u-a2-sourcerers-ring',
+      'sec-a2-driftwood-fisheries-spirits',
+    ],
   },
   {
     id: 'q-a2-missing-magisters',
@@ -187,7 +239,16 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Choose your resolution: report Wyvlia to Magister Carver (she is arrested/executed and Carver pays a reward + XP), accept her plea and lie to Carver (spares her), or deal with her yourself.',
     ],
     statsOrReward: 'Quest XP (~8,000+ XP), Magister’s Ring, and either Magister Carver’s bounty reward or Wyvlia’s gratitude.',
-    relatedIds: ['q-a2-the-law-of-the-order', 'q-a2-aggressive-takeover'],
+    relatedIds: [
+      'q-a2-the-law-of-the-order',
+      'q-a2-aggressive-takeover',
+      'q-a2-red-ink-in-the-ledger',
+      'u-a2-barans-burning-dagger',
+      'u-a2-barans-electrifying-dagger',
+      'u-a2-baran-leveres-ring-of-bartering',
+      'u-a2-lone-wolfs-mark',
+      'sec-a2-driftwood-fisheries-spirits',
+    ],
   },
   {
     id: 'q-a2-the-driftwood-arena',
@@ -215,7 +276,14 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Title "The One of Driftwood", Key of the One, Arena reward chest loot, and high combat/quest XP.',
     deNotes:
       'If you choose the Blindfolded challenge in Round 1, Summoners (Incarnate/Totems) and close-range Warfare builds bypass the vision penalty almost effortlessly.',
-    relatedIds: ['q-a1-the-arena-of-fort-joy', 'q-a2-a-web-of-desire'],
+    relatedIds: [
+      'q-a1-the-arena-of-fort-joy',
+      'q-a2-a-web-of-desire',
+      'q-a3-proving-ground',
+      'sec-a3-academy-proving-ground',
+      'ach-a2-andabata',
+      'sec-a2-undertavern-secret-stashes',
+    ],
   },
   {
     id: 'q-a2-a-web-of-desire',
@@ -242,7 +310,17 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Per character (all 5 dialogue options impose permanent -2 Constitution): Glowing Idol of Rebirth (Transparent Chrysalis), 2,000 Gold (Golden Chest), or permanent +2 STR (Towering Oak) / +2 INT (Curved Quill) / +2 Wits (Stately Dragon). Up to 5 Idols possible via pickpocketing.',
     deNotes:
       'In Definitive Edition, Glowing Idols of Rebirth remain one of the single strongest Honour Mode safety nets in the entire game. Never kill Dorotya before every party member claims their kiss!',
-    relatedIds: ['q-a2-the-driftwood-arena', 'q-a2-shadow-over-driftwood'],
+    relatedIds: [
+      'q-a2-the-driftwood-arena',
+      'q-a2-shadow-over-driftwood',
+      'ach-a2-kiss-of-the-spider-woman',
+      'u-a2-glowing-idol-of-rebirth',
+      'u-a2-venombite',
+      'u-a2-terrorbite',
+      'col-a2-glowing-idol-of-rebirth',
+      'col-a2-spiders-kiss',
+      'sec-a2-undertavern-secret-stashes',
+    ],
   },
   {
     id: 'q-a2-love-has-a-price',
@@ -267,7 +345,7 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Return downstairs to confront Lovrik about the setup — you can demand gold/compensation, intimidate him, or attack him to finish the quest.',
     ],
     statsOrReward: 'Quest XP, combat loot from the ambushers (including a solid early Act II dagger), and recovered/extorted gold from Lovrik.',
-    relatedIds: ['q-a2-the-snoozing-adventurer', 'q-a2-drowning-her-sorrows'],
+    relatedIds: ['q-a2-the-snoozing-adventurer', 'q-a2-drowning-her-sorrows', 'u-a2-ornate-dagger'],
   },
   {
     id: 'q-a2-aggressive-takeover',
@@ -293,7 +371,16 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Return Garvan’s Head to Trader Liam’s Spirit at the ambushed supply site to complete "Aggressive Takeover" and claim Liam’s hidden stash/reward!',
     ],
     statsOrReward: 'High quest XP, Garvan’s loot/merchant stock, and Liam’s spirit reward for avenging his murder.',
-    relatedIds: ['q-a2-red-ink-in-the-ledger', 'q-a2-missing-magisters', 'q-a2-strange-cargo'],
+    relatedIds: [
+      'q-a2-red-ink-in-the-ledger',
+      'q-a2-missing-magisters',
+      'q-a2-strange-cargo',
+      'ach-a2-death-in-the-pot',
+      'u-a2-barans-burning-dagger',
+      'u-a2-barans-electrifying-dagger',
+      'u-a2-baran-leveres-ring-of-bartering',
+      'u-a2-lone-wolfs-mark',
+    ],
   },
   {
     id: 'q-a2-strange-cargo',
@@ -317,7 +404,17 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Turn-In / Combat Path: If you threaten to hand Higba over to the Magisters without passing Persuasion or neutralizing him, he threatens to detonate Higba’s Homemade Explosive! Defeat or pickpocket him (to steal the massive-damage Homemade Explosive) or turn him in to the Magisters for a bounty.',
     ],
     statsOrReward: 'Quest XP, optional Higba’s Homemade Explosive (massive AoE bomb), and either Higba’s escape reward or Magister bounty.',
-    relatedIds: ['q-a2-the-law-of-the-order', 'q-a2-aggressive-takeover'],
+    relatedIds: [
+      'q-a2-the-law-of-the-order',
+      'q-a2-aggressive-takeover',
+      'q-a2-hide-and-seek',
+      'q-a4-the-fish-exchange',
+      'ach-a2-curse-thine-enemies',
+      'u-a2-soulforged-blade',
+      'u-a2-soulforged-crossbow',
+      'u-a2-homemade-explosives',
+      'sec-a2-driftwood-fisheries-spirits',
+    ],
   },
   {
     id: 'q-a2-red-ink-in-the-ledger',
@@ -342,7 +439,12 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Return Garvan’s Supplies to Garvan in the Black Bull Tavern FIRST to complete "Red Ink in the Ledger" for XP, gold, and trade access — then optionally proceed with "Aggressive Takeover".',
     ],
     statsOrReward: 'Quest XP, gold reward, merchant access with Garvan, and direct lead into "Aggressive Takeover".',
-    relatedIds: ['q-a2-aggressive-takeover', 'q-a2-missing-magisters'],
+    relatedIds: [
+      'q-a2-aggressive-takeover',
+      'q-a2-missing-magisters',
+      'ach-a2-death-in-the-pot',
+      'sec-a2-driftwood-fisheries-spirits',
+    ],
   },
   {
     id: 'q-a2-drowning-her-sorrows',
@@ -368,7 +470,13 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
     ],
     statsOrReward:
       'Quest XP (~8,000+ XP) from resolving Seaman Stubbs with Captain Ablewether, plus the unique Captain’s Compass Amulet (kept from The Peacemaker’s Deathfog hold).',
-    relatedIds: ['q-a2-the-snoozing-adventurer', 'q-a2-love-has-a-price', 'q-a2-shadow-over-driftwood'],
+    relatedIds: [
+      'q-a2-the-snoozing-adventurer',
+      'q-a2-love-has-a-price',
+      'q-a2-shadow-over-driftwood',
+      'u-a2-captain-ablewethers-hat',
+      'u-a2-captains-compass-amulet',
+    ],
   },
   {
     id: 'q-a2-the-snoozing-adventurer',
@@ -392,7 +500,11 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Alternative: Simply smash the chest open with weapon attacks to grab the loot and close the quest (though solving the sleep-talk riddle is cleaner and funnier).',
     ],
     statsOrReward: 'Quest XP and leveled treasure chest loot.',
-    relatedIds: ['q-a2-drowning-her-sorrows', 'q-a2-love-has-a-price'],
+    relatedIds: [
+      'q-a2-drowning-her-sorrows',
+      'q-a2-love-has-a-price',
+      'sec-a2-driftwood-bears-rats-squirrels',
+    ],
   },
   {
     id: 'q-a2-a-man-and-his-dog',
@@ -416,7 +528,11 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Bonus Follow-up: Later in Stonegarden Graveyard, you can run into the liberated Rusty again — speak to him with Pet Pal for a helpful hint pointing to a suspicious memorial/grave!',
     ],
     statsOrReward: 'Quest XP, beggar’s gold stash, Rusty’s freedom, and a Stonegarden graveyard treasure tip.',
-    relatedIds: ['q-a2-heroes-rest'],
+    relatedIds: [
+      'q-a2-heroes-rest',
+      'sec-a2-andras-pet-cemetery',
+      'sec-a2-driftwood-bears-rats-squirrels',
+    ],
   },
   {
     id: 'q-a2-hide-and-seek',
@@ -441,7 +557,12 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Return to Ben Buttons and Harriet on the Driftwood docks. Tell them the painful truth to earn quest XP and a gear reward choice (lying that Joe probably reached Fort Joy closes the quest with no item reward).',
     ],
     statsOrReward: 'Quest XP and class-tailored gear reward choice (when telling the children the truth).',
-    relatedIds: ['q-a2-the-wrecked-caravan', 'q-a2-strange-cargo'],
+    relatedIds: [
+      'q-a2-the-wrecked-caravan',
+      'q-a2-strange-cargo',
+      'u-a2-homemade-explosives',
+      'sec-a2-driftwood-fisheries-spirits',
+    ],
   },
   {
     id: 'q-a2-a-taste-of-freedom',
@@ -471,7 +592,13 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'High multi-stage XP, unique gear/skillbooks from Xhaxh’s vault and final encounter, plus the Source Orb/Deathfog letter in Mordus’s basement.',
     deNotes:
       'Don’t miss the Deathfog conspiracy letter inside Mordus’s Driftwood basement — it ties directly into "The Law of the Order" and Beast’s origin quest.',
-    relatedIds: ['q-a2-shadow-over-driftwood', 'q-a2-the-law-of-the-order', 'q-a2-origin-beast'],
+    relatedIds: [
+      'q-a2-shadow-over-driftwood',
+      'q-a2-the-law-of-the-order',
+      'q-a2-origin-beast',
+      'u-a2-mordus-amulet',
+      'sec-a2-wrecker-cave-secret-hatch',
+    ],
   },
 
   // =========================================================================
@@ -499,7 +626,11 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Speak with Mari afterward; she lowers the drawbridge via the lever, reunites with Barin, and rewards you with XP and supplies, opening a convenient main road straight into Stonegarden.',
     ],
     statsOrReward: 'Quest XP (~5,000+ XP), permanent drawbridge shortcut to Stonegarden, and Mari’s reward.',
-    relatedIds: ['q-a2-all-in-the-family', 'q-a2-counting-your-chickens'],
+    relatedIds: [
+      'q-a2-all-in-the-family',
+      'q-a2-counting-your-chickens',
+      'ach-a2-bridge-over-troubled-waters',
+    ],
   },
   {
     id: 'q-a2-counting-your-chickens',
@@ -528,7 +659,13 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Buried Ruby + loot at the coop, quest XP, and either the Magicockerel’s generous item/Source Orb reward (kill Peeper) or extra combat XP (defend Peeper).',
     deNotes:
       'Peeper’s follower AI can struggle with ladders and teleports — keep him out of AoE hazards and head straight to the Magicockerel once he hatches.',
-    relatedIds: ['q-a2-treated-like-cattle', 'q-a2-the-ugly-little-bird'],
+    relatedIds: [
+      'q-a2-treated-like-cattle',
+      'q-a2-the-ugly-little-bird',
+      'q-a2-they-shall-not-pass',
+      'ach-a2-proud-parent',
+      'sec-a2-peeper-magicockerel',
+    ],
   },
   {
     id: 'q-a2-treated-like-cattle',
@@ -555,7 +692,14 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
     statsOrReward: 'High quest XP, rescued villagers’ hidden stash, and access to the Witch’s House basement (including the Vulture Armor lore excerpt).',
     deNotes:
       'You can loot the Witch’s House basement and cure the first cow at Level 10–11 without fighting Level 15 Alice Alisceon yet; return once you defeat Alice for the Witch’s Eye to cure the second cow.',
-    relatedIds: ['q-a2-keep-calm-and-carrion', 'q-a2-a-hunter-of-wicked-things', 'q-a2-counting-your-chickens'],
+    relatedIds: [
+      'q-a2-keep-calm-and-carrion',
+      'q-a2-a-hunter-of-wicked-things',
+      'q-a2-counting-your-chickens',
+      'sec-a2-bessie-geraldine-cows',
+      'sec-a2-alice-alisceon-jahan-cheese',
+      'col-a2-hero-and-villain-tags',
+    ],
   },
   {
     id: 'q-a2-the-ugly-little-bird',
@@ -582,7 +726,11 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Scaly Phoenix Egg (eat for free Phoenix Dive skill, OR carry into Act IV to hatch a unique Phoenix Chick companion) + quest XP.',
     deNotes:
       'Phoenix Dive skillbooks are cheap from Warfare merchants at Level 9+, so keeping the Phoenix Egg intact for the Act IV Phoenix Chick is the favorite completionist choice.',
-    relatedIds: ['q-a2-counting-your-chickens', 'q-a2-a-trial-for-all-seasons'],
+    relatedIds: [
+      'q-a2-counting-your-chickens',
+      'q-a2-a-trial-for-all-seasons',
+      'sec-a2-driftwood-bears-rats-squirrels',
+    ],
   },
   {
     id: 'q-a2-a-trial-for-all-seasons',
@@ -643,7 +791,19 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Complete 5-piece Level 14 Vulture Armor Set (permanent Wings/Floating immune to ground surfaces, Farsight +range, Flight skill, massive Finesse/Huntsman bonuses).',
     deNotes:
       'Definitive Edition "Four Relics of Rivellon" quest (built-in, does NOT disable Steam achievements). Because the peaceful resolution works as early as Level 9, this lets an archer wear a Level 14 legendary set across almost all of Act II!',
-    relatedIds: ['q-a1-keep-calm-and-carrion', 'q-a2-treated-like-cattle', 'q-a2-the-burning-prophet'],
+    relatedIds: [
+      'q-a1-keep-calm-and-carrion',
+      'q-a2-treated-like-cattle',
+      'q-a2-the-burning-prophet',
+      'col-a1-dwarven-customs-book',
+      'col-a2-vulture-feathers-ritual',
+      'u-a2-vultures-mask',
+      'u-a2-vultures-mantle',
+      'u-a2-vultures-claws',
+      'u-a2-vultures-legs',
+      'u-a2-vultures-talons',
+      'sec-a2-wrecker-cave-secret-hatch',
+    ],
     multiActSet: 'vulture-set',
   },
   {
@@ -702,6 +862,10 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'q-a2-shadow-over-driftwood',
       'q-a2-the-law-of-the-order',
       'q-a2-a-taste-of-freedom',
+      'q-a3-origin-beast',
+      'u-a2-fancy-dagger',
+      'u-a2-lohars-two-handed-source-hammer',
+      'u-a2-mordus-amulet',
     ],
   },
 
@@ -740,6 +904,16 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'q-a2-the-midnight-oil',
       'q-a2-almiras-request',
       'q-a2-origin-fane',
+      'q-a2-an-existential-crisis',
+      'q-a2-a-danger-to-herself-and-others',
+      'q-a2-a-hunger-from-beyond',
+      'q-a2-eithne-the-trader',
+      'u-a2-ancient-stone-tablet',
+      'col-a2-almira-swornbreaker-tablet',
+      'col-a2-yellow-teleporter-pyramid',
+      'col-a2-source-mastery',
+      'sec-a2-ryker-siva-spirits',
+      'sec-a2-blackpits-hidden-vault',
     ],
   },
   {
@@ -769,7 +943,21 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'High quest XP across Stonegarden & Bloodmoon Island; unlocks the legendary one-hit boss-slayer sword Anathema from Tarquin in Act IV.',
     deNotes:
       'If you ever fail to turn in both pieces before sailing to Act III, Tarquin cannot forge Anathema in Arx — always confirm the quest updates cleanly on the Lady Vengeance before departing.',
-    relatedIds: ['q-a2-the-nameless-isle', 'q-a2-the-secrets-of-bloodmoon-island', 'q-a2-they-shall-not-pass'],
+    relatedIds: [
+      'q-a2-the-nameless-isle',
+      'q-a2-the-secrets-of-bloodmoon-island',
+      'q-a2-they-shall-not-pass',
+      'q-a4-all-in-the-family',
+      'ach-a4-anathema',
+      'ach-a2-cur-of-low-degree',
+      'u-a2-unusual-artefact',
+      'u-a2-unusual-blade',
+      'u-a2-brittle-spear',
+      'col-a2-tarquin-anathema-parts',
+      'col-a2-green-teleporter-pyramid',
+      'sec-a2-stonegarden-hidden-chests',
+      'sec-a2-bloodmoon-statue-hymn-vaults',
+    ],
   },
   {
     id: 'q-a2-the-reluctant-servants',
@@ -794,7 +982,12 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Kill Ryker in his mansion cellar and report back to Farimah to complete the quest and claim your reward.',
     ],
     statsOrReward: 'Quest XP, freedom for Stonegarden’s bound spirits, and Farimah’s reward choice.',
-    relatedIds: ['q-a2-a-generous-offer', 'q-a2-heroes-rest'],
+    relatedIds: [
+      'q-a2-a-generous-offer',
+      'q-a2-heroes-rest',
+      'sec-a2-ryker-siva-spirits',
+      'sec-a2-stonegarden-hidden-chests',
+    ],
   },
   {
     id: 'q-a2-heroes-rest',
@@ -822,7 +1015,17 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
     ],
     statsOrReward:
       'Four unique items (Flashing Footsteps, Visha’s Helm, Halla’s Shiny Ribbon, Justinia’s Favour) plus heavy boss and excavation XP.',
-    relatedIds: ['q-a2-a-man-and-his-dog', 'q-a2-an-existential-crisis', 'q-a2-stranger-in-a-strange-land'],
+    relatedIds: [
+      'q-a2-a-man-and-his-dog',
+      'q-a2-an-existential-crisis',
+      'q-a2-stranger-in-a-strange-land',
+      'q-a2-the-reluctant-servants',
+      'sec-a2-stonegarden-heroes-rest',
+      'u-a2-flashing-footsteps',
+      'u-a2-hallas-shiny-ribbon',
+      'u-a2-vishas-helm',
+      'u-a2-justinias-favour',
+    ],
   },
   {
     id: 'q-a2-an-existential-crisis',
@@ -846,7 +1049,12 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Outwitting Crispin causes him to admit defeat and crumble peacefully, granting generous XP and loot (including a skillbook/treasure in his grave).',
     ],
     statsOrReward: 'Quest XP (~8,000+ XP) and Crispin’s grave loot without bloodshed.',
-    relatedIds: ['q-a2-heroes-rest', 'q-a2-a-generous-offer'],
+    relatedIds: [
+      'q-a2-heroes-rest',
+      'q-a2-a-generous-offer',
+      'ach-a2-existential-crisis',
+      'sec-a2-stonegarden-hidden-chests',
+    ],
   },
   {
     id: 'q-a2-stranger-in-a-strange-land',
@@ -871,7 +1079,14 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Dark Alternative: Having an Elf eat the Disembodied Lizard Leg teaches the Geomancer skill Poison Wave, but angers and curses the spirit.',
     ],
     statsOrReward: 'Quest XP (peaceful cremation) OR free Poison Wave skill (via Elf Corpse Eater).',
-    relatedIds: ['q-a2-a-hunger-from-beyond', 'q-a2-origin-red-prince'],
+    relatedIds: [
+      'q-a2-a-hunger-from-beyond',
+      'q-a2-origin-red-prince',
+      'q-a2-heroes-rest',
+      'sk-a2-spirit-vision',
+      'sec-a2-stonegarden-hidden-chests',
+      'u-a2-devourers-steps',
+    ],
   },
   {
     id: 'q-a2-a-danger-to-herself-and-others',
@@ -896,7 +1111,7 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Return upstairs and report the outcome to Gregorius Swann to complete the quest and claim your reward.',
     ],
     statsOrReward: 'Quest XP, Gregorius Swann’s reward choice, and Natalie’s survival (on the Scholar path).',
-    relatedIds: ['q-a2-a-generous-offer', 'q-a2-a-hunger-from-beyond'],
+    relatedIds: ['q-a2-a-generous-offer', 'q-a2-a-hunger-from-beyond', 'ach-a2-the-good-doctor'],
   },
   {
     id: 'q-a2-a-hunger-from-beyond',
@@ -929,6 +1144,10 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'q-a2-stranger-in-a-strange-land',
       'q-a2-the-midnight-oil',
       'q-a2-a-generous-offer',
+      'q-a2-a-danger-to-herself-and-others',
+      'q-a3-a-hunger-from-beyond-act3',
+      'u-a2-devourers-steps',
+      'sec-a2-stonegarden-hidden-chests',
     ],
     multiActSet: 'devourer-set',
   },
@@ -969,6 +1188,10 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'q-a2-origin-ifan',
       'q-a2-burying-the-past',
       'q-a2-dark-dealings-in-the-blackpits',
+      'u-a2-hannags-ring',
+      'sec-a2-hannag-portal-secret',
+      'col-a2-source-mastery',
+      'sec-a2-blackpits-spirits',
     ],
   },
   {
@@ -994,7 +1217,7 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Report Hannag’s defeat to the Magisters to collect your bounty and quest XP.',
     ],
     statsOrReward: 'Magister bounty reward, quest XP, and Hannag’s combat loot.',
-    relatedIds: ['q-a2-on-the-ropes', 'q-a2-the-law-of-the-order'],
+    relatedIds: ['q-a2-on-the-ropes', 'q-a2-the-law-of-the-order', 'sec-a2-hannag-portal-secret'],
   },
   {
     id: 'q-a2-a-hunter-of-wicked-things',
@@ -1027,6 +1250,12 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'q-a2-the-advocate',
       'q-a2-the-secrets-of-bloodmoon-island',
       'q-a2-origin-lohse',
+      'q-a2-treated-like-cattle',
+      'q-a4-a-hunter-of-wicked-things',
+      'sk-a2-summon-inner-demon',
+      'col-a2-source-mastery',
+      'sec-a2-alice-alisceon-jahan-cheese',
+      'sec-a2-bloodmoon-ancestor-tree-spirits',
     ],
   },
   {
@@ -1051,7 +1280,7 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Deliver the Corpse Explosion skillbook to Eithne to complete the quest for XP and rewards; afterward she relocates to a grave/crypt in Stonegarden Graveyard where she remains available as a trader.',
     ],
     statsOrReward: 'Quest XP, unique/rare gear reward from Eithne, and continued vendor access in Stonegarden.',
-    relatedIds: ['q-a2-a-generous-offer', 'q-a2-the-three-altars'],
+    relatedIds: ['q-a2-a-generous-offer', 'q-a2-the-three-altars', 'u-a2-an-mey-falin'],
   },
   {
     id: 'q-a2-the-three-altars',
@@ -1077,7 +1306,7 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
     statsOrReward: 'Combat XP from the Lamenting Abomination & Voidwoken Deer, boss loot, and "The Eternal Promise" journal completion.',
     deNotes:
       'In Definitive Edition, this unmarked/semi-hidden quest tracks under "The Eternal Promise" in the journal once you pray at the altars.',
-    relatedIds: ['q-a2-a-trial-for-all-seasons', 'q-a2-business-rivals'],
+    relatedIds: ['q-a2-a-trial-for-all-seasons', 'q-a2-business-rivals', 'q-a2-eithne-the-trader'],
   },
   {
     id: 'q-a2-business-rivals',
@@ -1129,7 +1358,13 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Complete the ritual respectfully to earn quest XP and warm standing with the Elven Camp.',
     ],
     statsOrReward: 'Quest XP, tribal goodwill, and smooth entry into "The Elven Seer".',
-    relatedIds: ['q-a1-the-tribe-of-saheila', 'q-a2-the-elven-seer', 'q-a2-seed-of-power'],
+    relatedIds: [
+      'q-a1-the-tribe-of-saheila',
+      'q-a2-the-elven-seer',
+      'q-a2-seed-of-power',
+      'q-a2-business-rivals',
+      'q-a2-origin-sebille',
+    ],
   },
   {
     id: 'q-a2-seed-of-power',
@@ -1157,7 +1392,14 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       '4 of 5 Contamination Armor pieces by end of Act II (Cuirass, Gauntlets, Boots, Greaves), Trigger Spores skill, and Act IV finale setup.',
     deNotes:
       'Definitive Edition "Four Relics of Rivellon" quest (built-in, does NOT disable Steam achievements). There is NO Act III Contamination piece — the 5th and final piece (Helm of Contamination) awaits in Act IV Arx.',
-    relatedIds: ['q-a1-seed-of-power', 'q-a2-burial-rites', 'q-a2-dark-dealings-in-the-blackpits'],
+    relatedIds: [
+      'q-a1-seed-of-power',
+      'q-a2-burial-rites',
+      'q-a2-dark-dealings-in-the-blackpits',
+      'q-a4-seed-of-power',
+      'u-a2-gauntlets-of-contamination',
+      'u-a2-cuirass-of-contamination',
+    ],
     multiActSet: 'contamination-set',
   },
   {
@@ -1192,6 +1434,10 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'q-a2-a-hunter-of-wicked-things',
       'q-a2-the-advocate',
       'q-a2-the-secrets-of-bloodmoon-island',
+      'q-a3-origin-lohse',
+      'ach-a2-whats-in-a-name',
+      'sk-a2-summon-inner-demon',
+      'sec-a2-bloodmoon-ancestor-tree-spirits',
     ],
   },
 
@@ -1221,7 +1467,16 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Loot the incriminating orders from Reimond/Vorrh and return to Paladin Thom Hardwin at the Paladin Bridgehead to report the White Magisters’ crimes for quest XP and Paladin rewards.',
     ],
     statsOrReward: 'High quest XP, Paladin Thom Hardwin’s reward choice, and Magister Reimond’s unique loot (if stopped from escaping).',
-    relatedIds: ['q-a2-the-wrecked-caravan', 'q-a2-on-the-ropes', 'q-a2-seed-of-power'],
+    relatedIds: [
+      'q-a2-the-wrecked-caravan',
+      'q-a2-on-the-ropes',
+      'q-a2-seed-of-power',
+      'q-a2-finders-fee',
+      'q-a2-origin-red-prince',
+      'u-a2-black-ring-blade',
+      'u-a2-magisters-cloak',
+      'sec-a2-blackpits-spirits',
+    ],
   },
   {
     id: 'q-a2-the-midnight-oil',
@@ -1255,6 +1510,14 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'q-a2-almiras-request',
       'q-a2-origin-fane',
       'q-a2-a-hunger-from-beyond',
+      'u-a2-ancient-stone-tablet',
+      'u-a2-armour-of-the-eternals',
+      'u-a2-magisters-cloak',
+      'col-a2-eternal-artefacts',
+      'col-a2-armour-of-the-eternals-components',
+      'col-a2-almira-swornbreaker-tablet',
+      'sec-a2-blackpits-spirits',
+      'sec-a2-blackpits-hidden-vault',
     ],
   },
   {
@@ -1282,7 +1545,14 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
     ],
     statsOrReward:
       'Origin XP, core Eternal/Veil lore revelation, Ancient Stone Tablet, and Eternal Artefacts.',
-    relatedIds: ['q-a1-origin-fane', 'q-a2-the-midnight-oil', 'q-a2-a-generous-offer'],
+    relatedIds: [
+      'q-a1-origin-fane',
+      'q-a2-the-midnight-oil',
+      'q-a2-a-generous-offer',
+      'q-a3-origin-fane',
+      'sec-a2-blackpits-hidden-vault',
+      'col-a2-eternal-artefacts',
+    ],
   },
 
   // =========================================================================
@@ -1312,7 +1582,15 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
     ],
     statsOrReward:
       'Source Point (or Source skillbook), Almira & Mihaly join the Lady Vengeance, quest XP, and unlocks "Almira’s Request".',
-    relatedIds: ['q-a2-powerful-awakening', 'q-a2-almiras-request', 'q-a2-burying-the-past'],
+    relatedIds: [
+      'q-a2-powerful-awakening',
+      'q-a2-almiras-request',
+      'q-a2-burying-the-past',
+      'u-a2-antique-armour',
+      'u-a2-the-ravisher',
+      'col-a2-source-mastery',
+      'col-a2-source-orbs-and-runes-setup',
+    ],
   },
   {
     id: 'q-a2-almiras-request',
@@ -1340,7 +1618,17 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Swornbreaker crafting recipe (needed to forge the Swornbreaker in Act III), quest XP, and Almira’s Act III–IV alliance.',
     deNotes:
       'Almira stays aboard the Lady Vengeance into Act III — handing her a completed Swornbreaker on the Nameless Isle yields major rewards and frees her from the Covenant permanently.',
-    relatedIds: ['q-a2-unlikely-lovers', 'q-a2-a-generous-offer', 'q-a2-the-midnight-oil'],
+    relatedIds: [
+      'q-a2-unlikely-lovers',
+      'q-a2-a-generous-offer',
+      'q-a2-the-midnight-oil',
+      'q-a3-the-key-to-freedom',
+      'q-a4-almiras-request',
+      'u-a2-ancient-stone-tablet',
+      'u-a2-the-ravisher',
+      'col-a2-almira-swornbreaker-tablet',
+      'col-a2-source-orbs-and-runes-setup',
+    ],
     multiActSet: 'swornbreaker',
   },
   {
@@ -1367,7 +1655,17 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
     statsOrReward: 'Quest XP, Gareth’s alignment shift for Act III (The Nameless Isle), and Gareth’s return to the Lady Vengeance.',
     deNotes:
       'Warning: If you talk Gareth out of vengeance here, he stays calmer in Act III; if you push him toward revenge, he becomes far more reckless when confronting Bishop Alexandar on the Nameless Isle.',
-    relatedIds: ['q-a2-on-the-ropes', 'q-a2-unlikely-lovers'],
+    relatedIds: [
+      'q-a2-on-the-ropes',
+      'q-a2-unlikely-lovers',
+      'q-a3-seeking-revenge',
+      'q-a4-burying-the-past',
+      'ach-a2-furious-rebuke',
+      'ach-a2-iniquity-forgiven',
+      'u-a2-jonathans-gloves',
+      'col-a2-gareth-fate',
+      'col-a2-hero-and-villain-tags',
+    ],
   },
   {
     id: 'q-a2-the-elven-seer',
@@ -1405,6 +1703,14 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'q-a2-finders-fee',
       'q-a2-origin-sebille',
       'q-a2-origin-ifan',
+      'ach-a2-a-sheep-in-wolfs-clothing',
+      'u-a2-spear-of-foes',
+      'u-a2-deadeyes-signature-crossbow',
+      'u-a2-firewaters-staff',
+      'u-a2-livewood-shield',
+      'u-a2-elven-axe',
+      'col-a2-source-mastery',
+      'col-a2-source-orbs-and-runes-setup',
     ],
   },
   {
@@ -1482,7 +1788,7 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Bonus Sawmill Spirit Tip: While casting Spirit Vision around the Sawmill, also talk to the spirits of Syrus Oates ("The Stoic Spirit" -> kill Pigsbane), Edie Engrym ("Old Flames" -> confront Firewater), Black Widowmaker ("Bitter Tonic" -> kill Snakeroot), the Elderly Mage ("An Eye for an Eye" -> kill Deadeye), and Mudbarrow ("No Laughing Matter" -> Slumberjack’s stash) for ~40,000+ bonus XP!',
     ],
     statsOrReward: 'Unique Livewood Shield (grants strong stats/Living Wall utility) and huge quest XP.',
-    relatedIds: ['q-a2-the-elven-seer', 'q-a2-powerful-awakening'],
+    relatedIds: ['q-a2-the-elven-seer', 'q-a2-powerful-awakening', 'u-a2-livewood-shield'],
   },
   {
     id: 'q-a2-origin-red-prince',
@@ -1508,7 +1814,13 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Ambush Warning: The instant the scene finishes, House of Shadows assassins (led by the Pallid Throatpiercer) ambush your party! Defeat the assassins (Sadha vanishes afterward), advancing The Red Prince’s quest cleanly into Act III (The Nameless Isle) and Act IV (Arx).',
     ],
     statsOrReward: 'Origin XP, assassin combat loot, prophetic union with Sadha, and Act III Shadow Prince / Act IV Consulate setup.',
-    relatedIds: ['q-a1-origin-red-prince', 'q-a2-stranger-in-a-strange-land', 'q-a2-dark-dealings-in-the-blackpits'],
+    relatedIds: [
+      'q-a1-origin-red-prince',
+      'q-a2-stranger-in-a-strange-land',
+      'q-a2-dark-dealings-in-the-blackpits',
+      'q-a3-origin-red-prince',
+      'u-a2-assassins-bow',
+    ],
   },
   {
     id: 'q-a2-origin-sebille',
@@ -1534,7 +1846,16 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
     ],
     statsOrReward:
       'Origin XP, Roost Anlon’s live revelation pointing to the Shadow Prince, Prime Scion revelation from Saheila, and Act III Mother Tree progression.',
-    relatedIds: ['q-a1-origin-sebille', 'q-a2-the-elven-seer', 'q-a2-origin-ifan', 'q-a2-burial-rites'],
+    relatedIds: [
+      'q-a1-origin-sebille',
+      'q-a2-the-elven-seer',
+      'q-a2-origin-ifan',
+      'q-a2-burial-rites',
+      'q-a3-origin-sebille',
+      'ach-a2-a-sheep-in-wolfs-clothing',
+      'u-a2-deadeyes-signature-crossbow',
+      'u-a2-spear-of-foes',
+    ],
   },
   {
     id: 'q-a2-origin-ifan',
@@ -1561,7 +1882,15 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
     ],
     statsOrReward:
       'Origin XP, peaceful initial entry into Cullwood’s Sawmill, full truth behind the Deathfog massacre & Alexandar’s contract, and Act III progression.',
-    relatedIds: ['q-a1-origin-ifan', 'q-a2-the-elven-seer', 'q-a2-on-the-ropes', 'q-a2-origin-sebille'],
+    relatedIds: [
+      'q-a1-origin-ifan',
+      'q-a2-the-elven-seer',
+      'q-a2-on-the-ropes',
+      'q-a2-origin-sebille',
+      'q-a3-origin-ifan',
+      'u-a2-lone-wolfs-mark',
+      'u-a2-deadeyes-signature-crossbow',
+    ],
   },
 
   // =========================================================================
@@ -1599,6 +1928,19 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'q-a2-the-forgotten-and-the-damned',
       'q-a2-all-in-the-family',
       'q-a2-origin-lohse',
+      'q-a2-a-hunter-of-wicked-things',
+      'q-a2-silent-as-the-grave',
+      'q-a2-delusions-of-grandeur',
+      'ach-a2-over-to-the-farther-coast',
+      'ach-a2-lawyer-up',
+      'ach-a2-whats-in-a-name',
+      'u-a2-unusual-blade',
+      'u-a2-emrach',
+      'u-a2-the-destroyers-gloves',
+      'u-a2-reavers-axe',
+      'col-a2-green-teleporter-pyramid',
+      'sec-a2-bloodmoon-ancestor-tree-spirits',
+      'sec-a2-bloodmoon-statue-hymn-vaults',
     ],
   },
   {
@@ -1633,6 +1975,11 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'q-a2-the-secrets-of-bloodmoon-island',
       'q-a2-origin-lohse',
       'q-a2-the-nameless-isle',
+      'ach-a2-lawyer-up',
+      'u-a2-emrach',
+      'col-a2-source-mastery',
+      'sec-a2-bloodmoon-ancestor-tree-spirits',
+      'col-a2-hero-and-villain-tags',
     ],
   },
   {
@@ -1664,6 +2011,8 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'q-a2-bound-by-pain',
       'q-a2-silent-as-the-grave',
       'q-a2-delusions-of-grandeur',
+      'sec-a2-bloodmoon-statue-hymn-vaults',
+      'sec-a2-bloodmoon-ancestor-tree-spirits',
     ],
   },
   {
@@ -1688,7 +2037,12 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Immediately destroy the glowing demonic pillars empowering the demon, then kill the exposed demon to free the Dwarf and complete "Bound by Pain"!',
     ],
     statsOrReward: 'High Level 15 combat/quest XP, freed prisoner’s gratitude, and vault treasure.',
-    relatedIds: ['q-a2-the-forgotten-and-the-damned', 'q-a2-silent-as-the-grave', 'q-a2-delusions-of-grandeur'],
+    relatedIds: [
+      'q-a2-the-forgotten-and-the-damned',
+      'q-a2-silent-as-the-grave',
+      'q-a2-delusions-of-grandeur',
+      'sec-a2-bloodmoon-statue-hymn-vaults',
+    ],
   },
   {
     id: 'q-a2-silent-as-the-grave',
@@ -1720,6 +2074,8 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'q-a2-bound-by-pain',
       'q-a2-delusions-of-grandeur',
       'q-a2-the-secrets-of-bloodmoon-island',
+      'q-a4-silence-broken',
+      'sec-a2-bloodmoon-statue-hymn-vaults',
     ],
   },
   {
@@ -1749,6 +2105,7 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'q-a2-bound-by-pain',
       'q-a2-silent-as-the-grave',
       'q-a2-the-secrets-of-bloodmoon-island',
+      'sec-a2-bloodmoon-statue-hymn-vaults',
     ],
   },
 ];

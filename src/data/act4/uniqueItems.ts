@@ -34,6 +34,9 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'col-a4-devourer-rune-warning',
       'sec-a4-consulate-cursed-revenants',
       'u-a4-voor-d-aravel',
+      'u-a3-devourers-eminence',
+      'q-a4-the-consulate',
+      'q-a4-a-hunger-from-beyond',
     ],
     multiActSet: 'devourer-set',
   },
@@ -67,6 +70,9 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'col-a4-devourer-rune-warning',
       'sec-a4-kemm-vault-secret-chamber',
       'u-a4-an-maflin',
+      'u-a3-devourers-eminence',
+      'q-a4-the-vault-of-linder-kemm',
+      'q-a4-a-hunger-from-beyond',
     ],
     multiActSet: 'devourer-set',
   },
@@ -96,7 +102,13 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Definitive Edition — Four Relics of Rivellon (built-in free update; achievement-safe). Completes the "Seed of Power" questline and upgrades all 5 Contamination pieces to Level 19.',
-    relatedIds: ['sec-a4-magister-barracks-secret-vault', 'col-a4-eternal-artefacts-act4'],
+    relatedIds: [
+      'sec-a4-magister-barracks-secret-vault',
+      'col-a4-eternal-artefacts-act4',
+      'u-a2-gauntlets-of-contamination',
+      'u-a2-cuirass-of-contamination',
+      'q-a4-seed-of-power',
+    ],
     multiActSet: 'contamination-set',
   },
   {
@@ -129,6 +141,13 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'col-a4-responsibility-painting',
       'sec-a4-kemm-vault-secret-chamber',
       'u-a4-an-maflin',
+      'u-a4-ruvola',
+      'u-a3-swornbreaker',
+      'sk-a3-swornbreaker',
+      'q-a4-almiras-request',
+      'q-a4-the-promise',
+      'q-a4-mercy-is-power',
+      'q-a4-the-vault-of-linder-kemm',
     ],
     multiActSet: 'swornbreaker',
   },
@@ -161,7 +180,18 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Because multi-hit weapon skills like Onslaught resolve every hit before Durability checks destroy Anathema, one buffed Onslaught can erase a late-game boss in a single action.',
-    relatedIds: ['sk-a4-anathema-single-strike-tactics', 'col-a4-corbin-day-act4-upgrades'],
+    relatedIds: [
+      'sk-a4-anathema-single-strike-tactics',
+      'col-a4-corbin-day-act4-upgrades',
+      'u-a4-voor-d-lamas',
+      'u-a4-falone',
+      'u-a2-unusual-artefact',
+      'u-a2-unusual-blade',
+      'col-a2-tarquin-anathema-parts',
+      'ach-a4-anathema',
+      'q-a4-all-in-the-family',
+      'q-a4-end-times',
+    ],
   },
   {
     id: 'u-a4-falone-girt',
@@ -190,6 +220,8 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'sec-a4-arx-harbour-shipwreck-kraken',
       'u-a4-boots-of-the-faithful',
       'u-a4-rutoma-rivelleis',
+      'u-a4-talisman-of-the-faithful',
+      'q-a4-the-kraken',
     ],
   },
   {
@@ -214,7 +246,13 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Prepare carefully for Deathfog traps and Voidwoken ambushes—lead with an Undead character (immune to Deathfog) or pull enemies back toward clean ground.',
       'Defeat Loic the Immaculate and loot Loic’s Discipline from his corpse.',
     ],
-    relatedIds: ['sec-a4-arx-outskirts-hermit-loic', 'u-a4-fiery-inferno', 'u-a4-shattergrasp'],
+    relatedIds: [
+      'sec-a4-arx-outskirts-hermit-loic',
+      'u-a4-fiery-inferno',
+      'u-a4-shattergrasp',
+      'u-a4-dumora-lam',
+      'q-a4-loic-the-immaculate',
+    ],
   },
   {
     id: 'u-a4-voor-d-lamas',
@@ -267,6 +305,8 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a4-breeches-of-the-faithful',
       'u-a4-band-of-the-faithful',
       'u-a4-mantle-of-the-faithful',
+      'u-a4-falone-girt',
+      'q-a4-the-kraken',
     ],
   },
   {
@@ -355,7 +395,15 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Unlike Anathema, Falone never breaks—slot a Giant Masterwork Rune of Power (or Giant Flame Rune of Power for Crit) to dominate every remaining Act IV encounter.',
-    relatedIds: ['u-a4-anathema', 'u-a4-voor-d-lamas', 'u-a4-divine-spark'],
+    relatedIds: [
+      'u-a4-anathema',
+      'u-a4-voor-d-lamas',
+      'u-a4-divine-spark',
+      'u-a4-lucians-divine-staff',
+      'u-a4-ghostly-morningstar',
+      'sk-a4-anathema-single-strike-tactics',
+      'q-a4-the-path-of-blood',
+    ],
   },
   {
     id: 'u-a4-kallisteis',
@@ -403,7 +451,7 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Buy or steal Deiseis Riveil from his trade inventory.',
       'Pair with Kallisteis and Nazad Hunola for an immediate Act IV Huntsman power spike.',
     ],
-    relatedIds: ['u-a4-into-thin-air', 'u-a4-vord-emver', 'u-a4-kallisteis'],
+    relatedIds: ['u-a4-into-thin-air', 'u-a4-vord-emver', 'u-a4-kallisteis', 'u-a4-nazad-hunola'],
   },
   {
     id: 'u-a4-truthseeker',
@@ -536,7 +584,13 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Definitive Edition unique. Widely regarded as the single best caster off-hand/main-hand critical stat-stick in DOS2:DE.',
-    relatedIds: ['u-a4-truthseeker', 'u-a4-domoh-dumora', 'u-a4-kallisteis'],
+    relatedIds: [
+      'u-a4-truthseeker',
+      'u-a4-domoh-dumora',
+      'u-a4-kallisteis',
+      'u-a4-soft-touch',
+      'sk-a4-unarmed-elf-source-body-parts',
+    ],
   },
   {
     id: 'u-a4-shattergrasp',
@@ -616,6 +670,8 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'sec-a4-magister-barracks-secret-vault',
       'u-a4-confiscated-ancient-empire-air-staff',
       'u-a4-dritta-eyvet',
+      'ach-a4-lair-of-the-white-worm',
+      'q-a4-last-stand-of-the-magisters',
     ],
   },
   {
@@ -646,6 +702,9 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'sec-a4-consulate-cursed-revenants',
       'u-a4-ednet-voor',
       'u-a4-dritta-eyvet',
+      'u-a4-three-sisters',
+      'sec-a4-arx-outskirts-hermit-loic',
+      'q-a4-last-stand-of-the-magisters',
     ],
   },
   {
@@ -674,6 +733,8 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'sec-a4-magister-barracks-secret-vault',
       'u-a4-ednet-voor',
       'u-a4-confiscated-ancient-empire-air-staff',
+      'ach-a4-lair-of-the-white-worm',
+      'q-a4-last-stand-of-the-magisters',
     ],
   },
   {
@@ -699,7 +760,12 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Sneak past or defeat the demonic guards in the cellar (recovering your Blood Vial as well) and open the ornate chest to claim Nazad Hunola.',
       'Best-in-slot endgame Finesse chestpiece in DOS2:DE thanks to Level 20 armour, +5 Finesse, +2 Scoundrel, +1 Huntsman, and a Rune Slot.',
     ],
-    relatedIds: ['col-a4-sanguinia-tell-loan', 'u-a4-kallisteis', 'u-a4-deiseis-riveil'],
+    relatedIds: [
+      'col-a4-sanguinia-tell-loan',
+      'u-a4-kallisteis',
+      'u-a4-deiseis-riveil',
+      'q-a4-what-a-fuss-to-have-wrought',
+    ],
   },
   {
     id: 'u-a4-lucians-divine-staff',
@@ -723,7 +789,7 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Use sneaking / invisibility to avoid Paladin sightlines and lockpick the chest inside Arhu’s room.',
       'Loot Lucian’s Divine Staff (don’t forget to step out onto the balcony for Domoh Dumora as well!).',
     ],
-    relatedIds: ['u-a4-domoh-dumora', 'u-a4-three-sisters', 'u-a4-falone'],
+    relatedIds: ['u-a4-domoh-dumora', 'u-a4-three-sisters', 'u-a4-falone', 'q-a4-the-path-of-blood'],
   },
   {
     id: 'u-a4-domoh-dumora',
@@ -777,6 +843,8 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a4-sash-of-the-faithful',
       'u-a4-talisman-of-the-faithful',
       'u-a4-ring-of-the-faithful',
+      'u-a4-boots-of-the-faithful',
+      'u-a4-breeches-of-the-faithful',
     ],
   },
   {
@@ -948,6 +1016,8 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a4-kemms-swornbreaker',
       'u-a4-ruvola',
       'sec-a4-kemm-vault-secret-chamber',
+      'u-a4-devourers-maw',
+      'q-a4-the-vault-of-linder-kemm',
     ],
   },
   {
@@ -978,6 +1048,9 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a4-an-maflin',
       'sec-a4-kemm-vault-secret-chamber',
       'col-a4-lady-kemms-tea',
+      'ach-a4-cat-person',
+      'q-a4-the-vault-of-linder-kemm',
+      'q-a4-finding-lord-arhu',
     ],
   },
   {
@@ -1008,6 +1081,8 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'col-a4-responsibility-painting',
       'u-a4-kemms-swornbreaker',
       'u-a4-an-maflin',
+      'q-a4-the-vault-of-linder-kemm',
+      'q-a4-old-means-gold',
     ],
   },
   {
@@ -1036,6 +1111,8 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a4-the-silent-path',
       'sk-a4-the-silent-path-ave-layal-synergy',
       'sec-a4-kemm-gardens-pond-hatch',
+      'u-a4-soft-touch',
+      'q-a4-lady-kemms-tea',
     ],
   },
   {
@@ -1066,6 +1143,7 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'sk-a4-the-silent-path-ave-layal-synergy',
       'u-a4-last-one-standing',
       'u-a4-fiery-inferno',
+      'q-a4-lady-kemms-tea',
     ],
   },
   {
@@ -1095,6 +1173,8 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a4-fiery-inferno',
       'sk-a4-skin-graft-scrolls',
       'col-a4-arx-vendor-survival-warnings',
+      'u-a4-ancient-belt',
+      'q-a4-lady-kemms-tea',
     ],
   },
   {
@@ -1125,6 +1205,9 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'col-a4-lady-kemms-tea',
       'u-a4-last-one-standing',
       'u-a4-loics-discipline',
+      'u-a4-divine-spark',
+      'u-a4-the-silent-path',
+      'q-a4-lady-kemms-tea',
     ],
   },
   {
@@ -1153,6 +1236,7 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'col-a4-responsibility-painting',
       'u-a4-falone-girt',
       'col-a4-arx-vendor-survival-warnings',
+      'q-a4-old-means-gold',
     ],
   },
   {
@@ -1177,7 +1261,7 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Purchase (very expensive—pair with high Bartering or Sanguinia Tell’s loan!) or pickpocket Ancient Belt.',
       'Equip only on a living character for effortless passive healing and +10% all-elemental resistances.',
     ],
-    relatedIds: ['col-a4-sanguinia-tell-loan', 'u-a4-last-one-standing'],
+    relatedIds: ['col-a4-sanguinia-tell-loan', 'u-a4-last-one-standing', 'q-a4-old-means-gold'],
   },
 
   // =========================================================================
@@ -1209,6 +1293,7 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'sec-a4-sewers-karon-vault',
       'u-a4-deiseis-riveil',
       'u-a4-into-thin-air',
+      'q-a4-past-mistakes',
     ],
   },
   {
@@ -1234,7 +1319,13 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Open the ornate chest inside the room to loot Glaoch Girt.',
       'Its built-in Terrain Transmutation skill lets any frontline warrior relocate lava or Deathfog surfaces without investing in Polymorph!',
     ],
-    relatedIds: ['sec-a4-sewers-deathfog-control', 'u-a4-voor-d-aravel', 'u-a4-voor-d-lamas'],
+    relatedIds: [
+      'sec-a4-sewers-deathfog-control',
+      'u-a4-voor-d-aravel',
+      'u-a4-voor-d-lamas',
+      'q-a4-the-secrets-of-the-dwarves',
+      'q-a4-origin-beast',
+    ],
   },
   {
     id: 'u-a4-voor-d-aravel',
@@ -1262,6 +1353,8 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'sec-a4-consulate-cursed-revenants',
       'u-a4-devourers-heart',
       'u-a4-glaoch-girt',
+      'q-a4-the-consulate',
+      'q-a4-origin-red-prince',
     ],
   },
 
@@ -1291,7 +1384,13 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Before completing the ritual and departing the demiplane, explore the area to find an ornate chest.',
       'Open the chest to claim Dumora Lam—a Level 20 Geomancer wand with a Rune Slot and free Siphon Poison.',
     ],
-    relatedIds: ['sec-a4-malady-candle-realm', 'u-a4-shattergrasp', 'u-a4-loics-discipline'],
+    relatedIds: [
+      'sec-a4-malady-candle-realm',
+      'u-a4-shattergrasp',
+      'u-a4-loics-discipline',
+      'q-a4-the-doctors-orders',
+      'q-a4-origin-lohse',
+    ],
   },
   {
     id: 'u-a4-ghostly-morningstar',
@@ -1315,7 +1414,14 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Step outside the Black House (or near an Arx waypoint) and use Spirit Vision to speak with the freed spirit of Eleanessa (the Ancestor Tree’s champion).',
       'Receive Ghostly Morningstar as her reward—a one-of-a-kind pure Piercing two-hander that ignores every point of enemy Physical and Magic Armour!',
     ],
-    relatedIds: ['sec-a4-malady-candle-realm', 'sec-a4-doctors-secret-basement', 'u-a4-falone'],
+    relatedIds: [
+      'sec-a4-malady-candle-realm',
+      'sec-a4-doctors-secret-basement',
+      'u-a4-falone',
+      'ach-a4-doctor-heal-thyself',
+      'q-a4-the-doctors-orders',
+      'q-a4-origin-lohse',
+    ],
   },
   {
     id: 'u-a4-kvyns-heart',
@@ -1345,6 +1451,7 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a4-kvyns-helm',
       'u-a4-kvyns-hands',
       'sec-a4-doctors-secret-basement',
+      'q-a4-the-doctors-orders',
     ],
   },
   {
@@ -1428,7 +1535,11 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Short-circuit Lord Ruaney’s side specifically by creating a localized Water or Blood puddle (Rain / Water Balloon / Blood Rain) strictly beneath Ruaney’s case and striking it with an Electric spell—this yields Lord Ruaney’s Britches and Lord Ruaney’s Boots while permanently sealing Kvyn’s Set.',
       'Caution: Keep the surface localized to Ruaney’s side so it does not short-circuit Kvyn’s case instead! Outstanding Rogue/Archer leggings granting +3 Wits, +2 Scoundrel, and +6 Initiative.',
     ],
-    relatedIds: ['u-a4-lord-ruaneys-boots', 'sec-a4-doctors-secret-basement'],
+    relatedIds: [
+      'u-a4-lord-ruaneys-boots',
+      'sec-a4-doctors-secret-basement',
+      'q-a4-the-doctors-orders',
+    ],
   },
   {
     id: 'u-a4-lord-ruaneys-boots',
@@ -1485,6 +1596,10 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Beside the Puppet/Lever hall, explore the hidden trap room ("The Death Room"—use Undead immunity or Jump/Teleport skills to avoid hazards).',
       'Loot Dora Rav from the chamber—one of the highest-stat non-set Level 20 heavy chestpieces in the entire game (+5 Strength, +2 Warfare, +1 Polymorph, Rune Slot).',
     ],
-    relatedIds: ['sec-a4-lucians-tomb-puppet-levers', 'sec-a4-lucians-tomb-pipe-puzzle'],
+    relatedIds: [
+      'sec-a4-lucians-tomb-puppet-levers',
+      'sec-a4-lucians-tomb-pipe-puzzle',
+      'q-a4-the-path-of-blood',
+    ],
   },
 ];

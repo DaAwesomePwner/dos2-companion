@@ -30,6 +30,8 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'sk-a4-apotheosis-scrolls',
       'col-a4-lady-kemms-tea',
       'u-a4-last-one-standing',
+      'sk-a4-flaming-crescendo-tea-combo',
+      'q-a4-end-times',
     ],
   },
   {
@@ -59,6 +61,7 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'sk-a4-unarmed-elf-source-body-parts',
       'col-a4-lady-kemms-tea',
       'col-a4-source-amulet',
+      'q-a4-end-times',
     ],
   },
   {
@@ -120,6 +123,10 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'col-a4-source-amulet',
       'sec-a4-path-of-blood-purity-trial',
       'sec-a4-lucians-tomb-pipe-puzzle',
+      'ach-a4-toy-story',
+      'ach-a4-the-back-door',
+      'q-a4-a-craftsman-of-dreams-and-nightmares',
+      'q-a4-the-path-of-blood',
     ],
   },
   {
@@ -144,7 +151,13 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Walk right up to your target boss (e.g., Adramahlihk or the final Lucian’s Tomb encounter), equip Anathema mid-turn (costs 1 AP), and cast Onslaught (all 5 strikes hit at full Anathema damage before it shatters!) or Overpower (instantly deletes enemy Physical Armour).',
       'Swap immediately to Falone for the remainder of the battle.',
     ],
-    relatedIds: ['u-a4-anathema', 'u-a4-falone', 'col-a4-lady-kemms-tea'],
+    relatedIds: [
+      'u-a4-anathema',
+      'u-a4-falone',
+      'col-a4-lady-kemms-tea',
+      'ach-a4-anathema',
+      'q-a4-all-in-the-family',
+    ],
   },
   {
     id: 'sk-a4-flaming-crescendo-tea-combo',
@@ -171,6 +184,7 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'u-a4-fiery-inferno',
       'col-a4-lady-kemms-tea',
       'sk-a4-skin-graft-scrolls',
+      'q-a4-lady-kemms-tea',
     ],
   },
   {
@@ -231,6 +245,11 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'sk-a4-apotheosis-scrolls',
       'sk-a4-flaming-crescendo-tea-combo',
       'col-a4-arx-vendor-survival-warnings',
+      'u-a4-kemms-deflector',
+      'u-a4-fiery-inferno',
+      'sk-a4-anathema-single-strike-tactics',
+      'q-a4-lady-kemms-tea',
+      'q-a4-end-times',
     ],
   },
   {
@@ -259,6 +278,11 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'sk-a4-scroll-of-atonement',
       'sec-a4-path-of-blood-purity-trial',
       'sec-a4-lucians-tomb-pipe-puzzle',
+      'sk-a4-apotheosis-scrolls',
+      'ach-a4-toy-story',
+      'ach-a4-the-back-door',
+      'q-a4-a-craftsman-of-dreams-and-nightmares',
+      'q-a4-the-path-of-blood',
     ],
   },
   {
@@ -290,6 +314,10 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'sec-a4-sewers-thieves-guild',
       'u-a4-kemms-swornbreaker',
       'u-a4-rutoma-rivelleis',
+      'u-a4-ruvola',
+      'q-a4-the-vault-of-linder-kemm',
+      'q-a4-old-means-gold',
+      'q-a4-thieves-guild-arx',
     ],
   },
   {
@@ -315,7 +343,13 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Immediately break into Sanguinia Tell’s locked cellar (via the exterior basement entrance or by stealing her key), defeat or sneak past her demonic guardians, and retrieve your labelled Blood Vial from the cellar shelf/storage.',
       'While in the cellar, open the ornate chest to claim Nazad Hunola—you keep the entire 150,000 Gold loan permanently with no penalty!',
     ],
-    relatedIds: ['u-a4-nazad-hunola', 'u-a4-ancient-belt', 'col-a4-arx-vendor-survival-warnings'],
+    relatedIds: [
+      'u-a4-nazad-hunola',
+      'u-a4-ancient-belt',
+      'col-a4-arx-vendor-survival-warnings',
+      'col-a4-corbin-day-act4-upgrades',
+      'q-a4-what-a-fuss-to-have-wrought',
+    ],
   },
   {
     id: 'col-a4-swornbreaker-spare-uses',
@@ -340,7 +374,18 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Priority 3 — Sadha (Red Prince Origin, Dream Realm) & Windego (Act IV): Handing a Swornbreaker to Sadha secures the Red Prince’s Dragon-heir resolution without fighting the Dream Realm guardians; freeing Windego grants a huge lore payoff and XP.',
       'Because there are only 2 intact blades for up to 4 recipients, decide which two outcomes matter most to your party and achievements before turning them in!',
     ],
-    relatedIds: ['u-a4-kemms-swornbreaker', 'sec-a4-kemm-vault-secret-chamber'],
+    relatedIds: [
+      'u-a4-kemms-swornbreaker',
+      'sec-a4-kemm-vault-secret-chamber',
+      'col-a2-almira-swornbreaker-tablet',
+      'u-a3-swornbreaker',
+      'sk-a3-swornbreaker',
+      'q-a4-almiras-request',
+      'q-a4-the-promise',
+      'q-a4-the-missing-prisoners',
+      'q-a4-mercy-is-power',
+      'q-a4-the-vault-of-linder-kemm',
+    ],
   },
   {
     id: 'col-a4-corbin-day-act4-upgrades',
@@ -365,7 +410,12 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Every unique weapon and armour piece you sold him will now be scaled cleanly to Level 18—buy them back with your Act IV gold (Sanguinia Tell’s loan makes this effortless!).',
       'Note: Do NOT wait until after entering Lucian’s Tomb—Arx is locked permanently once you descend.',
     ],
-    relatedIds: ['col-a4-sanguinia-tell-loan', 'u-a4-anathema'],
+    relatedIds: [
+      'col-a4-sanguinia-tell-loan',
+      'u-a4-anathema',
+      'col-a3-corbin-day-upgrade',
+      'q-a4-the-hammer-falls',
+    ],
   },
   {
     id: 'col-a4-devourer-rune-warning',
@@ -395,6 +445,10 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'u-a4-devourers-heart',
       'u-a4-devourers-maw',
       'col-a4-eternal-artefacts-act4',
+      'u-a1-devourers-claws',
+      'u-a2-devourers-steps',
+      'u-a3-devourers-eminence',
+      'q-a4-a-hunger-from-beyond',
     ],
     multiActSet: 'devourer-set',
   },
@@ -424,6 +478,8 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'sec-a4-doctors-secret-basement',
       'col-a4-devourer-rune-warning',
       'u-a4-helm-of-contamination',
+      'col-a3-eternal-artefacts',
+      'q-a4-the-doctors-orders',
     ],
   },
   {
@@ -453,6 +509,8 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'u-a4-last-one-standing',
       'u-a4-rutoma-rivelleis',
       'sk-a4-unarmed-elf-source-body-parts',
+      'col-a4-sanguinia-tell-loan',
+      'q-a4-the-hammer-falls',
     ],
   },
   {
@@ -479,7 +537,13 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     ],
     deNotes:
       'Definitive Edition built-in DLC companion (achievement-safe). Does not require a Gift Bag.',
-    relatedIds: ['sec-a4-arx-outskirts-hermit-loic', 'sec-a4-sewers-deathfog-control'],
+    relatedIds: [
+      'sec-a4-arx-outskirts-hermit-loic',
+      'sec-a4-sewers-deathfog-control',
+      'col-a1-sir-lora-quercus',
+      'q-a4-sir-lora',
+      'q-a4-epilogue',
+    ],
   },
 
   // ============================================================================
@@ -512,6 +576,10 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'sk-a4-scroll-of-atonement',
       'col-a4-source-amulet',
       'sec-a4-lucians-tomb-pipe-puzzle',
+      'ach-a4-puritans-walk',
+      'ach-a4-the-back-door',
+      'q-a4-a-craftsman-of-dreams-and-nightmares',
+      'q-a4-the-path-of-blood',
     ],
   },
   {
@@ -541,6 +609,9 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'u-a4-ave-layal',
       'sec-a4-kemm-vault-secret-chamber',
       'sk-a4-the-silent-path-ave-layal-synergy',
+      'ach-a4-cat-person',
+      'q-a4-the-vault-of-linder-kemm',
+      'q-a4-finding-lord-arhu',
     ],
   },
   {
@@ -575,6 +646,12 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'u-a4-devourers-maw',
       'u-a4-kemms-deflector',
       'sec-a4-kemm-gardens-pond-hatch',
+      'col-a4-swornbreaker-spare-uses',
+      'sec-a4-sewers-thieves-guild',
+      'ach-a4-cat-person',
+      'q-a4-the-vault-of-linder-kemm',
+      'q-a4-finding-lord-arhu',
+      'q-a4-old-means-gold',
     ],
   },
   {
@@ -605,6 +682,10 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'u-a4-confiscated-ancient-empire-air-staff',
       'u-a4-devourers-heart',
       'u-a4-voor-d-aravel',
+      'ach-a4-all-father-life-shaper',
+      'ach-a4-a-dream-undone',
+      'q-a4-the-consulate',
+      'q-a4-origin-red-prince',
     ],
   },
   {
@@ -630,7 +711,13 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Speak with Big Tomorah and Little Marget: retrieve the Unusual Painting ("Second Passion of Lucian") guarded by Big Tomorah (or grab the backup replica inside the Arx Cathedral)—this is the painting placed into the empty frame in Kemm’s Vault to reveal the secret God King Vault.',
       'Speak with the children around the hideout for extra XP, lore about Arx’s nobles, and alternate sewer routes toward Isbeil’s laboratory.',
     ],
-    relatedIds: ['col-a4-responsibility-painting', 'sec-a4-kemm-vault-secret-chamber'],
+    relatedIds: [
+      'col-a4-responsibility-painting',
+      'sec-a4-kemm-vault-secret-chamber',
+      'q-a4-old-means-gold',
+      'q-a4-the-secrets-of-the-dwarves',
+      'q-a4-thieves-guild-arx',
+    ],
   },
   {
     id: 'sec-a4-sewers-karon-vault',
@@ -654,7 +741,7 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Inspect the pressure plates / floor switches and statues around the room (use Spirit Vision and high Wits to locate every switch) to break the seal trapping Karon the Mistake.',
       'Prepare for a tough fight—defeating Karon’s retinue (either immediately in the sewers or during his ambush in the Arx Outskirts) lets you loot Vord Emver from Kajun Frozenheart.',
     ],
-    relatedIds: ['u-a4-vord-emver', 'sec-a4-sewers-deathfog-control'],
+    relatedIds: ['u-a4-vord-emver', 'sec-a4-sewers-deathfog-control', 'q-a4-past-mistakes'],
   },
   {
     id: 'sec-a4-sewers-deathfog-control',
@@ -683,6 +770,11 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'u-a4-glaoch-girt',
       'col-a4-arx-vendor-survival-warnings',
       'col-a4-sir-lora-epilogue',
+      'sec-a4-sewers-karon-vault',
+      'ach-a4-regicide',
+      'ach-a4-royalty',
+      'q-a4-the-secrets-of-the-dwarves',
+      'q-a4-origin-beast',
     ],
   },
   {
@@ -713,6 +805,10 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'u-a4-dumora-lam',
       'u-a4-ghostly-morningstar',
       'sec-a4-doctors-secret-basement',
+      'ach-a4-an-apple-a-day',
+      'ach-a4-demons-embrace',
+      'q-a4-the-doctors-orders',
+      'q-a4-origin-lohse',
     ],
   },
   {
@@ -745,6 +841,12 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'u-a4-lord-ruaneys-britches',
       'u-a4-lord-ruaneys-boots',
       'col-a4-eternal-artefacts-act4',
+      'u-a4-ghostly-morningstar',
+      'sec-a4-malady-candle-realm',
+      'ach-a4-doctor-heal-thyself',
+      'q-a4-the-doctors-orders',
+      'q-a4-a-hunter-of-wicked-things',
+      'q-a4-the-fish-exchange',
     ],
   },
   {
@@ -770,7 +872,11 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Speak with the spirits and search the teacher’s desk/side rooms for lore notes and exploration XP.',
       'Follow-up tip: Also track down the eerie possessed child on the cliffside path between the Arx Outskirts and Arx Harbour (near X:387, Y:162)—and grab Band of the Faithful from the bone pile right along that same trail!',
     ],
-    relatedIds: ['u-a4-band-of-the-faithful', 'sec-a4-arx-harbour-shipwreck-kraken'],
+    relatedIds: [
+      'u-a4-band-of-the-faithful',
+      'sec-a4-arx-harbour-shipwreck-kraken',
+      'q-a4-silence-broken',
+    ],
   },
   {
     id: 'sec-a4-magister-barracks-secret-vault',
@@ -801,6 +907,10 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'u-a4-confiscated-ancient-empire-air-staff',
       'u-a4-dritta-eyvet',
       'u-a4-helm-of-contamination',
+      'ach-a4-lair-of-the-white-worm',
+      'q-a4-last-stand-of-the-magisters',
+      'q-a4-the-missing-prisoners',
+      'q-a4-seed-of-power',
     ],
   },
   {
@@ -830,6 +940,7 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'u-a4-falone-girt',
       'u-a4-boots-of-the-faithful',
       'sec-a4-arx-schoolhouse-children',
+      'q-a4-the-kraken',
     ],
   },
   {
@@ -858,6 +969,7 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'u-a4-loics-discipline',
       'u-a4-confiscated-ancient-empire-air-staff',
       'col-a4-sir-lora-epilogue',
+      'q-a4-loic-the-immaculate',
     ],
   },
   {
@@ -887,6 +999,9 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'sec-a4-lucians-tomb-puppet-levers',
       'sk-a4-scroll-of-atonement',
       'col-a4-source-amulet',
+      'u-a4-dora-rav',
+      'q-a4-the-path-of-blood',
+      'q-a4-end-times',
     ],
   },
   {
@@ -915,6 +1030,11 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       '5. R — Righteousness',
       'Make a hard manual save right after the final passage opens if you want to explore multiple mutually exclusive endgame endings!',
     ],
-    relatedIds: ['u-a4-dora-rav', 'sec-a4-lucians-tomb-pipe-puzzle'],
+    relatedIds: [
+      'u-a4-dora-rav',
+      'sec-a4-lucians-tomb-pipe-puzzle',
+      'q-a4-the-path-of-blood',
+      'q-a4-end-times',
+    ],
   },
 ];

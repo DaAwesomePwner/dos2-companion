@@ -550,7 +550,13 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     ],
     deNotes:
       'Definitive Edition exclusive DLC companion (included free with DOS2: Definitive Edition). Without Pet Pal, Sir Lora still follows you, but you miss his voiced dialogue and recipe hints.',
-    relatedIds: ['col-a1-black-cat', 'sec-a1-buddy-and-emmie', 'sec-a1-hollow-marshes-bear-cub'],
+    relatedIds: [
+      'col-a1-black-cat',
+      'sec-a1-buddy-and-emmie',
+      'sec-a1-hollow-marshes-bear-cub',
+      'q-a4-sir-lora',
+      'col-a4-sir-lora-epilogue',
+    ],
   },
   {
     id: 'col-a1-bedroll',
@@ -676,6 +682,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'q-a1-origin-fane',
       'u-a1-fanes-mask-of-the-shapeshifter',
       'ach-a1-masquerade',
+      'col-a3-seven-altars-prayers',
     ],
   },
   {
@@ -856,6 +863,8 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'q-a1-keep-calm-and-carrion',
       'sec-a1-orivand-chamber-secret',
       'u-a1-magister-orivands-mace',
+      'q-a2-keep-calm-and-carrion',
+      'col-a2-vulture-feathers-ritual',
     ],
   },
   {
@@ -988,6 +997,9 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'sec-a1-lady-vengeance-dallis-cabin',
       'q-a1-lady-o-war',
       'ach-a1-scholar-of-secret-arts',
+      'col-a2-yellow-teleporter-pyramid',
+      'col-a2-green-teleporter-pyramid',
+      'q-a4-the-fish-exchange',
     ],
   },
 
@@ -1466,6 +1478,11 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     ],
     deNotes:
       'Official Definitive Edition Gift Bag (`fort-joy-magic-mirror`). Without this Gift Bag, the Magic Mirror does not unlock until you reach the lower deck of the Lady Vengeance at the transition to Act II.',
-    relatedIds: ['col-a1-source-collar-removal', 'q-a1-the-arena-of-fort-joy', 'ach-a1-gladiator'],
+    relatedIds: [
+      'col-a1-source-collar-removal',
+      'q-a1-the-arena-of-fort-joy',
+      'ach-a1-gladiator',
+      'col-a2-magic-mirror',
+    ],
   },
 ];
