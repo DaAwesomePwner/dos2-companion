@@ -1,0 +1,43 @@
+:root {
+  --bg-obsidian: #0f0d0b;
+  --bg-surface: #181411;
+  --bg-elevated: #221c17;
+  --bg-card: #1c1713;
+  --border-gold: rgba(201, 162, 85, 0.28);
+  --border-gold-strong: rgba(218, 179, 102, 0.58);
+  --gold-primary: #d8b263;
+  --gold-bright: #f0cf85;
+  --gold-dim: #9e7f42;
+  --text-parchment: #efe6d5;
+  --text-muted: #b5a792;
+  --text-subtle: #827563;
+  --crimson: #c44536;
+  --crimson-bg: rgba(196, 69, 54, 0.14);
+  --emerald: #4e9f76;
+  --emerald-bg: rgba(78, 159, 118, 0.14);
+  --source-teal: #4ab8b8;
+  --source-bg: rgba(74, 184, 184, 0.14);
+  --amber-warn: #e09f3e;
+  --amber-bg: rgba(224, 159, 62, 0.14);
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-serif: 'Crimson Pro', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-obsidian);
+  color: var(--text-parchment);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.grimoire-shell {
+  min-height: 100vh;
+  padding: 2rem;
+}
