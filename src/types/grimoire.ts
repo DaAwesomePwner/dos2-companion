@@ -76,6 +76,24 @@ export type MultiActSetId =
   | 'vulture-set'
   | 'swornbreaker';
 
+export type GiftBagId =
+  | 'endless-runner'
+  | 'pet-power'
+  | 'animal-empathy'
+  | 'fort-joy-magic-mirror'
+  | 'eight-action-points'
+  | 'herb-gardens'
+  | 'sourcerous-sundries'
+  | 'from-the-ashes'
+  | 'source-meditation'
+  | 'improved-organisation'
+  | 'hagglers'
+  | 'combat-randomiser'
+  | 'nine-lives'
+  | 'crafters-kit'
+  | 'enhanced-spirit-vision'
+  | 'divine-talents';
+
 export type EntryStatus = 'todo' | 'done' | 'missed' | 'skipped';
 
 export type SpoilerLevel = 'blind' | 'hint' | 'walkthrough';
@@ -116,8 +134,8 @@ export interface GrimoireEntry {
   relatedIds: string[];
   /** Multi-act armor/relic set membership for the Relics & Sets tracker. */
   multiActSet?: MultiActSetId;
-  /** Optional Gift Bag name if directly tied to a Larian Modification. */
-  giftBag?: string;
+  /** Optional Gift Bag ID if directly tied to a Larian Modification. */
+  giftBag?: GiftBagId;
 }
 
 export interface ActMetadata {
@@ -166,7 +184,7 @@ export interface OriginMetadata {
 }
 
 export interface GiftBagMetadata {
-  id: string;
+  id: GiftBagId;
   name: string;
   description: string;
   impactNote: string;
@@ -182,7 +200,7 @@ export interface SaveProfile {
   mainCharacter: OriginCharacter;
   party: OriginCharacter[];
   giftBagsEnabled: boolean;
-  enabledGiftBags: string[];
+  enabledGiftBags: GiftBagId[];
   scriptExtenderAchievements: boolean;
   currentAct: ActId;
   entries: Record<string, EntryStatus>;

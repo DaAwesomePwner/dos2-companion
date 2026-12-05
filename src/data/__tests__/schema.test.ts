@@ -24,9 +24,16 @@ describe('Grimoire metadata integrity', () => {
     expect(ACT1_CUTOFFS.map((c) => c.order)).toEqual([1, 2, 3, 4]);
   });
 
-  it('defines all six Origin characters plus Custom Avatar and DE Gift Bags', () => {
+  it('defines all six Origin characters plus Custom Avatar, all MultiActSetIds, and all 16 DE Gift Bags', () => {
     expect(ORIGIN_CHARACTERS).toHaveLength(7);
-    expect(MULTI_ACT_SETS.length).toBeGreaterThanOrEqual(4);
-    expect(GIFT_BAGS.length).toBeGreaterThanOrEqual(10);
+    expect(MULTI_ACT_SETS.map((s) => s.id).sort()).toEqual([
+      'captains-set',
+      'contamination-set',
+      'devourer-set',
+      'swornbreaker',
+      'tyrants-set',
+      'vulture-set',
+    ]);
+    expect(GIFT_BAGS).toHaveLength(16);
   });
 });
