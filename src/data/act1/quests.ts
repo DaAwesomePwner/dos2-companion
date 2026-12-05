@@ -218,6 +218,8 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'q-a1-origin-lohse',
       'u-a1-saheilas-crest',
       'u-a1-kalias-stunner',
+      'q-a2-burial-rites',
+      'q-a2-the-elven-seer',
     ],
   },
   {
@@ -252,6 +254,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'q-a1-origin-fane',
       'u-a1-turtles-claw',
       'sec-a1-hidden-alcove',
+      'q-a2-seed-of-power',
     ],
     multiActSet: 'contamination-set',
   },
@@ -281,7 +284,12 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     statsOrReward: 'Origin XP (~725+ XP from Stingtail & Narin), House of Shadows contract note, and Act II Brahmos quest continuation.',
     deNotes:
       'You can pickpocket an Invisibility Potion from Narin before triggering his ambush dialogue. Letting The Red Prince talk to Stingtail first lets you complete both his and Sebille’s Act I beats cleanly.',
-    relatedIds: ['q-a1-origin-sebille', 'q-a1-the-imprisoned-elf', 'col-a1-shovel'],
+    relatedIds: [
+      'q-a1-origin-sebille',
+      'q-a1-the-imprisoned-elf',
+      'col-a1-shovel',
+      'q-a2-origin-red-prince',
+    ],
   },
   {
     id: 'q-a1-origin-fane',
@@ -318,6 +326,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'sk-a1-shapeshift',
       'sec-a1-hidden-alcove',
       'ach-a1-masquerade',
+      'q-a2-origin-fane',
     ],
   },
   {
@@ -353,6 +362,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'ach-a1-walk-at-liberty',
       'ach-a1-spira-spera',
       'sec-a1-royal-fire-slug',
+      'q-a2-origin-beast',
     ],
   },
 
@@ -655,6 +665,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'ach-a1-walk-at-liberty',
       'col-a1-source-collar-removal',
       'sec-a1-fort-joy-magic-mirror',
+      'q-a2-the-driftwood-arena',
     ],
   },
   {
@@ -692,6 +703,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'u-a1-sundering-cleaver',
       'u-a1-commander-of-the-tides',
       'col-a1-atusas-leg',
+      'q-a2-origin-sebille',
     ],
   },
   {
@@ -729,6 +741,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'u-a1-sundering-cleaver',
       'u-a1-commander-of-the-tides',
       'ach-a1-his-fathers-son',
+      'q-a2-origin-ifan',
     ],
   },
   {
@@ -762,6 +775,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'q-a1-the-imprisoned-elf',
       'q-a1-lady-o-war',
       'u-a1-saheilas-crest',
+      'q-a2-origin-lohse',
     ],
   },
 
@@ -805,6 +819,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'col-a1-face-ripper',
       'sec-a1-dungeon-vault-rats',
       'ach-a1-the-great-escape',
+      'q-a3-a-familiar-face',
     ],
   },
 
@@ -841,6 +856,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'col-a1-dwarven-customs-book',
       'sec-a1-orivand-chamber-secret',
       'u-a1-magister-orivands-mace',
+      'q-a2-keep-calm-and-carrion',
     ],
     multiActSet: 'vulture-set',
   },
@@ -1279,6 +1295,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'q-a1-a-fate-worse-than-death',
       'u-a1-devourers-claws',
       'sk-a1-bless',
+      'q-a2-a-hunger-from-beyond',
     ],
     multiActSet: 'devourer-set',
   },
@@ -1551,6 +1568,12 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'Completes Act I, unlocks the "Sails That Glance in the Sun" Steam achievement, and launches Act II (Reaper’s Coast).',
     deNotes:
       'Before disembarking at Reaper’s Coast, check the secret room beneath Dallis’s cabin on the Lady Vengeance’s lower deck (reached via the hidden hatch/pressure plate or by using the Red Teleporter Pyramid) to pick up the second (Blue) Teleporter Pyramid, and speak with Tarquin, Han, and Malady.',
-    relatedIds: ['q-a1-the-voices', 'q-a1-lady-o-war', 'ach-a1-heavens-gate'],
+    relatedIds: [
+      'q-a1-the-voices',
+      'q-a1-lady-o-war',
+      'ach-a1-heavens-gate',
+      'q-a2-powerful-awakening',
+      'ach-a2-a-million-of-waves',
+    ],
   },
 ];

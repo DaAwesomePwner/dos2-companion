@@ -4,10 +4,11 @@ import type { ActId, ActMetadata } from '../types/grimoire';
 interface ActRibbonProps {
   acts: ActMetadata[];
   selectedAct: ActId;
+  actProgressById?: Partial<Record<ActId, { done: number; total: number; percent: number }>>;
   onSelectAct: (actId: ActId) => void;
 }
 
-export function ActRibbon({ acts, selectedAct, onSelectAct }: ActRibbonProps) {
+export function ActRibbon({ acts, selectedAct, actProgressById, onSelectAct }: ActRibbonProps) {
   return (
     <nav className="act-ribbon" aria-label="Game Acts">
       {acts.map((act) => {
@@ -35,6 +36,11 @@ export function ActRibbon({ acts, selectedAct, onSelectAct }: ActRibbonProps) {
             <div className="act-pill__status">
               {isComingSoon ? (
                 <span className="badge badge--subtle">Coming Soon</span>
+              ) : actProgressById?.[act.id] ? (
+                <span className="badge badge--emerald">
+                  <Compass size={11} aria-hidden="true" /> {actProgressById[act.id]!.done}/
+                  {actProgressById[act.id]!.total} ({actProgressById[act.id]!.percent}%)
+                </span>
               ) : (
                 <span className="badge badge--emerald">
                   <Compass size={11} aria-hidden="true" /> Complete Edition

@@ -13,7 +13,12 @@ import { CATEGORY_ORDER, type ProgressStats } from '../state/selectors';
 export type GrimoireViewTab = 'quest-book' | 'ponr' | 'relics';
 
 interface ProgressDashboardProps {
+  actLabel: string;
   stats: ProgressStats;
+  campaignAchievements: {
+    accountDone: number;
+    accountTotal: number;
+  };
   activeTab: GrimoireViewTab;
   ponrRemainingCount: number;
   setsCount: number;
@@ -23,7 +28,9 @@ interface ProgressDashboardProps {
 }
 
 export function ProgressDashboard({
+  actLabel,
   stats,
+  campaignAchievements,
   activeTab,
   ponrRemainingCount,
   setsCount,
@@ -32,7 +39,7 @@ export function ProgressDashboard({
   onQuickFilterCategory,
 }: ProgressDashboardProps) {
   return (
-    <section className="dashboard" aria-label="Act I Completionist Progress">
+    <section className="dashboard" aria-label={`${actLabel} Completionist Progress`}>
       <div className="dashboard__top-grid">
         <div className="rank-card">
           <div className="rank-card__header">
@@ -54,7 +61,7 @@ export function ProgressDashboard({
             aria-valuenow={stats.percent}
             aria-valuemin={0}
             aria-valuemax={100}
-            aria-label="Act I overall completion"
+            aria-label={`${actLabel} overall completion`}
           >
             <div className="progress-track__fill" style={{ width: `${stats.percent}%` }} />
           </div>
@@ -87,7 +94,7 @@ export function ProgressDashboard({
           <div className="achievement-card__meters">
             <div className="achievement-meter">
               <div className="achievement-meter__row">
-                <span>This Save</span>
+                <span>This Save ({actLabel})</span>
                 <strong>
                   {stats.achievements.saveDone} / {stats.achievements.saveTotal}
                 </strong>
@@ -111,10 +118,10 @@ export function ProgressDashboard({
             <div className="achievement-meter">
               <div className="achievement-meter__row">
                 <span>
-                  <Award size={13} aria-hidden="true" /> Account-Wide
+                  <Award size={13} aria-hidden="true" /> Account-Wide (All Acts)
                 </span>
                 <strong className="text-gold">
-                  {stats.achievements.accountDone} / {stats.achievements.accountTotal}
+                  {campaignAchievements.accountDone} / {campaignAchievements.accountTotal}
                 </strong>
               </div>
               <div className="progress-track">
@@ -122,9 +129,10 @@ export function ProgressDashboard({
                   className="progress-track__fill"
                   style={{
                     width: `${
-                      stats.achievements.accountTotal > 0
+                      campaignAchievements.accountTotal > 0
                         ? Math.round(
-                            (stats.achievements.accountDone / stats.achievements.accountTotal) * 100,
+                            (campaignAchievements.accountDone / campaignAchievements.accountTotal) *
+                              100,
                           )
                         : 0
                     }%`,

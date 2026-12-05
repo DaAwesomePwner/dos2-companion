@@ -16,6 +16,7 @@ import type { CutoffGroup } from '../state/selectors';
 import { EntryCard } from './EntryCard';
 
 interface PonrViewProps {
+  actLabel: string;
   cutoffGroups: CutoffGroup[];
   profile: SaveProfile;
   globalSpoilerMode: SpoilerLevel;
@@ -32,6 +33,7 @@ interface PonrViewProps {
 const ROMAN = ['I', 'II', 'III', 'IV'];
 
 export function PonrView({
+  actLabel,
   cutoffGroups,
   profile,
   globalSpoilerMode,
@@ -60,8 +62,8 @@ export function PonrView({
             Before You Leave — Points of No Return
           </h2>
           <p className="section-intro__desc">
-            Act I contains four critical cutoffs where quests fail, NPCs vanish, or whole zones lock
-            permanently. Clear each checklist before crossing its trigger.
+            {actLabel} contains critical Points of No Return where quests fail, NPCs vanish, or
+            whole zones lock permanently. Clear each checklist before crossing its trigger.
           </p>
         </div>
 
@@ -145,8 +147,8 @@ export function PonrView({
                 <div className="ponr-card__entries">
                   {group.total === 0 ? (
                     <div className="empty-inline">
-                      No Act I entries tied to this cutoff yet. Entries tagged with this Point of No
-                      Return will appear here automatically.
+                      No {actLabel} entries tied to this cutoff yet. Entries tagged with this Point
+                      of No Return will appear here automatically.
                     </div>
                   ) : visibleEntries.length === 0 ? (
                     <div className="empty-inline empty-inline--emerald">

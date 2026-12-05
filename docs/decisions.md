@@ -3,7 +3,7 @@
 Architectural, product-scope, and convention decisions that future goals on this repository should respect unless explicitly changed by the user.
 
 ## Scope & Delivery
-- Deliver Act I (The Merryweather / The Hold, Fort Joy, Hollow Marshes, Braccus Rex’s Vault/Maze/Armory, Seeker’s Camp, and Lady Vengeance Act I→II) completely first as a full interactive prototype before expanding Acts II–IV. Why: User approved validating UX, spoiler tiers, and depth on Act I first. (2026-12-05, act1-grimoire, ef930e0)
+- Deliver all four Acts (Act I Fort Joy, Act II Reaper’s Coast, Act III Nameless Isle, Act IV Arx & Epilogue) and all 97 official DOS2:DE Steam achievements in a single unified multi-act Grimoire with per-Act Vite chunk splitting. Why: User approved the Act I prototype on GitHub Pages and requested full-game implementation. (2026-12-05, full-game-acts-2-3-4, 497d945) Replaces: Deliver Act I completely first as a full interactive prototype before expanding Acts II–IV (2026-12-05)
 - Data depth includes core categories (Main/Side/Origin Quests, Unique Items & DE Four Relics of Rivellon / Tyrant’s Set, Steam Achievements) plus Quest/Crafted Skills, Utility & Permanent-Boost Collectables, Notable Pet Pal / Secret Dig Spots / Chests, and a per-profile Gift Bag toggle with an achievement-disabling warning. Why: User explicitly requested all four optional categories. (2026-12-05, act1-grimoire, ef930e0)
 
 ## Architecture & Hosting

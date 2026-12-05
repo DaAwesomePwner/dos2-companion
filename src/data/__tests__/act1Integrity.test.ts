@@ -7,6 +7,7 @@ import {
   ACT1_QUESTS,
   ACT1_UNIQUE_ITEMS,
 } from '../act1';
+import { ENTRIES_BY_ID } from '../index';
 import {
   ACT1_CUTOFFS,
   ACT1_REGIONS,
@@ -26,7 +27,7 @@ const CATEGORY_PREFIX: Record<EntryCategory, string> = {
   secret: 'sec-a1-',
 };
 
-const entriesById = new Map(ACT1_ENTRIES.map((entry) => [entry.id, entry]));
+const entriesById = ENTRIES_BY_ID;
 
 describe('Act I Grimoire data integrity', () => {
   it('contains all 178 Act I entries with unique IDs matching their category prefix', () => {
@@ -35,7 +36,7 @@ describe('Act I Grimoire data integrity', () => {
     expect(ACT1_COLLECTABLES_AND_SECRETS).toHaveLength(50);
     expect(ACT1_ACHIEVEMENTS).toHaveLength(30);
     expect(ACT1_ENTRIES).toHaveLength(178);
-    expect(entriesById.size).toBe(ACT1_ENTRIES.length);
+    expect(new Set(ACT1_ENTRIES.map((entry) => entry.id)).size).toBe(ACT1_ENTRIES.length);
 
     const prefixMismatches: string[] = [];
     for (const entry of ACT1_ENTRIES) {
