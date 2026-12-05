@@ -385,7 +385,7 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
     missableWarning:
       'Mari can be killed during the Voidwoken ambush at the raised bridge east of Driftwood if left unprotected, permanently locking out this achievement.',
     requirements: ['combat'],
-    coordinates: 'X:478, Y:193 (Driftwood Eastern Bridge)',
+    coordinates: 'X:497, Y:65 (Mari’s Bridgehouse, SE of Driftwood / S of Stonegarden)',
     statsOrReward:
       'Official Steam Description: "Help free Mari from the Voidwoken" (Visible • Missable). Lowers the bridge to Stonegarden and rewards XP/loot.',
     hint: 'Head east from Driftwood Fields toward the raised stone drawbridge where a woman is trapped in her bridgehouse by Voidwoken.',
@@ -476,10 +476,11 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
     walkthrough: [
       'Enter Stonegarden Graveyard through the main gates, turn west, and climb the stone stairs up into the watchtower.',
       'Ensure the character approaching the nest has BOTH the Pet Pal talent and high Persuasion (Persuasion 4–5 recommended; boost with gear or the Lady Vengeance Magic Mirror if needed).',
-      'Speak with Featherfall (the Giant Condor perched beside its deceased master) and choose compassionate/respectful dialogue options, passing the Persuasion check to convince Featherfall to fly with you.',
+      'DO NOT loot Master Awen’s corpse beside the nest before speaking to Featherfall — disturbing the body beforehand angers Featherfall and locks out the taming dialogue.',
+      'Speak with Featherfall (the Giant Condor perched beside Master Awen’s corpse) and choose compassionate/respectful dialogue options, passing the Persuasion check to convince Featherfall to fly with you.',
       'Once Featherfall accepts you, A Nest on High unlocks immediately and the speaker permanently gains the Summon Condor skill.',
     ],
-    deNotes: `The Pet Power Gift Bag enables elemental Infusions on the summoned Condor, but remember Gift Bags disable Steam achievements natively unless Norbyte’s Script Extender is installed.`,
+    deNotes: `Leave Master Awen’s corpse untouched until after Featherfall is tamed. The Pet Power Gift Bag enables elemental Infusions on the summoned Condor, but remember Gift Bags disable Steam achievements natively unless Norbyte’s Script Extender is installed.`,
     relatedIds: ['ach-a2-existential-crisis', 'ach-a2-cur-of-low-degree'],
   },
   {
@@ -524,7 +525,7 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
     cutoff: 'leave-reapers-coast',
     missableWarning:
       'Requires a character with the [SCHOLAR] tag! Accidentally killing the patient during combat or botching the subsequent procedure permanently locks out this achievement.',
-    requirements: ['scholar', 'persuasion', 'combat'],
+    requirements: ['scholar', 'combat'],
     coordinates: 'X:666, Y:223 (Gregorius Swann’s House)',
     statsOrReward:
       'Official Steam Description: "Perform successful surgery on Natalie" (Hidden • Missable).',
@@ -594,7 +595,7 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
       'During the conversation, encourage Gareth to execute Jonathan (or kill Jonathan yourself and affirm that vengeance is the only path forward).',
       'Setting Gareth onto the vengeance path unlocks Furious Rebuke immediately (note that this impacts Gareth’s fate and demeanor in later Acts).',
     ],
-    deNotes: `Mutually exclusive with Iniquity Forgiven — reload your pre-dialogue hard save if you want to unlock both achievements on the same playthrough. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
+    deNotes: `Mutually exclusive with Iniquity Forgiven — if killing Jonathan yourself, make sure you do NOT pass the calming Persuasion check first. Reload your pre-dialogue hard save if you want to unlock both achievements on the same playthrough. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
     relatedIds: ['ach-a2-iniquity-forgiven', 'ach-a2-a-sheep-in-wolfs-clothing'],
   },
   {
@@ -621,7 +622,7 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
       'Urge Gareth to spare unconscious Magister Jonathan (remind him of his ideals — e.g., that you did not rescue him from the swamp to watch him abandon who he is) and pass the Persuasion check.',
       'Gareth relents and returns to a path of reconciliation, unlocking Iniquity Forgiven immediately.',
     ],
-    deNotes: `Mutually exclusive with Furious Rebuke — sparing Jonathan here sets up Gareth’s later Act II farm quest while keeping him on his nobler Act III–IV arc. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
+    deNotes: `Mutually exclusive with Furious Rebuke — sparing Jonathan at the shack keeps Gareth on his nobler Act III–IV arc, but causes Jonathan to murder Gareth’s parents at their Paradise Downs farm later in Act II. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
     relatedIds: ['ach-a2-furious-rebuke', 'ach-a2-a-sheep-in-wolfs-clothing'],
   },
   {
@@ -635,20 +636,20 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-reapers-coast',
     missableWarning:
-      'Tricky single-shot stealth condition! Aggroing the Lone Wolves in the main sawmill yard while escorting Saheila out voids the achievement — make a hard save before entering the sawmill.',
+      'Make a manual save before entering the eastern sawmill compound — triggering yard combat during the escort voids this achievement.',
     requirements: ['teleport'],
     coordinates: 'X:580, Y:345 (Lone Wolf Sawmill)',
     statsOrReward:
       'Official Steam Description: "Escort Saheila outside without fighting the Lone Wolves" (Visible • Missable).',
-    hint: 'Enter the Lone Wolf Sawmill peacefully (or via the rear balcony), free Saheila from Roost’s upstairs lodge, and extract her past the perimeter without alerting the Lone Wolves in the yard.',
+    hint: 'Enter the Lone Wolf Sawmill carefully, free Saheila from Roost’s upstairs lodge, and get her past the compound perimeter without triggering combat with the Lone Wolves in the yard during the escort.',
     walkthrough: [
-      'Make a hard save before entering the Lone Wolf Sawmill in northern Reaper’s Coast (recommended Level 13–14; bringing Ifan ben-Mezd or passing Persuasion at the gate lets you walk in peacefully without fighting the outer Lone Wolves).',
-      'Reach the upper floor of the main sawmill building (either walk straight through peacefully or jump onto the western rear balcony with Teleport/jump skills) and defeat Roost Anlon and his upstairs guards while keeping Saheila alive (Teleport Saheila into a safe corner immediately when combat starts).',
-      'Once Roost falls, every Lone Wolf outside in the sawmill yard turns hostile — DO NOT walk Saheila back through the front courtyard!',
-      'Clean extraction methods: (A) Lead Saheila out onto the western side balcony/back perimeter, use Sneak / Chameleon Cloak / Blessed Smoke Cloud / Teleportation to move her down and past the western fence completely out of the Lone Wolves’ sightlines toward the Elven Camp; OR (B) have Saheila’s tethered character fast travel / use a pre-placed Teleporter Pyramid outside the sawmill perimeter.',
-      'As soon as Saheila exits the sawmill zone without entering combat with the exterior Lone Wolves, A Sheep in Wolf’s Clothing unlocks.',
+      'Make a hard save before entering the Lone Wolf Sawmill in northern Reaper’s Coast (recommended Level 13–14).',
+      'Method A (Most reliable in Definitive Edition — Pre-Clear): Because the achievement check only tracks whether combat with the exterior Lone Wolves happens *during* Saheila’s escort, systematically eliminate the Lone Wolves in the outer sawmill yard BEFORE going upstairs to free Saheila, then defeat Roost Anlon upstairs (Teleport Saheila into a safe corner immediately) and walk her peacefully out of the empty compound.',
+      'Method B (Stealth Perimeter Extraction): Enter the sawmill peacefully (via Ifan ben-Mezd or Persuasion at the gate) or jump onto the western rear balcony, defeat Roost Anlon and his upstairs guards while protecting Saheila, and then DO NOT enter the front courtyard — instead, lead Saheila out via the western wooden balcony/railing and descend/sneak around the back perimeter (using Sneak, Chameleon Cloak, Blessed Smoke Cloud, or Teleportation) completely outside courtyard sightlines.',
+      'Note: Do NOT rely on Teleporter Pyramids or generic waypoint fast travel to extract Saheila — she does not warp with Teleporter Pyramids in DOS2:DE.',
+      'As soon as Saheila exits the sawmill compound without entering combat with the exterior Lone Wolves during the escort, A Sheep in Wolf’s Clothing unlocks.',
     ],
-    deNotes: `Fighting Roost Anlon and his bodyguards inside the upstairs room is expected — only engaging the Lone Wolves outside in the sawmill camp voids the achievement. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
+    deNotes: `Fighting Roost Anlon and his bodyguards upstairs — or pre-clearing the yard before freeing Saheila — does not void the achievement; only triggering combat with the exterior Lone Wolves while actively escorting Saheila out breaks it. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
     relatedIds: ['ach-a2-furious-rebuke', 'ach-a2-iniquity-forgiven'],
   },
 
