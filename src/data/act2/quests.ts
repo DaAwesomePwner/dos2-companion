@@ -234,12 +234,12 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
     hint: 'Find the alluring spider-obsessed merchant tucked in a corner of the Undertavern and hear what she offers in exchange for a private kiss.',
     walkthrough: [
       'Inside the Undertavern, speak with Dorotya the Decadent One (X:370, Y:730) individually with each party member who wants a permanent trade.',
-      'Each character can accept Dorotya’s Spider’s Kiss in exchange for one of five permanent gifts: Towering Oak (+2 Strength, -2 Constitution), Curved Quill (+2 Intelligence, -2 Constitution), Stately Dragon (+2 Wits, -2 Constitution), Golden Chest (2,000 Gold), or Transparent Chrysalis (Glowing Idol of Rebirth). (Note: all stat-boost visions carry a permanent -2 Constitution trade-off that cannot be removed at the Magic Mirror, whereas Golden Chest and Transparent Chrysalis do not impose the stat-trade penalty.)',
+      'Each character can accept Dorotya’s Spider’s Kiss in exchange for one of five permanent gifts: Towering Oak (+2 Strength), Curved Quill (+2 Intelligence), Stately Dragon (+2 Wits), Golden Chest (2,000 Gold), or Transparent Chrysalis (Glowing Idol of Rebirth). WARNING: EVERY Spider’s Kiss dialogue option (including Golden Chest and Transparent Chrysalis) permanently applies the Spider’s Kiss talent (-2 Constitution, irreversible at the Magic Mirror); only pickpocketing or looting Dorotya’s spare Idol avoids the -2 Constitution penalty.',
       'CRITICAL PRO TIP (Idol of Rebirth): The Glowing Idol of Rebirth automatically revives the character carrying it upon death with full HP and 1 AP, and can be recharged endlessly by crafting the spent Ashen Idol of Rebirth + 1 Resurrection Scroll (even mid-combat for 1 AP!).',
       'Maximizing Idols in DE: Have your party members choose the Transparent Chrysalis (or preferred +2 stat) in dialogue, AND have a Thievery character pickpocket Dorotya’s own spare Glowing Idol of Rebirth before finishing with her (or loot an Ashen Idol from her corpse if you kill her AFTER every companion has taken their kiss).',
     ],
     statsOrReward:
-      'Per character: Glowing Idol of Rebirth (Transparent Chrysalis), 2,000 Gold (Golden Chest), OR permanent +2 STR (Towering Oak) / +2 INT (Curved Quill) / +2 Wits (Stately Dragon) at -2 Constitution. Up to 5 Idols possible via pickpocketing.',
+      'Per character (all 5 dialogue options impose permanent -2 Constitution): Glowing Idol of Rebirth (Transparent Chrysalis), 2,000 Gold (Golden Chest), or permanent +2 STR (Towering Oak) / +2 INT (Curved Quill) / +2 Wits (Stately Dragon). Up to 5 Idols possible via pickpocketing.',
     deNotes:
       'In Definitive Edition, Glowing Idols of Rebirth remain one of the single strongest Honour Mode safety nets in the entire game. Never kill Dorotya before every party member claims their kiss!',
     relatedIds: ['q-a2-the-driftwood-arena', 'q-a2-shadow-over-driftwood'],
