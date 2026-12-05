@@ -35,6 +35,8 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-vultures-claws',
       'u-a2-vultures-legs',
       'u-a2-vultures-talons',
+      'q-a2-keep-calm-and-carrion',
+      'col-a2-vulture-feathers-ritual',
     ],
     multiActSet: 'vulture-set',
   },
@@ -68,6 +70,8 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-vultures-claws',
       'u-a2-vultures-legs',
       'u-a2-vultures-talons',
+      'q-a2-keep-calm-and-carrion',
+      'col-a2-vulture-feathers-ritual',
     ],
     multiActSet: 'vulture-set',
   },
@@ -101,6 +105,8 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-vultures-mantle',
       'u-a2-vultures-legs',
       'u-a2-vultures-talons',
+      'q-a2-keep-calm-and-carrion',
+      'col-a2-vulture-feathers-ritual',
     ],
     multiActSet: 'vulture-set',
   },
@@ -134,6 +140,8 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-vultures-mantle',
       'u-a2-vultures-claws',
       'u-a2-vultures-talons',
+      'q-a2-keep-calm-and-carrion',
+      'col-a2-vulture-feathers-ritual',
     ],
     multiActSet: 'vulture-set',
   },
@@ -166,6 +174,8 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-vultures-mantle',
       'u-a2-vultures-claws',
       'u-a2-vultures-legs',
+      'q-a2-keep-calm-and-carrion',
+      'col-a2-vulture-feathers-ritual',
     ],
     multiActSet: 'vulture-set',
   },
@@ -199,7 +209,16 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Definitive Edition — Four Relics of Rivellon (achievement-safe). Once awakened at Level 20 in Act IV, The Devourer’s Steps gain a Rune Slot—making them uniquely powerful among all boots in DOS2.',
-    relatedIds: ['u-a2-flashing-footsteps', 'u-a2-danna-dumora'],
+    relatedIds: [
+      'u-a2-flashing-footsteps',
+      'u-a2-danna-dumora',
+      'u-a1-devourers-claws',
+      'u-a3-devourers-eminence',
+      'col-a4-devourer-rune-warning',
+      'q-a2-stranger-in-a-strange-land',
+      'q-a2-a-hunger-from-beyond',
+      'sec-a2-stonegarden-hidden-chests',
+    ],
     multiActSet: 'devourer-set',
   },
   {
@@ -227,7 +246,14 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Definitive Edition — Four Relics of Rivellon. Features 2 Rune Slots on gloves—extraordinarily rare in DOS2—and automatically jumps to Level 19 upon completing the set in Act IV.',
-    relatedIds: ['u-a2-cuirass-of-contamination', 'u-a2-an-mey-falin'],
+    relatedIds: [
+      'u-a2-cuirass-of-contamination',
+      'u-a2-an-mey-falin',
+      'u-a1-boots-of-contamination',
+      'u-a1-greaves-of-contamination',
+      'u-a4-helm-of-contamination',
+      'q-a2-seed-of-power',
+    ],
     multiActSet: 'contamination-set',
   },
   {
@@ -255,7 +281,13 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Definitive Edition — Four Relics of Rivellon. Grants the Mnemonic talent (+3 free Memory slots) while worn, making it a premier caster chestpiece even before Act IV completion.',
-    relatedIds: ['u-a2-gauntlets-of-contamination', 'u-a2-armour-of-the-eternals'],
+    relatedIds: [
+      'u-a2-gauntlets-of-contamination',
+      'u-a2-armour-of-the-eternals',
+      'u-a2-black-ring-blade',
+      'u-a4-helm-of-contamination',
+      'q-a2-seed-of-power',
+    ],
     multiActSet: 'contamination-set',
   },
 
@@ -292,6 +324,14 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-armour-of-the-eternals',
       'u-a2-magisters-cloak',
       'u-a2-the-ravisher',
+      'u-a3-haft-of-the-swornbreaker',
+      'u-a3-blade-of-the-swornbreaker',
+      'u-a3-swornbreaker',
+      'q-a2-a-generous-offer',
+      'q-a2-the-midnight-oil',
+      'q-a2-almiras-request',
+      'col-a2-almira-swornbreaker-tablet',
+      'sec-a2-blackpits-hidden-vault',
     ],
     multiActSet: 'swornbreaker',
   },
@@ -325,6 +365,10 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-ancient-stone-tablet',
       'u-a2-magisters-cloak',
       'u-a2-cuirass-of-contamination',
+      'q-a2-the-midnight-oil',
+      'col-a2-armour-of-the-eternals-components',
+      'col-a2-eternal-artefacts',
+      'sec-a2-blackpits-hidden-vault',
     ],
   },
   {
@@ -353,7 +397,14 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Tarquin will not accept a single piece alone—gather both Unusual Artefact (Stonegarden) and Unusual Blade (Bloodmoon Island) before turning in "All in the Family" so Tarquin stays on the Lady Vengeance.',
-    relatedIds: ['u-a2-unusual-blade', 'u-a2-brittle-spear'],
+    relatedIds: [
+      'u-a2-unusual-blade',
+      'u-a2-brittle-spear',
+      'u-a4-anathema',
+      'q-a2-all-in-the-family',
+      'col-a2-tarquin-anathema-parts',
+      'sec-a2-stonegarden-hidden-chests',
+    ],
   },
   {
     id: 'u-a2-unusual-blade',
@@ -381,7 +432,17 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Missing either Anathema component in Act II permanently prevents Tarquin from forging Anathema in Act IV.',
-    relatedIds: ['u-a2-unusual-artefact', 'u-a2-emrach', 'u-a2-reavers-axe'],
+    relatedIds: [
+      'u-a2-unusual-artefact',
+      'u-a2-emrach',
+      'u-a2-reavers-axe',
+      'u-a4-anathema',
+      'q-a2-all-in-the-family',
+      'q-a2-the-secrets-of-bloodmoon-island',
+      'col-a2-tarquin-anathema-parts',
+      'col-a2-green-teleporter-pyramid',
+      'sec-a2-bloodmoon-statue-hymn-vaults',
+    ],
   },
 
   // =========================================================================
@@ -475,6 +536,9 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-fancy-dagger',
       'u-a2-mordus-amulet',
       'u-a2-soulforged-blade',
+      'u-a2-executor-ninyans-axe',
+      'q-a2-shadow-over-driftwood',
+      'q-a2-origin-beast',
     ],
   },
   {
@@ -504,6 +568,9 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-venombite',
       'u-a2-terrorbite',
       'u-a2-barans-burning-dagger',
+      'u-a2-ornate-dagger',
+      'q-a2-shadow-over-driftwood',
+      'q-a2-origin-beast',
     ],
   },
   {
@@ -531,7 +598,14 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Arguably the single most valuable survival item in Honour Mode—recharging the Ashen Idol + Resurrection Scroll in combat costs only 1 AP instead of 3 AP for a standard Resurrection Scroll.',
-    relatedIds: ['u-a2-venombite', 'u-a2-terrorbite'],
+    relatedIds: [
+      'u-a2-venombite',
+      'u-a2-terrorbite',
+      'ach-a2-kiss-of-the-spider-woman',
+      'q-a2-a-web-of-desire',
+      'col-a2-glowing-idol-of-rebirth',
+      'col-a2-spiders-kiss',
+    ],
   },
   {
     id: 'u-a2-venombite',
@@ -559,6 +633,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-terrorbite',
       'u-a2-glowing-idol-of-rebirth',
       'u-a2-fancy-dagger',
+      'q-a2-a-web-of-desire',
     ],
   },
   {
@@ -587,6 +662,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-venombite',
       'u-a2-glowing-idol-of-rebirth',
       'u-a2-fancy-dagger',
+      'q-a2-a-web-of-desire',
     ],
   },
   {
@@ -664,7 +740,11 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Standalone unique item—not to be confused with the Act I Four Relics of Rivellon "Captain’s Jaunty Hat" from Captain Sech Zapor’s set.',
-    relatedIds: ['u-a2-captains-compass-amulet', 'u-a2-baran-leveres-ring-of-bartering'],
+    relatedIds: [
+      'u-a2-captains-compass-amulet',
+      'u-a2-baran-leveres-ring-of-bartering',
+      'q-a2-drowning-her-sorrows',
+    ],
   },
   {
     id: 'u-a2-barans-burning-dagger',
@@ -693,6 +773,9 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-baran-leveres-ring-of-bartering',
       'u-a2-lone-wolfs-mark',
       'u-a2-ornate-dagger',
+      'u-a2-fancy-dagger',
+      'q-a2-missing-magisters',
+      'q-a2-aggressive-takeover',
     ],
   },
   {
@@ -721,6 +804,8 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-barans-burning-dagger',
       'u-a2-baran-leveres-ring-of-bartering',
       'u-a2-lone-wolfs-mark',
+      'q-a2-missing-magisters',
+      'q-a2-aggressive-takeover',
     ],
   },
   {
@@ -751,6 +836,9 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-barans-burning-dagger',
       'u-a2-barans-electrifying-dagger',
       'u-a2-lone-wolfs-mark',
+      'u-a2-captain-ablewethers-hat',
+      'q-a2-missing-magisters',
+      'q-a2-aggressive-takeover',
     ],
   },
   {
@@ -782,6 +870,9 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-barans-electrifying-dagger',
       'u-a2-baran-leveres-ring-of-bartering',
       'u-a2-deadeyes-signature-crossbow',
+      'q-a2-missing-magisters',
+      'q-a2-aggressive-takeover',
+      'q-a2-origin-ifan',
     ],
   },
   {
@@ -805,7 +896,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Speak with Lovrik at the Black Bull Tavern bar to arrange a private tryst upstairs ("Love Has a Price"), or head straight to Zharah’s room on the second floor (around X:335, Y:98).',
       'Either pickpocket the Ornate Dagger directly from Zharah beforehand, or confront and defeat Zharah and her ambushers during the encounter to loot it from her body.',
     ],
-    relatedIds: ['u-a2-barans-burning-dagger', 'u-a2-fancy-dagger'],
+    relatedIds: ['u-a2-barans-burning-dagger', 'u-a2-fancy-dagger', 'q-a2-love-has-a-price'],
   },
   {
     id: 'u-a2-vard-dlayal',
@@ -831,7 +922,14 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Strong early-Act II archer upgrade with +2 Finesse, +15% Life Steal, +165% Critical Damage, and a Rune Slot.',
-    relatedIds: ['u-a2-mordus-amulet', 'u-a2-fingal-boyds-limited-edition', 'u-a2-antler-bow'],
+    relatedIds: [
+      'u-a2-mordus-amulet',
+      'u-a2-fingal-boyds-limited-edition',
+      'u-a2-antler-bow',
+      'ach-a2-infiltration',
+      'q-a2-shadow-over-driftwood',
+      'sec-a2-driftwood-mordus-basement-spirit',
+    ],
   },
   {
     id: 'u-a2-soulforged-blade',
@@ -862,6 +960,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-soulforged-crossbow',
       'u-a2-lohars-two-handed-source-hammer',
       'u-a2-homemade-explosives',
+      'q-a2-strange-cargo',
     ],
   },
   {
@@ -892,6 +991,8 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-soulforged-blade',
       'u-a2-excruciating-echo',
       'u-a2-deadeyes-signature-crossbow',
+      'u-a2-homemade-explosives',
+      'q-a2-strange-cargo',
     ],
   },
   {
@@ -916,7 +1017,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Search the cells and confiscated evidence containers (sneaking or after clearing hostile Magisters).',
       'Claim the Sourcerer’s Ring for +1 Intelligence and a free Pyrokinetic Summon Fire Slug skill without spending a memory slot.',
     ],
-    relatedIds: ['u-a2-chamore-doran', 'u-a2-copper-ring'],
+    relatedIds: ['u-a2-chamore-doran', 'u-a2-copper-ring', 'q-a2-the-law-of-the-order'],
   },
   {
     id: 'u-a2-homemade-explosives',
@@ -942,7 +1043,12 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'If Higba enters combat near you while still carrying Homemade Explosives, he can detonate it and wipe the entire party—pickpocketing it first both secures the nuke and disarms him.',
-    relatedIds: ['u-a2-soulforged-blade', 'u-a2-soulforged-crossbow'],
+    relatedIds: [
+      'u-a2-soulforged-blade',
+      'u-a2-soulforged-crossbow',
+      'q-a2-strange-cargo',
+      'q-a2-hide-and-seek',
+    ],
   },
 
   // =========================================================================
@@ -973,7 +1079,12 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Its +20% Critical Chance, +2 Strength, +1 Warfare, and triple CC procs make it one of the strongest early-Act II two-handers if you overcome her Evasive Aura.',
-    relatedIds: ['u-a2-hanal-lechet', 'u-a2-lohars-two-handed-source-hammer'],
+    relatedIds: [
+      'u-a2-hanal-lechet',
+      'u-a2-lohars-two-handed-source-hammer',
+      'ach-a2-the-meistr',
+      'q-a2-powerful-awakening',
+    ],
   },
   {
     id: 'u-a2-hanal-lechet',
@@ -998,7 +1109,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Open the locked chest beside the overturned carriage to claim Hanal Lechet.',
       'Pair its guaranteed 100% Chilled proc with Rain or Hydro spells for effortless Frozen crowd control.',
     ],
-    relatedIds: ['u-a2-executor-ninyans-axe', 'u-a2-djinns-scimitar'],
+    relatedIds: ['u-a2-executor-ninyans-axe', 'u-a2-djinns-scimitar', 'q-a2-the-wrecked-caravan'],
   },
   {
     id: 'u-a2-fingal-boyds-limited-edition',
@@ -1024,7 +1135,12 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Notable for its quirky flavor text describing a guitar snare used as a bowstring.',
-    relatedIds: ['u-a2-vard-dlayal', 'u-a2-antler-bow', 'u-a2-assassins-bow'],
+    relatedIds: [
+      'u-a2-vard-dlayal',
+      'u-a2-antler-bow',
+      'u-a2-assassins-bow',
+      'q-a2-the-wrecked-caravan',
+    ],
   },
   {
     id: 'u-a2-copper-ring',
@@ -1051,7 +1167,11 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Because this is the only ring slot item in the entire game with +1 Persuasion, keep it in your party speaker’s bag all the way through Act IV for crucial endgame Persuasion checks.',
-    relatedIds: ['u-a2-sourcerers-ring', 'u-a2-captains-compass-amulet'],
+    relatedIds: [
+      'u-a2-sourcerers-ring',
+      'u-a2-captains-compass-amulet',
+      'sec-a2-driftwood-beach-shark',
+    ],
   },
   {
     id: 'u-a2-hallas-shiny-ribbon',
@@ -1082,6 +1202,8 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-vishas-helm',
       'u-a2-justinias-favour',
       'u-a2-an-mey-falin',
+      'q-a2-heroes-rest',
+      'sec-a2-stonegarden-heroes-rest',
     ],
   },
 
@@ -1118,6 +1240,10 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-miserys-mirror',
       'u-a2-excruciating-echo',
       'u-a2-stormforger',
+      'ach-a2-technical-eggstacy',
+      'q-a2-shadow-over-driftwood',
+      'q-a2-a-taste-of-freedom',
+      'q-a2-origin-beast',
     ],
   },
   {
@@ -1149,6 +1275,9 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-stormforger',
       'u-a2-mordus-amulet',
       'u-a2-amadio',
+      'u-a2-stonecrusher-armour',
+      'u-a2-livewood-shield',
+      'q-a2-shadow-over-driftwood',
     ],
   },
   {
@@ -1178,6 +1307,8 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-stormforger',
       'u-a2-soulforged-crossbow',
       'u-a2-deadeyes-signature-crossbow',
+      'u-a2-mordus-amulet',
+      'q-a2-shadow-over-driftwood',
     ],
   },
   {
@@ -1202,7 +1333,12 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Move or destroy the barrel obscuring a tucked-away container in the lab.',
       'Open the chest to retrieve Stormforger—its built-in Closed Circuit Source skill lets even non-Aerotheurge characters unleash massive AoE Air burst and Magic Armour stripping.',
     ],
-    relatedIds: ['u-a2-miserys-mirror', 'u-a2-excruciating-echo', 'u-a2-mordus-amulet'],
+    relatedIds: [
+      'u-a2-miserys-mirror',
+      'u-a2-excruciating-echo',
+      'u-a2-mordus-amulet',
+      'q-a2-shadow-over-driftwood',
+    ],
   },
   {
     id: 'u-a2-stonecrusher-armour',
@@ -1226,7 +1362,11 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Locate the corpse of the Dead Dwarf resting on the ground.',
       'Loot Stonecrusher Armour from the corpse for early Act II Strength armour and melee damage reflection.',
     ],
-    relatedIds: ['u-a2-miserys-mirror', 'u-a2-captains-compass-amulet'],
+    relatedIds: [
+      'u-a2-miserys-mirror',
+      'u-a2-captains-compass-amulet',
+      'sec-a2-wrecker-cave-secret-hatch',
+    ],
   },
   {
     id: 'u-a2-captains-compass-amulet',
@@ -1254,7 +1394,13 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'The single best Lucky Charm neck piece in the entire game (+2 Lucky Charm + 1 Rune Slot), invaluable from Act II straight through Act IV.',
-    relatedIds: ['u-a2-captain-ablewethers-hat', 'u-a2-copper-ring'],
+    relatedIds: [
+      'u-a2-captain-ablewethers-hat',
+      'u-a2-copper-ring',
+      'u-a2-stonecrusher-armour',
+      'u-a2-justinias-favour',
+      'q-a2-drowning-her-sorrows',
+    ],
   },
 
   // =========================================================================
@@ -1287,6 +1433,8 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-vishas-helm',
       'u-a2-justinias-favour',
       'u-a2-devourers-steps',
+      'q-a2-heroes-rest',
+      'sec-a2-stonegarden-heroes-rest',
     ],
   },
   {
@@ -1314,7 +1462,12 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Exceptional mid-game Necromancer/mage robe (+2 Int, +1 Con, +1 Wits, +1 Necromancer, free Bone Cage). Note: distinct from the Act IV dagger "Domoh Dumora".',
-    relatedIds: ['u-a2-devourers-steps', 'u-a2-magisters-cloak'],
+    relatedIds: [
+      'u-a2-devourers-steps',
+      'u-a2-magisters-cloak',
+      'sk-a2-spirit-vision',
+      'sec-a2-stonegarden-hidden-chests',
+    ],
   },
   {
     id: 'u-a2-antler-bow',
@@ -1342,6 +1495,8 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-assassins-bow',
       'u-a2-fingal-boyds-limited-edition',
       'u-a2-vard-dlayal',
+      'sk-a2-spirit-vision',
+      'sec-a2-stonegarden-hidden-chests',
     ],
   },
   {
@@ -1367,7 +1522,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Open the side chest inside the vault chamber to obtain Brittle Spear.',
       'Combat tip: Because it shatters after 1 hit, save it for a guaranteed critical Whirlwind or All In burst against a high-priority boss!',
     ],
-    relatedIds: ['u-a2-unusual-artefact', 'u-a2-spear-of-foes'],
+    relatedIds: ['u-a2-unusual-artefact', 'u-a2-spear-of-foes', 'q-a2-all-in-the-family'],
   },
   {
     id: 'u-a2-assassins-bow',
@@ -1395,7 +1550,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'One of the most notorious hidden/missable items in DOS2:DE—permanent Evading (+90% Dodge) is absurdly strong against physical enemies all the way to the endgame.',
-    relatedIds: ['u-a2-antler-bow', 'u-a2-fingal-boyds-limited-edition'],
+    relatedIds: ['u-a2-antler-bow', 'u-a2-fingal-boyds-limited-edition', 'q-a2-origin-red-prince'],
   },
 
   // =========================================================================
@@ -1429,6 +1584,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-hannags-ring',
       'u-a2-gauntlets-of-contamination',
       'u-a2-hallas-shiny-ribbon',
+      'q-a2-eithne-the-trader',
     ],
   },
   {
@@ -1455,7 +1611,12 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Free Earthquake on a ring slot gives any melee warrior or mage an extra mass-Knockdown skill on demand.',
-    relatedIds: ['u-a2-an-mey-falin', 'u-a2-jonathans-gloves', 'u-a2-the-ravisher'],
+    relatedIds: [
+      'u-a2-an-mey-falin',
+      'u-a2-jonathans-gloves',
+      'u-a2-the-ravisher',
+      'q-a2-on-the-ropes',
+    ],
   },
 
   // =========================================================================
@@ -1489,6 +1650,8 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-armour-of-the-eternals',
       'u-a2-ancient-stone-tablet',
       'u-a2-danna-dumora',
+      'q-a2-dark-dealings-in-the-blackpits',
+      'q-a2-the-midnight-oil',
     ],
   },
   {
@@ -1513,7 +1676,11 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Defeat or bypass the Magisters outside and enter the house’s cellar to meet Owin Anchoret.',
       'Either persuade Owin to surrender his weapon using Scholar or Barbarian tag dialogue options, or defeat him in combat to loot the Black Ring Blade.',
     ],
-    relatedIds: ['u-a2-vishas-helm', 'u-a2-cuirass-of-contamination'],
+    relatedIds: [
+      'u-a2-vishas-helm',
+      'u-a2-cuirass-of-contamination',
+      'q-a2-dark-dealings-in-the-blackpits',
+    ],
   },
   {
     id: 'u-a2-vishas-helm',
@@ -1541,6 +1708,9 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-flashing-footsteps',
       'u-a2-hallas-shiny-ribbon',
       'u-a2-justinias-favour',
+      'u-a2-black-ring-blade',
+      'q-a2-heroes-rest',
+      'sec-a2-stonegarden-heroes-rest',
     ],
   },
 
@@ -1569,7 +1739,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Locate the chest tucked into the eastern slope at approximately X:628, Y:410.',
       'Open the chest to loot Antique Armour—its permanent Grounded status stops enemies from teleporting your frontline tank out of position.',
     ],
-    relatedIds: ['u-a2-the-ravisher', 'u-a2-emrach'],
+    relatedIds: ['u-a2-the-ravisher', 'u-a2-emrach', 'q-a2-unlikely-lovers'],
   },
   {
     id: 'u-a2-jonathans-gloves',
@@ -1595,7 +1765,13 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Armor values were adjusted in Definitive Edition (37 Phys / 22 Mag vs 49 Phys / 29 Mag in Classic Edition).',
-    relatedIds: ['u-a2-hannags-ring', 'u-a2-justinias-favour'],
+    relatedIds: [
+      'u-a2-hannags-ring',
+      'u-a2-justinias-favour',
+      'ach-a2-furious-rebuke',
+      'ach-a2-iniquity-forgiven',
+      'q-a2-burying-the-past',
+    ],
   },
   {
     id: 'u-a2-the-ravisher',
@@ -1622,7 +1798,13 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Despite being a Level 1 ring with only 2 Magic Armour, its +1 Necromancer and free Dominate Mind make it a potent utility ring for charming Magic-Armour-stripped bosses without investing in Summoning.',
-    relatedIds: ['u-a2-antique-armour', 'u-a2-ancient-stone-tablet', 'u-a2-hannags-ring'],
+    relatedIds: [
+      'u-a2-antique-armour',
+      'u-a2-ancient-stone-tablet',
+      'u-a2-hannags-ring',
+      'q-a2-unlikely-lovers',
+      'q-a2-almiras-request',
+    ],
   },
   {
     id: 'u-a2-deadeyes-signature-crossbow',
@@ -1653,6 +1835,10 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-excruciating-echo',
       'u-a2-soulforged-crossbow',
       'u-a2-elven-axe',
+      'u-a2-firewaters-staff',
+      'q-a2-the-elven-seer',
+      'q-a2-origin-sebille',
+      'q-a2-origin-ifan',
     ],
   },
   {
@@ -1677,7 +1863,12 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Defeat Firewater in combat (prepare Fire Resistance or Water/Frost Armour against Pyrokinetic bursts).',
       'Loot Firewater’s Staff from his corpse.',
     ],
-    relatedIds: ['u-a2-deadeyes-signature-crossbow', 'u-a2-elven-axe', 'u-a2-livewood-shield'],
+    relatedIds: [
+      'u-a2-deadeyes-signature-crossbow',
+      'u-a2-elven-axe',
+      'u-a2-livewood-shield',
+      'q-a2-the-elven-seer',
+    ],
   },
   {
     id: 'u-a2-livewood-shield',
@@ -1704,7 +1895,14 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'One of the highest-block shields in Act II (15% Blocking Chance + Warfare + Perseverance + Rune Slot).',
-    relatedIds: ['u-a2-amadio', 'u-a2-miserys-mirror', 'u-a2-spear-of-foes'],
+    relatedIds: [
+      'u-a2-amadio',
+      'u-a2-miserys-mirror',
+      'u-a2-spear-of-foes',
+      'u-a2-firewaters-staff',
+      'q-a2-the-elven-seer',
+      'q-a2-the-barks-bite',
+    ],
   },
   {
     id: 'u-a2-spear-of-foes',
@@ -1730,7 +1928,14 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Best Act II spear for Finesse melee builds thanks to +10% Crit, +15% Life Steal, 2.5m reach, and a Rune Slot.',
-    relatedIds: ['u-a2-brittle-spear', 'u-a2-livewood-shield', 'u-a2-elven-axe'],
+    relatedIds: [
+      'u-a2-brittle-spear',
+      'u-a2-livewood-shield',
+      'u-a2-elven-axe',
+      'ach-a2-a-sheep-in-wolfs-clothing',
+      'q-a2-the-elven-seer',
+      'q-a2-origin-sebille',
+    ],
   },
   {
     id: 'u-a2-justinias-favour',
@@ -1761,6 +1966,9 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-hallas-shiny-ribbon',
       'u-a2-vishas-helm',
       'u-a2-captains-compass-amulet',
+      'u-a2-jonathans-gloves',
+      'q-a2-heroes-rest',
+      'sec-a2-stonegarden-heroes-rest',
     ],
   },
   {
@@ -1790,6 +1998,8 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-deadeyes-signature-crossbow',
       'u-a2-firewaters-staff',
       'u-a2-reavers-axe',
+      'u-a2-spear-of-foes',
+      'q-a2-the-elven-seer',
     ],
   },
 
@@ -1826,6 +2036,8 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-reavers-axe',
       'u-a2-unusual-blade',
       'u-a2-antique-armour',
+      'q-a2-the-secrets-of-bloodmoon-island',
+      'q-a2-the-advocate',
     ],
   },
   {
@@ -1852,7 +2064,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Granting +3 Strength and free Reactive Armour on gloves makes this the premier Level 15 warrior hand slot in Reaper’s Coast.',
-    relatedIds: ['u-a2-emrach', 'u-a2-reavers-axe'],
+    relatedIds: ['u-a2-emrach', 'u-a2-reavers-axe', 'q-a2-the-secrets-of-bloodmoon-island'],
   },
   {
     id: 'u-a2-reavers-axe',
@@ -1881,6 +2093,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a2-emrach',
       'u-a2-the-destroyers-gloves',
       'u-a2-elven-axe',
+      'q-a2-the-secrets-of-bloodmoon-island',
     ],
   },
 ];

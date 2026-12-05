@@ -333,6 +333,8 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'q-a1-the-gargoyles-maze',
       'q-a1-a-fate-worse-than-death',
       'sk-a1-bless',
+      'u-a2-devourers-steps',
+      'col-a4-devourer-rune-warning',
     ],
     multiActSet: 'devourer-set',
   },
@@ -367,6 +369,7 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a1-greaves-of-contamination',
       'u-a1-turtles-claw',
       'u-a1-fanes-mask-of-the-shapeshifter',
+      'u-a2-gauntlets-of-contamination',
     ],
     multiActSet: 'contamination-set',
   },
@@ -396,7 +399,12 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Definitive Edition — Four Relics of Rivellon. Pair with an Elf eating Daeyena’s remains or the Contaminated Magister’s Leg to unlock Trigger Spores early.',
-    relatedIds: ['q-a1-seed-of-power', 'u-a1-boots-of-contamination', 'u-a1-turtles-claw'],
+    relatedIds: [
+      'q-a1-seed-of-power',
+      'u-a1-boots-of-contamination',
+      'u-a1-turtles-claw',
+      'u-a2-gauntlets-of-contamination',
+    ],
     multiActSet: 'contamination-set',
   },
 

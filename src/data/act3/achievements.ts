@@ -29,6 +29,7 @@ export const ACT3_ACHIEVEMENTS: GrimoireEntry[] = [
       'q-a3-the-nameless-isle',
       'ach-a3-the-seven-altars',
       'ach-a3-back-to-school',
+      'q-a2-the-nameless-isle',
     ],
   },
 
@@ -70,6 +71,10 @@ export const ACT3_ACHIEVEMENTS: GrimoireEntry[] = [
       'ach-a3-island-hopper',
       'ach-a3-serious-academic',
       'ach-a3-back-to-school',
+      'col-a3-seven-altars-prayers',
+      'sec-a3-imp-pocket-realm',
+      'sec-a3-temple-of-amadia-floating',
+      'sec-a3-drowned-temple-armory',
     ],
   },
   {
@@ -105,6 +110,8 @@ export const ACT3_ACHIEVEMENTS: GrimoireEntry[] = [
       'q-a3-the-arena-of-the-one',
       'ach-a3-back-to-school',
       'ach-a3-chosen',
+      'u-a3-cowl-of-true-sight',
+      'col-a3-cowl-of-true-sight-utility',
     ],
   },
 
@@ -140,6 +147,9 @@ export const ACT3_ACHIEVEMENTS: GrimoireEntry[] = [
       'q-a3-origin-red-prince',
       'ach-a3-stay-grounded',
       'ach-a3-liberator',
+      'u-a3-heart-of-the-shadow-prince',
+      'u-a3-shadow-princes-signet',
+      'sec-a3-temple-of-tir-cendelius-spirits',
     ],
   },
   {
@@ -173,6 +183,8 @@ export const ACT3_ACHIEVEMENTS: GrimoireEntry[] = [
       'q-a3-origin-sebille',
       'ach-a3-a-song-unsung',
       'ach-a3-liberator',
+      'u-a3-heart-of-the-shadow-prince',
+      'sec-a3-temple-of-tir-cendelius-spirits',
     ],
   },
   {
@@ -206,6 +218,8 @@ export const ACT3_ACHIEVEMENTS: GrimoireEntry[] = [
       'q-a3-origin-sebille',
       'ach-a3-a-song-unsung',
       'ach-a3-stay-grounded',
+      'u-a3-deathfog-crate',
+      'sec-a3-temple-of-tir-cendelius-spirits',
     ],
   },
 
@@ -240,6 +254,7 @@ export const ACT3_ACHIEVEMENTS: GrimoireEntry[] = [
       'q-a3-the-academy',
       'ach-a3-back-to-school',
       'ach-a3-the-seven-altars',
+      'sec-a3-secret-rear-academy-entrance',
     ],
   },
   {
@@ -273,6 +288,8 @@ export const ACT3_ACHIEVEMENTS: GrimoireEntry[] = [
       'ach-a3-serious-academic',
       'ach-a3-the-promise',
       'ach-a3-get-in-the-ring',
+      'sec-a3-lunar-gate-puzzle',
+      'sec-a3-secret-rear-academy-entrance',
     ],
   },
   {
@@ -307,6 +324,11 @@ export const ACT3_ACHIEVEMENTS: GrimoireEntry[] = [
       'q-a3-the-key-to-freedom',
       'q-a3-origin-fane',
       'ach-a3-back-to-school',
+      'ach-a4-return-of-the-king',
+      'q-a4-the-promise',
+      'col-a3-sworn-covenant',
+      'sk-a3-curse',
+      'u-a3-swornbreaker',
     ],
   },
   {
@@ -374,6 +396,8 @@ export const ACT3_ACHIEVEMENTS: GrimoireEntry[] = [
       'q-a3-the-arena-of-the-one',
       'ach-a3-back-to-school',
       'ach-a3-chosen',
+      'sec-a3-academy-library-and-barrier',
+      'sec-a3-arena-of-the-one-tactics',
     ],
   },
 ];

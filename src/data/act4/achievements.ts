@@ -25,7 +25,13 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'The Wreck of the Titan unlocks automatically as you arrive on the outskirts of Arx.',
     ],
     deNotes: GIFT_BAG_ACHIEVEMENT_NOTE,
-    relatedIds: ['ach-a4-anathema', 'ach-a4-lair-of-the-white-worm', 'ach-a4-cat-person'],
+    relatedIds: [
+      'ach-a4-anathema',
+      'ach-a4-lair-of-the-white-worm',
+      'ach-a4-cat-person',
+      'q-a3-the-arena-of-the-one',
+      'q-a4-the-hammer-falls',
+    ],
   },
   {
     id: 'ach-a4-anathema',
@@ -55,6 +61,11 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'ach-a4-the-wreck-of-the-titan',
       'ach-a4-lair-of-the-white-worm',
       'ach-a4-the-abysmal-sea',
+      'col-a2-tarquin-anathema-parts',
+      'q-a2-all-in-the-family',
+      'q-a4-all-in-the-family',
+      'u-a4-anathema',
+      'sk-a4-anathema-single-strike-tactics',
     ],
   },
   {
@@ -130,7 +141,15 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'Activating all four in sequence opens the concealed trapdoor/stairway into Magister Reimond’s hidden lair; descend into the secret basement to unlock Lair of the White Worm.',
     ],
     deNotes: `Clues to the creed sequence appear in Magister documents scattered around the barracks (and on a spirit inside). Clicking a plaque out of order simply resets the sequence. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a4-the-wreck-of-the-titan', 'ach-a4-anathema', 'ach-a4-toy-story'],
+    relatedIds: [
+      'ach-a4-the-wreck-of-the-titan',
+      'ach-a4-anathema',
+      'ach-a4-toy-story',
+      'q-a4-last-stand-of-the-magisters',
+      'sec-a4-magister-barracks-secret-vault',
+      'u-a4-ednet-voor',
+      'u-a4-dritta-eyvet',
+    ],
   },
   {
     id: 'ach-a4-toy-story',
@@ -161,6 +180,10 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'ach-a4-the-back-door',
       'ach-a4-puritans-walk',
       'ach-a4-lair-of-the-white-worm',
+      'q-a4-a-craftsman-of-dreams-and-nightmares',
+      'q-a4-finding-lord-arhu',
+      'col-a4-source-amulet',
+      'sk-a4-scroll-of-atonement',
     ],
   },
 
@@ -196,6 +219,11 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'ach-a4-toy-story',
       'ach-a4-the-back-door',
       'ach-a4-puritans-walk',
+      'q-a4-finding-lord-arhu',
+      'q-a4-the-vault-of-linder-kemm',
+      'sec-a4-kemm-gardens-pond-hatch',
+      'sec-a4-kemm-vault-secret-chamber',
+      'u-a4-kemms-deflector',
     ],
   },
 
@@ -227,7 +255,12 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'Regicide unlocks upon choosing to execute/kill Queen Justinia with Beast (reload your pre-chamber save if you also want to unlock Royalty).',
     ],
     deNotes: `Having Beast unchained and initiate the conversation alone prevents another party member from accidentally hijacking the dialogue flags. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a4-royalty'],
+    relatedIds: [
+      'ach-a4-royalty',
+      'q-a4-origin-beast',
+      'q-a4-the-secrets-of-the-dwarves',
+      'sec-a4-sewers-deathfog-control',
+    ],
   },
   {
     id: 'ach-a4-royalty',
@@ -256,7 +289,12 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'Royalty unlocks as soon as Beast agrees to spare and ally with Queen Justinia.',
     ],
     deNotes: `Mutually exclusive with Regicide — reload your hard save outside Queen Justinia’s chamber to earn both in one playthrough. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a4-regicide'],
+    relatedIds: [
+      'ach-a4-regicide',
+      'q-a4-origin-beast',
+      'q-a4-the-secrets-of-the-dwarves',
+      'sec-a4-sewers-deathfog-control',
+    ],
   },
   {
     id: 'ach-a4-all-father-life-shaper',
@@ -285,7 +323,12 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'Hatching the dragon egg unlocks All-Father, Life-Shaper and grants the Summon Dragonling skill.',
     ],
     deNotes: `Make sure The Red Prince initiates the conversation with Sadha directly — and save right before talking to her so you can reload for A Dream Undone. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a4-a-dream-undone'],
+    relatedIds: [
+      'ach-a4-a-dream-undone',
+      'q-a4-origin-red-prince',
+      'q-a4-the-consulate',
+      'sec-a4-consulate-cursed-revenants',
+    ],
   },
   {
     id: 'ach-a4-a-dream-undone',
@@ -313,7 +356,12 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'Defeating Sadha with The Red Prince in the party unlocks A Dream Undone (if playing with The Red Prince as a companion, let him initiate the dialogue or deal the killing blow to ensure clean flag tracking).',
     ],
     deNotes: `Mutually exclusive with All-Father, Life-Shaper — reload your pre-Sadha hard save if you want both achievements and the Summon Dragonling reward. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a4-all-father-life-shaper'],
+    relatedIds: [
+      'ach-a4-all-father-life-shaper',
+      'q-a4-origin-red-prince',
+      'q-a4-the-consulate',
+      'sec-a4-consulate-cursed-revenants',
+    ],
   },
 
   // ─── The Black House (Doctor Adramahlihk) ───────────────────────────────────
@@ -348,6 +396,10 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'ach-a4-an-apple-a-day',
       'ach-a4-demons-embrace',
       'ach-a4-angel-and-demon',
+      'q-a4-the-doctors-orders',
+      'q-a4-a-hunter-of-wicked-things',
+      'sec-a4-doctors-secret-basement',
+      'u-a4-ghostly-morningstar',
     ],
   },
   {
@@ -379,6 +431,8 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'ach-a4-doctor-heal-thyself',
       'ach-a4-angel-and-demon',
       'ach-a4-return-of-the-king',
+      'q-a4-the-doctors-orders',
+      'q-a4-origin-lohse',
     ],
   },
   {
@@ -407,7 +461,13 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'Once Adramahlihk is slain, Lohse is freed from her demon — unlocking both An Apple a Day and Doctor: Heal Thyself (plus Lohse’s celebratory song!).',
     ],
     deNotes: `If you skip snuffing the candles, you must kill Adramahlihk within 3 rounds before he finishes casting Demonic Possession on Lohse. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a4-demons-embrace', 'ach-a4-doctor-heal-thyself'],
+    relatedIds: [
+      'ach-a4-demons-embrace',
+      'ach-a4-doctor-heal-thyself',
+      'q-a4-origin-lohse',
+      'q-a4-the-doctors-orders',
+      'sec-a4-malady-candle-realm',
+    ],
   },
   {
     id: 'ach-a4-demons-embrace',
@@ -436,7 +496,13 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'Reload your hard save outside the Black House afterward if you want to save Lohse and earn An Apple a Day instead.',
     ],
     deNotes: `Simply agreeing to a dialogue bargain does NOT unlock Demon’s Embrace in Definitive Edition — Adramahlihk must be unweakened (candles still lit) and finish his 3-turn combat possession on Lohse. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a4-an-apple-a-day', 'ach-a4-doctor-heal-thyself'],
+    relatedIds: [
+      'ach-a4-an-apple-a-day',
+      'ach-a4-doctor-heal-thyself',
+      'q-a4-origin-lohse',
+      'q-a4-the-doctors-orders',
+      'sec-a4-malady-candle-realm',
+    ],
   },
 
   // ─── Path of Blood, Lucian's Tomb & Epilogue ────────────────────────────────
@@ -466,7 +532,13 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'Lucian’s statue judges the character Pure, opens the crypt entrance, and immediately unlocks Puritan’s Walk.',
     ],
     deNotes: `Warning: Do NOT hire a mercenary and pick up stolen items or cast Source Vampirism with them before stepping onto the Path of Blood — walk them straight from Sergeant Zrilla to the Cathedral statue. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a4-the-back-door', 'ach-a4-toy-story', 'ach-a4-cat-person'],
+    relatedIds: [
+      'ach-a4-the-back-door',
+      'ach-a4-toy-story',
+      'ach-a4-cat-person',
+      'q-a4-the-path-of-blood',
+      'sec-a4-path-of-blood-purity-trial',
+    ],
   },
   {
     id: 'ach-a4-the-back-door',
@@ -494,7 +566,16 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'The concealed hatch behind/beside the statue opens into Lucian’s Crypt, immediately unlocking The Back Door.',
     ],
     deNotes: `If you already walked the Path of Blood legitimately, the crypt entrance opens directly — reload your pre-Cathedral hard save to trigger The Back Door cleanly. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a4-puritans-walk', 'ach-a4-toy-story', 'ach-a4-cat-person'],
+    relatedIds: [
+      'ach-a4-puritans-walk',
+      'ach-a4-toy-story',
+      'ach-a4-cat-person',
+      'q-a4-the-path-of-blood',
+      'q-a4-a-craftsman-of-dreams-and-nightmares',
+      'col-a4-source-amulet',
+      'sk-a4-scroll-of-atonement',
+      'sec-a4-path-of-blood-purity-trial',
+    ],
   },
   {
     id: 'ach-a4-the-abysmal-sea',
@@ -527,6 +608,8 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'ach-a4-return-of-the-king',
       'ach-a4-angel-and-demon',
       'ach-a4-a-wolf-avenged',
+      'q-a4-end-times',
+      'q-a4-the-kraken',
     ],
   },
 
@@ -572,6 +655,8 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'ach-a4-godwoken',
       'ach-a4-divine',
       'ach-a4-for-honour',
+      'q-a4-end-times',
+      'q-a4-epilogue',
     ],
   },
   {
@@ -610,6 +695,8 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'ach-a4-return-of-the-king',
       'ach-a4-angel-and-demon',
       'ach-a4-the-adventure-begins',
+      'q-a4-end-times',
+      'q-a4-epilogue',
     ],
   },
   {
@@ -647,6 +734,8 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'ach-a4-return-of-the-king',
       'ach-a4-angel-and-demon',
       'ach-a4-fool-me-once',
+      'q-a4-end-times',
+      'q-a4-epilogue',
     ],
   },
   {
@@ -686,6 +775,10 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'ach-a4-angel-and-demon',
       'ach-a4-deal-with-the-devil',
       'ach-a4-eternal-salvation',
+      'ach-a3-the-promise',
+      'q-a4-end-times',
+      'q-a4-the-promise',
+      'q-a4-origin-fane',
     ],
   },
   {
@@ -726,6 +819,8 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'ach-a4-one-for-all',
       'ach-a4-supreme-sacrifice',
       'ach-a4-return-of-the-king',
+      'q-a4-end-times',
+      'q-a4-the-doctors-orders',
     ],
   },
 
@@ -760,6 +855,9 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'ach-a4-the-adventure-begins',
       'ach-a4-return-of-the-king',
       'ach-a4-risen',
+      'q-a4-origin-fane',
+      'q-a4-end-times',
+      'q-a4-epilogue',
     ],
   },
   {
@@ -788,7 +886,13 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'Completing the epilogue sequence unlocks The Adventure Begins... alongside One For All.',
     ],
     deNotes: `Must be unlocked with Fane as the Main Character (Avatar). Unlocks simultaneously with One For All on the same choice. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a4-eternal-salvation', 'ach-a4-one-for-all'],
+    relatedIds: [
+      'ach-a4-eternal-salvation',
+      'ach-a4-one-for-all',
+      'q-a4-origin-fane',
+      'q-a4-end-times',
+      'q-a4-epilogue',
+    ],
   },
   {
     id: 'ach-a4-a-wolf-avenged',
@@ -815,7 +919,13 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'Killing Lucian unlocks A Wolf Avenged (reload your pre-chamber save afterward if you want to unlock Fool Me Once).',
     ],
     deNotes: `Works cleanly with Ifan as either Main Character or Companion; letting Ifan participate directly in the dialogue/kill ensures reliable tracking. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a4-fool-me-once', 'ach-a4-risen', 'ach-a4-the-abysmal-sea'],
+    relatedIds: [
+      'ach-a4-fool-me-once',
+      'ach-a4-risen',
+      'ach-a4-the-abysmal-sea',
+      'q-a4-origin-ifan',
+      'q-a4-end-times',
+    ],
   },
   {
     id: 'ach-a4-fool-me-once',
@@ -842,7 +952,12 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'Forgiving Lucian and siding with his plan unlocks Fool Me Once (and leads into Supreme Sacrifice).',
     ],
     deNotes: `Easiest when Ifan is your Main Character; if Ifan is a companion, triggering the conversation with Ifan alone on a separate save avoids companion-override quirks. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a4-a-wolf-avenged', 'ach-a4-supreme-sacrifice'],
+    relatedIds: [
+      'ach-a4-a-wolf-avenged',
+      'ach-a4-supreme-sacrifice',
+      'q-a4-origin-ifan',
+      'q-a4-end-times',
+    ],
   },
 
   // ─── Campaign Difficulty Milestones ─────────────────────────────────────────
@@ -866,7 +981,14 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'Sourcerer unlocks when the ending credits roll (higher difficulties stack downward and unlock Sourcerer automatically).',
     ],
     deNotes: `Important Definitive Edition note: Completing the game on Story Mode does NOT unlock Sourcerer — Explorer Mode is the minimum qualifying difficulty. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a4-godwoken', 'ach-a4-divine', 'ach-a4-for-honour', 'ach-a4-risen'],
+    relatedIds: [
+      'ach-a4-godwoken',
+      'ach-a4-divine',
+      'ach-a4-for-honour',
+      'ach-a4-risen',
+      'q-a4-end-times',
+      'q-a4-epilogue',
+    ],
   },
   {
     id: 'ach-a4-godwoken',
@@ -888,7 +1010,14 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'Godwoken (along with Sourcerer) unlocks as the credits begin.',
     ],
     deNotes: `Difficulty achievements stack downward: completing Classic Mode unlocks both Godwoken and Sourcerer; completing Tactician or Honour also unlocks Godwoken. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a4-sourcerer', 'ach-a4-divine', 'ach-a4-for-honour', 'ach-a4-risen'],
+    relatedIds: [
+      'ach-a4-sourcerer',
+      'ach-a4-divine',
+      'ach-a4-for-honour',
+      'ach-a4-risen',
+      'q-a4-end-times',
+      'q-a4-epilogue',
+    ],
   },
   {
     id: 'ach-a4-divine',
@@ -910,7 +1039,14 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'Complete the campaign through Lucian’s Tomb and the epilogue to unlock Divine (plus Godwoken and Sourcerer automatically).',
     ],
     deNotes: `Completing Honour Mode automatically unlocks Divine, Godwoken, and Sourcerer all at once alongside For Honour. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a4-sourcerer', 'ach-a4-godwoken', 'ach-a4-for-honour', 'ach-a4-risen'],
+    relatedIds: [
+      'ach-a4-sourcerer',
+      'ach-a4-godwoken',
+      'ach-a4-for-honour',
+      'ach-a4-risen',
+      'q-a4-end-times',
+      'q-a4-epilogue',
+    ],
   },
   {
     id: 'ach-a4-for-honour',
@@ -933,6 +1069,13 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'Complete the epilogue to unlock For Honour — simultaneously unlocking Divine, Godwoken, and Sourcerer if you do not already have them.',
     ],
     deNotes: `Lone Wolf (2-character party) is widely favored for Honour Mode runs thanks to massive Initiative/armor scaling and faster action economy. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
-    relatedIds: ['ach-a4-sourcerer', 'ach-a4-godwoken', 'ach-a4-divine', 'ach-a4-risen'],
+    relatedIds: [
+      'ach-a4-sourcerer',
+      'ach-a4-godwoken',
+      'ach-a4-divine',
+      'ach-a4-risen',
+      'q-a4-end-times',
+      'q-a4-epilogue',
+    ],
   },
 ];

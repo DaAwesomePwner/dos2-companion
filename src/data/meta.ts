@@ -154,14 +154,14 @@ export const ACT2_REGIONS: RegionMetadata[] = [
     act: 'act2',
     name: 'Wrecker’s Cave & Mordus’s Lair',
     order: 4,
-    description: 'Voidwoken-infested coastal caves, Mordus’s Source chamber, and sunken shipwrecks.',
+    description: 'Reaper’s Bluffs, Altar of Duna, Voidwoken-infested coastal caves, Mordus’s Source chamber, and sunken shipwrecks.',
   },
   {
     id: 'stonegarden',
     act: 'act2',
     name: 'Stonegarden Graveyard & Ryker’s Mansion',
     order: 5,
-    description: 'Ancient crypts, Heroes’ Rest, Surrey Family Crypt (Tarquin), Altar of Duna, and Ryker’s cellar.',
+    description: 'Ancient crypts, Heroes’ Rest, Surrey Family Crypt (Tarquin), and Ryker’s cellar.',
   },
   {
     id: 'cloisterwood',
@@ -256,7 +256,7 @@ export const ACT4_REGIONS: RegionMetadata[] = [
   {
     id: 'kemms-mansion-vault',
     act: 'act4',
-    name: 'Lord Kemm’s Mansion, Gardens & Vault',
+    name: 'Northwestern Arx — Estate, Gardens & Vault',
     order: 3,
     description: 'Lady Kemm’s tea salon, hidden garden hatch, God King Vault, Arhu’s prison, and Cat the Appraiser.',
   },
@@ -270,7 +270,7 @@ export const ACT4_REGIONS: RegionMetadata[] = [
   {
     id: 'doctors-house',
     act: 'act4',
-    name: 'The Black House (Doctor Adramahlihk)',
+    name: 'Eastern Arx — The Black House',
     order: 5,
     description: 'Malady’s candle ritual, Adramahlihk’s cellar, Lohse’s finale, and the Demon’s Covenant.',
   },

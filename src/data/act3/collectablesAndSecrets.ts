@@ -11,7 +11,7 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     act: 'act3',
     region: 'the-academy',
     category: 'skill',
-    subCategory: 'Covenant Skill',
+    subCategory: 'Pact Skill',
     missable: true,
     cutoff: 'leave-nameless-isle',
     missableWarning:
@@ -28,7 +28,15 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Accepting the Covenant immediately replaces your Bless skill with Curse (1 AP, 1 SP), allowing you to strip resistances and corrupt ground surfaces at will.',
       'Reversal tip: If you later sever your Covenant using a Swornbreaker, Curse reverts back to Bless while you permanently keep the Covenant’s +2 Attributes, +2 Combat Abilities, and +2 Talents!',
     ],
-    relatedIds: ['col-a3-sworn-covenant', 'sk-a3-swornbreaker', 'u-a3-swornbreaker'],
+    relatedIds: [
+      'col-a3-sworn-covenant',
+      'sk-a3-swornbreaker',
+      'u-a3-swornbreaker',
+      'ach-a2-curse-thine-enemies',
+      'q-a3-the-covenant',
+      'q-a3-origin-fane',
+      'ach-a3-the-promise',
+    ],
   },
   {
     id: 'sk-a3-swornbreaker',
@@ -59,6 +67,10 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'u-a3-blade-of-the-swornbreaker',
       'col-a3-sworn-covenant',
       'sk-a3-curse',
+      'u-a4-kemms-swornbreaker',
+      'col-a4-swornbreaker-spare-uses',
+      'q-a3-the-key-to-freedom',
+      'q-a3-the-covenant',
     ],
   },
   {
@@ -86,7 +98,11 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     ],
     deNotes:
       'Vendor inventories restock every real-time hour AND immediately whenever any character levels up—always sweep Lady Vengeance and Elven Temple vendors right after hitting Level 16 and Level 17.',
-    relatedIds: ['col-a3-corbin-day-upgrade', 'sec-a3-arena-of-the-one-tactics'],
+    relatedIds: [
+      'col-a3-corbin-day-upgrade',
+      'sec-a3-arena-of-the-one-tactics',
+      'q-a3-the-nameless-isle',
+    ],
   },
   {
     id: 'sk-a3-dispel-illusion',
@@ -109,7 +125,12 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Equip the Cowl of True Sight on any character with at least 13 Intelligence.',
       'Enter the cave guarded by Krug the Troll (X:268, Y:807) and cast Dispel Illusion while standing in front of the illusory stone wall beside the Decrepit Altar to open the path into the Sallow Man’s Camp.',
     ],
-    relatedIds: ['u-a3-cowl-of-true-sight', 'col-a3-cowl-of-true-sight-utility', 'u-a3-haft-of-the-swornbreaker'],
+    relatedIds: [
+      'u-a3-cowl-of-true-sight',
+      'col-a3-cowl-of-true-sight-utility',
+      'u-a3-haft-of-the-swornbreaker',
+      'q-a3-an-unlikely-patron',
+    ],
   },
   {
     id: 'sk-a3-annihilate',
@@ -132,7 +153,7 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Equip And Stay Down to unlock the Annihilate skill on your hotbar.',
       'DE TARGET RESTRICTION & WARNING: In Definitive Edition, Annihilate cannot target most ordinary enemies (its targeting is heavily restricted, primarily affecting resurrectable characters/allies). Never test it on friendly party members or important NPCs—anyone killed by Annihilate is permanently erased and cannot be resurrected.',
     ],
-    relatedIds: ['u-a3-and-stay-down', 'u-a3-alexandars-head'],
+    relatedIds: ['u-a3-and-stay-down', 'u-a3-alexandars-head', 'q-a3-the-sallow-man'],
   },
   {
     id: 'sk-a3-corpse-eater-skills',
@@ -197,6 +218,7 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'col-a3-master-authority',
       'col-a3-master-wits',
       'sec-a3-academy-library-and-barrier',
+      'q-a3-the-academy',
     ],
   },
   {
@@ -227,6 +249,7 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'col-a3-master-constitution',
       'col-a3-master-authority',
       'col-a3-master-wits',
+      'q-a3-the-academy',
     ],
   },
   {
@@ -257,6 +280,8 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'col-a3-master-constitution',
       'col-a3-master-authority',
       'col-a3-master-wits',
+      'col-a3-academy-source-fallback',
+      'q-a3-the-academy',
     ],
   },
   {
@@ -287,6 +312,7 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'col-a3-master-intelligence',
       'col-a3-master-authority',
       'col-a3-master-wits',
+      'q-a3-the-academy',
     ],
   },
   {
@@ -317,6 +343,7 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'col-a3-master-intelligence',
       'col-a3-master-constitution',
       'col-a3-master-wits',
+      'q-a3-the-academy',
     ],
   },
   {
@@ -347,6 +374,7 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'col-a3-master-intelligence',
       'col-a3-master-constitution',
       'col-a3-master-authority',
+      'q-a3-the-academy',
     ],
   },
 
@@ -381,7 +409,16 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     ],
     deNotes:
       'Even on Honour Mode or Lone Wolf builds, swearing immediately inside the Academy entrance and later severing with a Swornbreaker is the single largest permanent build boost in Divinity: Original Sin 2: Definitive Edition.',
-    relatedIds: ['sk-a3-curse', 'sk-a3-swornbreaker', 'u-a3-swornbreaker', 'u-a3-and-stay-down'],
+    relatedIds: [
+      'sk-a3-curse',
+      'sk-a3-swornbreaker',
+      'u-a3-swornbreaker',
+      'u-a3-and-stay-down',
+      'q-a4-the-promise',
+      'q-a3-the-covenant',
+      'q-a3-origin-fane',
+      'ach-a3-the-promise',
+    ],
   },
   {
     id: 'col-a3-corbin-day-upgrade',
@@ -416,6 +453,11 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'u-a3-septas-shield',
       'u-a3-shadow-princes-signet',
       'sec-a3-arena-of-the-one-tactics',
+      'sk-a3-level16-source-skills',
+      'col-a2-source-orbs-and-runes-setup',
+      'col-a4-corbin-day-act4-upgrades',
+      'q-a3-the-nameless-isle',
+      'q-a3-the-arena-of-the-one',
     ],
   },
   {
@@ -440,7 +482,14 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Method 2 (Alternative without Cowl): Defeat Bishop Alexandar at the Temple of Tir-Cendelius, sever Bishop Alexandar’s Head, and place his head onto the Decrepit Altar inside the cave entrance to dissolve the illusion automatically.',
       'Once dissolved, the path into the Sallow Man’s Camp, Sallow Chainmail, and the Haft of the Swornbreaker stays permanently open.',
     ],
-    relatedIds: ['u-a3-cowl-of-true-sight', 'sk-a3-dispel-illusion', 'u-a3-haft-of-the-swornbreaker'],
+    relatedIds: [
+      'u-a3-cowl-of-true-sight',
+      'sk-a3-dispel-illusion',
+      'u-a3-haft-of-the-swornbreaker',
+      'q-a3-an-unlikely-patron',
+      'q-a3-the-sallow-man',
+      'ach-a3-favoured-son',
+    ],
   },
   {
     id: 'col-a3-imp-pocket-realm-ruby',
@@ -464,7 +513,12 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Interact with the Ruby from your inventory—use [Mystic], [Scholar], [Noble], or [Outlaw] dialogue, or firmly grasp it to be pulled straight into the Imp Pocket Realm.',
       'Common Myth Clarified: After finishing the Pocket Realm, you CANNOT slot the Ruby back onto the empty pedestal outside—the empty pedestal is purely environmental lore showing the dimension was stolen.',
     ],
-    relatedIds: ['u-a3-imp-gem-ruby', 'sec-a3-imp-pocket-realm', 'col-a3-seven-altars-prayers'],
+    relatedIds: [
+      'u-a3-imp-gem-ruby',
+      'sec-a3-imp-pocket-realm',
+      'col-a3-seven-altars-prayers',
+      'q-a3-running-like-clockwork',
+    ],
   },
   {
     id: 'col-a3-eternal-artefacts',
@@ -500,6 +554,14 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'sec-a3-drowned-temple-armory',
       'sec-a3-academy-proving-ground',
       'sec-a3-arena-of-the-one-tactics',
+      'u-a3-devourers-eminence',
+      'u-a3-blade-of-the-swornbreaker',
+      'u-a3-knight-of-vrogir-boots',
+      'sec-a3-academy-library-and-barrier',
+      'sec-a3-empyreo-crab-and-lava-reliquary',
+      'col-a2-eternal-artefacts',
+      'col-a4-eternal-artefacts-act4',
+      'q-a3-the-academy',
     ],
   },
   {
@@ -528,7 +590,15 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       '6. Altar of Zorl-Stissa (Lizard): Sets you permanently Burning—immediately negated by Magic Armour, Water, or Armour of Frost (Lizards bypass).',
       '7. Altar of Xantezza (Imp Pocket Realm): Tries to trick you into renouncing your patron God—politely decline or walk away so you keep your God’s intervention!',
     ],
-    relatedIds: ['sec-a3-lunar-gate-puzzle', 'sec-a3-imp-pocket-realm', 'col-a3-imp-pocket-realm-ruby'],
+    relatedIds: [
+      'sec-a3-lunar-gate-puzzle',
+      'sec-a3-imp-pocket-realm',
+      'col-a3-imp-pocket-realm-ruby',
+      'sec-a3-temple-of-amadia-floating',
+      'col-a1-mask-of-the-shapeshifter',
+      'q-a3-the-nameless-isle',
+      'ach-a3-the-seven-altars',
+    ],
   },
   {
     id: 'col-a3-academy-source-fallback',
@@ -548,7 +618,13 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Most players already unlock Spirit Vision and Source Vampirism during Act II via Meistr Siva’s cellar rituals.',
       'However, if you somehow bypassed them (or hired a fresh mercenary), explore the Academy’s main study chambers and interact with the ancient scholar stations/spirits to acquire Spirit Vision and Source Vampirism before facing the Arena of the One.',
     ],
-    relatedIds: ['sec-a3-academy-library-and-barrier', 'col-a3-master-intelligence'],
+    relatedIds: [
+      'sec-a3-academy-library-and-barrier',
+      'col-a3-master-intelligence',
+      'sk-a2-spirit-vision',
+      'sk-a2-source-vampirism',
+      'q-a3-the-academy',
+    ],
   },
 
   // ============================================================================
@@ -588,6 +664,10 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'col-a3-seven-altars-prayers',
       'sec-a3-secret-rear-academy-entrance',
       'u-a3-sallow-mans-hand',
+      'u-a3-imp-gem-ruby',
+      'q-a3-the-nameless-isle',
+      'q-a3-the-academy',
+      'ach-a3-back-to-school',
     ],
   },
   {
@@ -614,7 +694,14 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Dig up the mound with a Shovel to expose the Abandoned Service Tunnel hatch leading directly into the rear section of the Academy.',
       'Completionist tip: Discover the hatch for exploration XP, then still solve the main Lunar Gate puzzle (~120,450 XP) and finish all outer-island quests before stepping inside!',
     ],
-    relatedIds: ['sec-a3-lunar-gate-puzzle', 'sec-a3-empyreo-crab-and-lava-reliquary'],
+    relatedIds: [
+      'sec-a3-lunar-gate-puzzle',
+      'sec-a3-empyreo-crab-and-lava-reliquary',
+      'q-a3-the-nameless-isle',
+      'q-a3-the-academy',
+      'ach-a3-serious-academic',
+      'ach-a3-back-to-school',
+    ],
   },
   {
     id: 'sec-a3-imp-pocket-realm',
@@ -639,7 +726,13 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Reach the central Core before the timed defense countdown expires and interact with the Core to stabilize/deactivate it cleanly.',
       'Once stabilized, loot the surrounding Level 16+ chests, interact with the Altar of Xantezza (decline if prompted to renounce your God!), and claim your Legendary quest reward.',
     ],
-    relatedIds: ['u-a3-imp-gem-ruby', 'col-a3-imp-pocket-realm-ruby', 'col-a3-seven-altars-prayers'],
+    relatedIds: [
+      'u-a3-imp-gem-ruby',
+      'col-a3-imp-pocket-realm-ruby',
+      'col-a3-seven-altars-prayers',
+      'q-a3-running-like-clockwork',
+      'ach-a3-the-seven-altars',
+    ],
   },
   {
     id: 'sec-a3-temple-of-amadia-floating',
@@ -664,7 +757,13 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Insert the Engraved Jewel into the stone Face Door inside the temple to open its hidden loot vault.',
       'Navigate past the floating orbs, deactivate all three hovering runes to release the Knight of Amadia ("Up in the Clouds") for Knight of Amadia’s Gloves, and cast Spirit Vision to uncover hidden Black Ring / Devourer lore.',
     ],
-    relatedIds: ['u-a3-knight-of-amadias-gloves', 'u-a3-engraved-jewel', 'col-a3-seven-altars-prayers'],
+    relatedIds: [
+      'u-a3-knight-of-amadias-gloves',
+      'u-a3-engraved-jewel',
+      'col-a3-seven-altars-prayers',
+      'q-a3-up-in-the-clouds',
+      'ach-a3-the-seven-altars',
+    ],
   },
   {
     id: 'sec-a3-temple-of-tir-cendelius-spirits',
@@ -697,6 +796,13 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'u-a3-heart-of-the-shadow-prince',
       'u-a3-delorus-bow',
       'u-a3-divine-reckoning',
+      'q-a3-seeking-revenge',
+      'q-a3-the-mother-tree',
+      'q-a3-origin-sebille',
+      'q-a3-origin-red-prince',
+      'ach-a3-a-song-unsung',
+      'ach-a3-stay-grounded',
+      'ach-a3-liberator',
     ],
   },
   {
@@ -721,7 +827,13 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Confront the Cursed Knight of Duna inside the sanctum: FIGHT and kill him in combat rather than persuading him—if you persuade him to stand down, he kills himself and leaves NO Helmet of Duna’s Knight on his corpse!',
       'Loot Helmet of Duna’s Knight (+3 STR, +3 CON, +1 Warfare), pray at the Altar of Duna (using a Dwarf or Shapeshifter Dwarf), cast Spirit Vision for extra dwarven lore, and return to The Watcher outside to claim The Watcher’s Amulet.',
     ],
-    relatedIds: ['u-a3-helmet-of-dunas-knight', 'u-a3-watchers-amulet', 'u-a3-fran-the-bicorne'],
+    relatedIds: [
+      'u-a3-helmet-of-dunas-knight',
+      'u-a3-watchers-amulet',
+      'u-a3-fran-the-bicorne',
+      'q-a3-origin-beast',
+      'q-a3-the-watchers-mercy',
+    ],
   },
   {
     id: 'sec-a3-drowned-temple-armory',
@@ -747,7 +859,12 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Method B (Hidden Key): Pass a Wits check beside the lever to reveal a hidden keyhole, then teleport behind the waterfall straight north of the temple entrance (around X:311, Y:432) and loot the Armory Key from the corpse hidden there.',
       'Enter the Armory to claim Knight of Vrogir Boots from the orc remains and loot all three sarcophagi for high-tier Divine gear. Before leaving the Vrogir water temple area, dig up the buried Eternal Artefact in the southeastern corner!',
     ],
-    relatedIds: ['u-a3-knight-of-vrogir-boots', 'col-a3-eternal-artefacts'],
+    relatedIds: [
+      'u-a3-knight-of-vrogir-boots',
+      'col-a3-eternal-artefacts',
+      'q-a3-the-drowned-temple',
+      'ach-a3-the-seven-altars',
+    ],
   },
   {
     id: 'sec-a3-academy-library-and-barrier',
@@ -782,6 +899,10 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'col-a3-master-strength',
       'sec-a3-academy-proving-ground',
       'sec-a3-arena-of-the-one-tactics',
+      'col-a3-academy-source-fallback',
+      'q-a3-the-academy',
+      'q-a3-unscholarly-pursuits',
+      'ach-a3-get-in-the-ring',
     ],
   },
   {
@@ -812,6 +933,8 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'u-a3-swornbreaker',
       'col-a3-eternal-artefacts',
       'sec-a3-academy-library-and-barrier',
+      'q-a2-the-driftwood-arena',
+      'q-a3-proving-ground',
     ],
   },
   {
@@ -843,6 +966,8 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'col-a3-eternal-artefacts',
       'sk-a3-level16-source-skills',
       'sec-a3-academy-library-and-barrier',
+      'q-a3-the-arena-of-the-one',
+      'ach-a3-get-in-the-ring',
     ],
   },
   {
