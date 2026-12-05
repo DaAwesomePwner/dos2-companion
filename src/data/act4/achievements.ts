@@ -168,7 +168,7 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
   {
     id: 'ach-a4-cat-person',
     title: 'Cat Person',
-    subtitle: 'Missable Rescue Steam Achievement • Lord Kemm’s Vault',
+    subtitle: 'Missable Rescue Steam Achievement • Northwestern Arx',
     act: 'act4',
     region: 'kemms-mansion-vault',
     category: 'achievement',
@@ -176,7 +176,7 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'enter-lucians-tomb',
     missableWarning:
-      'Lord Arhu has low Vitality and can be killed during the vault ambush if left exposed — save before freeing him and prepare healing/Teleportation.',
+      'The rescue target has low Vitality and can be killed during the escape ambush if left exposed — save before freeing them and prepare healing/Teleportation.',
     requirements: ['wits', 'spirit-vision', 'combat'],
     coordinates: 'X:204, Y:360 (Kemm’s Garden Hatch → Vault)',
     statsOrReward:
@@ -526,6 +526,7 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'ach-a4-supreme-sacrifice',
       'ach-a4-return-of-the-king',
       'ach-a4-angel-and-demon',
+      'ach-a4-a-wolf-avenged',
     ],
   },
 
@@ -565,6 +566,8 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'ach-a4-supreme-sacrifice',
       'ach-a4-return-of-the-king',
       'ach-a4-angel-and-demon',
+      'ach-a4-eternal-salvation',
+      'ach-a4-a-wolf-avenged',
       'ach-a4-sourcerer',
       'ach-a4-godwoken',
       'ach-a4-divine',
