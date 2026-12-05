@@ -256,8 +256,7 @@ export default function App() {
                         profile={activeProfile}
                         globalSpoilerMode={state.globalSpoilerMode}
                         accountAchievementUnlocked={
-                          state.accountAchievements[entry.id] === true ||
-                          activeProfile.entries[entry.id] === 'done'
+                          state.accountAchievements[entry.id] === true
                         }
                         entriesById={ENTRIES_BY_ID}
                         highlighted={highlightedEntryId === entry.id}

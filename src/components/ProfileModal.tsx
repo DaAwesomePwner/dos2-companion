@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, Plus, Shield, Trash2, Users, X } from 'lucide-react';
 import type {
   DifficultyMode,
@@ -82,20 +82,46 @@ export function ProfileModal({
     return active ? draftFromProfile(active) : emptyNewDraft();
   });
   const [saveFeedback, setSaveFeedback] = useState<string | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const wasOpenRef = useRef(false);
+  const prevActiveIdRef = useRef(activeProfileId);
 
   useEffect(() => {
-    if (!isOpen) return;
-    setSaveFeedback(null);
-  }, [isOpen]);
+    const justOpened = isOpen && !wasOpenRef.current;
+    const activeChanged = activeProfileId !== prevActiveIdRef.current;
+    wasOpenRef.current = isOpen;
+    prevActiveIdRef.current = activeProfileId;
 
-  useEffect(() => {
     if (!isOpen) return;
-    const active = profiles.find((p) => p.id === activeProfileId) ?? profiles[0];
-    if (active) {
-      setEditingId(active.id);
-      setDraft(draftFromProfile(active));
+
+    if (justOpened) {
+      setSaveFeedback(null);
+      const active = profiles.find((p) => p.id === activeProfileId) ?? profiles[0];
+      if (active) {
+        setEditingId(active.id);
+        setDraft(draftFromProfile(active));
+      }
+      dialogRef.current?.focus();
+      return;
     }
-  }, [isOpen, activeProfileId, profiles]);
+
+    if (activeChanged) {
+      const active = profiles.find((p) => p.id === activeProfileId) ?? profiles[0];
+      if (active) {
+        setEditingId(active.id);
+        setDraft(draftFromProfile(active));
+      }
+      return;
+    }
+
+    if (editingId !== 'new' && !profiles.some((p) => p.id === editingId)) {
+      const active = profiles.find((p) => p.id === activeProfileId) ?? profiles[0];
+      if (active) {
+        setEditingId(active.id);
+        setDraft(draftFromProfile(active));
+      }
+    }
+  }, [isOpen, activeProfileId, profiles, editingId]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -188,6 +214,8 @@ export function ProfileModal({
       }}
     >
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         className="modal-dialog"
         role="dialog"
         aria-modal="true"

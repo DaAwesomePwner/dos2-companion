@@ -160,8 +160,7 @@ export function PonrView({
                         profile={profile}
                         globalSpoilerMode={globalSpoilerMode}
                         accountAchievementUnlocked={
-                          accountAchievements[entry.id] === true ||
-                          profile.entries[entry.id] === 'done'
+                          accountAchievements[entry.id] === true
                         }
                         entriesById={entriesById}
                         domIdPrefix={`ponr-${group.cutoff.id}`}

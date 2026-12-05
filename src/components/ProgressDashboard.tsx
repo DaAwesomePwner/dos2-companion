@@ -139,7 +139,7 @@ export function ProgressDashboard({
         </div>
       </div>
 
-      <div className="category-strip" role="list" aria-label="Progress by category">
+      <div className="category-strip" role="group" aria-label="Progress by category">
         {CATEGORY_ORDER.map((cat) => {
           const item = stats.byCategory[cat];
           const meta = CATEGORY_LABELS[cat];
@@ -148,8 +148,8 @@ export function ProgressDashboard({
             <button
               key={cat}
               type="button"
-              role="listitem"
               className={`category-tile ${isSelected ? 'category-tile--active' : ''}`}
+              aria-pressed={isSelected}
               onClick={() => onQuickFilterCategory(cat)}
               title={`Filter Quest Book to ${meta.label}`}
             >

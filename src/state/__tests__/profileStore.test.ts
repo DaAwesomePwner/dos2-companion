@@ -297,6 +297,79 @@ describe('JSON import/export validation', () => {
     expect(importGrimoireStateJson(base, '{"profiles":[]}').ok).toBe(false);
     expect(importGrimoireStateJson(base, '{"hello":"world"}').ok).toBe(false);
   });
+
+  it('strips prototype and Object.prototype keys from all sanitized maps on import', () => {
+    const base = createInitialState();
+    const rawMalicious = `{
+      "version": 1,
+      "activeProfileId": "p1",
+      "globalSpoilerMode": "blind",
+      "accountAchievements": {
+        "__proto__": true,
+        "constructor": true,
+        "prototype": true,
+        "hasOwnProperty": true,
+        "toString": true,
+        "valueOf": true,
+        "ach-a1-hammered": true
+      },
+      "profiles": [
+        {
+          "id": "p1",
+          "name": "Sanitized Run",
+          "enabledGiftBags": ["endless-runner"],
+          "entries": {
+            "__proto__": "done",
+            "constructor": "done",
+            "prototype": "done",
+            "hasOwnProperty": "done",
+            "toString": "missed",
+            "valueOf": "skipped",
+            "q-a1-black-cat": "done"
+          },
+          "notes": {
+            "__proto__": "bad",
+            "constructor": "bad",
+            "prototype": "bad",
+            "hasOwnProperty": "bad",
+            "toString": "bad",
+            "valueOf": "bad",
+            "q-a1-black-cat": "kept note"
+          },
+          "revealed": {
+            "__proto__": "hint",
+            "constructor": "walkthrough",
+            "prototype": "hint",
+            "hasOwnProperty": "hint",
+            "toString": "walkthrough",
+            "valueOf": "hint",
+            "q-a1-black-cat": "hint"
+          }
+        }
+      ]
+    }`;
+
+    const res = importGrimoireStateJson(base, rawMalicious);
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      const profile = getActiveProfile(res.state);
+      const unsafeKeys = ['__proto__', 'constructor', 'prototype', 'hasOwnProperty', 'toString', 'valueOf'];
+      const maps = [profile.entries, profile.notes, profile.revealed, res.state.accountAchievements];
+
+      for (const map of maps) {
+        for (const key of unsafeKeys) {
+          expect(Object.prototype.hasOwnProperty.call(map, key)).toBe(false);
+        }
+      }
+
+      expect(profile.entries['q-a1-black-cat']).toBe('done');
+      expect(profile.notes['q-a1-black-cat']).toBe('kept note');
+      expect(profile.revealed['q-a1-black-cat']).toBe('hint');
+      expect(res.state.accountAchievements['ach-a1-hammered']).toBe(true);
+      // Also verifies sanitizeProfile defaults giftBagsEnabled to true when enabledGiftBags is non-empty
+      expect(profile.giftBagsEnabled).toBe(true);
+    }
+  });
 });
 
 describe('3-stage Spoiler Shield & spoiler-safe search', () => {
@@ -453,5 +526,39 @@ describe('party achievability, PONR grouping, relics & account-wide achievements
     expect(getCompletionistRank(50).title).toBe('Seeker Champion');
     expect(getCompletionistRank(80).title).toBe('Godwoken');
     expect(getCompletionistRank(98).title).toBe('Ascendant Completionist');
+  });
+
+  it('allows toggling account-wide Steam achievement off while active profile entry stays done', () => {
+    let state = createInitialState();
+    state = setEntryStatusInState(state, 'ach-a1-hammered', 'done', true);
+
+    expect(getActiveProfile(state).entries['ach-a1-hammered']).toBe('done');
+    expect(state.accountAchievements['ach-a1-hammered']).toBe(true);
+    expect(
+      computeProgressStats(FIXTURE_ENTRIES, getActiveProfile(state), state.accountAchievements)
+        .achievements,
+    ).toEqual({
+      saveDone: 1,
+      saveTotal: 2,
+      accountDone: 1,
+      accountTotal: 2,
+    });
+
+    // User played with Gift Bags (Steam disabled) and unchecks Account-Wide Steam status
+    state = toggleAccountAchievementInState(state, 'ach-a1-hammered');
+    expect(getActiveProfile(state).entries['ach-a1-hammered']).toBe('done');
+    expect(state.accountAchievements['ach-a1-hammered']).toBeUndefined();
+
+    const statsAfterUncheck = computeProgressStats(
+      FIXTURE_ENTRIES,
+      getActiveProfile(state),
+      state.accountAchievements,
+    );
+    expect(statsAfterUncheck.achievements).toEqual({
+      saveDone: 1,
+      saveTotal: 2,
+      accountDone: 0,
+      accountTotal: 2,
+    });
   });
 });

@@ -344,7 +344,7 @@ export function computeProgressStats(
     if (entry.category === 'achievement') {
       achTotal += 1;
       if (status === 'done') achSaveDone += 1;
-      if (accountAchievements[entry.id] === true || status === 'done') {
+      if (accountAchievements[entry.id] === true) {
         achAccountDone += 1;
       }
     }

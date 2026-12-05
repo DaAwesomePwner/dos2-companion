@@ -130,11 +130,21 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+function isSafeRecordKey(key: string): boolean {
+  return (
+    key.length > 0 &&
+    key !== '__proto__' &&
+    key !== 'constructor' &&
+    key !== 'prototype' &&
+    !Object.prototype.hasOwnProperty.call(Object.prototype, key)
+  );
+}
+
 function sanitizeEntriesMap(raw: unknown): Record<string, EntryStatus> {
   if (!isRecord(raw)) return {};
   const result: Record<string, EntryStatus> = {};
   for (const [k, v] of Object.entries(raw)) {
-    if (typeof v === 'string' && VALID_STATUSES.has(v as EntryStatus) && v !== 'todo') {
+    if (isSafeRecordKey(k) && typeof v === 'string' && VALID_STATUSES.has(v as EntryStatus) && v !== 'todo') {
       result[k] = v as EntryStatus;
     }
   }
@@ -145,7 +155,7 @@ function sanitizeNotesMap(raw: unknown): Record<string, string> {
   if (!isRecord(raw)) return {};
   const result: Record<string, string> = {};
   for (const [k, v] of Object.entries(raw)) {
-    if (typeof v === 'string' && v.length > 0) {
+    if (isSafeRecordKey(k) && typeof v === 'string' && v.length > 0) {
       result[k] = v;
     }
   }
@@ -156,7 +166,7 @@ function sanitizeRevealedMap(raw: unknown): Record<string, SpoilerLevel> {
   if (!isRecord(raw)) return {};
   const result: Record<string, SpoilerLevel> = {};
   for (const [k, v] of Object.entries(raw)) {
-    if (typeof v === 'string' && VALID_SPOILERS.has(v as SpoilerLevel) && v !== 'blind') {
+    if (isSafeRecordKey(k) && typeof v === 'string' && VALID_SPOILERS.has(v as SpoilerLevel) && v !== 'blind') {
       result[k] = v as SpoilerLevel;
     }
   }
@@ -203,7 +213,10 @@ function sanitizeProfile(raw: unknown): SaveProfile | null {
     loneWolf,
     mainCharacter,
     party: normalizeParty(mainCharacter, rawParty, loneWolf),
-    giftBagsEnabled: Boolean(raw.giftBagsEnabled),
+    giftBagsEnabled:
+      raw.giftBagsEnabled === undefined
+        ? enabledGiftBags.length > 0
+        : Boolean(raw.giftBagsEnabled),
     enabledGiftBags,
     scriptExtenderAchievements: Boolean(raw.scriptExtenderAchievements),
     currentAct,
@@ -217,7 +230,7 @@ function sanitizeAccountAchievements(raw: unknown): Record<string, boolean> {
   if (!isRecord(raw)) return {};
   const result: Record<string, boolean> = {};
   for (const [k, v] of Object.entries(raw)) {
-    if (v === true) {
+    if (isSafeRecordKey(k) && v === true) {
       result[k] = true;
     }
   }
