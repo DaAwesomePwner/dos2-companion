@@ -16,7 +16,7 @@ export const ACT2_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     cutoff: 'none',
     requirements: ['crafting'],
     statsOrReward:
-      'Innate Skill (0 Memory) • 1 AP, 0 Source Points • Cooldown 1 turn • Reveals spirits of the deceased around the caster for 10 turns, unlocking ghost conversations, hidden puzzle clues, and Source Vampirism targets.',
+      'Innate Skill (0 Memory) • 1 AP, 0 Source Points • 0 cooldown (recastable immediately) • Reveals spirits of the deceased around the caster for 10 turns, unlocking ghost conversations, hidden puzzle clues, and Source Vampirism targets.',
     hint: 'Rescue the captive Sourcerer master near Driftwood’s western road and perform the awakening ritual inside her hidden cellar.',
     walkthrough: [
       'Rescue Meistr Siva from the Magister gallows on the western road outside Driftwood (combat or Persuasion), then follow her to her home on the eastern edge of Driftwood.',
@@ -41,7 +41,7 @@ export const ACT2_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   {
     id: 'sk-a2-source-vampirism',
     title: 'Source Vampirism',
-    subtitle: 'Innate Quest Skill • 2 AP • Drains Source from Targets',
+    subtitle: 'Innate Quest Skill • 1 AP • Drains Source from Targets',
     act: 'act2',
     region: 'driftwood-fields-west',
     category: 'skill',
@@ -50,7 +50,7 @@ export const ACT2_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     cutoff: 'none',
     requirements: ['source', 'spirit-vision', 'crafting'],
     statsOrReward:
-      'Innate Skill (0 Memory) • 2 AP, 0 Source Points • 6m range • Refills 1 Source Point by draining a corpse, a spirit (permanently destroying the soul), a Shrieker, or a living foe without Magic Armor.',
+      'Innate Skill (0 Memory) • 1 AP, 0 Source Points, 2-turn cooldown • 6m range • Refills 1 Source Point by draining a corpse, a spirit (permanently destroying the soul), a Shrieker, or a living foe without Magic Armor.',
     hint: 'After expanding your Source capacity through a Reaper’s Coast master, repeat the cellar ritual to commune with your patron once more.',
     walkthrough: [
       'Expand your maximum Source Points from 1 to 2 by learning from any Act II Source Master (Mordus, Ryker, Hannag, Saheila, Almira, Jahan, or The Advocate).',
@@ -80,11 +80,11 @@ export const ACT2_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Requires Pet Pal and gentle persuasion atop a Stonegarden lookout before leaving Reaper’s Coast; failing or provoking the bird locks out this skill permanently.',
     requirements: ['pet-pal', 'persuasion'],
     statsOrReward:
-      'Unique Summon Skill (1 Memory; Requires Polymorph 1, 0 Summoning) • 2 AP • Summons Featherfall the Giant Condor, armed with Flight, Peck, and Gust (blinds/clears clouds) plus piercing melee talons.',
+      'Unique Summon Skill (1 Memory; Requires 0 Polymorph, 0 Summoning) • 2 AP • Summons Featherfall the Giant Condor (scales with character Level & Summoning), armed with Flight, Peck, and Gust (blinds/clears clouds) plus piercing melee talons.',
     hint: 'Climb the wooden watchtower near the western ridge of Stonegarden Graveyard with a Pet Pal character and speak gently to the grieving raptor.',
     walkthrough: [
       'Climb the wooden watchtower along the western cliff edge inside Stonegarden Graveyard to meet Featherfall, a Giant Condor mourning beside his deceased master.',
-      'Switch control to whichever character you want to own the Summon Condor skill (ideally a high-Persuasion character or your dedicated Summoner—note it requires Polymorph 1 to memorize, not Summoning).',
+      'Switch control to whichever character you want to own the Summon Condor skill (ideally a high-Persuasion character or your dedicated Summoner—it requires 0 Polymorph and 0 Summoning to memorize, and scales with character Level and Summoning).',
       'Speak to Featherfall with Pet Pal (or Ifan ben-Mezd’s beastmaster options) and pass the Persuasion check to convince Featherfall to fly with you as his new companion.',
       'Upon success, Featherfall permanently joins that character as the Summon Condor skillbook/ability. Telling him to leave or failing the dialogue aggressively causes him to fly off or attack.',
     ],
@@ -450,7 +450,7 @@ export const ACT2_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   },
   {
     id: 'sk-a2-elemental-skins',
-    title: 'Elemental Skins (Flaming, Ice, Jellyfish & Poisonous)',
+    title: 'Elemental Skins (Flaming, Icy, Jellyfish & Poisonous)',
     subtitle: 'Crafted Source Hybrids • 1 AP, 1 Source • Full Elemental Immunity',
     act: 'act2',
     region: 'driftwood-town',
@@ -460,12 +460,12 @@ export const ACT2_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     cutoff: 'none',
     requirements: ['crafting', 'source'],
     statsOrReward:
-      'Four crafted Source buffs (Each: 1 AP, 1 Source Point, 2 Memory; Requires Polymorph 2 + Elemental School 2) • Grants +100% resistance & status immunity to that element, -30% opposing resistance, and causes you to bleed that element when hit (Flaming, Ice, Jellyfish, Poisonous Skin).',
+      'Four crafted Source buffs (Each: 1 AP, 1 Source Point, 2 Memory; Requires Polymorph 2 + Elemental School 2) • Grants +100% resistance & status immunity to that element, -30% opposing resistance, and causes you to bleed that element when hit (Flaming Skin, Icy Skin, Jellyfish Skin, Poisonous Skin).',
     hint: 'Combine a shapeshifting skillbook with any of the four elemental magic disciplines—at least one being a Source skillbook—sold by Driftwood Square vendors at Level 9+.',
     walkthrough: [
       'All four Elemental Skin books are sold/craftable starting at Level 9 by combining any Polymorph skillbook (Trader Ovis in Driftwood Square) with a matching elemental skillbook (Ovis for Pyro/Aero/Geo; Bree for Hydro), ensuring at least ONE book is a Source skillbook:',
       '• Flaming Skin = Polymorph + Pyrokinetic (1 AP, 1 SP • +100% Fire Res, immune to Burning/Warm, -30% Water Res, bleeds Fire).',
-      '• Ice Skin = Polymorph + Hydrosophist (1 AP, 1 SP • +100% Water Res, immune to Frozen/Chilled, -30% Fire Res, bleeds Ice).',
+      '• Icy Skin = Polymorph + Hydrosophist (1 AP, 1 SP • +100% Water Res, immune to Frozen/Chilled, -30% Fire Res, bleeds Ice).',
       '• Jellyfish Skin = Polymorph + Aerotheurge (1 AP, 1 SP • +100% Air Res, immune to Stunned/Shocked, -30% Earth/Poison Res, bleeds Electrified Water).',
       '• Poisonous Skin = Polymorph + Geomancer (1 AP, 1 SP • +100% Earth & Poison Res, immune to Poisoned/Acid/Petrified/Slowed, -30% Air Res, bleeds Poison).',
     ],
@@ -475,7 +475,7 @@ export const ACT2_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   },
   {
     id: 'sk-a2-cursed-infusions',
-    title: 'Cursed Elemental Infusions (Necrofire, Electric, Acid & Ice)',
+    title: 'Source Elemental Infusions (Necrofire, Cursed Electric, Acid & Blessed Ice)',
     subtitle: 'Crafted Source Hybrids • 1 AP, 2 Source • Supercharged Summons',
     act: 'act2',
     region: 'driftwood-town',
@@ -485,18 +485,18 @@ export const ACT2_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     cutoff: 'none',
     requirements: ['crafting', 'source'],
     statsOrReward:
-      'Four crafted Source Infusions (Each: 1 AP, 2 Source Points, 2 Memory; Requires Summoning 2 + Elemental School 2) • Grants your Incarnate +10 in that school, elemental immunity, and a free high-tier Source spell (Epidemic of Fire, Closed Circuit, Acid Spores, or Steam Lance).',
+      'Four crafted Source Infusions—three Cursed plus Blessed Ice (Each: 1 AP, 2 Source Points, 2 Memory; Requires Summoning 2 + Elemental School 2) • Grants your Incarnate +10 in that school, elemental immunity, and a free high-tier Source spell (Epidemic of Fire, Closed Circuit, Acid Spores, or Steam Lance).',
     hint: 'Combine a conjuration skillbook with any of the four elemental magic disciplines—at least one being a Source skillbook—available from Driftwood Square vendors at Level 9+.',
     walkthrough: [
       'Acquire any Summoning skillbook (Trader Bree in Driftwood Square or Jahan in Cloisterwood) and combine it with a matching elemental skillbook (Ovis for Pyro/Aero/Geo; Bree for Hydro), ensuring at least ONE book is a Source skillbook:',
       '• Necrofire Infusion = Summoning + Pyrokinetic (1 AP, 2 SP • Grants Incarnate +10 Pyrokinetic, Fire immunity, Fireball, and Epidemic of Fire).',
       '• Cursed Electric Infusion = Summoning + Aerotheurge (1 AP, 2 SP • Grants Incarnate +10 Aerotheurge, Air immunity, Electric Discharge, and Closed Circuit).',
-      '• Acid Infusion = Summoning + Geomancer (1 AP, 2 SP • Grants Incarnate +10 Geomancer, Earth/Poison immunity, and Acid Spores).',
-      '• Ice Infusion = Summoning + Hydrosophist (1 AP, 2 SP • Grants Incarnate +10 Hydrosophist, Water immunity, Restoration, and Steam Lance).',
+      '• Acid Infusion = Summoning + Geomancer (1 AP, 2 SP • Grants Incarnate +10 Geomancer, Earth/Poison immunity, Poison Dart, and Acid Spores).',
+      '• Blessed Ice Infusion = Summoning + Hydrosophist (1 AP, 2 SP • Blessed rather than Cursed; grants Incarnate +10 Hydrosophist, Water immunity, Restoration, and Steam Lance).',
       'Best value: Your Incarnate casts its granted Source spell (such as Epidemic of Fire or Closed Circuit) without costing your character extra Source Points!',
     ],
     deNotes:
-      'With the Definitive Edition Gift Bag "Pet Power" enabled, these four Cursed Infusions can also be applied to non-Incarnate summons like Featherfall the Condor, Bone Widow, and the Black Cat.',
+      'With the Definitive Edition Gift Bag "Pet Power" enabled, these four Source Elemental Infusions can also be applied to non-Incarnate summons like Featherfall the Condor, Bone Widow, and the Black Cat.',
     relatedIds: ['sk-a2-summon-condor', 'sk-a2-elemental-skins'],
   },
 
@@ -583,9 +583,9 @@ export const ACT2_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     walkthrough: [
       'Descend into the Undertavern beneath Driftwood’s Black Bull Tavern and locate Dorotya the Decadent One in the western alcove.',
       'Pickpocket Trick (Extra Idol): Before completing her dialogue, have a high-Thievery character pickpocket the Glowing Idol of Rebirth directly out of Dorotya’s inventory.',
-      'Party-Wide Idols: Speak with Dorotya using each party member individually (you can even hire temporary mercenaries from Sergeant Zrilla on the Lady Vengeance if you want extra Idols without taking -2 CON on main characters!). Choose the vision of "a blue butterfly crawling from its chrysalis" and meet her behind the wooden screen to accept her kiss and receive a Glowing Idol of Rebirth (cost: permanent -2 Constitution).',
+      'Party-Wide Idols (Safest Sequence): Have ALL desired party members (or temporary mercenaries hired from Sergeant Zrilla on the Lady Vengeance if you want extra Idols without taking -2 CON on main characters) speak with Dorotya and select the "blue butterfly crawling from its chrysalis" vision FIRST—before anyone follows her behind the wooden screen—then send each character behind the screen in turn to accept her kiss and receive a Glowing Idol of Rebirth (cost: permanent -2 Constitution).',
       'Mid-Combat Recharge Recipe: When a character dies holding a Glowing Idol of Rebirth, they immediately revive with full HP and the idol turns into an Ashen Idol of Rebirth. Open Crafting (even during combat for 1 AP!) and combine Ashen Idol of Rebirth + any Resurrection Scroll to restore it back into a Glowing Idol of Rebirth.',
-      'Optional finale: After every desired character has claimed their kiss/Idol, you can defeat Dorotya in combat for extra XP and loot.',
+      'Optional finale: After every desired character has claimed their kiss/Idol, you can defeat Dorotya in combat for extra XP and an Ashen Idol of Rebirth drop (recharge it into another Glowing Idol of Rebirth with a Resurrection Scroll).',
     ],
     deNotes:
       'One of the strongest Honour Mode safety nets in DOS2:DE—carrying a Glowing Idol of Rebirth on every party member virtually eliminates accidental party wipes.',
@@ -707,7 +707,7 @@ export const ACT2_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   {
     id: 'col-a2-armour-of-the-eternals-components',
     title: 'Eternal Plate & Armour of the Eternals Recipe',
-    subtitle: 'Unique Crafted Chestpiece • Level 16 Heavy Armour',
+    subtitle: 'Unique Crafted Chestpiece • Scales to Crafter’s Level',
     act: 'act2',
     region: 'blackpits',
     category: 'collectable',
@@ -719,12 +719,12 @@ export const ACT2_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     requirements: ['crafting'],
     coordinates: 'X:333, Y:657 / X:455, Y:536',
     statsOrReward:
-      'Forges Armour of the Eternals (Level 16 Unique Heavy Chest): permanent Immunity to Stunned & Electrified Water, +2 Warfare, +10% Air & Water Resistance, plus a rune slot (can be crafted with a Phase Capacitor instead of spending an Eternal Artefact!).',
+      'Forges Armour of the Eternals (scales to the crafter’s current character level at craft time and locks once forged): +20% Air Resistance, +0.2 Movement, +Vitality, Immunity to Stunned & Shocked, reflects 10% melee damage as Air, sets Stunned on melee contact, and 1 Rune Slot (can use a Phase Capacitor instead of an Eternal Artefact!).',
     hint: 'Hold the item-highlight key throughout the Blackpits Mines excavation tables and northwestern side shafts to spot a rare metal plate and ancient schematic.',
     walkthrough: [
       'Inside the Blackpits Mines, explore the northwestern shaft past the Blackpits-Mines waypoint (~X:333, Y:657) to loot the schematic detailing the Armour of the Eternals.',
       'In the main Magister excavation area of the mines (~X:455, Y:536), hold Alt (item highlight) to spot the easily overlooked Eternal Plate resting on a wooden worktable.',
-      'Crafting Recipe: Combine Eternal Plate + Eternal Artefact + Metal Scraps + Source Orb.',
+      'Crafting Recipe: Combine Eternal Plate + Eternal Artefact + Metal Scraps + Source Orb. The crafted armor scales to your crafter’s current character level when forged (and locks at that level—wait to craft it at higher level in Acts III–IV if you want an endgame version!).',
       'Pro tip: You can substitute a Phase Capacitor (found in the Blackpits Mines/Temple) in place of the Eternal Artefact in this recipe, letting you forge the Armour of the Eternals while saving your scarce Eternal Artefacts for endgame stat enchantments!',
     ],
     relatedIds: ['col-a2-eternal-artefacts', 'sec-a2-blackpits-hidden-vault'],
@@ -856,7 +856,7 @@ export const ACT2_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     cutoff: 'leave-reapers-coast',
     missableWarning:
       'Perform the dwarven altar ritual in southwestern Reaper’s Coast before leaving Act II—the entire 5-piece Relics of Rivellon archer set depends on these feathers.',
-    requirements: ['crafting', 'persuasion', 'combat'],
+    requirements: ['crafting', 'persuasion', 'combat', 'bless'],
     multiActSet: 'vulture-set',
     statsOrReward:
       'Yields 5 Blessed Vulture Feathers (plus Duna’s Blessing) used to craft the complete Level 14 Vulture Armour Set (Blessed Vulture Feather + Light Armour Helmet/Chest/Gloves/Leggings/Boots): full set grants permanent Floating/Wings (ignores ground surfaces), Farsight (+range), and the Flight skill.',
@@ -865,7 +865,7 @@ export const ACT2_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Craft Source-Infused Meat in the Crafting menu: Raw Mutton (sold by Driftwood cooks/Tavern or looted) + Earth Essence + Source Orb. (Reading "Dwarven Customs and Traditions" from Orivand’s desk in Act I reveals the recipe early, though you can craft it directly in Act II without the book.)',
       'Travel to the Altar of Duna on the rocky southwestern cliffs north/northwest of Wrecker’s Cave (guarded by dwarven lore/statues).',
       'Interact with the Altar of Duna and place the Source-Infused Meat onto it to summon Duna’s Undertaker and four skeletal dwarves.',
-      'Peaceful Persuasion Route (Zero Combat + Full Set): Speak respectfully as a servant of Duna and pass the Persuasion checks (or Dwarven lore checks) so Duna’s Undertaker willingly gifts you 5 Blessed Vulture Feathers (or defeat her in combat to loot them—warning: her Level 14 fight hits hard!).',
+      'Peaceful Persuasion vs. Combat Route: Speak respectfully as a servant of Duna and pass the Persuasion checks (or Dwarven lore checks) so Duna’s Undertaker willingly gifts you 5 Blessed Vulture Feathers directly. If you instead kill Duna’s Undertaker in combat (warning: her Level 14 fight hits hard!), she drops 5 Cursed Vulture Feathers—drop them on the ground and cast Bless on them to cleanse them into Blessed Vulture Feathers.',
       'Combine each Blessed Vulture Feather with a matching Light (Finesse) Armour piece—Helm, Chest, Gloves, Leggings, and Boots—to forge the 5-piece Vulture Armour Set (keep the pieces scaled at Level 14; one of the best archer sets in the game).',
     ],
     deNotes:
@@ -893,7 +893,7 @@ export const ACT2_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Almira (Paradise Downs): Defeat the Harbinger of Doom to clear Decay around her cabin and invite her + Mihaly onto the ship for high-tier skillbooks and Swornbreaker progression.',
       'Jahan (Cloisterwood): Complete his Bloodmoon Island contract so he joins the Lady Vengeance for Acts III–IV.',
       'Fletcher Corbin Day (Lone Wolf Sawmill — CRITICAL COMPLETIONIST RECRUIT): Clear the hostile Lone Wolves at the sawmill WITHOUT killing the captive fletcher Corbin Day in the courtyard, then speak to him and invite him aboard the Lady Vengeance.',
-      'Corbin Day Act III→IV Upgrade Trick: Any unique equipment (such as Act II Vulture Armour or beloved Act I–II uniques) that you SELL to Corbin Day before leaving Act III (Nameless Isle) automatically upgrades to Level 18 when you buy it back from him in Act IV (Arx)!',
+      'Corbin Day Act III→IV Upgrade Trick (IMPORTANT TIMING WARNING): Do NOT sell good gear to Corbin Day before the Act II→III transition—doing so resets sold items DOWN to Level 8–9! Instead, wait until Act III (Nameless Isle) and sell your favorite Act I–III uniques (such as Vulture Armour) to him right before departing for Act IV, so they scale UP to Level 18 when you buy them back in Arx.',
     ],
     deNotes:
       'Without the "Sourcerous Sundries" Gift Bag (which disables Steam achievements natively), recruiting Fletcher Corbin Day in Act II is the only achievement-safe way to upgrade Act I–II unique items to Level 18 for Arx.',
@@ -1301,7 +1301,7 @@ export const ACT2_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     hint: 'Bring a Shovel (or Lizard) and high Wits across every corner of Stonegarden Graveyard—and bring an Undead character or read Ryker’s philosophy volumes before waking a talkative skeleton.',
     walkthrough: [
       'An Existential Crisis (Crispin — Free Mass Corpse Explosion): Dig up Crispin’s grave in Stonegarden to trigger a lethal debate of wits. An [UNDEAD] character (like Fane) can pick the Undead tag lines for an automatic win! For living characters, read the three volumes of "The Essence of Existence" inside Ryker’s Mansion—or select: (1) "banish life’s tumult in the pursuit of pleasure", (2) "limited only by physical limitations... defined set of rules", (3) "morality is a river, steered by impulses...". Crispin explodes and drops a free Mass Corpse Explosion skillbook!',
-      'The Devourer’s Steps (Multi-Act Relic): Search the buried grave/shrine in Stonegarden (tied to the Lizard Crematorium / northern graveyard ruins) to uncover the Act II piece of the Armour of the Devourer set.',
+      'The Devourer’s Steps (Multi-Act Relic): Search near the Lizard Crematorium in Stonegarden (~X:592, Y:96) and loot the dead Shady Digger’s corpse to claim The Devourer’s Steps (the Act II piece of the Armour of the Devourer set).',
       'Surrey Family Crypt Lever Puzzle: Inside the Surrey Crypt (for Tarquin’s Unusual Hilt), trigger the hidden floor switches/levers in sequence to open the sealed inner vault.',
       'Sweep the remaining graves around the western wall, Pet Cemetery, and Heroes’ Rest with high Wits for extra gold, runes, and leveled gear.',
     ],
@@ -1381,10 +1381,10 @@ export const ACT2_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Each bridge troll regenerates massively every turn unless hit with its exact elemental counter—and the wrong element actually heals one of them!',
     requirements: ['combat', 'persuasion'],
     statsOrReward:
-      'Defeating both rival bridge trolls ("Business Rivals") grants massive Act II XP, high-level loot (including Grog’s unique Level 18 ring drop), and toll-free bridge crossings.',
+      'Defeating both rival bridge trolls ("Business Rivals") grants massive Act II XP, high-level loot (including Grog’s randomized Legendary Level 18 ring drop), and toll-free bridge crossings.',
     hint: 'Find and read the book "T is for Trolls" (or inspect each troll’s resistances with Loremaster) before picking a fight with the two rival bridge guards.',
     walkthrough: [
-      'Two rival bridge trolls guard key Reaper’s Coast crossings: Grog (Level 18, northern bridge near Cloisterwood/Bloodmoon road, demands an exorbitant toll) and Marg (Level 15, eastern bridge between Driftwood Fields and Stonegarden, charges just 3 gold).',
+      'Two rival bridge trolls guard key Reaper’s Coast crossings along the same river: Grog (Level 18, northern bridge near Cloisterwood/Bloodmoon road, demands an exorbitant toll) and Marg (Level 15, southern/western river bridge between Driftwood Fields and Cloisterwood—south of Grog—charging just 3 gold).',
       'Both possess the Troll Blood passive, regenerating huge chunks of HP every turn unless countered by their exact elemental weakness (documented in the in-game book "T is for Trolls"):',
       '• Grog’s Weakness = FIRE (Burning): Apply Burning/Necrofire (e.g., Searing Daggers, Ignition, Fire Arrows) to shut down Grog’s regeneration every turn. WARNING: Grog HEALS from Poison—never use Poison on Grog!',
       '• Marg’s Weakness = POISON (Poisoned): Apply Poisoned (e.g., Poison Dart, Contamination, Poison Arrows) to shut down Marg’s regeneration every turn.',
