@@ -30,10 +30,16 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     deNotes:
       'All 5 Artefacts of the Tyrant pieces are fixed at Level 6 in Act I. The Band of Braccus ring does NOT count toward the 5-piece curse-removal set.',
     relatedIds: [
+      'q-a1-withermoores-soul-jar',
+      'q-a1-artefacts-of-the-tyrant',
       'u-a1-corrupted-tyrants-helm',
       'u-a1-heart-of-the-tyrant',
       'u-a1-hands-of-the-tyrant',
       'u-a1-tracks-of-the-tyrant',
+      'u-a1-spear-of-braccus-rex',
+      'u-a1-withermoores-girdle',
+      'sec-a1-withermoore-hidden-hatch',
+      'col-a1-soul-jars',
     ],
     multiActSet: 'tyrants-set',
   },
@@ -63,11 +69,13 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     deNotes:
       'Wearing Tracks of the Tyrant without the full 5-piece set permanently applies Crippled, preventing movement; hold them in inventory until the set is complete.',
     relatedIds: [
+      'q-a1-artefacts-of-the-tyrant',
       'u-a1-tyrants-stride',
       'u-a1-corrupted-tyrants-helm',
       'u-a1-heart-of-the-tyrant',
       'u-a1-hands-of-the-tyrant',
       'u-a1-gloves-of-teleportation',
+      'u-a1-fanes-mask-of-the-shapeshifter',
     ],
     multiActSet: 'tyrants-set',
   },
@@ -97,11 +105,16 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     deNotes:
       'Includes an empty Rune Slot—rare for Level 6 Act I chest armour—making the complete Tyrant’s Set very durable through the end of Act I.',
     relatedIds: [
+      'q-a1-artefacts-of-the-tyrant',
       'u-a1-tyrants-stride',
+      'u-a1-tracks-of-the-tyrant',
       'u-a1-corrupted-tyrants-helm',
       'u-a1-hands-of-the-tyrant',
-      'u-a1-tracks-of-the-tyrant',
       'u-a1-band-of-braccus',
+      'u-a1-captains-charismatic-coat',
+      'u-a1-trompdoys-hatchet',
+      'q-a1-the-vault-of-braccus-rex',
+      'sec-a1-braccus-vault-treasure',
     ],
     multiActSet: 'tyrants-set',
   },
@@ -133,10 +146,16 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Cleansing the helm does not break the 5-piece Artefacts of the Tyrant set bonus, and lets you safely clear up to 3 Shriekers before fighting the demon.',
     relatedIds: [
       'u-a1-tyrants-stride',
+      'u-a1-tracks-of-the-tyrant',
       'u-a1-heart-of-the-tyrant',
       'u-a1-hands-of-the-tyrant',
-      'u-a1-tracks-of-the-tyrant',
       'u-a1-purging-wand',
+      'q-a1-artefacts-of-the-tyrant',
+      'q-a1-the-armoury',
+      'q-a1-the-shriekers',
+      'col-a1-purging-wands',
+      'sk-a1-purge',
+      'sk-a1-bless',
     ],
     multiActSet: 'tyrants-set',
   },
@@ -167,11 +186,15 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     deNotes:
       'Opening the sarcophagus with 18+ Strength also yields bonus XP; keep a trap disarm kit or movement skill ready for the poison burst.',
     relatedIds: [
+      'q-a1-artefacts-of-the-tyrant',
       'u-a1-tyrants-stride',
-      'u-a1-corrupted-tyrants-helm',
-      'u-a1-heart-of-the-tyrant',
       'u-a1-tracks-of-the-tyrant',
+      'u-a1-heart-of-the-tyrant',
+      'u-a1-corrupted-tyrants-helm',
       'u-a1-devourers-claws',
+      'u-a1-band-of-braccus',
+      'q-a1-the-gargoyles-maze',
+      'q-a1-a-fate-worse-than-death',
     ],
     multiActSet: 'tyrants-set',
   },
@@ -205,6 +228,7 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     deNotes:
       'Definitive Edition — Four Relics of Rivellon (built-in free update; does NOT disable Steam achievements). Styled as a pirate tricorne and widely kept into Act II–IV for its +2 Bartering and Charm aura.',
     relatedIds: [
+      'q-a1-threads-of-a-curse',
       'u-a1-captains-charismatic-coat',
       'u-a1-captains-dextrous-heels',
     ],
@@ -236,9 +260,11 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     deNotes:
       'Definitive Edition — Four Relics of Rivellon. Grants the Comeback Kid talent for free while worn, making it exceptionally strong for Honour Mode survival.',
     relatedIds: [
+      'q-a1-threads-of-a-curse',
       'u-a1-captains-jaunty-hat',
       'u-a1-captains-dextrous-heels',
       'u-a1-heart-of-the-tyrant',
+      'col-a1-soul-jars',
     ],
     multiActSet: 'captains-set',
   },
@@ -268,8 +294,10 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     deNotes:
       'Definitive Edition — Four Relics of Rivellon. Spelled "Dextrous" in-game. Its +2 Lucky Charm and +1.5 Movement make it a top-tier Act I–II exploration boot.',
     relatedIds: [
+      'q-a1-threads-of-a-curse',
       'u-a1-captains-jaunty-hat',
       'u-a1-captains-charismatic-coat',
+      'col-a1-shovel',
     ],
     multiActSet: 'captains-set',
   },
@@ -299,7 +327,13 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Definitive Edition — Four Relics of Rivellon (built-in; achievement-safe). Never sell or lose this piece—it is required to complete the endgame Level 20 Devourer Set in Act IV.',
-    relatedIds: ['u-a1-hands-of-the-tyrant'],
+    relatedIds: [
+      'q-a1-a-hunger-from-beyond',
+      'u-a1-hands-of-the-tyrant',
+      'q-a1-the-gargoyles-maze',
+      'q-a1-a-fate-worse-than-death',
+      'sk-a1-bless',
+    ],
     multiActSet: 'devourer-set',
   },
   {
@@ -329,6 +363,7 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     deNotes:
       'Definitive Edition — Four Relics of Rivellon. Keep both Act I Contamination pieces safe until Act IV so the full 5-piece set automatically scales to Level 19.',
     relatedIds: [
+      'q-a1-seed-of-power',
       'u-a1-greaves-of-contamination',
       'u-a1-turtles-claw',
       'u-a1-fanes-mask-of-the-shapeshifter',
@@ -361,10 +396,7 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Definitive Edition — Four Relics of Rivellon. Pair with an Elf eating Daeyena’s remains or the Contaminated Magister’s Leg to unlock Trigger Spores early.',
-    relatedIds: [
-      'u-a1-boots-of-contamination',
-      'u-a1-turtles-claw',
-    ],
+    relatedIds: ['q-a1-seed-of-power', 'u-a1-boots-of-contamination', 'u-a1-turtles-claw'],
     multiActSet: 'contamination-set',
   },
 
@@ -398,9 +430,11 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     deNotes:
       'Never give these away—even after outleveling their armour stats, swapping them on out of combat saves Aerotheurge skill points and memory slots throughout the entire game.',
     relatedIds: [
+      'q-a1-the-teleporter',
+      'u-a1-tracks-of-the-tyrant',
       'u-a1-gawins-robe',
       'u-a1-vipers-tongue',
-      'u-a1-tracks-of-the-tyrant',
+      'ach-a1-took-a-great-fall',
     ],
   },
   {
@@ -427,7 +461,7 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'One of the earliest unique weapons obtainable in Act I—great Level 2 upgrade for Ifan ben-Mezd or any custom Huntsman before reaching Fort Joy Prison.',
-    relatedIds: ['u-a1-holinds-bow', 'u-a1-shadows-eye'],
+    relatedIds: ['u-a1-holinds-bow', 'u-a1-shadows-eye', 'col-a1-shovel', 'sec-a1-hidden-alcove'],
   },
   {
     id: 'u-a1-turtles-claw',
@@ -455,6 +489,8 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     relatedIds: [
       'u-a1-boots-of-contamination',
       'u-a1-greaves-of-contamination',
+      'q-a1-seed-of-power',
+      'sec-a1-hidden-alcove',
     ],
   },
   {
@@ -482,7 +518,14 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Renamed/standardized in Definitive Edition (sometimes confused with the Classic-era "Ancient Sword" label). Its +1 Strength and +1 Warfare make it a top early-game stat-stick for sword-and-board Warriors and Necromancers alike.',
-    relatedIds: ['u-a1-gloves-of-teleportation', 'u-a1-kalias-stunner'],
+    relatedIds: [
+      'u-a1-gloves-of-teleportation',
+      'u-a1-kalias-stunner',
+      'u-a1-magisters-sword',
+      'u-a1-fang-of-the-winter-dragon',
+      'q-a1-the-teleporter',
+      'sec-a1-hidden-alcove',
+    ],
   },
   {
     id: 'u-a1-kalias-stunner',
@@ -506,7 +549,7 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Speak with Kalias, the lizard Warfare skillbook vendor standing near the cave entrance.',
       'Purchase Kalias’ Stunner from his trade inventory (having a character with the Soldier tag—such as Ifan—unlocks favourable dialogue/attitude for cheaper pricing), or pickpocket/loot it from him.',
     ],
-    relatedIds: ['u-a1-vipers-tongue', 'u-a1-saheilas-crest'],
+    relatedIds: ['u-a1-vipers-tongue', 'u-a1-saheilas-crest', 'q-a1-the-tribe-of-saheila'],
   },
   {
     id: 'u-a1-spear-of-braccus-rex',
@@ -531,7 +574,12 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Choose to pull the Spear of Braccus Rex out cleanly using a character with at least 12 Strength (or Telekinesis)—NEVER select the option to smash/attack the spear or it will shatter.',
       'Equip on a Finesse melee build or sell for strong early gold; freeing the spear also starts "Withermoore’s Soul Jar".',
     ],
-    relatedIds: ['u-a1-withermoores-girdle', 'u-a1-tyrants-stride'],
+    relatedIds: [
+      'u-a1-withermoores-girdle',
+      'u-a1-tyrants-stride',
+      'q-a1-withermoores-soul-jar',
+      'sec-a1-mody-secret-hatch',
+    ],
   },
   {
     id: 'u-a1-withermoores-girdle',
@@ -555,7 +603,13 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Option A (Quest): Descend into the Ancient Passage beneath Fort Joy, locate Withermoore’s real Soul Jar (labelled "Withermoore the Supplicant" — avoid the trapped decoys), smash it to grant him peace, then return to the Forgotten Cell and loot Withermoore’s Girdle from his resting bones.',
       'Option B (Early): Pickpocket Withermoore’s Girdle directly from him before smashing his Soul Jar.',
     ],
-    relatedIds: ['u-a1-spear-of-braccus-rex', 'u-a1-tyrants-stride'],
+    relatedIds: [
+      'u-a1-spear-of-braccus-rex',
+      'u-a1-tyrants-stride',
+      'q-a1-withermoores-soul-jar',
+      'sec-a1-mody-secret-hatch',
+      'col-a1-soul-jars',
+    ],
   },
   {
     id: 'u-a1-migos-ring',
@@ -582,7 +636,14 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Free Restoration on a Level 1 ring with zero stat requirements makes Migo’s Ring invaluable all through Act I for healing allies or damaging Undead.',
-    relatedIds: ['u-a1-migos-breastplate', 'u-a1-astartes-tears'],
+    relatedIds: [
+      'q-a1-the-murderous-gheist',
+      'q-a1-healing-touch',
+      'u-a1-migos-breastplate',
+      'u-a1-astartes-tears',
+      'col-a1-yarrow-flower',
+      'sec-a1-migo-beach-hidden-chest',
+    ],
   },
   {
     id: 'u-a1-migos-breastplate',
@@ -606,7 +667,13 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Engage and defeat Migo in combat (watch out for his Restoration heal and heavy melee hits—strip his Physical Armour and keep him knocked down or stunned).',
       'Loot Migo’s Breastplate from his corpse.',
     ],
-    relatedIds: ['u-a1-migos-ring', 'u-a1-hildurs-plate'],
+    relatedIds: [
+      'q-a1-the-murderous-gheist',
+      'u-a1-migos-ring',
+      'u-a1-hildurs-plate',
+      'col-a1-yarrow-flower',
+      'sec-a1-migo-beach-hidden-chest',
+    ],
   },
 
   // =========================================================================
@@ -635,9 +702,10 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Purchase Hildur’s Plate—or pickpocket/loot it if you end up fighting Griff’s gang during "The Imprisoned Elf".',
     ],
     relatedIds: [
+      'u-a1-migos-breastplate',
       'u-a1-griffs-potato-peeler',
       'u-a1-waltzs-staff',
-      'u-a1-migos-breastplate',
+      'q-a1-the-imprisoned-elf',
     ],
   },
   {
@@ -666,8 +734,12 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     deNotes:
       'Despite Amyro’s dialogue asking you to show the crest to elves on the mainland, it has no later quest turn-in—feel free to wear it for its early +1 Lucky Charm or sell it once outleveled.',
     relatedIds: [
-      'u-a1-griffs-potato-peeler',
+      'q-a1-the-imprisoned-elf',
       'u-a1-kalias-stunner',
+      'u-a1-griffs-potato-peeler',
+      'u-a1-amulet-of-the-deep',
+      'q-a1-the-tribe-of-saheila',
+      'q-a1-origin-lohse',
     ],
   },
   {
@@ -692,7 +764,7 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Option A (Quest route): Follow Gawin to the northern cliffside and teleport him across the gap toward the Fort Joy Harbour; he abandons you and is later killed by Magisters at the harbour docks, where you can loot Gawin’s Robe off his corpse.',
       'Option B (Direct route): Kill Gawin in Fort Joy Ghetto (after buying any Aerotheurge skillbooks you need from him first) to loot Gawin’s Robe immediately.',
     ],
-    relatedIds: ['u-a1-gloves-of-teleportation', 'u-a1-magisters-mantle'],
+    relatedIds: ['u-a1-gloves-of-teleportation', 'u-a1-magisters-mantle', 'q-a1-the-teleporter'],
   },
   {
     id: 'u-a1-griffs-potato-peeler',
@@ -717,9 +789,12 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Defeat Griff and loot Griff’s Potato Peeler from his corpse.',
     ],
     relatedIds: [
-      'u-a1-waltzs-staff',
+      'q-a1-the-imprisoned-elf',
       'u-a1-hildurs-plate',
       'u-a1-saheilas-crest',
+      'u-a1-waltzs-staff',
+      'u-a1-chastity',
+      'q-a1-origin-sebille',
     ],
   },
   {
@@ -743,7 +818,7 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Engage Griff’s crew at the Fort Joy Ghetto kitchen (X:198, Y:152)—either instead of returning his oranges or after finishing his quest.',
       'Defeat Waltz (one of Griff’s bodyguards) and loot Waltz’s Staff from his corpse.',
     ],
-    relatedIds: ['u-a1-griffs-potato-peeler', 'u-a1-hildurs-plate'],
+    relatedIds: ['u-a1-hildurs-plate', 'u-a1-griffs-potato-peeler', 'q-a1-the-imprisoned-elf'],
   },
   {
     id: 'u-a1-holinds-bow',
@@ -767,7 +842,13 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Engage the Magisters at the gate (ideally at Level 4+ once you are ready to break into the inner fort, since attacking them provokes nearby Magisters).',
       'Defeat Magister Holind and loot Holind’s Bow from his body.',
     ],
-    relatedIds: ['u-a1-darling-bow', 'u-a1-houndmasters-crossbow'],
+    relatedIds: [
+      'u-a1-darling-bow',
+      'u-a1-houndmasters-crossbow',
+      'q-a1-the-escape',
+      'col-a1-black-cat',
+      'ach-a1-cats-out-of-the-bag',
+    ],
   },
   {
     id: 'u-a1-the-reckoning',
@@ -795,7 +876,15 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'One of the strongest Necromancer / Two-Handed Warrior stat-sticks in the entire game (+2 Str, +2 Int, +2 Necromancer). Can be upgraded to Level 18 later via Corbin Day between Acts III and IV (or via Sourcerous Sundries).',
-    relatedIds: ['u-a1-blazing-justice', 'u-a1-radiant-aegis'],
+    relatedIds: [
+      'u-a1-blazing-justice',
+      'u-a1-radiant-aegis',
+      'u-a1-magister-orivands-mace',
+      'q-a1-signs-of-resistance',
+      'ach-a1-hammered',
+      'col-a1-deathfog-barrels',
+      'sk-a1-corpse-explosion',
+    ],
   },
 
   // =========================================================================
@@ -824,7 +913,14 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Open the kennel door using the Houndmaster’s Key, Thievery, or teleportation—if you have Pet Pal and spoke to Buddy outside, mention Buddy to calm Emmie the Source Hound and avoid fighting the dogs.',
       'Pick up Houndmaster’s Crossbow lying on the table inside the kennel room.',
     ],
-    relatedIds: ['u-a1-holinds-bow', 'u-a1-shadows-eye'],
+    relatedIds: [
+      'u-a1-holinds-bow',
+      'u-a1-shadows-eye',
+      'q-a1-finding-emmie',
+      'q-a1-nothing-but-childs-play',
+      'sec-a1-houndmaster-dogs-birdie',
+      'sec-a1-buddy-and-emmie',
+    ],
   },
   {
     id: 'u-a1-chastity',
@@ -849,7 +945,14 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Even if you first pacify Kniles with Atusa’s Leg for dialogue/trade, you must defeat him in combat to claim his weapons.',
       'Loot Chastity (paired with Abstinence and the Face Ripper) from Kniles the Flenser’s corpse.',
     ],
-    relatedIds: ['u-a1-abstinence', 'u-a1-griffs-potato-peeler'],
+    relatedIds: [
+      'u-a1-abstinence',
+      'u-a1-griffs-potato-peeler',
+      'u-a1-hallorns-blade',
+      'q-a1-nothing-but-childs-play',
+      'col-a1-face-ripper',
+      'col-a1-atusas-leg',
+    ],
   },
   {
     id: 'u-a1-abstinence',
@@ -875,7 +978,13 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Dual-wielding Abstinence and Chastity gives a Level 4 Rogue an immediate power spike through the Upper Keep and early Hollow Marshes.',
-    relatedIds: ['u-a1-chastity', 'u-a1-hallorns-blade'],
+    relatedIds: [
+      'u-a1-chastity',
+      'u-a1-hallorns-blade',
+      'q-a1-nothing-but-childs-play',
+      'col-a1-face-ripper',
+      'col-a1-atusas-leg',
+    ],
   },
   {
     id: 'u-a1-magister-carins-shield',
@@ -899,7 +1008,7 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Intervene to save Han and defeat Magister Carin and her partner.',
       'Loot Magister Carin’s Shield from Magister Carin’s corpse (do not board Han’s boat until you are ready to trigger the Escape Fort Joy cutoff!).',
     ],
-    relatedIds: ['u-a1-knaap', 'u-a1-radiant-aegis'],
+    relatedIds: ['u-a1-knaap', 'u-a1-radiant-aegis', 'q-a1-nothing-but-childs-play'],
   },
 
   // =========================================================================
@@ -928,7 +1037,14 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Loot Magister Orivand’s Mace from Orivand’s corpse.',
       'While in Orivand’s private chambers nearby, be sure to read "Dwarven Customs and Traditions" for the Act II Vulture Set clue.',
     ],
-    relatedIds: ['u-a1-the-reckoning', 'u-a1-sundering-cleaver'],
+    relatedIds: [
+      'u-a1-the-reckoning',
+      'u-a1-sundering-cleaver',
+      'q-a1-the-escape',
+      'q-a1-keep-calm-and-carrion',
+      'col-a1-dwarven-customs-book',
+      'sec-a1-orivand-chamber-secret',
+    ],
   },
   {
     id: 'u-a1-magisters-mantle',
@@ -951,7 +1067,7 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Defeat Magister Dayva and the harbour guards (be cautious of the Silent Monks and dock archers).',
       'Loot Magister’s Mantle from Magister Dayva’s corpse.',
     ],
-    relatedIds: ['u-a1-gawins-robe', 'u-a1-alexandars-cloak'],
+    relatedIds: ['u-a1-gawins-robe', 'u-a1-alexandars-cloak', 'q-a1-the-escape'],
   },
 
   // =========================================================================
@@ -982,7 +1098,15 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Even if Fane is not in your party, Windego still drops Fane’s Mask of the Shapeshifter! You can also craft a replacement using all 4 single-race masks + a Source Orb later, making this Act I drop a massive convenience.',
-    relatedIds: ['u-a1-boots-of-contamination', 'u-a1-tracks-of-the-tyrant'],
+    relatedIds: [
+      'u-a1-boots-of-contamination',
+      'u-a1-tracks-of-the-tyrant',
+      'q-a1-origin-fane',
+      'col-a1-mask-of-the-shapeshifter',
+      'col-a1-face-ripper',
+      'sk-a1-shapeshift',
+      'ach-a1-masquerade',
+    ],
   },
   {
     id: 'u-a1-shadows-eye',
@@ -1012,9 +1136,11 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     deNotes:
       'Requires Ifan in the party (avatar or companion). Can be upgraded to Level 18 later via Corbin Day between Acts III and IV.',
     relatedIds: [
+      'q-a1-origin-ifan',
+      'u-a1-darling-bow',
+      'u-a1-houndmasters-crossbow',
       'u-a1-sundering-cleaver',
       'u-a1-commander-of-the-tides',
-      'u-a1-houndmasters-crossbow',
     ],
   },
   {
@@ -1042,9 +1168,11 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     deNotes:
       'Waiting to open Zaleskar’s trade menu until higher level in Act I lets Sundering Cleaver roll at Level 7–8 stats, easily carrying a Two-Handed Warrior into Act II.',
     relatedIds: [
-      'u-a1-commander-of-the-tides',
-      'u-a1-shadows-eye',
       'u-a1-magister-orivands-mace',
+      'u-a1-shadows-eye',
+      'u-a1-commander-of-the-tides',
+      'q-a1-origin-sebille',
+      'q-a1-origin-ifan',
     ],
   },
   {
@@ -1070,9 +1198,11 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Note: Grants Arcane Stitch—a powerful Magic Armour restoration and status-cleansing Source skill normally unavailable until much later!',
     ],
     relatedIds: [
-      'u-a1-sundering-cleaver',
       'u-a1-shadows-eye',
+      'u-a1-sundering-cleaver',
       'u-a1-alexandars-staff',
+      'q-a1-origin-sebille',
+      'q-a1-origin-ifan',
     ],
   },
   {
@@ -1096,7 +1226,12 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Defeat the Magisters patrolling the ruined castle courtyard.',
       'Loot Magister’s Sword from the fallen Magister swordsman.',
     ],
-    relatedIds: ['u-a1-vipers-tongue', 'u-a1-fang-of-the-winter-dragon'],
+    relatedIds: [
+      'u-a1-vipers-tongue',
+      'u-a1-fang-of-the-winter-dragon',
+      'q-a1-most-dangerous-when-cornered',
+      'ach-a1-a-good-and-faithful-servant',
+    ],
   },
   {
     id: 'u-a1-the-illuminator',
@@ -1124,7 +1259,13 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Fan-favourite crit stat-stick for Pyrokinetic mages and Sparkmaster builds (+10% Crit Chance + +1 Pyrokinetic in a single 1H slot). Upgradeable via Corbin Day or Sourcerous Sundries.',
-    relatedIds: ['u-a1-radekas-thorn', 'u-a1-fang-of-the-winter-dragon'],
+    relatedIds: [
+      'q-a1-the-burning-pigs',
+      'u-a1-radekas-thorn',
+      'u-a1-fang-of-the-winter-dragon',
+      'sk-a1-bless',
+      'sec-a1-feder-burning-pig',
+    ],
   },
   {
     id: 'u-a1-ring-of-intelligence',
@@ -1152,9 +1293,12 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     deNotes:
       'Because rings almost never roll Rune Slots in DOS2:DE, Ring of Intelligence is considered one of the strongest endgame-viable finds in Act I.',
     relatedIds: [
+      'q-a1-the-gargoyles-maze',
       'u-a1-mask-of-strength',
       'u-a1-second-skin',
       'u-a1-amulet-of-the-void',
+      'col-a1-shovel',
+      'ach-a1-runemaster',
     ],
   },
   {
@@ -1177,7 +1321,12 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Travel past the Sanctuary of Amadia toward the southeastern Hollow Marshes beach (around X:494, Y:87) and clear the nearby Void Salamanders.',
       'With high Wits and a Shovel (or a Lizard character), unearth the hidden dig mound near the shoreline to claim Mask of Strength alongside the buried beach loot.',
     ],
-    relatedIds: ['u-a1-ring-of-intelligence', 'u-a1-second-skin'],
+    relatedIds: [
+      'u-a1-ring-of-intelligence',
+      'u-a1-second-skin',
+      'col-a1-shovel',
+      'ach-a1-runemaster',
+    ],
   },
   {
     id: 'u-a1-second-skin',
@@ -1206,6 +1355,8 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'u-a1-ring-of-intelligence',
       'u-a1-mask-of-strength',
       'u-a1-amulet-of-the-void',
+      'col-a1-shovel',
+      'ach-a1-runemaster',
     ],
   },
   {
@@ -1230,9 +1381,10 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Loot Amulet of the Void from the slain Voidwoken Salamander.',
     ],
     relatedIds: [
-      'u-a1-amulet-of-the-deep',
-      'u-a1-second-skin',
       'u-a1-ring-of-intelligence',
+      'u-a1-second-skin',
+      'u-a1-amulet-of-the-deep',
+      'u-a1-broken-source-collar-amulet',
     ],
   },
   {
@@ -1258,7 +1410,11 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Permanent Stun immunity plus an empty Rune Slot makes Amulet of the Deep useful far beyond Act I against Aerotheurge bosses.',
-    relatedIds: ['u-a1-amulet-of-the-void', 'u-a1-saheilas-crest'],
+    relatedIds: [
+      'u-a1-amulet-of-the-void',
+      'u-a1-saheilas-crest',
+      'u-a1-broken-source-collar-amulet',
+    ],
   },
   {
     id: 'u-a1-radekas-thorn',
@@ -1282,9 +1438,11 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Defeat Radeka and loot Radeka’s Thorn (alongside her Purging Wand) from her corpse.',
     ],
     relatedIds: [
+      'q-a1-the-purged-dragon',
+      'u-a1-the-illuminator',
       'u-a1-purging-wand',
       'u-a1-fang-of-the-winter-dragon',
-      'u-a1-the-illuminator',
+      'ach-a1-the-weird-sister',
     ],
   },
   {
@@ -1313,9 +1471,17 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     deNotes:
       'Handing Radeka’s Purging Wand to Slane the Winter Dragon frees him and causes him to destroy the Shriekers outside Alexandar’s camp for you.',
     relatedIds: [
+      'q-a1-the-shriekers',
+      'u-a1-corrupted-tyrants-helm',
       'u-a1-radekas-thorn',
       'u-a1-fang-of-the-winter-dragon',
-      'u-a1-corrupted-tyrants-helm',
+      'q-a1-the-purged-dragon',
+      'q-a1-the-vault-of-braccus-rex',
+      'q-a1-the-eternal-worshipper',
+      'col-a1-purging-wands',
+      'sk-a1-purge',
+      'ach-a1-the-weird-sister',
+      'ach-a1-dragonslayer',
     ],
   },
   {
@@ -1328,6 +1494,7 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     subCategory: 'Weapon',
     missable: true,
     cutoff: 'leave-reapers-eye',
+    exclusiveWith: ['col-a1-slane-dragon-aid'],
     missableWarning:
       'Only drops via combat on the northern beach before sailing off Reaper’s Eye; weigh sparing vs. fighting carefully before committing.',
     requirements: ['combat'],
@@ -1343,7 +1510,15 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Widely regarded as the best one-handed weapon in Act I (+1 Str, +1 Int, +1 Warfare, +1 Hydro, +10% Crit, +25% Cleave) and a top candidate for the Corbin Day Level 18 upgrade trick.',
-    relatedIds: ['u-a1-radekas-thorn', 'u-a1-purging-wand', 'u-a1-vipers-tongue'],
+    relatedIds: [
+      'q-a1-the-purged-dragon',
+      'u-a1-magisters-sword',
+      'u-a1-the-illuminator',
+      'u-a1-radekas-thorn',
+      'u-a1-purging-wand',
+      'u-a1-vipers-tongue',
+      'ach-a1-dragonslayer',
+    ],
   },
 
   // =========================================================================
@@ -1373,9 +1548,15 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Maze shortcut: Equip the Band of Braccus right before speaking to the Gargoyle at the entrance of Gargoyle’s Maze; he mistakes you for Braccus Rex and teleports you straight past the maze to the tower entrance.',
     ],
     relatedIds: [
-      'u-a1-trompdoys-hatchet',
+      'q-a1-the-cursed-ring',
       'u-a1-heart-of-the-tyrant',
+      'u-a1-trompdoys-hatchet',
       'u-a1-hands-of-the-tyrant',
+      'q-a1-the-vault-of-braccus-rex',
+      'q-a1-the-gargoyles-maze',
+      'sec-a1-braccus-vault-treasure',
+      'sec-a1-gargoyle-maze-shortcut',
+      'sk-a1-bless',
     ],
   },
   {
@@ -1399,7 +1580,12 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Defeat Trompdoy in his final encounter before the inner treasury (around X:510, Y:82).',
       'Loot Trompdoy’s Hatchet from his corpse.',
     ],
-    relatedIds: ['u-a1-band-of-braccus', 'u-a1-heart-of-the-tyrant'],
+    relatedIds: [
+      'u-a1-band-of-braccus',
+      'u-a1-heart-of-the-tyrant',
+      'q-a1-the-vault-of-braccus-rex',
+      'sec-a1-braccus-vault-treasure',
+    ],
   },
 
   // =========================================================================
@@ -1427,7 +1613,13 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Speak with Gratiana near the shrine and open her trade window (tip: save your first interaction for Level 6+ if you want slightly higher Magic Armour/HP scaling).',
       'Purchase Astarte’s Tears—it acts as a direct upgraded counterpart to Migo’s Ring, granting free Restoration plus extra Vitality and Magic Armour.',
     ],
-    relatedIds: ['u-a1-migos-ring', 'u-a1-knaap'],
+    relatedIds: [
+      'u-a1-migos-ring',
+      'u-a1-knaap',
+      'q-a1-healing-touch',
+      'q-a1-the-eternal-worshipper',
+      'ach-a1-spira-spera',
+    ],
   },
   {
     id: 'u-a1-knaap',
@@ -1450,7 +1642,12 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Enter the Sanctuary of Amadia (X:428, Y:20) and speak with Exter.',
       'Open Exter’s trade menu and purchase Knaap before progressing "Call to Arms" and leaving the island.',
     ],
-    relatedIds: ['u-a1-magister-carins-shield', 'u-a1-radiant-aegis'],
+    relatedIds: [
+      'u-a1-magister-carins-shield',
+      'u-a1-astartes-tears',
+      'u-a1-radiant-aegis',
+      'ach-a1-spira-spera',
+    ],
   },
   {
     id: 'u-a1-hallorns-blade',
@@ -1474,7 +1671,13 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Speak to Kerban (the Necromancer/Summoning vendor) and ask about his dead friend Hallorn—he gives you Hallorn’s Blade peacefully.',
       'Fallback if Gareth already returned: pickpocket Hallorn’s Blade from Kerban, or loot it from Kerban’s corpse on the main deck of the Lady Vengeance after the boarding sequence.',
     ],
-    relatedIds: ['u-a1-chastity', 'u-a1-abstinence'],
+    relatedIds: [
+      'u-a1-abstinence',
+      'u-a1-chastity',
+      'q-a1-healing-touch',
+      'q-a1-most-dangerous-when-cornered',
+      'ach-a1-spira-spera',
+    ],
   },
   {
     id: 'u-a1-broken-source-collar-amulet',
@@ -1498,7 +1701,17 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Have one party member engage Gareth in dialogue to hold his gaze, while a sneaky character with Thievery pickpockets the Broken Source Collar Amulet from his inventory.',
       'Move your thief away immediately before Gareth notices the theft.',
     ],
-    relatedIds: ['u-a1-amulet-of-the-deep', 'u-a1-amulet-of-the-void'],
+    relatedIds: [
+      'u-a1-amulet-of-the-deep',
+      'u-a1-amulet-of-the-void',
+      'q-a1-the-collar',
+      'q-a1-most-dangerous-when-cornered',
+      'col-a1-source-collar-removal',
+      'ach-a1-walk-at-liberty',
+      'ach-a1-runemaster',
+      'ach-a1-thief',
+      'ach-a1-a-good-and-faithful-servant',
+    ],
   },
   {
     id: 'u-a1-alexandars-cloak',
@@ -1522,7 +1735,12 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Engage Bishop Alexandar, his Magister escort, and the Voidwoken Drillworm that bursts mid-battle at the harbour ruins (around X:548, Y:228).',
       'After winning the battle, loot Alexandar’s Cloak (and Alexandar’s Staff + the Strange Gem needed on Lady Vengeance) from Alexandar’s body BEFORE talking to Malady to depart.',
     ],
-    relatedIds: ['u-a1-alexandars-staff', 'u-a1-magisters-mantle'],
+    relatedIds: [
+      'q-a1-call-to-arms',
+      'u-a1-magisters-mantle',
+      'u-a1-alexandars-staff',
+      'ach-a1-his-fathers-son',
+    ],
   },
   {
     id: 'u-a1-alexandars-staff',
@@ -1545,7 +1763,12 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Defeat Bishop Alexandar and the Voidwoken Drillworm at the eastern Fort Joy harbour ruins (X:548, Y:228).',
       'Loot Alexandar’s Staff from Bishop Alexandar’s fallen body before boarding the Lady Vengeance with Malady.',
     ],
-    relatedIds: ['u-a1-alexandars-cloak', 'u-a1-commander-of-the-tides'],
+    relatedIds: [
+      'u-a1-commander-of-the-tides',
+      'u-a1-alexandars-cloak',
+      'q-a1-call-to-arms',
+      'ach-a1-his-fathers-son',
+    ],
   },
 
   // =========================================================================
@@ -1576,7 +1799,13 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Because Blazing Justice grants +2 Str, +2 Int, +2 Memory, Phoenix Dive, and a Rune Slot, it is an extraordinary Paladin / Battlemage / Necromancer weapon—and can be leveled to 18 later via Corbin Day.',
-    relatedIds: ['u-a1-radiant-aegis', 'u-a1-the-reckoning'],
+    relatedIds: [
+      'u-a1-the-reckoning',
+      'u-a1-radiant-aegis',
+      'q-a1-lady-o-war',
+      'ach-a1-hammered',
+      'ach-a1-swashbuckler',
+    ],
   },
   {
     id: 'u-a1-radiant-aegis',
@@ -1601,6 +1830,14 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     ],
     deNotes:
       'Rare shield with +2 Intelligence, +3 Constitution, and +1 Wits—prized by mages and Summoners well into Act II–IV (especially if upgraded via Corbin Day or Sourcerous Sundries).',
-    relatedIds: ['u-a1-blazing-justice', 'u-a1-the-reckoning', 'u-a1-knaap'],
+    relatedIds: [
+      'u-a1-the-reckoning',
+      'u-a1-magister-carins-shield',
+      'u-a1-knaap',
+      'u-a1-blazing-justice',
+      'q-a1-lady-o-war',
+      'ach-a1-hammered',
+      'ach-a1-swashbuckler',
+    ],
   },
 ];

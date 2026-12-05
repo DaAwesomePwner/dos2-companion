@@ -30,7 +30,16 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'Tutorial XP (~450+ XP across ship encounters), Bedroll, early gear, companion attitude setup, and the "Thunders of the Upper Deep" Steam achievement.',
     deNotes:
       'Definitive Edition adds a clearer tutorial flow on The Merryweather and preserves the choice to rescue companions below decks before escaping to earn "Thunders of the Upper Deep".',
-    relatedIds: ['q-a1-death-belowdecks', 'q-a1-the-voices', 'q-a1-the-collar', 'ach-a1-the-hold', 'col-a1-bedroll'],
+    relatedIds: [
+      'q-a1-death-belowdecks',
+      'q-a1-the-voices',
+      'q-a1-the-collar',
+      'col-a1-bedroll',
+      'ach-a1-thunders-of-the-upper-deep',
+      'ach-a1-reapers-eye',
+      'ach-a1-convincing',
+      'col-a1-deathfog-barrels',
+    ],
   },
   {
     id: 'q-a1-death-belowdecks',
@@ -55,7 +64,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     statsOrReward: 'Early exploration XP; Elf Avatars who eat Finn’s flesh immediately learn the Scoundrel skill Adrenaline.',
     deNotes:
       'Fane does not have his Mask of the Shapeshifter aboard The Merryweather, so only an Elf main character (Sebille or a Custom Elf) can eat Finn’s remains during the prologue.',
-    relatedIds: ['q-a1-troubled-waters', 'sk-a1-adrenaline'],
+    relatedIds: ['q-a1-troubled-waters', 'ach-a1-thunders-of-the-upper-deep'],
   },
 
   // =========================================================================
@@ -86,7 +95,19 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     statsOrReward: 'Permanently unlocks the Bless Source skill for your party and advances the Godwoken main storyline.',
     deNotes:
       'Having Bless unlocked is essential in Definitive Edition not only for Base Act I puzzles (Burning Pigs, Decrepit Ruins, Cursed Ring, Historian) but also for DE Relics of Rivellon quests (Threads of a Curse and A Hunger from Beyond).',
-    relatedIds: ['q-a1-the-vault-of-braccus-rex', 'q-a1-the-collar', 'q-a1-to-the-hall-of-echoes', 'sk-a1-bless'],
+    relatedIds: [
+      'q-a1-troubled-waters',
+      'q-a1-the-vault-of-braccus-rex',
+      'q-a1-the-collar',
+      'q-a1-to-the-hall-of-echoes',
+      'sk-a1-bless',
+      'q-a1-origin-fane',
+      'q-a1-the-burning-pigs',
+      'col-a1-source-collar-removal',
+      'ach-a1-abound-with-blessings',
+      'ach-a1-apprentice',
+      'ach-a1-heavens-gate',
+    ],
   },
   {
     id: 'q-a1-the-collar',
@@ -113,7 +134,18 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     statsOrReward: 'Unlocks the Amulet equipment slot and enables casting Source skills (such as Bless and origin Source abilities).',
     deNotes:
       'In Definitive Edition, any remaining collars are automatically removed by Malady aboard the Lady Vengeance if you somehow missed both Nebora and Leya, though removing them early in Hollow Marshes is required to cast Bless.',
-    relatedIds: ['q-a1-the-arena-of-fort-joy', 'q-a1-most-dangerous-when-cornered', 'q-a1-origin-beast', 'q-a1-the-voices'],
+    relatedIds: [
+      'q-a1-troubled-waters',
+      'q-a1-the-voices',
+      'q-a1-the-arena-of-fort-joy',
+      'q-a1-most-dangerous-when-cornered',
+      'q-a1-origin-beast',
+      'col-a1-source-collar-removal',
+      'u-a1-broken-source-collar-amulet',
+      'ach-a1-walk-at-liberty',
+      'ach-a1-gladiator',
+      'ach-a1-apprentice',
+    ],
   },
   {
     id: 'q-a1-withermoores-soul-jar',
@@ -142,7 +174,20 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'Quest XP (~1,400–2,000 XP), secret Fort Joy Dungeon shortcut, Withermoore’s spiritual assist inside Braccus Rex’s Tower, and Withermoore’s Girdle (unique +1 Memory belt, if pickpocketed/looted).',
     deNotes:
       'You can alternatively absorb his soul jar with Source Vampirism later or smash it right away; smashing it peacefully guarantees his helpful cameo inside Braccus Rex’s Tower.',
-    relatedIds: ['q-a1-the-escape', 'q-a1-artefacts-of-the-tyrant', 'q-a1-the-gargoyles-maze', 'u-a1-tyrants-stride'],
+    relatedIds: [
+      'q-a1-the-escape',
+      'q-a1-artefacts-of-the-tyrant',
+      'q-a1-the-gargoyles-maze',
+      'u-a1-tyrants-stride',
+      'q-a1-a-fate-worse-than-death',
+      'u-a1-spear-of-braccus-rex',
+      'u-a1-withermoores-girdle',
+      'col-a1-soul-jars',
+      'sec-a1-mody-secret-hatch',
+      'sec-a1-withermoore-hidden-hatch',
+      'ach-a1-hero',
+      'ach-a1-villain',
+    ],
   },
   {
     id: 'q-a1-the-tribe-of-saheila',
@@ -168,7 +213,12 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     statsOrReward: 'Quest continuation into Act II (Elven Camp & Saheila storyline in Reaper’s Coast).',
     deNotes:
       'Wait until you finish Lohse’s conversation with Saheila (if Lohse is in your party) and collect Amyro’s reward before sailing away from Reaper’s Eye.',
-    relatedIds: ['q-a1-the-imprisoned-elf', 'q-a1-origin-lohse'],
+    relatedIds: [
+      'q-a1-the-imprisoned-elf',
+      'q-a1-origin-lohse',
+      'u-a1-saheilas-crest',
+      'u-a1-kalias-stunner',
+    ],
   },
   {
     id: 'q-a1-seed-of-power',
@@ -196,7 +246,13 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'Boots of Contamination & Greaves of Contamination (if killed/looted) or Act II full set progression; "Trigger Spores" skill via Corpse Eater.',
     deNotes:
       'Added in Definitive Edition as part of the built-in "Four Relics of Rivellon" update (always active — does NOT disable Steam achievements). Spans Act I, Act II, and Act IV.',
-    relatedIds: ['u-a1-boots-of-contamination', 'u-a1-greaves-of-contamination', 'sk-a1-trigger-spores', 'q-a1-origin-fane'],
+    relatedIds: [
+      'u-a1-boots-of-contamination',
+      'u-a1-greaves-of-contamination',
+      'q-a1-origin-fane',
+      'u-a1-turtles-claw',
+      'sec-a1-hidden-alcove',
+    ],
     multiActSet: 'contamination-set',
   },
   {
@@ -225,7 +281,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     statsOrReward: 'Origin XP (~725+ XP from Stingtail & Narin), House of Shadows contract note, and Act II Brahmos quest continuation.',
     deNotes:
       'You can pickpocket an Invisibility Potion from Narin before triggering his ambush dialogue. Letting The Red Prince talk to Stingtail first lets you complete both his and Sebille’s Act I beats cleanly.',
-    relatedIds: ['q-a1-origin-sebille', 'q-a1-the-imprisoned-elf'],
+    relatedIds: ['q-a1-origin-sebille', 'q-a1-the-imprisoned-elf', 'col-a1-shovel'],
   },
   {
     id: 'q-a1-origin-fane',
@@ -253,7 +309,16 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     statsOrReward: 'Mask of the Shapeshifter (reclaimed from Windego), Face Ripper (from Kniles), and Eternal lore progression.',
     deNotes:
       'Windego carries Fane’s Mask of the Shapeshifter even if Fane is NOT in your party, making the northern shipwreck a high-value stop for every playthrough.',
-    relatedIds: ['q-a1-the-voices', 'q-a1-seed-of-power', 'u-a1-mask-of-the-shapeshifter', 'u-a1-face-ripper'],
+    relatedIds: [
+      'q-a1-seed-of-power',
+      'q-a1-the-voices',
+      'u-a1-fanes-mask-of-the-shapeshifter',
+      'col-a1-mask-of-the-shapeshifter',
+      'col-a1-face-ripper',
+      'sk-a1-shapeshift',
+      'sec-a1-hidden-alcove',
+      'ach-a1-masquerade',
+    ],
   },
   {
     id: 'q-a1-origin-beast',
@@ -281,7 +346,14 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     statsOrReward: 'Early full-party Source collar removal via Leya, Origin XP, and the Driftwood/Lohar lead for Act II.',
     deNotes:
       'Beast’s early collar-removal shortcut with Leya is one of the fastest ways to unlock Source skills for a full 4-character party in Act I.',
-    relatedIds: ['q-a1-the-collar', 'q-a1-most-dangerous-when-cornered'],
+    relatedIds: [
+      'q-a1-the-collar',
+      'q-a1-most-dangerous-when-cornered',
+      'col-a1-source-collar-removal',
+      'ach-a1-walk-at-liberty',
+      'ach-a1-spira-spera',
+      'sec-a1-royal-fire-slug',
+    ],
   },
 
   // =========================================================================
@@ -316,12 +388,24 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     deNotes:
       'Pro tip for XP maximizers: you can discover and clear every route (Dungeon, Kniles, Orivand, Paladin Cork’s Harbour) BEFORE crossing the boundary, or return afterward to fight the hostile Magisters for extra XP.',
     relatedIds: [
+      'q-a1-withermoores-soul-jar',
       'q-a1-escape-from-reapers-eye',
       'q-a1-the-teleporter',
-      'q-a1-withermoores-soul-jar',
       'q-a1-nothing-but-childs-play',
       'col-a1-black-cat',
-      'ach-a1-cat-out-of-the-bag',
+      'q-a1-signs-of-resistance',
+      'q-a1-keep-calm-and-carrion',
+      'ach-a1-reapers-eye',
+      'sk-a1-summon-cat-familiar',
+      'sec-a1-withermoore-hidden-hatch',
+      'sec-a1-royal-fire-slug',
+      'sec-a1-orivand-chamber-secret',
+      'u-a1-magister-orivands-mace',
+      'u-a1-magisters-mantle',
+      'u-a1-holinds-bow',
+      'ach-a1-the-great-escape',
+      'ach-a1-cats-out-of-the-bag',
+      'ach-a1-criminal-intent',
     ],
   },
   {
@@ -349,7 +433,15 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     statsOrReward: 'Exploration XP, Seeker lore clues, and peaceful introduction to Kniles the Flenser (if you gift Atusa’s Leg to Kniles instead of eating it).',
     deNotes:
       'Eating Atusa’s Leg consumes it — if you want BOTH the blood memory and Kniles’s fight XP, eat the leg (Kniles is worth good XP and drops the Face Ripper + unique daggers anyway).',
-    relatedIds: ['q-a1-the-escape', 'q-a1-nothing-but-childs-play', 'ach-a1-hammered', 'u-a1-blazing-justice'],
+    relatedIds: [
+      'q-a1-the-escape',
+      'q-a1-nothing-but-childs-play',
+      'ach-a1-hammered',
+      'col-a1-atusas-leg',
+      'u-a1-the-reckoning',
+      'col-a1-deathfog-barrels',
+      'ach-a1-spira-spera',
+    ],
   },
   {
     id: 'q-a1-the-shakedown',
@@ -375,7 +467,13 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     statsOrReward: 'XP, Elodi’s reward item, and a Severed Head (teaches First Aid when eaten by an Elf).',
     deNotes:
       'Saving Elodi keeps her alive in the Elf Cavern; fighting Burro and Kana does not aggro Griff or his kitchen guards as long as the fight stays near the gate.',
-    relatedIds: ['q-a1-the-imprisoned-elf', 'sk-a1-first-aid'],
+    relatedIds: [
+      'q-a1-the-imprisoned-elf',
+      'q-a1-origin-ifan',
+      'ach-a1-hero',
+      'ach-a1-villain',
+      'ach-a1-convincing',
+    ],
   },
   {
     id: 'q-a1-the-imprisoned-elf',
@@ -407,9 +505,16 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     relatedIds: [
       'q-a1-the-tribe-of-saheila',
       'q-a1-origin-red-prince',
+      'q-a1-the-shakedown',
       'q-a1-origin-sebille',
       'u-a1-saheilas-crest',
       'u-a1-griffs-potato-peeler',
+      'q-a1-origin-lohse',
+      'u-a1-hildurs-plate',
+      'u-a1-waltzs-staff',
+      'ach-a1-hero',
+      'ach-a1-villain',
+      'ach-a1-convincing',
     ],
   },
   {
@@ -440,7 +545,15 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'Migo’s Ring (unique ring granting Restoration; surrendered to Yarrow upon turn-in unless held or reclaimed), Magister’s Key (from Yarrow), ~1,200+ XP; optional Migo’s Breastplate if killed.',
     deNotes:
       'Because handing Migo’s Ring to Yarrow removes it from your inventory, players relying on its free Restoration for "Healing Touch" should keep the ring until needed or reclaim it from Yarrow afterward.',
-    relatedIds: ['u-a1-migos-ring', 'u-a1-migos-breastplate', 'q-a1-healing-touch'],
+    relatedIds: [
+      'u-a1-migos-ring',
+      'u-a1-migos-breastplate',
+      'q-a1-healing-touch',
+      'col-a1-yarrow-flower',
+      'sec-a1-migo-beach-hidden-chest',
+      'ach-a1-hero',
+      'ach-a1-villain',
+    ],
   },
   {
     id: 'q-a1-the-teleporter',
@@ -468,7 +581,15 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     statsOrReward: 'Gloves of Teleportation (unique gloves granting Teleportation skill) and quest XP.',
     deNotes:
       'The Gloves of Teleportation are arguably the single most useful Act I item in the entire game; acquire them at Level 2–3 to unlock dozens of secret ledges and chests.',
-    relatedIds: ['u-a1-gloves-of-teleportation', 'q-a1-the-escape', 'q-a1-artefacts-of-the-tyrant'],
+    relatedIds: [
+      'q-a1-the-escape',
+      'u-a1-gloves-of-teleportation',
+      'q-a1-artefacts-of-the-tyrant',
+      'u-a1-gawins-robe',
+      'u-a1-vipers-tongue',
+      'ach-a1-took-a-great-fall',
+      'ach-a1-the-great-escape',
+    ],
   },
   {
     id: 'q-a1-finding-emmie',
@@ -495,7 +616,12 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     statsOrReward: 'Quest XP (~600–900 XP), Buddy’s Key, and peaceful passage past the Fort Joy Dungeon kennel hounds.',
     deNotes:
       'If you enable the "Animal Empathy" Gift Bag in DE, every character automatically gains Pet Pal — though note that Gift Bags disable Steam achievements unless Script Extender is installed.',
-    relatedIds: ['q-a1-nothing-but-childs-play', 'sec-a1-red-rubber-ball'],
+    relatedIds: [
+      'q-a1-nothing-but-childs-play',
+      'sec-a1-buddy-and-emmie',
+      'sec-a1-houndmaster-dogs-birdie',
+      'u-a1-houndmasters-crossbow',
+    ],
   },
   {
     id: 'q-a1-the-arena-of-fort-joy',
@@ -523,7 +649,13 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'Title "The One" (Champion of Fort Joy), Arena reward chest, eligibility for early collar removal from Nebora, and "The One" Arena progression.',
     deNotes:
       'In Definitive Edition, enabling the "Fort Joy Magic Mirror" Gift Bag places a full character-respec Magic Mirror inside this Arena chamber.',
-    relatedIds: ['q-a1-the-collar', 'ach-a1-the-one'],
+    relatedIds: [
+      'q-a1-the-collar',
+      'ach-a1-gladiator',
+      'ach-a1-walk-at-liberty',
+      'col-a1-source-collar-removal',
+      'sec-a1-fort-joy-magic-mirror',
+    ],
   },
   {
     id: 'q-a1-origin-sebille',
@@ -552,7 +684,15 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     statsOrReward: 'Origin XP, Stingtail/Griff/Zaleskar intel leading to Roost Anlon in Act II, and Corpse Eater memory revelations.',
     deNotes:
       'Party Order Tip: Always sequence Stingtail (Red Prince -> Sebille) and Zaleskar (Ifan -> Sebille) so neither companion accidentally kills the other’s NPC before their dialogue triggers.',
-    relatedIds: ['q-a1-origin-red-prince', 'q-a1-origin-ifan', 'q-a1-the-imprisoned-elf'],
+    relatedIds: [
+      'q-a1-origin-red-prince',
+      'q-a1-the-imprisoned-elf',
+      'q-a1-origin-ifan',
+      'u-a1-griffs-potato-peeler',
+      'u-a1-sundering-cleaver',
+      'u-a1-commander-of-the-tides',
+      'col-a1-atusas-leg',
+    ],
   },
   {
     id: 'q-a1-origin-ifan',
@@ -581,7 +721,15 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'Shadow’s Eye (unique Level 5 crossbow dealing Physical damage, +5% Crit Chance, +25% Accuracy, -1 Movement, grants Chameleon Cloak), Roost’s Contract, and Origin XP.',
     deNotes:
       'Shadow’s Eye is one of the strongest Act I ranged weapons in the game and scales Ifan’s archer build cleanly all the way into Act II.',
-    relatedIds: ['q-a1-origin-sebille', 'q-a1-call-to-arms', 'u-a1-shadows-eye'],
+    relatedIds: [
+      'q-a1-origin-sebille',
+      'q-a1-call-to-arms',
+      'u-a1-shadows-eye',
+      'q-a1-the-shakedown',
+      'u-a1-sundering-cleaver',
+      'u-a1-commander-of-the-tides',
+      'ach-a1-his-fathers-son',
+    ],
   },
   {
     id: 'q-a1-origin-lohse',
@@ -609,7 +757,12 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     statsOrReward: 'Origin XP, early insight into the entity possessing Lohse, and Act II lead to Jahan in Reaper’s Coast.',
     deNotes:
       'Do NOT bring Lohse to Saheila while your party is half-dead or buffed with lethal retributive damage — knocking Lohse down gently ends the scripted clash without turning the Elf Cavern permanently hostile.',
-    relatedIds: ['q-a1-the-imprisoned-elf', 'q-a1-the-tribe-of-saheila', 'q-a1-lady-o-war'],
+    relatedIds: [
+      'q-a1-the-tribe-of-saheila',
+      'q-a1-the-imprisoned-elf',
+      'q-a1-lady-o-war',
+      'u-a1-saheilas-crest',
+    ],
   },
 
   // =========================================================================
@@ -641,7 +794,18 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'Quiet Fort Joy escape route, quest XP, Han joins the Seekers / Lady Vengeance (fetches crafting mats in Act II+), and Delorus survives for Act III.',
     deNotes:
       'Saving Magister Delorus is easily missed if he dies during the Houndmaster fight — focus down the Houndmaster and cast Restoration or First Aid on Delorus on Turn 1.',
-    relatedIds: ['q-a1-the-escape', 'q-a1-signs-of-resistance', 'q-a1-finding-emmie'],
+    relatedIds: [
+      'q-a1-the-escape',
+      'q-a1-signs-of-resistance',
+      'q-a1-finding-emmie',
+      'u-a1-magister-carins-shield',
+      'u-a1-chastity',
+      'u-a1-abstinence',
+      'u-a1-houndmasters-crossbow',
+      'col-a1-face-ripper',
+      'sec-a1-dungeon-vault-rats',
+      'ach-a1-the-great-escape',
+    ],
   },
 
   // =========================================================================
@@ -672,7 +836,12 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'Logs "Keep Calm and Carrion" and unlocks the Source-infused Meat recipe for crafting the 5-piece Act II Vulture Armor set (permanent Floating & Flight).',
     deNotes:
       'Added in Definitive Edition ("Four Relics of Rivellon" — built-in, does not disable Steam achievements). Even if missed in Act I, a second clue in Act II still allows crafting the Vulture set.',
-    relatedIds: ['q-a1-the-escape', 'col-a1-dwarven-customs-book'],
+    relatedIds: [
+      'q-a1-the-escape',
+      'col-a1-dwarven-customs-book',
+      'sec-a1-orivand-chamber-secret',
+      'u-a1-magister-orivands-mace',
+    ],
     multiActSet: 'vulture-set',
   },
 
@@ -711,7 +880,11 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'q-a1-the-shriekers',
       'q-a1-call-to-arms',
       'q-a1-lady-o-war',
-      'ach-a1-gladiator',
+      'ach-a1-reapers-eye',
+      'ach-a1-the-great-escape',
+      'ach-a1-spira-spera',
+      'ach-a1-his-fathers-son',
+      'ach-a1-sails-that-glance-in-the-sun',
     ],
   },
   {
@@ -743,7 +916,13 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'The Illuminator (unique 1H mace from Scapor), high XP (~3,000+ XP), and Feder becomes a permanent Act I vendor selling rare/legendary gear.',
     deNotes:
       'You do NOT need Pet Pal to bless the five pigs or fight Scapor, but you DO need Pet Pal to speak with Feder afterward and unlock her human merchant transformation.',
-    relatedIds: ['q-a1-the-voices', 'u-a1-the-illuminator', 'sk-a1-bless'],
+    relatedIds: [
+      'q-a1-the-voices',
+      'u-a1-the-illuminator',
+      'sk-a1-bless',
+      'sec-a1-feder-burning-pig',
+      'ach-a1-hero',
+    ],
   },
   {
     id: 'q-a1-the-purged-dragon',
@@ -773,7 +952,17 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'Quest XP, automatic destruction of the Harbour Shriekers; Radeka’s Thorn (unique wand); optional Fang of the Winter Dragon (if Slane is killed).',
     deNotes:
       'If you already have a Purging Wand from Braccus’s Vault or the Tyrant’s Helm, sparing Slane is still worth doing for the XP and epic flyby — or you can turn in the wand first for quest XP.',
-    relatedIds: ['q-a1-the-shriekers', 'u-a1-fang-of-the-winter-dragon', 'u-a1-radekas-thorn', 'ach-a1-purged'],
+    relatedIds: [
+      'q-a1-the-shriekers',
+      'u-a1-fang-of-the-winter-dragon',
+      'u-a1-radekas-thorn',
+      'u-a1-purging-wand',
+      'col-a1-purging-wands',
+      'col-a1-slane-dragon-aid',
+      'sk-a1-purge',
+      'ach-a1-the-weird-sister',
+      'ach-a1-dragonslayer',
+    ],
   },
   {
     id: 'q-a1-artefacts-of-the-tyrant',
@@ -804,6 +993,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'Do NOT equip individual Tyrant pieces until you have all five — each applies a curse when worn alone: Warm (Helm), Burning (Chest), Diseased (Gloves), Slowed (Leggings), and Crippled (Boots). With the "Sourcerous Sundries" Gift Bag, you can even upgrade the set in later Acts.',
     relatedIds: [
       'q-a1-withermoores-soul-jar',
+      'q-a1-the-teleporter',
       'q-a1-the-vault-of-braccus-rex',
       'q-a1-the-gargoyles-maze',
       'q-a1-the-armoury',
@@ -811,7 +1001,8 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'u-a1-tracks-of-the-tyrant',
       'u-a1-heart-of-the-tyrant',
       'u-a1-hands-of-the-tyrant',
-      'u-a1-tyrants-helm',
+      'q-a1-a-fate-worse-than-death',
+      'u-a1-corrupted-tyrants-helm',
     ],
     multiActSet: 'tyrants-set',
   },
@@ -849,6 +1040,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'u-a1-captains-jaunty-hat',
       'u-a1-captains-dextrous-heels',
       'sk-a1-bless',
+      'col-a1-soul-jars',
     ],
     multiActSet: 'captains-set',
   },
@@ -885,11 +1077,22 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'Definitive Edition adds Captain Sech Zapor’s Soul Jar directly inside this treasury for the Four Relics of Rivellon quest "Threads of a Curse".',
     relatedIds: [
       'q-a1-the-voices',
+      'q-a1-artefacts-of-the-tyrant',
+      'q-a1-threads-of-a-curse',
       'q-a1-the-cursed-ring',
       'q-a1-the-eternal-worshipper',
       'q-a1-a-fate-worse-than-death',
-      'q-a1-artefacts-of-the-tyrant',
-      'q-a1-threads-of-a-curse',
+      'q-a1-the-shriekers',
+      'u-a1-heart-of-the-tyrant',
+      'u-a1-band-of-braccus',
+      'u-a1-trompdoys-hatchet',
+      'u-a1-purging-wand',
+      'col-a1-soul-jars',
+      'col-a1-purging-wands',
+      'sk-a1-bless',
+      'sec-a1-braccus-vault-treasure',
+      'sec-a1-dungeon-vault-rats',
+      'ach-a1-abound-with-blessings',
     ],
   },
   {
@@ -917,7 +1120,13 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     statsOrReward: 'Band of Braccus (unique ring + Gargoyle’s Maze shortcut trigger) and cleansing XP.',
     deNotes:
       'Casting Bless clears the Cursed status from the character, not the ring itself — re-equipping the Band of Braccus later will curse you again unless you keep Bless ready.',
-    relatedIds: ['q-a1-the-vault-of-braccus-rex', 'q-a1-the-gargoyles-maze', 'u-a1-band-of-braccus', 'sk-a1-bless'],
+    relatedIds: [
+      'q-a1-the-vault-of-braccus-rex',
+      'q-a1-the-gargoyles-maze',
+      'u-a1-band-of-braccus',
+      'sk-a1-bless',
+      'sec-a1-gargoyle-maze-shortcut',
+    ],
   },
   {
     id: 'q-a1-the-armoury',
@@ -949,7 +1158,11 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'q-a1-artefacts-of-the-tyrant',
       'q-a1-most-dangerous-when-cornered',
       'q-a1-the-shriekers',
-      'u-a1-tyrants-helm',
+      'u-a1-corrupted-tyrants-helm',
+      'sk-a1-bless',
+      'sk-a1-purge',
+      'col-a1-purging-wands',
+      'ach-a1-a-good-and-faithful-servant',
     ],
   },
 
@@ -983,11 +1196,19 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     deNotes:
       'If you do not have Blood Rain memorized, you can craft a Blood Rain skillbook by combining any Hydrosophist + Necromancer skillbook, OR bleed on the Historian by attacking a nearby corpse/summon and then casting Bless on the blood.',
     relatedIds: [
+      'q-a1-withermoores-soul-jar',
+      'q-a1-artefacts-of-the-tyrant',
+      'q-a1-the-cursed-ring',
       'q-a1-a-fate-worse-than-death',
       'q-a1-a-hunger-from-beyond',
-      'q-a1-the-cursed-ring',
-      'q-a1-artefacts-of-the-tyrant',
       'u-a1-ring-of-intelligence',
+      'u-a1-band-of-braccus',
+      'u-a1-hands-of-the-tyrant',
+      'u-a1-devourers-claws',
+      'sec-a1-gargoyle-maze-shortcut',
+      'sec-a1-historian-curse',
+      'sk-a1-blood-rain',
+      'sk-a1-bless',
     ],
   },
   {
@@ -1017,10 +1238,14 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     deNotes:
       'If you already smashed their Soul Jars inside the Dark Cavern before entering the tower, the Necromancers are already dead when you arrive and you still receive completion credit.',
     relatedIds: [
-      'q-a1-the-gargoyles-maze',
       'q-a1-the-vault-of-braccus-rex',
+      'q-a1-the-gargoyles-maze',
       'q-a1-withermoores-soul-jar',
       'q-a1-artefacts-of-the-tyrant',
+      'q-a1-a-hunger-from-beyond',
+      'col-a1-soul-jars',
+      'u-a1-hands-of-the-tyrant',
+      'u-a1-devourers-claws',
     ],
   },
   {
@@ -1049,7 +1274,12 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'Devourer’s Claws (unique gauntlets with Rune Slot; piece 1 of 5 of the Armour of the Devourer) and quest progression through Act IV.',
     deNotes:
       'Added in Definitive Edition ("Four Relics of Rivellon" — built-in, does NOT disable Steam achievements). Never sell the Devourer’s Claws — collecting all 5 pieces in Act IV scales the entire set to Level 20!',
-    relatedIds: ['q-a1-the-gargoyles-maze', 'q-a1-a-fate-worse-than-death', 'u-a1-devourers-claws', 'sk-a1-bless'],
+    relatedIds: [
+      'q-a1-the-gargoyles-maze',
+      'q-a1-a-fate-worse-than-death',
+      'u-a1-devourers-claws',
+      'sk-a1-bless',
+    ],
     multiActSet: 'devourer-set',
   },
 
@@ -1081,7 +1311,14 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     statsOrReward: '4,500 XP total (1,500 XP per patient), Bleed Fire skillbook (from Jules), and an amulet (from Klaud).',
     deNotes:
       'None of the required heals cost Source, so do NOT wait to remove collars via Gareth. If relying on Migo’s Ring for Restoration, note that handing the ring to Magister Yarrow removes it from your inventory — either hold onto it temporarily or reclaim it afterward.',
-    relatedIds: ['q-a1-most-dangerous-when-cornered', 'q-a1-the-murderous-gheist', 'u-a1-migos-ring'],
+    relatedIds: [
+      'q-a1-the-murderous-gheist',
+      'q-a1-most-dangerous-when-cornered',
+      'u-a1-migos-ring',
+      'u-a1-astartes-tears',
+      'u-a1-hallorns-blade',
+      'ach-a1-spira-spera',
+    ],
   },
   {
     id: 'q-a1-the-eternal-worshipper',
@@ -1110,7 +1347,16 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'Quest XP, rare gear reward choice from Gratiana, and Gratiana remains friendly (recharges depleted Purging Wands).',
     deNotes:
       'If you already picked up Gratiana’s Soul Jar from the Dark Cavern before rescuing Gareth, keep it safely in your backpack until after Gareth returns so you can turn it in cleanly.',
-    relatedIds: ['q-a1-the-vault-of-braccus-rex', 'q-a1-most-dangerous-when-cornered', 'q-a1-the-shriekers'],
+    relatedIds: [
+      'q-a1-the-vault-of-braccus-rex',
+      'q-a1-most-dangerous-when-cornered',
+      'q-a1-the-shriekers',
+      'col-a1-soul-jars',
+      'col-a1-purging-wands',
+      'u-a1-purging-wand',
+      'u-a1-astartes-tears',
+      'ach-a1-spira-spera',
+    ],
   },
   {
     id: 'q-a1-most-dangerous-when-cornered',
@@ -1139,11 +1385,19 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     deNotes:
       'Do not miss "The Armoury" cellar right beside Gareth’s Ruined Castle courtyard while you are here!',
     relatedIds: [
-      'q-a1-healing-touch',
       'q-a1-the-collar',
+      'q-a1-origin-beast',
+      'q-a1-escape-from-reapers-eye',
       'q-a1-the-armoury',
+      'q-a1-healing-touch',
       'q-a1-the-eternal-worshipper',
       'q-a1-call-to-arms',
+      'u-a1-magisters-sword',
+      'u-a1-broken-source-collar-amulet',
+      'u-a1-hallorns-blade',
+      'col-a1-source-collar-removal',
+      'ach-a1-a-good-and-faithful-servant',
+      'ach-a1-walk-at-liberty',
     ],
   },
   {
@@ -1172,11 +1426,19 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     deNotes:
       'Do not forget the lone Shrieker guarding the upper rampart/cliff path near the Harbour as well — keep a Purging Wand charge handy if Slane only clears the main gate pair.',
     relatedIds: [
+      'q-a1-escape-from-reapers-eye',
       'q-a1-the-purged-dragon',
-      'q-a1-the-vault-of-braccus-rex',
       'q-a1-the-armoury',
+      'q-a1-the-eternal-worshipper',
+      'q-a1-the-vault-of-braccus-rex',
       'q-a1-call-to-arms',
       'u-a1-purging-wand',
+      'u-a1-corrupted-tyrants-helm',
+      'col-a1-purging-wands',
+      'col-a1-slane-dragon-aid',
+      'sk-a1-purge',
+      'ach-a1-his-fathers-son',
+      'ach-a1-dragonslayer',
     ],
   },
   {
@@ -1207,13 +1469,14 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     deNotes:
       'In Definitive Edition, the Voidwoken Drillworm battle was slightly rebalanced for smoother pacing, and any unrecruited Origin companions automatically appear on the Lady Vengeance afterward.',
     relatedIds: [
+      'q-a1-origin-ifan',
       'q-a1-escape-from-reapers-eye',
       'q-a1-most-dangerous-when-cornered',
       'q-a1-the-shriekers',
-      'q-a1-origin-ifan',
       'q-a1-lady-o-war',
       'u-a1-alexandars-cloak',
-      'ach-a1-gladiator',
+      'u-a1-alexandars-staff',
+      'ach-a1-his-fathers-son',
     ],
   },
 
@@ -1248,11 +1511,19 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     deNotes:
       'Grab the Red Teleporter Pyramid inside Dallis’s Cabin before triggering the battle! Remember: "Swashbuckler" (kill every enemy minion before escaping) and forcing Dallis to retreat ("Hammered", which ends the fight early and drops unique loot) conflict unless you kill all minions BEFORE dropping Dallis’s HP.',
     relatedIds: [
+      'q-a1-origin-lohse',
+      'q-a1-escape-from-reapers-eye',
       'q-a1-call-to-arms',
       'q-a1-to-the-hall-of-echoes',
-      'col-a1-teleporter-pyramid',
       'ach-a1-swashbuckler',
-      'ach-a1-in-the-same-boat',
+      'col-a1-teleporter-pyramids',
+      'sec-a1-lady-vengeance-dallis-cabin',
+      'u-a1-blazing-justice',
+      'u-a1-radiant-aegis',
+      'ach-a1-sails-that-glance-in-the-sun',
+      'ach-a1-scholar-of-secret-arts',
+      'ach-a1-seascape',
+      'ach-a1-heavens-gate',
     ],
   },
   {
@@ -1280,6 +1551,6 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'Completes Act I, unlocks the "Sails That Glance in the Sun" Steam achievement, and launches Act II (Reaper’s Coast).',
     deNotes:
       'Before disembarking at Reaper’s Coast, check the secret room beneath Dallis’s cabin on the Lady Vengeance’s lower deck (reached via the hidden hatch/pressure plate or by using the Red Teleporter Pyramid) to pick up the second (Blue) Teleporter Pyramid, and speak with Tarquin, Han, and Malady.',
-    relatedIds: ['q-a1-lady-o-war', 'q-a1-the-voices', 'ach-a1-act1-complete'],
+    relatedIds: ['q-a1-the-voices', 'q-a1-lady-o-war', 'ach-a1-heavens-gate'],
   },
 ];

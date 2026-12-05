@@ -206,10 +206,10 @@ export const MULTI_ACT_SETS: MultiActSetMetadata[] = [
     id: 'vulture-set',
     name: 'A Vulture’s Armor (Duna’s Undertaker)',
     editionNote: 'Definitive Edition — Four Relics of Rivellon (Optional Act I lore clue in Orivand’s chambers; crafted in Act II).',
-    totalPieces: 4,
+    totalPieces: 5,
     actsSpanned: ['act1', 'act2'],
     summary: 'Finesse archer set blessed by Duna. Read "Dwarven Customs and Traditions" in High Judge Orivand’s chambers in Act I for an early clue, then perform the ritual in Reaper’s Coast.',
-    setBonus: 'Grants permanent Floating (ignores ground surfaces), Farsight (+range), and permanent Flight.',
+    setBonus: 'Grants permanent Wings/Floating (ignores ground surfaces), Farsight (+range), and the Flight skill.',
   },
   {
     id: 'swornbreaker',
