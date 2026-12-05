@@ -233,7 +233,7 @@ export default function App() {
             <button
               type="button"
               className="btn btn--gold"
-              onClick={() => setSelectedAct('act1')}
+              onClick={() => handleSelectAct('act1')}
             >
               <Compass size={16} aria-hidden="true" />
               Return to Act I — Fort Joy &amp; Reaper’s Eye

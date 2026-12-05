@@ -154,7 +154,7 @@ export function EntryCard({
             </span>
 
             {entry.missable && (
-              <span className="badge badge--crimson" title={cutoffLabel ?? 'Missable in Act I'}>
+              <span className="badge badge--crimson" title={cutoffLabel ?? 'Missable entry'}>
                 <AlertTriangle size={11} aria-hidden="true" />
                 {cutoffLabel ? cutoffLabel.replace(/^Before /, 'PONR: ') : 'Missable'}
               </span>

@@ -161,7 +161,7 @@ export const ACT2_REGIONS: RegionMetadata[] = [
     act: 'act2',
     name: 'Stonegarden Graveyard & Ryker’s Mansion',
     order: 5,
-    description: 'Ancient crypts, Heroes’ Rest, Tarquin’s quest, Surreira/Duna’s Temple, and Ryker’s cellar.',
+    description: 'Ancient crypts, Heroes’ Rest, Surrey Family Crypt (Tarquin), Altar of Duna, and Ryker’s cellar.',
   },
   {
     id: 'cloisterwood',
@@ -199,7 +199,7 @@ export const ACT3_REGIONS: RegionMetadata[] = [
     act: 'act3',
     name: 'Nameless Isle — Shores & Shipwreck',
     order: 1,
-    description: 'Western landing beaches, Gareth & Alexandar’s conflict, Lunar Shrine perimeter, and coastal caves.',
+    description: 'Western landing beaches, coastal ruins, Lunar Shrine perimeter, and shoreline caves.',
   },
   {
     id: 'temples-of-the-seven',
@@ -344,7 +344,7 @@ export const ACT2_CUTOFFS: CutoffMetadata[] = [
     title: 'Before Delivering the Tablet / Confronting Ryker',
     trigger: 'Handing the Ancient Stone Tablet to Ryker or Almira, or starting Ryker’s Source ritual',
     warning:
-      'Giving the Ancient Stone Tablet to Ryker prevents delivering it to Almira (and vice versa). Decide which reward path you want before turning it in.',
+      'Turn-in order matters: turning the Ancient Stone Tablet in to Ryker first triggers his hostility so you can loot it back off his corpse for Almira (or pickpocket it back from Almira if delivered there first). Plan your order before finishing either quest.',
   },
   {
     id: 'bloodmoon-advocate-choice',
@@ -383,7 +383,7 @@ export const ACT3_CUTOFFS: CutoffMetadata[] = [
     title: 'Before Entering the Arena of the One (Act III Cutoff)',
     trigger: 'Entering the Arena of the One at the end of the Academy',
     warning:
-      'HARD ACT III CUTOFF: Entering the Arena of the One triggers the Act III climax and permanently locks the Nameless Isle. Claim all 6 Academy Master Lessons, Devourer’s Shroud, Swornbreaker parts, and Origin quests first.',
+      'HARD ACT III CUTOFF: Entering the Arena of the One triggers the Act III climax and permanently locks the Nameless Isle. Claim all 6 Academy Master Lessons, The Devourer’s Eminence, Swornbreaker parts, and Origin quests first.',
   },
 ];
 
@@ -447,7 +447,7 @@ export const MULTI_ACT_SETS: MultiActSetMetadata[] = [
     editionNote: 'Definitive Edition — Four Relics of Rivellon (Spans Acts I, II, III & IV).',
     totalPieces: 5,
     actsSpanned: ['act1', 'act2', 'act3', 'act4'],
-    summary: 'Begin in Act I with Devourer’s Claws (Braccus’s Tower), gather Greaves (Stonegarden), Shroud (Nameless Isle), and Cuirass + Maw in Arx to awaken the Level 20 set.',
+    summary: 'Begin in Act I with The Devourer’s Claws (Braccus’s Tower), gather Steps (Stonegarden), Eminence (Nameless Isle), and Heart + Maw in Arx to awaken the Level 20 set.',
     setBonus: 'Marks targets in combat for bonus damage, resets cooldowns on kill, and grants strong Warfare/Necromancer scaling.',
   },
   {
@@ -456,7 +456,7 @@ export const MULTI_ACT_SETS: MultiActSetMetadata[] = [
     editionNote: 'Definitive Edition — Four Relics of Rivellon (Spans Acts I, II & IV; no Act III piece).',
     totalPieces: 5,
     actsSpanned: ['act1', 'act2', 'act4'],
-    summary: 'Encounter Daeyena on Reaper’s Eye (Act I), track her through Blackpits/Stonegarden (Act II), and complete the Level 19 Spore-infused armor in Arx (Act IV).',
+    summary: 'Encounter Daeyena on Reaper’s Eye (Act I), track her through the Elven Camp / Cloisterwood and Blackpits (Act II), and complete the Level 19 spore-infused armor in Arx (Act IV).',
     setBonus: 'Triggers explosive poison spores, grants Poison immunity, and scales Geomancer + Constitution.',
   },
   {
@@ -475,7 +475,7 @@ export const MULTI_ACT_SETS: MultiActSetMetadata[] = [
     totalPieces: 3,
     actsSpanned: ['act2', 'act3', 'act4'],
     summary: 'Ancient blade capable of severing a Covenant with the God King, forged from its Tablet (Act II), Haft & Blade (Act III), plus a second intact copy in Act IV.',
-    setBonus: 'Grants the unique "Shatter the Covenant" skill and high-tier two-handed stats; critical for several Act III–IV quest resolutions.',
+    setBonus: 'Grants the unique "Swornbreaker" skill to sever a God King Covenant and high-tier two-handed stats; critical for several Act III–IV quest resolutions.',
   },
 ];
 

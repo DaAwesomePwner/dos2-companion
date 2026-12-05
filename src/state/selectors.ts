@@ -261,8 +261,8 @@ export function filterEntries(
       return true;
     })
     .sort((a, b) => {
-      const regionA = REGION_ORDER_MAP.get(a.region) ?? 99;
-      const regionB = REGION_ORDER_MAP.get(b.region) ?? 99;
+      const regionA = REGION_ORDER_MAP.get(a.region) ?? 999;
+      const regionB = REGION_ORDER_MAP.get(b.region) ?? 999;
       if (regionA !== regionB) return regionA - regionB;
       return 0;
     });
@@ -395,8 +395,8 @@ export function groupEntriesByCutoff(
     const matching = entries
       .filter((entry) => entry.cutoff === cutoff.id)
       .sort((a, b) => {
-        const regionA = REGION_ORDER_MAP.get(a.region) ?? 99;
-        const regionB = REGION_ORDER_MAP.get(b.region) ?? 99;
+        const regionA = REGION_ORDER_MAP.get(a.region) ?? 999;
+        const regionB = REGION_ORDER_MAP.get(b.region) ?? 999;
         return regionA - regionB;
       });
 
