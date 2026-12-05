@@ -16,7 +16,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     cutoff: 'none',
     requirements: ['source'],
     statsOrReward:
-      'Innate Skill (0 Memory) • 1 AP, 1 Source Point • Grants Blessed (+10% Accuracy, +20% Dodge, +15% all resistances), removes Cursed/Diseased/Decaying/Petrified/Stunned, and turns cursed surfaces (such as Necrofire) into regular or blessed surfaces.',
+      'Innate Skill (0 Memory) • 1 AP, 1 Source Point • Grants Blessed (+20% Accuracy, +10% Dodging, +15% all elemental resistances), removes Cursed/Diseased/Decaying/Petrified/Stunned, and turns cursed surfaces (such as Necrofire) into regular or blessed surfaces.',
     hint: 'Explore the hidden subterranean cavern in the southeastern Hollow Marshes and interact with the ancient statue inside its inner sanctum.',
     walkthrough: [
       'Locate the concealed cliffside entrance to the Dark Cavern (Vault of Braccus Rex) in the southeastern Hollow Marshes, between the Sanctuary of Amadia and Gargoyle’s Maze.',
@@ -116,7 +116,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   {
     id: 'sk-a1-corpse-explosion',
     title: 'Corpse Explosion',
-    subtitle: 'Crafted Hybrid Skill • 1 AP • Pyrokinetic + Necromancer',
+    subtitle: 'Crafted Hybrid Skillbook • 1 AP • Physical AoE',
     act: 'act1',
     region: 'fort-joy-ghetto',
     category: 'skill',
@@ -126,9 +126,9 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     requirements: ['crafting'],
     statsOrReward:
       '1 AP, 1 Memory (Requires 1 Pyrokinetic, 1 Necromancer) • Detonates a target corpse for massive 250% physical AoE damage in a 3m radius (scales with Intelligence & Warfare).',
-    hint: 'Combine any standard (non-Source) Pyrokinetic skillbook with any standard Necromancer skillbook in the crafting menu.',
+    hint: 'Combine two non-Source skillbooks from complementary elemental and death-magic schools sold by Fort Joy or Sanctuary of Amadia vendors.',
     walkthrough: [
-      'Purchase or loot any non-Source Pyrokinetic skillbook (e.g., from Stingtail in Fort Joy Ghetto or Exter at the Sanctuary of Amadia).',
+      'Purchase or loot any non-Source Pyrokinetic skillbook (e.g., from Stingtail in Fort Joy Ghetto or Samadel at the Sanctuary of Amadia).',
       'Purchase or loot any non-Source Necromancer skillbook (e.g., from Mona in Fort Joy Ghetto or Kerban at the Sanctuary of Amadia).',
       'Open the Crafting menu and combine the two books to produce the Corpse Explosion skillbook.',
       'Pair with Teleportation to drop corpses directly on top of high-armor enemies for one of the highest damage-per-AP bursts in Act I.',
@@ -138,7 +138,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   {
     id: 'sk-a1-throw-explosive-trap',
     title: 'Throw Explosive Trap',
-    subtitle: 'Crafted Hybrid Skill • 1 AP • Huntsman + Pyrokinetic',
+    subtitle: 'Crafted Hybrid Skillbook • 1 AP • Fire Trap AoE',
     act: 'act1',
     region: 'fort-joy-ghetto',
     category: 'skill',
@@ -148,9 +148,9 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     requirements: ['crafting'],
     statsOrReward:
       '1 AP, 1 Memory (Requires 1 Huntsman, 1 Pyrokinetic) • Throws a trap that arms next turn (or detonates immediately when hit by fire/surfaces) for high AoE Fire damage.',
-    hint: 'Combine any standard (non-Source) Huntsman skillbook with any standard Pyrokinetic skillbook in the crafting menu.',
+    hint: 'Combine two non-Source skillbooks from complementary ranged and elemental schools sold in Fort Joy or the Sanctuary of Amadia.',
     walkthrough: [
-      'Acquire any non-Source Huntsman skillbook (Butter in Fort Joy Ghetto or Bahara at Sanctuary of Amadia) and any non-Source Pyrokinetic skillbook (Stingtail or Exter).',
+      'Acquire any non-Source Huntsman skillbook (Butter in Fort Joy Ghetto or Bahara at the Sanctuary of Amadia) and any non-Source Pyrokinetic skillbook (Stingtail in Fort Joy Ghetto or Samadel at the Sanctuary of Amadia).',
       'Combine both books in the Crafting menu to create Throw Explosive Trap.',
       'Pro tip: Detonating the trap manually with a fire spell (like Ignition or Fireball) triggers it on the same turn AND causes the explosion to scale with the caster’s Pyrokinetic and crit stats rather than the trap’s base stats.',
     ],
@@ -161,7 +161,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   {
     id: 'sk-a1-sparking-swings',
     title: 'Sparking Swings',
-    subtitle: 'Crafted Hybrid Skill • 1 AP • Warfare + Pyrokinetic',
+    subtitle: 'Crafted Hybrid Skillbook • 1 AP • Melee Cleave Buff',
     act: 'act1',
     region: 'fort-joy-ghetto',
     category: 'skill',
@@ -171,9 +171,9 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     requirements: ['crafting'],
     statsOrReward:
       '1 AP, 1 Memory (Requires 1 Warfare, 1 Pyrokinetic) • For 3 turns, every melee weapon attack fires a fiery spark at the closest enemy within 5m; scales with Intelligence & Pyrokinetic.',
-    hint: 'Combine any standard (non-Source) Warfare skillbook with any standard Pyrokinetic skillbook in the crafting menu.',
+    hint: 'Combine two non-Source skillbooks from complementary martial and elemental schools sold in Fort Joy or the Sanctuary of Amadia.',
     walkthrough: [
-      'Acquire any non-Source Warfare skillbook (Kalias in the Elf Cavern or Exter/Gareth at Sanctuary of Amadia) and any non-Source Pyrokinetic skillbook (Stingtail or Exter).',
+      'Acquire any non-Source Warfare skillbook (Kalias in the Elf Cavern or Gareth at the Sanctuary of Amadia after rescue) and any non-Source Pyrokinetic skillbook (Stingtail in Fort Joy Ghetto or Samadel at the Sanctuary of Amadia).',
       'Combine the two books in the Crafting menu to craft Sparking Swings.',
       'Use alongside AoE melee skills like Whirlwind or Bull Rush on a Fire-staff battlemage or dual-wielder—each target hit launches a separate spark.',
     ],
@@ -182,7 +182,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   {
     id: 'sk-a1-blood-rain',
     title: 'Blood Rain',
-    subtitle: 'Crafted Hybrid Skill • 2 AP • Hydrosophist + Necromancer',
+    subtitle: 'Crafted Hybrid Skillbook • 2 AP • Surface & Bleeding',
     act: 'act1',
     region: 'fort-joy-ghetto',
     category: 'skill',
@@ -192,18 +192,18 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     requirements: ['crafting'],
     statsOrReward:
       '2 AP, 1 Memory (Requires 1 Hydrosophist, 1 Necromancer) • Douses fires, creates a wide Blood surface, and inflicts Bleeding on enemies without Physical Armor.',
-    hint: 'Combine any standard (non-Source) Hydrosophist skillbook with any standard Necromancer skillbook in the crafting menu.',
+    hint: 'Combine two non-Source skillbooks from complementary elemental and dark-magic schools sold in Fort Joy or the Sanctuary of Amadia.',
     walkthrough: [
-      'Buy or loot any non-Source Hydrosophist skillbook (Rezik in Fort Joy Ghetto or Gratiana at Sanctuary of Amadia) and any non-Source Necromancer skillbook (Mona or Kerban).',
+      'Buy or loot any non-Source Hydrosophist skillbook (Rezik in Fort Joy Ghetto or Simone at the Sanctuary of Amadia) and any non-Source Necromancer skillbook (Mona in Fort Joy Ghetto or Kerban at the Sanctuary of Amadia).',
       'Combine the two books in the Crafting menu to craft Blood Rain.',
-      'Act I utility: Blood Rain immediately activates Elemental Affinity for Necromancers, sets up Blood-infused Incarnates, and solves the Historian’s cursed Necrofire puzzle inside Gargoyle’s Maze.',
+      'Act I utility: Blood Rain immediately activates Elemental Affinity for Necromancers, sets up Blood-infused Incarnates, and helps create the Blood surface needed for the Historian’s Hellfire puzzle inside Gargoyle’s Maze.',
     ],
     relatedIds: ['sec-a1-historian-curse', 'sk-a1-corpse-explosion'],
   },
   {
     id: 'sk-a1-venom-coating',
     title: 'Venom Coating',
-    subtitle: 'Crafted Hybrid Skill • 1 AP • Geomancer + Scoundrel',
+    subtitle: 'Crafted Hybrid Skillbook • 1 AP • Weapon Damage Buff',
     act: 'act1',
     region: 'fort-joy-ghetto',
     category: 'skill',
@@ -213,9 +213,9 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     requirements: ['crafting'],
     statsOrReward:
       '1 AP, 1 Memory (Requires 1 Geomancer, 1 Scoundrel) • For 2 turns, adds flat Poison damage to weapon attacks and weapon skills (scales with Geomancer).',
-    hint: 'Combine any standard (non-Source) Geomancer skillbook with any standard Scoundrel skillbook in the crafting menu.',
+    hint: 'Combine two non-Source skillbooks from complementary elemental and rogue schools sold in Fort Joy or the Sanctuary of Amadia.',
     walkthrough: [
-      'Buy or loot any non-Source Geomancer skillbook (Maol on the Fort Joy beach or Gareth/Gratiana) and any non-Source Scoundrel skillbook (Hilde at Griff’s camp or Kerban).',
+      'Buy or loot any non-Source Geomancer skillbook (Maol on the Fort Joy beach or Gareth at the Sanctuary of Amadia after rescue) and any non-Source Scoundrel skillbook (Hilde at Griff’s camp or Exter at the Sanctuary of Amadia).',
       'Combine both books in the Crafting menu to craft Venom Coating.',
       'Especially effective on archers, dual-wielding rogues, and mixed-damage parties against living (non-Undead) Act I enemies.',
     ],
@@ -224,7 +224,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   {
     id: 'sk-a1-vacuum-touch',
     title: 'Vacuum Touch',
-    subtitle: 'Crafted Hybrid Skill • 1 AP • Aerotheurge + Necromancer',
+    subtitle: 'Crafted Hybrid Skillbook • 1 AP • Melee Silence CC',
     act: 'act1',
     region: 'fort-joy-ghetto',
     category: 'skill',
@@ -234,9 +234,9 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     requirements: ['crafting'],
     statsOrReward:
       '1 AP, 1 Memory (Requires 1 Aerotheurge, 1 Necromancer) • Deals Air damage in melee range and inflicts Suffocating and Silenced (blocked by Magic Armor).',
-    hint: 'Combine any standard (non-Source) Aerotheurge skillbook with any standard Necromancer skillbook in the crafting menu.',
+    hint: 'Combine two non-Source skillbooks from complementary elemental and death-magic schools sold in Fort Joy or the Sanctuary of Amadia.',
     walkthrough: [
-      'Acquire any non-Source Aerotheurge skillbook (Gawin in Fort Joy Ghetto or Gratiana at Sanctuary of Amadia) and any non-Source Necromancer skillbook (Mona or Kerban).',
+      'Acquire any non-Source Aerotheurge skillbook (Gawin in Fort Joy Ghetto or Gratiana at the Sanctuary of Amadia) and any non-Source Necromancer skillbook (Mona in Fort Joy Ghetto or Kerban at the Sanctuary of Amadia).',
       'Combine both books in the Crafting menu to craft Vacuum Touch.',
       'Strong 1 AP closer to lock down enemy mages (such as Magister casters or Radeka) once their Magic Armor is stripped.',
     ],
@@ -245,7 +245,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   {
     id: 'sk-a1-cleanse-wounds',
     title: 'Cleanse Wounds',
-    subtitle: 'Crafted Hybrid Skill • 2 AP • Hydrosophist + Warfare',
+    subtitle: 'Crafted Hybrid Skillbook • 2 AP • Heal & Status Cleanse',
     act: 'act1',
     region: 'fort-joy-ghetto',
     category: 'skill',
@@ -255,9 +255,9 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     requirements: ['crafting'],
     statsOrReward:
       '2 AP, 1 Memory (Requires 1 Hydrosophist, 1 Warfare) • Heals an adjacent ally, spawns a Water puddle, and cleanses Burning, Diseased, Decaying, Poisoned, and Bleeding.',
-    hint: 'Combine any standard (non-Source) Hydrosophist skillbook with any standard Warfare skillbook in the crafting menu.',
+    hint: 'Combine two non-Source skillbooks from complementary restorative and martial schools sold in Fort Joy or the Sanctuary of Amadia.',
     walkthrough: [
-      'Acquire any non-Source Hydrosophist skillbook (Rezik or Gratiana) and any non-Source Warfare skillbook (Kalias or Exter).',
+      'Acquire any non-Source Hydrosophist skillbook (Rezik in Fort Joy Ghetto or Simone at the Sanctuary of Amadia) and any non-Source Warfare skillbook (Kalias in the Elf Cavern or Gareth at the Sanctuary of Amadia after rescue).',
       'Combine the two books in the Crafting menu to craft Cleanse Wounds.',
       'Crucial lifesaver in Act I because it removes Decaying *before* applying its heal, preventing accidental self-damage against Decaying Magisters and Kniles’s Meat Golems.',
     ],
@@ -266,7 +266,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   {
     id: 'sk-a1-bleed-fire',
     title: 'Bleed Fire',
-    subtitle: 'Crafted Hybrid Skill • 1 AP • Polymorph + Pyrokinetic',
+    subtitle: 'Crafted Hybrid Skillbook • 1 AP • Resistance Debuff',
     act: 'act1',
     region: 'fort-joy-ghetto',
     category: 'skill',
@@ -276,9 +276,9 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     requirements: ['crafting'],
     statsOrReward:
       '1 AP, 1 Memory (Requires 1 Polymorph, 1 Pyrokinetic) • Inflicts Bleed Fire in a 2m AoE for 3 turns (blocked by Magic Armor): targets create Fire surfaces when hit and suffer -20% Fire Resistance.',
-    hint: 'Combine any standard (non-Source) Polymorph skillbook with any standard Pyrokinetic skillbook in the crafting menu.',
+    hint: 'Combine two non-Source skillbooks from complementary shapeshifting and elemental schools sold in Fort Joy or the Sanctuary of Amadia.',
     walkthrough: [
-      'Buy any non-Source Polymorph skillbook (Doctor Leste in Fort Joy Ghetto or Bahara at Sanctuary of Amadia) and any non-Source Pyrokinetic skillbook (Stingtail or Exter).',
+      'Buy any non-Source Polymorph skillbook (Doctor Leste in Fort Joy Ghetto or Exter at the Sanctuary of Amadia) and any non-Source Pyrokinetic skillbook (Stingtail in Fort Joy Ghetto or Samadel at the Sanctuary of Amadia).',
       'Combine both books in the Crafting menu to craft Bleed Fire.',
       'Drop enemy Fire Resistance by 20% for 1 AP to amplify Fireball, Spontaneous Combustion, and Explosive Trap chains.',
     ],
@@ -287,7 +287,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   {
     id: 'sk-a1-throw-dust',
     title: 'Throw Dust',
-    subtitle: 'Crafted Hybrid Skill • 2 AP • Geomancer + Huntsman',
+    subtitle: 'Crafted Hybrid Skillbook • 2 AP • Blind CC & Surface Clear',
     act: 'act1',
     region: 'fort-joy-ghetto',
     category: 'skill',
@@ -296,10 +296,10 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     cutoff: 'none',
     requirements: ['crafting'],
     statsOrReward:
-      '2 AP, 1 Memory (Requires 1 Geomancer, 1 Huntsman) • Deals Earth damage, inflicts Blinded for 2 turns (blocked by Magic Armor), and clears surfaces and clouds around the target.',
-    hint: 'Combine any standard (non-Source) Geomancer skillbook with any standard Huntsman skillbook in the crafting menu.',
+      '2 AP, 1 Memory (Requires 1 Geomancer, 1 Huntsman) • Deals Earth damage, inflicts Blinded for 1 turn (blocked by Magic Armor), and clears surfaces and clouds around the target.',
+    hint: 'Combine two non-Source skillbooks from complementary elemental and ranged schools sold in Fort Joy or the Sanctuary of Amadia.',
     walkthrough: [
-      'Buy any non-Source Geomancer skillbook (Maol or Gratiana) and any non-Source Huntsman skillbook (Butter or Bahara).',
+      'Buy any non-Source Geomancer skillbook (Maol on the Fort Joy beach or Gareth at the Sanctuary of Amadia after rescue) and any non-Source Huntsman skillbook (Butter in Fort Joy Ghetto or Bahara at the Sanctuary of Amadia).',
       'Combine the two books in the Crafting menu to craft Throw Dust.',
       'Doubles as both a long-range Blind CC for magic teams and an instant hazard cleaner for smoke, poison clouds, and ground surfaces.',
     ],
@@ -308,7 +308,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   {
     id: 'sk-a1-breathing-bubble',
     title: 'Breathing Bubble',
-    subtitle: 'Crafted Hybrid Skill • 1 AP • Aerotheurge + Warfare',
+    subtitle: 'Crafted Hybrid Skillbook • 1 AP • Cloud Immunity Buff',
     act: 'act1',
     region: 'fort-joy-ghetto',
     category: 'skill',
@@ -318,9 +318,9 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     requirements: ['crafting'],
     statsOrReward:
       '1 AP, 1 Memory (Requires 1 Aerotheurge, 1 Warfare) • Grants immunity to all cloud surfaces (Poison, Smoke, Static, Steam) and Suffocating for 5 turns.',
-    hint: 'Combine any standard (non-Source) Aerotheurge skillbook with any standard Warfare skillbook in the crafting menu.',
+    hint: 'Combine two non-Source skillbooks from complementary elemental and martial schools sold in Fort Joy or the Sanctuary of Amadia.',
     walkthrough: [
-      'Buy any non-Source Aerotheurge skillbook (Gawin or Gratiana) and any non-Source Warfare skillbook (Kalias or Exter).',
+      'Buy any non-Source Aerotheurge skillbook (Gawin in Fort Joy Ghetto or Gratiana at the Sanctuary of Amadia) and any non-Source Warfare skillbook (Kalias in the Elf Cavern or Gareth at the Sanctuary of Amadia after rescue).',
       'Combine both books in the Crafting menu to craft Breathing Bubble.',
       'Trivializes poison-cloud rooms in Braccus’s Vault/Armory and counters Suffocating effects without spending Magic Armor.',
     ],
@@ -329,7 +329,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   {
     id: 'sk-a1-oily-carapace',
     title: 'Oily Carapace',
-    subtitle: 'Crafted Hybrid Skill • 2 AP • Geomancer + Warfare',
+    subtitle: 'Crafted Hybrid Skillbook • 1 AP • Physical Armour Restore',
     act: 'act1',
     region: 'fort-joy-ghetto',
     category: 'skill',
@@ -338,10 +338,10 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     cutoff: 'none',
     requirements: ['crafting'],
     statsOrReward:
-      '2 AP, 1 Memory (Requires 1 Geomancer, 1 Warfare) • Consumes all nearby Oil surfaces to restore massive Physical Armor (scaling with Geomancer) and removes Slowed.',
-    hint: 'Combine any standard (non-Source) Geomancer skillbook with any standard Warfare skillbook in the crafting menu.',
+      '1 AP, 1 Memory (Requires 1 Geomancer, 1 Warfare) • Consumes all nearby Oil surfaces to restore massive Physical Armor (scaling with Geomancer) and removes Slowed.',
+    hint: 'Combine two non-Source skillbooks from complementary elemental and martial schools sold in Fort Joy or the Sanctuary of Amadia.',
     walkthrough: [
-      'Buy any non-Source Geomancer skillbook (Maol or Gratiana) and any non-Source Warfare skillbook (Kalias or Exter).',
+      'Buy any non-Source Geomancer skillbook (Maol on the Fort Joy beach or Gareth at the Sanctuary of Amadia after rescue) and any non-Source Warfare skillbook (Kalias in the Elf Cavern or Gareth at the Sanctuary of Amadia after rescue).',
       'Combine both books in the Crafting menu to craft Oily Carapace.',
       'Stand in Fossil Strike or an Oil Barrel puddle and cast Oily Carapace to massively over-restore Physical Armor—synergizes tightly with Bouncing Shield and Reactive Armor.',
     ],
@@ -350,7 +350,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   {
     id: 'sk-a1-vampiric-hunger',
     title: 'Vampiric Hunger',
-    subtitle: 'Crafted Hybrid Skill • 1 AP • Hydrosophist + Scoundrel',
+    subtitle: 'Crafted Hybrid Skillbook • 1 AP • Life Steal Buff',
     act: 'act1',
     region: 'fort-joy-ghetto',
     category: 'skill',
@@ -360,9 +360,9 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     requirements: ['crafting'],
     statsOrReward:
       '1 AP, 1 Memory (Requires 1 Hydrosophist, 1 Scoundrel) • Grants +50% Life Steal on vitality damage for 2 turns.',
-    hint: 'Combine any standard (non-Source) Hydrosophist skillbook with any standard Scoundrel skillbook in the crafting menu.',
+    hint: 'Combine two non-Source skillbooks from complementary restorative and rogue schools sold in Fort Joy or the Sanctuary of Amadia.',
     walkthrough: [
-      'Acquire any non-Source Hydrosophist skillbook (Rezik or Gratiana) and any non-Source Scoundrel skillbook (Hilde or Kerban).',
+      'Acquire any non-Source Hydrosophist skillbook (Rezik in Fort Joy Ghetto or Simone at the Sanctuary of Amadia) and any non-Source Scoundrel skillbook (Hilde at Griff’s camp or Exter at the Sanctuary of Amadia).',
       'Combine both books in the Crafting menu to craft Vampiric Hunger.',
       'Stacks additively with Necromancer lifesteal and works seamlessly with the Living Armour talent to convert vitality damage into Magic Armor.',
     ],
@@ -371,7 +371,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   {
     id: 'sk-a1-sabotage',
     title: 'Sabotage',
-    subtitle: 'Crafted Hybrid Skill • 1 AP • Pyrokinetic + Scoundrel',
+    subtitle: 'Crafted Hybrid Skillbook • 1 AP • Inventory Detonation',
     act: 'act1',
     region: 'fort-joy-ghetto',
     category: 'skill',
@@ -381,9 +381,9 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     requirements: ['crafting'],
     statsOrReward:
       '1 AP, 1 Memory (Requires 1 Pyrokinetic, 1 Scoundrel) • Triggers a random grenade or special arrow carried inside a target enemy’s inventory.',
-    hint: 'Combine any standard (non-Source) Pyrokinetic skillbook with any standard Scoundrel skillbook in the crafting menu.',
+    hint: 'Combine two non-Source skillbooks from complementary elemental and rogue schools sold in Fort Joy or the Sanctuary of Amadia.',
     walkthrough: [
-      'Acquire any non-Source Pyrokinetic skillbook (Stingtail or Exter) and any non-Source Scoundrel skillbook (Hilde or Kerban).',
+      'Acquire any non-Source Pyrokinetic skillbook (Stingtail in Fort Joy Ghetto or Samadel at the Sanctuary of Amadia) and any non-Source Scoundrel skillbook (Hilde at Griff’s camp or Exter at the Sanctuary of Amadia).',
       'Combine both books in the Crafting menu to craft Sabotage.',
       'Advanced trick: Reverse-pickpocket a high-impact grenade (such as a Nailbomb or Tremor Grenade) into a tough enemy’s pocket before combat, then cast Sabotage on turn one.',
     ],
@@ -392,7 +392,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   {
     id: 'sk-a1-healing-tears',
     title: 'Healing Tears',
-    subtitle: 'Crafted Hybrid Skill • 1 AP • Hydrosophist + Polymorph',
+    subtitle: 'Crafted Hybrid Skillbook • 1 AP • Aura Regeneration',
     act: 'act1',
     region: 'fort-joy-ghetto',
     category: 'skill',
@@ -402,9 +402,9 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     requirements: ['crafting'],
     statsOrReward:
       '1 AP, 1 Memory (Requires 1 Hydrosophist, 1 Polymorph) • Surrounds the caster with 3 orbiting tears for 3 turns that automatically heal allies entering melee range (no AP needed per proc).',
-    hint: 'Combine any standard (non-Source) Hydrosophist skillbook with any standard Polymorph skillbook in the crafting menu.',
+    hint: 'Combine two non-Source skillbooks from complementary restorative and shapeshifting schools sold in Fort Joy or the Sanctuary of Amadia.',
     walkthrough: [
-      'Acquire any non-Source Hydrosophist skillbook (Rezik or Gratiana) and any non-Source Polymorph skillbook (Doctor Leste or Bahara).',
+      'Acquire any non-Source Hydrosophist skillbook (Rezik in Fort Joy Ghetto or Simone at the Sanctuary of Amadia) and any non-Source Polymorph skillbook (Doctor Leste in Fort Joy Ghetto or Exter at the Sanctuary of Amadia).',
       'Combine both books in the Crafting menu to craft Healing Tears.',
       'Excellent 1 AP pre-buff for frontline support characters—note that orbiting tears will damage allied Undead (like Fane) if they stand beside the caster.',
     ],
@@ -413,7 +413,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   {
     id: 'sk-a1-corrosive-touch',
     title: 'Corrosive Touch',
-    subtitle: 'Crafted Hybrid Skill • 1 AP • Geomancer + Necromancer',
+    subtitle: 'Crafted Hybrid Skillbook • 1 AP • Armour Shred & Acid',
     act: 'act1',
     region: 'fort-joy-ghetto',
     category: 'skill',
@@ -423,9 +423,9 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     requirements: ['crafting'],
     statsOrReward:
       '1 AP, 1 Memory (Requires 1 Geomancer, 1 Necromancer) • Destroys Physical Armor on an adjacent target and applies Acid (dealing ongoing Physical Armor damage for 2 turns).',
-    hint: 'Combine any standard (non-Source) Geomancer skillbook with any standard Necromancer skillbook in the crafting menu.',
+    hint: 'Combine two non-Source skillbooks from complementary elemental and death-magic schools sold in Fort Joy or the Sanctuary of Amadia.',
     walkthrough: [
-      'Buy or loot any non-Source Geomancer skillbook (Maol or Gratiana) and any non-Source Necromancer skillbook (Mona or Kerban).',
+      'Buy or loot any non-Source Geomancer skillbook (Maol on the Fort Joy beach or Gareth at the Sanctuary of Amadia after rescue) and any non-Source Necromancer skillbook (Mona in Fort Joy Ghetto or Kerban at the Sanctuary of Amadia).',
       'Combine both books in the Crafting menu to craft Corrosive Touch.',
       'Ideal 1 AP armor-stripper for melee warriors and Necromancers trying to land Knockdown or Chicken Claw early against armored Magister knights.',
     ],
@@ -644,7 +644,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Needed before fighting a hostile beach wanderer or turning Fort Joy’s Magisters hostile by escaping.',
     requirements: [],
     statsOrReward:
-      'Giving a Yarrow Flower to Migo peacefully yields Migo’s Ring (+1 Armor, grants Restoration skill) and reunites him with Magister Yarrow for extra XP and a Fort Joy Keep key.',
+      'Giving a Yarrow Flower to Migo peacefully yields Migo’s Ring (+2 Magic Armour, grants Restoration skill) and reunites him with Magister Yarrow for extra XP and a Fort Joy Keep key.',
     hint: 'Pick the pale yellow herb growing along the grassy cliff ledges near Fort Joy’s western ramparts or near the Hidden Alcove path.',
     walkthrough: [
       'Gather a Yarrow Flower before approaching the southern Fort Joy beach—one grows along the upper western wall/ramparts near the Fort Joy gate ladder, and another grows near the Hidden Alcove / Crocodile beach.',
@@ -723,7 +723,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     category: 'collectable',
     subCategory: 'Permanent Progression Boost',
     missable: false,
-    cutoff: 'leave-reapers-eye',
+    cutoff: 'none',
     requirements: ['combat'],
     statsOrReward:
       'Permanently removes the Source Collar neck item, enabling Source Points, Origin Source skills (e.g., Time Warp, Dome of Protection), and Bless.',
@@ -777,7 +777,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Only obtainable during the opening tutorial ship sequence before boarding the lifeboat—there is no way back once the ship sinks.',
     requirements: ['thievery', 'telekinesis'],
     statsOrReward:
-      'Up to 3 Deathfog Barrels (95 kg each) carried into Fort Joy. Breaking one releases Deathfog that instantly kills any living (non-Undead) enemy—even Act I bosses like Dallis or Alexandar.',
+      'Up to 3 Deathfog Barrels (95 kg each) carried into Fort Joy. Breaking one releases Deathfog that instantly kills any living (non-Undead) enemy—including tough Act I bosses like Alexandar.',
     hint: 'During the shipwreck escape, inspect the locked skull-marked cargo room below decks before the Kraken destroys what is inside.',
     walkthrough: [
       'Preparation: Each Deathfog Barrel weighs 95 kg, requiring at least 13 Strength to pick up (boost Strength with Mashed Potatoes +2 from the ship kitchen, Human Encourage +1, starting Strength allocation, or grab them with Telekinesis).',
@@ -787,7 +787,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Carry the barrels to the lifeboat (or stay encumbered as you board—your inventory transfers cleanly to Fort Joy Beach). Store them by a waypoint and deploy with Telekinesis or Teleportation.',
     ],
     deNotes:
-      'Smuggling a Deathfog Barrel into Fort Joy makes defeating Dallis at the Fort Joy front gate trivial for the "Hammered" Steam achievement (note: Dallis herself is Undead, so drop the Deathfog on Alexandar or her Gheists to force her retreat!).',
+      'Smuggling a Deathfog Barrel into Fort Joy makes defeating Dallis at the Fort Joy front gate trivial for the "Hammered" Steam achievement (note: Dallis is immune to Deathfog, so drop the Deathfog on Alexandar or her Gheists to force her retreat!).',
     relatedIds: ['col-a1-bedroll'],
   },
   {
@@ -799,7 +799,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     category: 'collectable',
     subCategory: 'Essential Utility',
     missable: false,
-    cutoff: 'lady-vengeance-battle',
+    cutoff: 'none',
     requirements: ['thievery', 'wits'],
     statsOrReward:
       'Pair of infinite-use Teleporter Pyramids (Red & Blue): activate one in your inventory to instantly teleport your character (and linked followers) to the other pyramid’s location anywhere on the map.',
@@ -828,17 +828,18 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'escape-fort-joy',
     missableWarning:
-      'Speak with the lone hound on the beach before entering the dungeon kennels or provoking Fort Joy’s guards.',
+      'Speak with the lone hound in Fort Joy Ghetto before entering the dungeon kennels or provoking Fort Joy’s guards.',
     requirements: ['pet-pal'],
+    coordinates: 'X:211, Y:98',
     statsOrReward:
-      'Grants Buddy’s Key (calms Emmie and the Source Hounds inside Fort Joy Dungeon without combat), extra XP, and completes the Finding Emmie side quest.',
-    hint: 'Speak with the lonely dog wandering near the wooden jetty on Fort Joy’s northwestern beach using Pet Pal.',
+      'Grants Buddy’s Key (unlocks the Houndmaster’s door in Fort Joy Dungeon), peaceful passage past Emmie and the Source Hounds, and completes the Finding Emmie side quest for extra XP.',
+    hint: 'Speak with the lonely dog wandering Fort Joy Ghetto just outside the Elf Cavern entrance using Pet Pal.',
     walkthrough: [
-      'With a Pet Pal character, speak to Buddy on the beach near the Fort Joy Ghetto gate and promise to look for his missing mate, Emmie.',
-      'Buddy gives you Buddy’s Key (which smells like him) to show Emmie.',
-      'Inside Fort Joy Dungeon (Houndmaster’s quarters), enter the kennel room containing Emmie and the Source Hounds.',
-      'When Emmie confronts you, present Buddy’s Key via Pet Pal dialogue to pacify the entire pack peacefully without triggering a bloody fight.',
-      'Return to Buddy on the beach afterward to deliver the bittersweet news and collect final quest XP.',
+      'With a Pet Pal character, speak to Buddy in Fort Joy Ghetto just outside the Elf Cavern entrance (~X:211, Y:98) and promise to look for his missing mate, Emmie.',
+      'Buddy gives you Buddy’s Key, which unlocks the Houndmaster’s door inside Fort Joy Dungeon.',
+      'Enter the kennel room inside the Houndmaster’s quarters where Emmie and the Source Hounds guard the hall.',
+      'To pacify Emmie and the pack peacefully, mention Buddy in Pet Pal dialogue ("Ask if she knows Buddy" → "Tell her Buddy misses her very much"), OR throw the Red Rubber Ball found in the Houndmaster’s quarters.',
+      'Return to Buddy outside the Elf Cavern afterward to deliver the bittersweet news and collect final quest XP.',
     ],
     deNotes:
       'Enabling the "Animal Empathy" Gift Bag grants Pet Pal to all characters automatically, though it disables Steam achievements natively.',
@@ -925,7 +926,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     requirements: ['pet-pal', 'bless'],
     statsOrReward:
       'Transforms Feder back into a human merchant on the Sanctuary of Amadia scaffolding who sells high-level Act I Epic/Unique gear and gives a free reward item.',
-    hint: 'Use a divine blessing on the cursed flaming pigs in the Hollow Marshes, speak with the survivor using Pet Pal, and make sure the Seeker camp’s shrine flows with healing water.',
+    hint: 'Look for a distressed animal wandering near the northern Hollow Marshes slopes who survived an ancient affliction—guiding her toward refuge at the Seekers’ camp can lead to an unexpected reward.',
     walkthrough: [
       'Learn Bless inside Braccus Rex’s Vault and have your Source Collar removed so you can cast it.',
       'Locate the Burning Pigs wandering near the Hollow Marshes ruined tower/bridge and cast Bless on them (blessing the first pig spawns an undead lizard named Scapor—defeat or persuade him).',
@@ -950,10 +951,10 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Entering the prison kennel or Kniles’s cages aggressively can force combat before you can calm the dogs.',
     requirements: ['pet-pal', 'persuasion'],
     statsOrReward:
-      'Resolves the Houndmaster’s kennel hounds peacefully (with Buddy’s Key) and grants XP plus roleplay closure for freeing or comforting Birdie inside Kniles’s prison cells.',
-    hint: 'Bring a scent-bearing keepsake from the beach hound into the prison kennels, and check the locked dog cage inside Kniles’s flensing room.',
+      'Resolves the Houndmaster’s kennel hounds peacefully (via Buddy’s name or the Red Rubber Ball) and grants XP plus roleplay closure for freeing or comforting Birdie inside Kniles’s prison cells.',
+    hint: 'Speak with the lonely hound outside the Elf Cavern before entering the dungeon kennels, and check the locked dog cage inside Kniles’s flensing room.',
     walkthrough: [
-      'Kennel Pack (Emmie & Source Hounds): Obtain Buddy’s Key from Buddy on the beach first, then show it to Emmie inside the Houndmaster’s kennel room via Pet Pal so the dogs stand down peacefully.',
+      'Kennel Pack (Emmie & Source Hounds): Speak with Buddy outside the Elf Cavern (~X:211, Y:98) first for Buddy’s Key (which unlocks the Houndmaster’s door), then pacify Emmie via Pet Pal dialogue ("Ask if she knows Buddy" → "Tell her Buddy misses her very much") or by throwing the Red Rubber Ball found in the Houndmaster’s quarters.',
       'Birdie (Kniles’s Flensing Room): Inside Kniles the Flenser’s chamber, approach the locked cage holding the traumatized dog Birdie after dealing with Kniles (peacefully via Atusa’s Leg or through combat).',
       'Speak to Birdie with Pet Pal—you can unlock the cage (Thievery/key) and either comfort/calm him with Persuasion to set him free peacefully or grant him mercy, earning XP and avoiding unnecessary hostility.',
     ],
@@ -1013,7 +1014,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     region: 'fort-joy-ghetto',
     category: 'secret',
     subCategory: 'Secret Passage',
-    missable: false,
+    missable: true,
     cutoff: 'leave-reapers-eye',
     requirements: ['wits'],
     statsOrReward:
@@ -1138,12 +1139,12 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     requirements: ['bless', 'teleport'],
     statsOrReward:
       'Opens a secret treasure portal containing a Tormented Soul rune/crafting component, an Epic-tier item chest, and a Decaying Skull for progressing through Gargoyle’s Maze.',
-    hint: 'Find the skeleton engulfed in cursed blue flames inside the eastern wing of Gargoyle’s Maze—ordinary water will not save him, so try dousing him with blood before applying a divine blessing.',
+    hint: 'Explore the inner courtyard of Gargoyle’s Maze to find a skeleton engulfed in unnatural flames—standard water and healing spells will fail here, so experiment with other ways to neutralize a cursed fire.',
     walkthrough: [
-      'Reach the Historian inside the western/central Necrofire courtyard of Gargoyle’s Maze (accessible via skulls, jump skills, or backtracking from Braccus’s Tower) and defeat the surrounding skeletons first.',
-      'DO NOT cast Rain or standard healing spells on him (water triggers explosions/cursed steam, and healing hurts Undead).',
-      'Create a Blood surface directly beneath the Historian—either cast Blood Rain (Hydrosophist + Necromancer crafted skill) directly over him, or use an Elf’s Flesh Sacrifice right beside him so blood pools under his feet.',
-      'The moment the blood extinguishes the Necrofire, IMMEDIATELY cast Bless on the Historian before he burns/bleeds out.',
+      'Reach the Historian inside the inner courtyard of Gargoyle’s Maze (accessible via decaying skulls, jump skills, or backtracking from Braccus’s Tower) and defeat the surrounding skeletons first.',
+      'The Historian burns with cursed Hellfire—DO NOT cast Rain or standard healing spells on him (water triggers cursed steam/explosions, and conventional healing harms Undead).',
+      'Create a Blood surface directly beneath the Historian—either cast Blood Rain (Hydrosophist + Necromancer crafted skill) over him, or use an Elf’s Flesh Sacrifice right beside him so blood pools under his feet.',
+      'Cast Bless directly on the Blood surface beneath him to turn it into Blessed Blood, which immediately extinguishes his Hellfire and cures his curse.',
       'Cured, the Historian thanks you and activates a nearby portal to a hidden chest containing a Tormented Soul, Epic gear, and a Maze skull. (Also check the cursed chest inside Braccus’s Tower nearby for the Devourer’s Claws!)',
     ],
     relatedIds: ['sk-a1-blood-rain', 'sk-a1-bless', 'sec-a1-gargoyle-maze-shortcut'],
