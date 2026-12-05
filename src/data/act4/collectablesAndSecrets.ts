@@ -215,12 +215,12 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     requirements: ['crafting'],
     coordinates: 'X:73, Y:303',
     statsOrReward:
-      'Combine Tea Leaves with Lady Kemm’s Teapot on her table: Brewed Green Tea = -2 AP cost to ALL actions/skills (min 1 AP) for 3 turns (0 AP to drink!) | White Tea = -1 AP cost to all actions for 3 turns | Black Tea = +2 Maximum AP for 3 turns.',
+      'Combine Tea Leaves with Lady Kemm’s Teapot on her table: Brewed Green Tea = -2 AP cost to ALL actions/skills (min 1 AP) for 3 turns (0 AP to drink; raw Green Tea Leaves = -1 AP) | Brewed White Tea = +2 Maximum AP for 3 turns (raw White Tea Leaves = +1 Max AP) | Brewed Black Tea = +75% Fire Resistance for 3 turns (raw Black Tea Leaves = +50% Fire Resistance; no AP effect).',
     hint: 'Visit the parlor of the noblewoman on the ground floor of the northwestern mansion, open trade during dialogue, and inspect the steaming teapot resting beside her.',
     walkthrough: [
       'Enter Lord Kemm’s Mansion in northwestern Arx and speak with Lady Paulina Kemm in the ground-floor tea salon (around X:73, Y:303).',
       'Click the Trade icon during dialogue (or pickpocket her) to purchase all her Green Tea Leaves, White Tea Leaves, and Black Tea Leaves—she restocks every time you level up or after ~1 real-time hour!',
-      'DO NOT eat raw tea leaves directly; instead, interact with the Teapot sitting on Lady Kemm’s table (combining leaves with the teapot) to brew them into cups of Green Tea, White Tea, and Black Tea.',
+      'DO NOT eat raw tea leaves directly (raw leaves give weaker versions: -1 AP for Green, +1 Max AP for White, +50% Fire Res for Black); instead, combine leaves with the Teapot sitting on Lady Kemm’s table to brew full-strength Green Tea (-2 AP), White Tea (+2 Max AP), and Black Tea (+75% Fire Resistance).',
       'Brewed Green Tea costs 0 AP to drink in combat and reduces the AP cost of EVERY skill and attack by -2 AP (down to 1 AP minimum) for 3 full turns—widely considered the single most overpowered item in DOS2:DE.',
       'Brew a huge stockpile BEFORE confronting Lord Kemm in his vault so Lady Kemm remains friendly while you farm restocks!',
     ],
@@ -276,13 +276,14 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     requirements: ['thievery', 'wits'],
     coordinates: 'X:62, Y:315',
     statsOrReward:
-      'Three major antiques for Cat the Appraiser ("Old Means Gold": Cup of the Kings, Scrolls of Eternity, Painting of the Divine) PLUS the vital "Responsibility" painting required to unlock Kemm’s secret God King Vault!',
-    hint: 'Speak with Trader Adam outside the northwestern estate and Cat the Appraiser inside, and inspect both the estate vault and the sewers’ thieves’ hideout for a uniquely titled painting.',
+      'Three major antiques for Cat the Appraiser ("Old Means Gold": Cup of the Kings, Scrolls of Eternity, Painting of the Divine) PLUS two distinct puzzle paintings for Kemm’s Vault: the Unusual Painting ("Second Passion of Lucian") opens the secret God King Vault, and the "Responsibility" painting inside opens the hatch to Lord Arhu’s prison!',
+    hint: 'Speak with Trader Adam outside the northwestern estate and Cat the Appraiser inside, and inspect the sewers’ thieves’ hideout and Arx Cathedral for an unusual religious artwork before exploring Kemm’s Vault.',
     walkthrough: [
       'Talk to Trader Adam outside Lord Kemm’s Mansion and Cat the Appraiser inside the left ground-floor room to start "Old Means Gold" (remember to trade with Cat for Rutoma Rivelleis first!).',
       'Inside Lord Kemm’s Vault, retrieve the three requested antiques (Cup of the Kings, Scrolls of Eternity, and Painting of the Divine) for huge gold rewards.',
-      'CRITICAL PUZZLE ITEM — The "Responsibility" Painting: Locate the painting titled "Responsibility" (either purchased/stolen from Big Tomorah in the Arx Sewers Thieves’ Guild—where it was originally stashed—or recovered from Kemm’s collection).',
-      'Inside Kemm’s Vault, place "Responsibility" into the empty painting frame beside the God King altar to unlock the concealed wall switch into the secret inner vault holding The Swornbreaker, An Maflin, Ruvola, and The Devourer’s Maw!',
+      'STEP 1 — Unusual Painting ("Second Passion of Lucian"): Acquire this painting from Big Tomorah in the Arx Sewers Thieves’ Guild (a backup replica is also located in the Arx Cathedral). Inside Kemm’s Vault, cast Spirit Vision to spot the empty wall frame and place the Unusual Painting into it to unlock the secret God King Vault holding The Swornbreaker, An Maflin, Ruvola, and the "Responsibility" painting.',
+      'STEP 2 — "Responsibility" Painting: Carry the "Responsibility" painting from the secret God King Vault deeper to the God King shrine ("Only the God King knows the weight of Responsibility") and place it onto the God King altar to open the hatch down to Lord Arhu’s prison!',
+      'Note: The Devourer’s Maw is in a separate locked display cabinet in Kemm’s Vault (X:526, Y:1023; button code 2 - 3 - 2 - 1 - 1 - 3), NOT behind the painting puzzle.',
     ],
     relatedIds: [
       'sec-a4-kemm-vault-secret-chamber',
@@ -411,11 +412,12 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Collect all Arx Eternal Artefacts (especially in the Black House cellar) and craft Giant Framed Runes BEFORE descending into Lucian’s Tomb!',
     requirements: ['crafting'],
     statsOrReward:
-      'Combining an Eternal Artefact with endgame gear adds permanent bonus stats without using a rune slot (e.g., Chest: +2 Warfare, +20% Air Res | Helmet: +1 Huntsman, +10% Air Res | Gloves: +1 Warfare, +15% Air Res | Boots: +1 Thievery, +15% Air Res | Rings: +1 Polymorph, +15% Poison Res | Amulet: +1 Scoundrel, +15% Air Res | Weapons: bonus Air damage + 10% Stun).',
+      'Exact DOS2:DE Eternal Artefact crafting bonuses (no rune slot used): Chest: +10% Air Res | Helmet: +2 Finesse, +1 Huntsman | Gloves: +2 Constitution, +10% Earth Res | Belt: +2 Strength, +1 Warfare | Leggings: +1 Polymorph, +10% Air Res | Boots: +1 Thievery, +0.1 Movement | Ring: +1 Scoundrel, +10% Poison Res | Amulet: +10% Fire Res, +2% Critical Chance, +5% Dodging | Weapon (thinner artefact; excludes staves & wands): +25% Air Damage + 15% chance to set Shocked (1 turn).',
     hint: 'Search the Black House basement and high-security Arx vaults for glowing Eternal Artefacts, and buy Giant Runes plus Rune Frames from Arx Square traders.',
     walkthrough: [
       'Loot the multiple Eternal Artefacts stored inside the Black House cellar (as well as any remaining artefacts from Acts II–III and Arx vaults).',
-      'Combine each Eternal Artefact with your final Level 19–20 gear in the Crafting menu (e.g., apply to The Devourer’s Heart, Nazad Hunola, Kallisteis, Dora Rav, or Falone) for free permanent combat abilities and resistances.',
+      'Combine each Eternal Artefact with your endgame gear in the Crafting menu—note that many unique items CANNOT be combined with Eternal Artefacts, so apply them to top-tier Divine/Legendary pieces (especially Belt for +2 Str / +1 Warfare, Helmet for +2 Fin / +1 Huntsman, Ring for +1 Scoundrel, and Leggings for +1 Polymorph) or verified compatible gear.',
+      'Note on Weapons: Only the thinner Weapon Eternal Artefact enchants weapons (+25% Air Damage + 15% Shocked for 1 turn), and it cannot be applied to Staves or Wands.',
       'Buy Giant Flame / Masterwork / Venom / Thunder / Frost Runes and Rune Frames of Power / Mystical Rune Frames from Arx traders (Tarquin, Trader Aravae, Trader Friel, Trader Non) to fill the 3 rune slots on The Devourer’s Heart, 2 slots on Contamination pieces, and your endgame weapons.',
     ],
     relatedIds: [
@@ -552,18 +554,18 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'enter-lucians-tomb',
     missableWarning:
-      'Finish all shopping with Lady Kemm, Lord Omyt, and Cat the Appraiser upstairs BEFORE breaking the barrier in the vault’s deepest room!',
+      'Finish all shopping with the northwestern estate’s upstairs NPCs BEFORE breaking the barrier in the vault’s deepest room!',
     requirements: ['wits', 'spirit-vision', 'source', 'combat'],
     coordinates: 'X:510, Y:1032',
     statsOrReward:
-      'Unlocks the secret God King Vault (containing The Swornbreaker, An Maflin, Ruvola, and The Devourer’s Maw), frees Lord Arhu, and drops Kemm’s Deflector.',
-    hint: 'Examine the empty artwork slot beside the subterranean altar carefully—and cast Spirit Vision once you reach the chained prisoner deeper below.',
+      'Resolves all three Kemm’s Vault puzzles: (1) Secret God King Vault (The Swornbreaker, An Maflin, Ruvola, and "Responsibility"), (2) God King Altar Hatch to Lord Arhu’s prison & Kemm’s Deflector, and (3) Display Cabinet holding The Devourer’s Maw.',
+    hint: 'Use Spirit Vision to inspect empty wall frames, study the shrine inscription deeper in the vault, and check the owner’s collection index for the locked display cabinet.',
     walkthrough: [
       'Descend into Lord Kemm’s Vault through the drained garden pond hatch and defeat the patrolling stone automatons (destroy their Source or burst them down).',
-      'Find the painting titled "Responsibility" (in Big Tomorah’s Thieves’ Guild stash or Kemm’s upper collection) and place it onto the empty painting frame beside the God King altar to open the concealed wall passage.',
-      'Inside the hidden God King Vault, loot the intact Swornbreaker, An Maflin (on the floor), Ruvola (chest), and The Devourer’s Maw (deep chamber).',
-      'Inspect the hidden switch/hatch to descend into the lower prison chamber where Lord Arhu is held captive inside a barrier.',
-      'Cast Spirit Vision to reveal the three ghostly Black Ring spirits maintaining Arhu’s cage—consume all three with Source Vampirism (or persuade/dispel them) to drop the shield and trigger the boss battle against Lord Linder Kemm (loot Kemm’s Deflector from his body!).',
+      'Puzzle 1 — Secret God King Vault: Bring the Unusual Painting ("Second Passion of Lucian") from Big Tomorah in the Arx Sewers Thieves’ Guild (or the backup replica in the Arx Cathedral). Cast Spirit Vision in Kemm’s Vault to spot the empty frame and insert the Unusual Painting to open the secret God King Vault holding The Swornbreaker, An Maflin (on the floor), Ruvola (chest), and the "Responsibility" painting.',
+      'Puzzle 2 — Lord Arhu’s Hatch: Deeper in the vault at the God King shrine ("Only the God King knows the weight of Responsibility"), place the "Responsibility" painting onto the God King altar to open the hatch descending into Lord Arhu’s prison.',
+      'Cast Spirit Vision inside Arhu’s prison to reveal the three ghostly Black Ring spirits maintaining his barrier—consume all three with Source Vampirism (or dispel them) to free Arhu and trigger the boss battle against Lord Linder Kemm (loot Kemm’s Deflector from his body!).',
+      'Puzzle 3 — The Devourer’s Maw Display Cabinet (separate puzzle, X:526, Y:1023): Read "Lord Kemm’s Collection Index" and press the display cabinet buttons in exact sequence 2 – 3 – 2 – 1 – 1 – 3 to claim The Devourer’s Maw.',
     ],
     relatedIds: [
       'col-a4-responsibility-painting',
@@ -597,7 +599,7 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Method 1 (Cleanest — Tornado): Equip the Confiscated Ancient Empire Air Staff (from the Magister Barracks lower vault) or cast Tornado to erase the Necrofire puddles completely—Revenants cannot revive with no Necrofire!',
       'Method 2 (Bless + Rain): Cast Bless on Necrofire to turn it into regular Fire, then douse it with Rain, AND smash all Cursed Mirrors around the hall.',
       'Method 3 (Skip): Sneak or Teleport/Jump along the perimeter straight through the courtyard into the Consulate garden portal.',
-      'Once past the burning halls, grab Voor d’Aravel from the garden/upper lounge chest and The Devourer’s Heart near the backyard shoreline (X:158, Y:391).',
+      'Once past the burning halls, grab Voor d’Aravel from the garden/upper lounge chest and loot The Devourer’s Heart from the wrecked boat along the Consulate shoreline (X:158, Y:391).',
     ],
     relatedIds: [
       'u-a4-confiscated-ancient-empire-air-staff',
@@ -620,12 +622,12 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     requirements: ['persuasion', 'thievery'],
     coordinates: 'X:185, Y:620',
     statsOrReward:
-      'Access to Big Tomorah’s Thieves’ Guild (source of the "Responsibility" painting needed for Kemm’s Vault), Little Marget’s orphan clues, and multiple secret sewer shortcuts.',
+      'Access to Big Tomorah’s Thieves’ Guild (guards the Unusual Painting "Second Passion of Lucian" needed to open Kemm’s secret God King Vault—backup replica in Arx Cathedral), Little Marget’s orphan clues, and multiple secret sewer shortcuts.',
     hint: 'Follow the western subterranean tunnels beneath Arx to discover a lively hideout run by resourceful street orphans.',
     walkthrough: [
       'Enter the Arx Sewers (via the coastal outskirts pipe, the grate near the ruined Magister Barracks, or Micheil Ros’s basement).',
       'Navigate the western sewer corridors (disarming or jumping past poison/mine traps) to reach the Thieves’ Guild hideout run by Big Tomorah.',
-      'Speak with Big Tomorah and Little Marget: you can purchase, persuade, or steal the "Responsibility" painting directly from Big Tomorah (vital for unlocking Kemm’s secret God King Vault!).',
+      'Speak with Big Tomorah and Little Marget: retrieve the Unusual Painting ("Second Passion of Lucian") guarded by Big Tomorah (or grab the backup replica inside the Arx Cathedral)—this is the painting placed into the empty frame in Kemm’s Vault to reveal the secret God King Vault.',
       'Speak with the children around the hideout for extra XP, lore about Arx’s nobles, and alternate sewer routes toward Isbeil’s laboratory.',
     ],
     relatedIds: ['col-a4-responsibility-painting', 'sec-a4-kemm-vault-secret-chamber'],
@@ -724,17 +726,17 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'enter-lucians-tomb',
     missableWarning:
-      'Two display cases in this cellar are permanently linked—opening one seals the other forever! Choose between Strength plate or Finesse leather before applying any liquid.',
-    requirements: ['source', 'thievery'],
+      'Two display cases in this cellar are permanently linked—opening one seals the other forever! Decide between Strength plate or Finesse leather before triggering either lock.',
+    requirements: ['wits', 'thievery'],
     coordinates: 'Black House Basement',
     statsOrReward:
-      'Frees Jahan (if recruited/met in Act II), yields multiple Eternal Artefacts, and unlocks EITHER Kvyn’s Armor Set (Blood) OR Lord Ruaney’s Armor Set (Water).',
-    hint: 'Find the stairway or rear cellar hatch leading beneath the ominous eastern manor to discover a captive ally and twin elemental reliquaries.',
+      'Frees Jahan (if recruited/met in Act II), yields multiple Eternal Artefacts, and unlocks EITHER Kvyn’s Armor Set OR Lord Ruaney’s Armor Set by short-circuiting your chosen display case.',
+    hint: 'Find the stairway or rear cellar hatch leading beneath the ominous eastern manor to discover a captive ally and twin power-locked reliquaries.',
     walkthrough: [
       'Enter the Black House basement (either after resolving the manor upstairs or by sneaking down the interior stairs / rear hatch).',
       'Locate and free Jahan from his prison cell (if you dealt with him in Act II Cloisterwood) for extra story closure.',
       'Collect the multiple Eternal Artefacts tucked around the basement tables and shelves for endgame gear enchanting.',
-      'Linked Display Case Puzzle: Two display cases sit opposite each other—applying Blood (Blood Rain / Flesh Sacrifice) unlocks Kvyn’s Armor Set (Heart, Helm, Hands; Strength plate + Flight), while applying Water (Rain) unlocks Lord Ruaney’s Armor Set (Britches, Boots; +7 Finesse + permanent Erratic Wisp). Opening one PERMANENTLY locks the other!',
+      'Linked Display Case Puzzle: Both display cases unlock by short-circuiting your chosen side with a conductive surface (Water or Blood, e.g., Rain / Water Balloon / Blood Rain) + Electricity (e.g., Electric Discharge)—Kvyn’s Armor Set (Heart, Helm, Hands; Strength plate + Flight) vs. Lord Ruaney’s Armor Set (Britches, Boots; +7 Finesse + permanent Erratic Wisp). Keep the electrified puddle strictly localized to your chosen side, because opening one case PERMANENTLY seals the other!',
     ],
     relatedIds: [
       'u-a4-kvyns-heart',

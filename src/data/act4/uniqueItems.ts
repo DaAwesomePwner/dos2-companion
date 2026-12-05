@@ -20,10 +20,10 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
     coordinates: 'X:158, Y:391',
     statsOrReward:
       'Level 20 Chest Armour (Req: 14 Strength) • 845 Physical Armour, 131 Magic Armour • +2 Warfare, +10% Critical Chance, +10% Accuracy, Reflects 20% of damage taken, 3 Empty Rune Slots (only armour in DOS2 with 3 rune slots!) • Full 5-Piece Set Bonus (Devourer’s Slumber): scales all 5 pieces to Level 20, marks a random enemy at combat start for bonus damage, and heals + resets ALL cooldowns upon killing the marked target.',
-    hint: 'Explore the ruined backyard and shoreline beyond the Lizard Consulate to locate a fallen dragon-knight’s chestpiece.',
+    hint: 'Explore the ruined backyard and shoreline beyond the Lizard Consulate to locate a wrecked vessel holding a fallen dragon-knight’s chestpiece.',
     walkthrough: [
-      'Navigate through or around the Lizard Consulate courtyard to reach the backyard / coastal shore area (around X:158, Y:391).',
-      'Locate and loot The Devourer’s Heart chestpiece to advance "A Hunger from Beyond".',
+      'Navigate through or around the Lizard Consulate courtyard to reach the backyard / coastal shoreline (around X:158, Y:391).',
+      'Inspect the wrecked boat resting along the Consulate shoreline and loot The Devourer’s Heart chestpiece to advance "A Hunger from Beyond".',
       'CRITICAL RUNE WARNING: Before triggering the final dream-realm confrontation that awakens the full 5-piece set to Level 20, unslot EVERY rune from all Devourer pieces—scaling them to Level 20 destroys any currently socketed runes.',
       'Pair with The Devourer’s Claws (Act I), Steps (Act II), Eminence (Act III), and Maw (Act IV Kemm’s Vault), then resolve the final Devourer spirit encounter to awaken all 5 pieces to Level 20.',
     ],
@@ -53,10 +53,11 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
     coordinates: 'X:526, Y:1023',
     statsOrReward:
       'Level 20 Helmet (Req: 14 Strength) • 453 Physical Armour, 84 Magic Armour • +2 Warfare, +2 Perseverance, Immunity to Terrified • Grants Skill: Enrage • Full 5-Piece Set Bonus (Devourer’s Slumber): scales all 5 pieces to Level 20 and resets all cooldowns on marked-target kill.',
-    hint: 'Search the deepest hidden chambers of the noble’s subterranean vault in northwestern Arx.',
+    hint: 'Inspect the locked display cabinets inside the noble’s subterranean vault in northwestern Arx and consult the owner’s collection index for the mechanism order.',
     walkthrough: [
       'Drain the koi pond in Lord Kemm’s Gardens using the hidden bush lever to enter Lord Kemm’s Vault.',
-      'Reach the deeper vault chambers (around X:526, Y:1023) behind the secret artwork mechanism to locate The Devourer’s Maw.',
+      'Locate the locked display cabinet in Kemm’s Vault (around X:526, Y:1023)—this is a separate puzzle from the hidden painting vault.',
+      'Follow the clue in "Lord Kemm’s Collection Index" and press the cabinet buttons in the exact sequence: 2 – 3 – 2 – 1 – 1 – 3 to unlock the case and claim The Devourer’s Maw.',
       'Unslot any runes from your existing Devourer pieces before equipping all 5 and completing the final "A Hunger from Beyond" dream confrontation so no runes are lost when the set scales to Level 20.',
     ],
     deNotes:
@@ -116,9 +117,9 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Unique Two-Handed Axe/Scythe (Level 18+) • Physical Damage, +20% Critical Chance, 165% Critical Multiplier • +3 Strength, +3 Intelligence, +2 Necromancer • Grants Skill: Swornbreaker (1 AP, 0 Source; severs a God King Covenant, consuming durability).',
     hint: 'Uncover the concealed inner sanctum behind the artwork puzzle inside the noble’s subterranean vault in Arx.',
     walkthrough: [
-      'Enter Lord Kemm’s Vault via the drained koi pond hatch in Kemm’s Gardens.',
-      'Solve the hidden artwork slot by placing the "Responsibility" painting onto the blank frame beside the altar to open the secret room.',
-      'Claim the intact Swornbreaker inside the secret vault alongside An Maflin and Ruvola.',
+      'First retrieve the Unusual Painting ("Second Passion of Lucian") guarded by Big Tomorah in the Arx Sewers Thieves’ Guild (a backup replica also exists in the Arx Cathedral).',
+      'Enter Lord Kemm’s Vault via the drained koi pond hatch in Kemm’s Gardens, cast Spirit Vision to locate the empty wall frame, and place the Unusual Painting into the frame to open the secret God King Vault.',
+      'Claim the intact Swornbreaker inside the secret vault alongside An Maflin, Ruvola, and the "Responsibility" painting.',
       'Plan your two total Swornbreakers (Act III forged + this Act IV copy) across Almira, Windego, Sadha, or a Sworn Avatar—see the Swornbreaker Allocation Guide before handing either away.',
     ],
     deNotes:
@@ -228,7 +229,7 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
     missableWarning:
       'Buy or steal from the outskirts martial merchant before entering Lucian’s Tomb.',
     requirements: [],
-    coordinates: 'X:346, Y:114',
+    coordinates: 'X:268, Y:283',
     statsOrReward:
       'Level 18 Two-Handed Mace (Req: 14 Strength) • Physical Damage • +25% Critical Chance, 180% Critical Multiplier, +50% Cleave Damage • +3 Strength, +2 Constitution, +2 Warfare • 25% chance to set Knocked Down (1 turn) • Grants Skill: Challenge.',
     hint: 'Browse the inventory of the Warfare merchant stationed outside the main Arx gates near the pilgrim camp.',
@@ -751,7 +752,7 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
   {
     id: 'u-a4-mantle-of-the-faithful',
     title: 'Mantle of the Faithful',
-    subtitle: 'Unique Chest Armour • Level 18 (Faithful Set — 4/9)',
+    subtitle: 'Unique Chest Armour • Level 20 (Faithful Set — 4/9)',
     act: 'act4',
     region: 'arx-city',
     category: 'unique-item',
@@ -763,7 +764,7 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
     requirements: [],
     coordinates: 'X:273, Y:388',
     statsOrReward:
-      'Level 18 Chest Armour (Req: 14 Intelligence) • High Magic Armour • +3 Intelligence, +2 Constitution, +1 Pyrokinetic, +0.2 Movement • Full 9-Piece Faithful Set Bonus: Permanent Blessed status.',
+      'Level 20 Chest Armour (Req: 14 Intelligence) • High Magic Armour • +3 Intelligence, +2 Constitution, +1 Pyrokinetic, +0.2 Movement • Full 9-Piece Faithful Set Bonus: Permanent Blessed status.',
     hint: 'Trade with the pilgrims gathered inside the Arx Cathedral.',
     walkthrough: [
       'Enter the Arx Cathedral and speak with the pilgrim trader around X:273, Y:388.',
@@ -781,7 +782,7 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
   {
     id: 'u-a4-cowl-of-the-faithful',
     title: 'Cowl of the Faithful',
-    subtitle: 'Unique Helmet • Level 18 (Faithful Set — 5/9)',
+    subtitle: 'Unique Helmet • Level 20 (Faithful Set — 5/9)',
     act: 'act4',
     region: 'arx-city',
     category: 'unique-item',
@@ -793,7 +794,7 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
     requirements: [],
     coordinates: 'X:296, Y:411',
     statsOrReward:
-      'Level 18 Helmet (Req: 14 Intelligence) • 58 Physical Armour, 406 Magic Armour • +2 Constitution, +2 Memory, +0.2 Movement • Full 9-Piece Faithful Set Bonus: Permanent Blessed status.',
+      'Level 20 Helmet (Req: 14 Intelligence) • 58+ Physical Armour, 406+ Magic Armour • +2 Constitution, +2 Memory, +0.2 Movement • Full 9-Piece Faithful Set Bonus: Permanent Blessed status.',
     hint: 'Speak with the pink-robed pilgrim standing outside the Arx Cathedral courtyard.',
     walkthrough: [
       'Locate the pink-robed pilgrim in the Arx Cathedral forecourt (around X:296, Y:411).',
@@ -936,8 +937,8 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Level 20 Shield (Req: 14 Constitution) • ~1,355 Physical Armour, ~232 Magic Armour, 20% Blocking • +5 Strength, +2 Constitution, +1 Warfare, +1 Single-Handed, +1 Polymorph, +6 Initiative, +0.1 Movement, +10% Dodging, Reflects 10% melee damage as Physical, 1 Empty Rune Slot • Sets Death Wish (DE) • Grants Skill: Flay Skin (note: does not grant standard Shields Up).',
     hint: 'Hold Alt while exploring near the altar inside the concealed subterranean vault beneath the northwestern estate.',
     walkthrough: [
-      'Enter Lord Kemm’s Vault via the drained garden pond hatch and reach the hidden altar chamber.',
-      'Look on the floor beside the God King altar / doorway leading deeper into the vault to spot An Maflin.',
+      'Enter Lord Kemm’s Vault via the drained garden pond hatch, cast Spirit Vision to find the empty wall frame, and insert the Unusual Painting ("Second Passion of Lucian" from Big Tomorah or the Arx Cathedral replica) to open the secret God King Vault.',
+      'Look on the floor inside the secret God King Vault (near the altar/doorway area) to spot An Maflin—hold Alt so you do not walk past it.',
       'Note: In Definitive Edition, An Maflin sets permanent Death Wish (boosting damage inversely with missing HP) and grants Flay Skin instead of Shields Up—making it a monster offensive shield for Bouncing Shield / Necromancer tanks.',
     ],
     deNotes:
@@ -998,8 +999,8 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
     hint: 'Open the concealed room behind the paintings inside the noble’s subterranean vault.',
     walkthrough: [
       'Enter Lord Kemm’s Vault via the drained garden pond hatch.',
-      'Solve the hidden painting puzzle ("Responsibility" in the empty altar frame) to open the secret vault room.',
-      'Loot Ruvola from the chest inside the concealed chamber.',
+      'Use Spirit Vision to spot the empty wall frame and place the Unusual Painting ("Second Passion of Lucian" from Big Tomorah’s Thieves’ Guild or the Arx Cathedral replica) into it to open the secret God King Vault.',
+      'Loot Ruvola from the chest inside the concealed chamber (alongside The Swornbreaker, An Maflin, and the "Responsibility" painting).',
       'Top-tier endgame Intelligence/Summoning chestpiece with +5 Intelligence, +2 Wits, +2 Summoning, huge Magic Armour, and +10% all-elemental resistance.',
     ],
     relatedIds: [
@@ -1329,15 +1330,16 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
     exclusiveWith: ['u-a4-lord-ruaneys-britches', 'u-a4-lord-ruaneys-boots'],
     missableWarning:
       'Locked inside a linked cellar display case—opening Kvyn’s display case PERMANENTLY seals Lord Ruaney’s display case!',
-    requirements: ['source'],
+    requirements: ['wits'],
     coordinates: 'Black House Basement',
     statsOrReward:
       'Level 18 Plate Chest Armour (Req: 14 Strength) • 589 Physical Armour, 66 Magic Armour • +117 Vitality, -2 Sneaking, Reflects 10% melee damage as Air • Grants Skill: Flight.',
-    hint: 'Inspect the twin elemental display cases inside the Black House basement and choose carefully between Blood and Water.',
+    hint: 'Inspect the twin power-locked display cases inside the Black House basement and look for a way to overload only the side you want.',
     walkthrough: [
       'Enter the Black House basement via the cellar entrance or interior hatch.',
       'Locate the two linked display cases holding Kvyn’s Set (Strength) and Lord Ruaney’s Set (Finesse).',
-      'Apply Blood (e.g., Blood Rain or Flesh Sacrifice) to activate Kvyn’s display case—this unlocks Kvyn’s Heart, Kvyn’s Helm, and Kvyn’s Hands while PERMANENTLY locking Lord Ruaney’s case.',
+      'Short-circuit Kvyn’s side specifically by creating a localized Water or Blood puddle (e.g., Rain, Water Balloon, or Blood Rain) strictly beneath Kvyn’s case and striking it with an Electric skill (e.g., Electric Discharge)—this unlocks Kvyn’s Heart, Kvyn’s Helm, and Kvyn’s Hands while PERMANENTLY sealing Lord Ruaney’s case.',
+      'Caution: Keep the conductive puddle isolated to Kvyn’s side so you do not accidentally short-circuit the opposite display case first!',
     ],
     relatedIds: [
       'u-a4-kvyns-helm',
@@ -1358,14 +1360,14 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
     exclusiveWith: ['u-a4-lord-ruaneys-britches', 'u-a4-lord-ruaneys-boots'],
     missableWarning:
       'Found alongside Kvyn’s Heart in the Black House basement—mutually exclusive with Lord Ruaney’s Armor Set!',
-    requirements: ['source'],
+    requirements: ['wits'],
     coordinates: 'Black House Basement',
     statsOrReward:
       'Level 18 Plate Helmet (Req: 14 Strength) • 236 Physical Armour, 33 Magic Armour • -2 Wits, -10% Earth Resistance, -10% Air Resistance • Grants Skill: Petrifying Visage.',
-    hint: 'Unlocked in the same Blood-activated Black House basement display case as Kvyn’s Heart.',
+    hint: 'Unlocked inside the same Black House basement display case as Kvyn’s Heart.',
     walkthrough: [
       'Descend into the Black House basement and find the twin linked display cases.',
-      'Use Blood (Blood Rain / bleeding) to open Kvyn’s display case (permanently locking Lord Ruaney’s case).',
+      'Short-circuit Kvyn’s display case by placing a localized Water or Blood puddle on Kvyn’s side and hitting it with an Electric spell (permanently locking Lord Ruaney’s case).',
       'Loot Kvyn’s Helm alongside Kvyn’s Heart and Kvyn’s Hands.',
     ],
     relatedIds: [
@@ -1386,16 +1388,16 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
     cutoff: 'enter-lucians-tomb',
     exclusiveWith: ['u-a4-lord-ruaneys-britches', 'u-a4-lord-ruaneys-boots'],
     missableWarning:
-      'Found in the Blood-activated Black House basement display case—mutually exclusive with Lord Ruaney’s Set!',
-    requirements: ['source'],
+      'Found inside a linked Black House basement display case—mutually exclusive with Lord Ruaney’s Armor Set!',
+    requirements: ['wits'],
     coordinates: 'Black House Basement',
     statsOrReward:
       'Level 18 Plate Gloves (Req: 14 Strength) • 236 Physical Armour, 33 Magic Armour • +7 Strength, +2 Two-Handed, +10% Water Resistance, -6 Finesse, -5 Thievery, -2 Dual Wielding • Grants Skill: Tentacle Lash.',
-    hint: 'Claimed from the Blood-activated reliquary case inside the Black House basement.',
+    hint: 'Claimed from the Strength reliquary case inside the Black House basement by overloading its side of the circuit.',
     walkthrough: [
       'Reach the linked display cases in the Black House basement.',
-      'Trigger Kvyn’s display case with Blood to unlock Kvyn’s Hands (+7 Strength & +2 Two-Handed—massive for a two-handed Strength warrior who doesn’t care about Finesse or Thievery!).',
-      'Note: Opening this case permanently seals Lord Ruaney’s display case.',
+      'Short-circuit Kvyn’s side using a localized Water/Blood puddle + Electric spell to unlock Kvyn’s Hands (+7 Strength & +2 Two-Handed—massive for a two-handed Strength warrior who doesn’t care about Finesse or Thievery!).',
+      'Note: Keep the electrified puddle localized to Kvyn’s side; opening this case permanently seals Lord Ruaney’s display case.',
     ],
     relatedIds: [
       'u-a4-kvyns-heart',
@@ -1415,16 +1417,16 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
     cutoff: 'enter-lucians-tomb',
     exclusiveWith: ['u-a4-kvyns-heart', 'u-a4-kvyns-helm', 'u-a4-kvyns-hands'],
     missableWarning:
-      'Locked inside the Water-activated Black House basement display case—opening it PERMANENTLY seals Kvyn’s Armor Set!',
-    requirements: ['source'],
+      'Locked inside a linked Black House basement display case—opening it PERMANENTLY seals Kvyn’s Armor Set!',
+    requirements: ['wits'],
     coordinates: 'Black House Basement',
     statsOrReward:
       'Level 18 Light Leggings (Req: 14 Finesse) • 175 Physical Armour, 105 Magic Armour • +3 Wits, +2 Scoundrel, +1 Sneaking, +6 Initiative.',
-    hint: 'Apply Water to the twin linked display cases in the Black House basement if you prefer Finesse/Crit gear over Strength plate.',
+    hint: 'Inspect the twin linked display cases in the Black House basement and overload only the Finesse side if you prefer Crit/Scoundrel gear over Strength plate.',
     walkthrough: [
       'Enter the Black House basement and inspect the two linked display cases.',
-      'Cast Rain (or pour Water) to unlock Lord Ruaney’s display case—this yields Lord Ruaney’s Britches and Lord Ruaney’s Boots while permanently sealing Kvyn’s Set.',
-      'Outstanding Rogue/Archer leggings granting +3 Wits, +2 Scoundrel, and +6 Initiative.',
+      'Short-circuit Lord Ruaney’s side specifically by creating a localized Water or Blood puddle (Rain / Water Balloon / Blood Rain) strictly beneath Ruaney’s case and striking it with an Electric spell—this yields Lord Ruaney’s Britches and Lord Ruaney’s Boots while permanently sealing Kvyn’s Set.',
+      'Caution: Keep the surface localized to Ruaney’s side so it does not short-circuit Kvyn’s case instead! Outstanding Rogue/Archer leggings granting +3 Wits, +2 Scoundrel, and +6 Initiative.',
     ],
     relatedIds: ['u-a4-lord-ruaneys-boots', 'sec-a4-doctors-secret-basement'],
   },
@@ -1440,15 +1442,15 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
     cutoff: 'enter-lucians-tomb',
     exclusiveWith: ['u-a4-kvyns-heart', 'u-a4-kvyns-helm', 'u-a4-kvyns-hands'],
     missableWarning:
-      'Unlocked via the Water-activated Black House basement display case—permanently locks out Kvyn’s Armor Set!',
-    requirements: ['source'],
+      'Locked inside a linked Black House basement display case—permanently locks out Kvyn’s Armor Set!',
+    requirements: ['wits'],
     coordinates: 'Black House Basement',
     statsOrReward:
       'Level 18 Light Boots (Req: 14 Finesse) • 55 Physical Armour, 33 Magic Armour • +7 Finesse, -6 Intelligence, +10% Air Resistance, +0.5 Movement • Sets permanent Erratic Wisp (random teleport when hit by physical attacks) • Immunity to Slipping.',
-    hint: 'Found alongside Lord Ruaney’s Britches in the Water-activated display case beneath the Black House.',
+    hint: 'Found alongside Lord Ruaney’s Britches inside the linked Finesse display case beneath the Black House.',
     walkthrough: [
       'Descend into the Black House basement and locate the linked display cases.',
-      'Activate Lord Ruaney’s display case with Water (Rain) to loot Lord Ruaney’s Boots (permanently locking Kvyn’s Set).',
+      'Short-circuit Lord Ruaney’s display case with a localized Water/Blood puddle + Electric spell to loot Lord Ruaney’s Boots (permanently locking Kvyn’s Set).',
       'Massive +7 Finesse stat boost for archers/rogues, though keep in mind permanent Erratic Wisp will randomly teleport the wearer whenever struck physically.',
     ],
     relatedIds: [
