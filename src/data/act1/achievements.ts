@@ -252,11 +252,12 @@ export const ACT1_ACHIEVEMENTS: GrimoireEntry[] = [
     requirements: [],
     statsOrReward:
       'Official Steam Description: "Get caught breaking the law" (Visible • General mechanics).',
-    hint: 'Save first, then openly steal a red-highlighted item or fail a pickpocket right in front of an NPC or guard.',
+    hint: 'Save first, then commit a crime in front of a Magister or guard and surrender to be arrested and sent to prison.',
     walkthrough: [
-      'Quicksave (F5) in Fort Joy Ghetto if you do not want to lose Attitude or start a fight.',
-      'Pick up a red-outlined (owned) item in plain sight of its owner or a Magister, or pickpocket an NPC and linger nearby until they notice items missing and confront you.',
-      'Once the NPC catches you and opens the crime confrontation dialogue, Criminal Intent unlocks (you can reload afterward if desired).',
+      'Quicksave (F5) in Fort Joy Ghetto if you do not want to lose Attitude or retrieve your gear from the evidence chest.',
+      'Commit a crime in plain sight of a Magister or guard (such as stealing a red-outlined owned item or getting caught pickpocketing in front of a Magister in Fort Joy).',
+      'When the Magister confronts you, choose to surrender and be arrested and sent to prison/jail — merely triggering confrontation dialogue, bribing, persuading, or fighting does not unlock the achievement.',
+      'Criminal Intent unlocks once you are thrown into the prison cell (you can break out afterward or reload your quicksave).',
     ],
     deNotes: GIFT_BAG_ACHIEVEMENT_NOTE,
     relatedIds: ['ach-a1-thief'],
@@ -346,7 +347,7 @@ export const ACT1_ACHIEVEMENTS: GrimoireEntry[] = [
       '1) Save Magister Siwan or rescue trapped companions on The Merryweather.',
       '2) Defend Elodi from Griff’s thugs in Fort Joy Ghetto and free Amyro without betraying Stingtail.',
       '3) Give a Yarrow Flower to Migo on the southern beach, receive his ring, and return it peacefully to Magister Yarrow on the fort wall.',
-      '4) Heal Dain (near Doctor Leste in the Elf Cavern), free Withermoore’s soul jar, or bless the Burning Pigs in the Hollow Marshes.',
+      '4) Heal Dain (near Doctor Leste in Fort Joy Ghetto, south of Griff’s camp kitchen around X:225, Y:99), free Withermoore’s soul jar, or bless the Burning Pigs in the Hollow Marshes.',
       'Once your heroic tally crosses the threshold, the character receives the [HERO] tag and unlocks Hero.',
     ],
     deNotes: `Can be earned alongside Villain on the same character across a campaign (or via save/reload testing in Fort Joy). ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
@@ -467,7 +468,7 @@ export const ACT1_ACHIEVEMENTS: GrimoireEntry[] = [
     hint: 'Find the chained Winter Dragon on the icy northern shore of the Hollow Marshes; you must break his chains before he can be harmed.',
     walkthrough: [
       'Locate Slane the Winter Dragon chained on the frozen beach in the northern Hollow Marshes (east of the fort / north of the Sanctuary of Amadia).',
-      'Slane is invulnerable while bound — destroy the ice totems/chains holding him down first (recommended party Level 7–8).',
+      'Slane is invulnerable while bound — destroy the bone totems/chains holding him down first (recommended party Level 7–8).',
       'Optional XP optimization: Bring Radeka’s Purging Wand, free him to receive the quest completion XP, and immediately initiate combat before he finishes transforming/flying away (or refuse to hand over the wand and attack him directly).',
       'Spread your party out to avoid his massive freezing breath AoE, strip his armor, keep him crowd-controlled, and defeat him to unlock Dragonslayer and loot Fang of the Winter Dragon.',
     ],
@@ -479,21 +480,23 @@ export const ACT1_ACHIEVEMENTS: GrimoireEntry[] = [
   {
     id: 'ach-a1-abound-with-blessings',
     title: 'Abound with Blessings',
-    subtitle: 'Story Steam Achievement • Hall of Echoes Vision',
+    subtitle: 'Story Steam Achievement • Braccus Rex’s Vault',
     act: 'act1',
     region: 'braccus-vault-armory',
     category: 'achievement',
     subCategory: 'Story',
-    missable: false,
-    cutoff: 'none',
+    missable: true,
+    cutoff: 'leave-reapers-eye',
+    missableWarning:
+      'Complete before boarding the Lady Vengeance with Malady to leave Reaper’s Eye.',
     requirements: [],
     statsOrReward:
-      'Official Steam Description: "Face a higher power" (Visible • Story progression). Grants the Bless Source skill.',
-    hint: 'Interact with a Shrine of the Seven once you venture beyond Fort Joy (such as inside Braccus Rex’s Vault or the Seeker hideout).',
+      'Official Steam Description: "Face a higher power" (Visible • Missable). Grants the Bless Source skill.',
+    hint: 'Explore the Dark Cavern (Braccus Rex’s Vault) west of the Hollow Marshes and interact with the Shrine of the Seven hidden inside.',
     walkthrough: [
-      'Earliest Act I trigger: Enter the Dark Cavern (Braccus Rex’s Vault, west of the Hollow Marshes), bypass Trompdoy’s illusions, and speak with the Shrine of the Seven inside the treasure chamber.',
-      'Alternate triggers: Interact with the statue inside the Sanctuary of Amadia after removing your Source Collar, or progress into the Hall of Echoes sequence on the Lady Vengeance.',
-      'Complete the vision conversation with your patron God to learn the Bless skill and unlock Abound with Blessings.',
+      'Enter the Dark Cavern (Braccus Rex’s Vault, west of the Hollow Marshes) and navigate past Trompdoy’s illusions to reach the inner treasure chamber.',
+      'Interact with the Shrine of the Seven inside the vault to enter the Hall of Echoes vision (note: the Statue of Amadia at the Sanctuary of Amadia only blesses the water pool for The Burning Pigs and does not grant Bless or this achievement).',
+      'Complete the vision conversation with your patron God to learn the Bless Source skill and unlock Abound with Blessings before leaving Reaper’s Eye.',
     ],
     deNotes: GIFT_BAG_ACHIEVEMENT_NOTE,
     relatedIds: ['ach-a1-apprentice', 'ach-a1-spira-spera', 'ach-a1-heavens-gate'],
@@ -616,7 +619,7 @@ export const ACT1_ACHIEVEMENTS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'lady-vengeance-battle',
     missableWarning:
-      'Do NOT attack, threaten, or dismiss the mysterious scholar you discover inside Dallis’s locked stateroom on the Lady Vengeance. Recruit him peacefully before telling Malady to set sail.',
+      'Speak peacefully with the mysterious scholar aboard the Lady Vengeance and accept his offer before starting the voyage to Act II.',
     requirements: [],
     statsOrReward:
       'Official Steam Description: "Welcome Tarquin to the Seekers\' service" (Visible • Missable). Unlocks Tarquin as a permanent ship vendor and sets up the Act II–IV Anathema questline.',
@@ -690,7 +693,7 @@ export const ACT1_ACHIEVEMENTS: GrimoireEntry[] = [
   {
     id: 'ach-a1-swashbuckler',
     title: 'Swashbuckler',
-    subtitle: 'Hidden Missable Steam Achievement • Lady Vengeance Siege (Mutually Exclusive)',
+    subtitle: 'Hidden Missable Steam Achievement • Lady Vengeance Transition (Mutually Exclusive)',
     act: 'act1',
     region: 'lady-vengeance-act1',
     category: 'achievement',
@@ -699,7 +702,7 @@ export const ACT1_ACHIEVEMENTS: GrimoireEntry[] = [
     cutoff: 'lady-vengeance-battle',
     exclusiveWith: ['ach-a1-seascape'],
     missableWarning:
-      'Mutually exclusive with Seascape in a single run! Make a hard save right before speaking to Malady to set sail. You must defeat EVERY enemy minion on deck before Malady finishes her spell AND before making Dallis flee.',
+      'Single-chance Act I→II transition encounter and mutually exclusive with Seascape — make a hard save and finalize your permanent party before starting the voyage.',
     requirements: ['combat'],
     statsOrReward:
       'Official Steam Description: "Escape Dallis\' siege on the Lady Vengeance after killing every minion" (Hidden • Missable • Mutually exclusive with Seascape).',
