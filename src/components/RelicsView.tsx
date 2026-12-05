@@ -31,17 +31,14 @@ export function RelicsView({
             Relics of Rivellon &amp; Iconic Armor Sets
           </h2>
           <p className="section-intro__desc">
-            Track Act I armor sets and the Definitive Edition Four Relics of Rivellon questlines
-            that span across Acts I–IV so you never miss an early piece or clue.
+            Track iconic armor sets, the Definitive Edition Four Relics of Rivellon, and the
+            Swornbreaker across all four Acts so you never miss a piece or clue.
           </p>
         </div>
       </div>
 
       <div className="relics-grid">
-        {setGroups.map(({ set, act1Entries, act1Done, act1Total, percent }) => {
-          const isAct1CompleteSet = set.actsSpanned.length === 1 && set.actsSpanned[0] === 'act1';
-          const hasAct1Span = set.actsSpanned.includes('act1');
-
+        {setGroups.map(({ set, entries, done, total, percent }) => {
           return (
             <article key={set.id} className="relic-card">
               <div className="relic-card__header">
@@ -50,7 +47,7 @@ export function RelicsView({
                     {set.actsSpanned.map((actId) => (
                       <span
                         key={actId}
-                        className={`badge ${actId === 'act1' ? 'badge--gold' : 'badge--subtle'}`}
+                        className="badge badge--gold"
                       >
                         {ACT_LABELS[actId]}
                       </span>
@@ -76,11 +73,9 @@ export function RelicsView({
 
               <div className="relic-card__progress">
                 <div className="relic-card__progress-row">
-                  <span>
-                    {isAct1CompleteSet ? 'Full Set Progress (Act I)' : 'Act I Pieces / Clues'}
-                  </span>
+                  <span>Tracked Entries Across Acts</span>
                   <strong>
-                    {act1Done} / {act1Total}
+                    {done} / {total}
                   </strong>
                 </div>
                 <div
@@ -89,15 +84,15 @@ export function RelicsView({
                   aria-valuenow={percent}
                   aria-valuemin={0}
                   aria-valuemax={100}
-                  aria-label={`${set.name} Act I progress`}
+                  aria-label={`${set.name} progress`}
                 >
                   <div className="progress-track__fill" style={{ width: `${percent}%` }} />
                 </div>
               </div>
 
               <div className="relic-pieces">
-                {act1Entries.length > 0 ? (
-                  act1Entries.map((entry) => {
+                {entries.length > 0 ? (
+                  entries.map((entry) => {
                     const status = getEntryStatus(profile, entry.id);
                     const isDone = status === 'done';
                     return (
@@ -124,7 +119,7 @@ export function RelicsView({
                         <div className="relic-piece__info">
                           <div className="relic-piece__name">{entry.title}</div>
                           <div className="relic-piece__meta">
-                            {entry.subtitle} · {getRegionName(entry.region)}
+                            {ACT_LABELS[entry.act]} · {entry.subtitle} · {getRegionName(entry.region)}
                           </div>
                         </div>
 
@@ -132,7 +127,7 @@ export function RelicsView({
                           type="button"
                           className="btn btn--text"
                           onClick={() => onJumpToEntry(entry.id)}
-                          title={`Open ${entry.title} in Quest Book`}
+                          title={`Open ${entry.title} in ${ACT_LABELS[entry.act]} Quest Book`}
                         >
                           <span>View</span>
                           <ArrowUpRight size={13} aria-hidden="true" />
@@ -142,9 +137,7 @@ export function RelicsView({
                   })
                 ) : (
                   <div className="empty-inline">
-                    {hasAct1Span
-                      ? 'Act I pieces for this relic line will appear here once Act I entries are loaded.'
-                      : 'Begins in Act II (Reaper’s Coast) — tracked here so your multi-act roadmap stays complete.'}
+                    No entries linked to this set yet. Pieces will appear here automatically.
                   </div>
                 )}
               </div>

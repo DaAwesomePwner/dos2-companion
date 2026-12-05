@@ -12,7 +12,34 @@ export type Act1RegionId =
   | 'seekers-camp'
   | 'lady-vengeance-act1';
 
-export type RegionId = Act1RegionId | 'reapers-coast' | 'nameless-isle' | 'arx';
+export type Act2RegionId =
+  | 'lady-vengeance-act2'
+  | 'driftwood-town'
+  | 'driftwood-fields-west'
+  | 'wrecker-cave'
+  | 'stonegarden'
+  | 'cloisterwood'
+  | 'blackpits'
+  | 'paradise-downs-sawmill'
+  | 'bloodmoon-island';
+
+export type Act3RegionId =
+  | 'nameless-isle-coast'
+  | 'temples-of-the-seven'
+  | 'sallow-mans-camp'
+  | 'black-ring-camp'
+  | 'the-academy'
+  | 'arena-of-the-one';
+
+export type Act4RegionId =
+  | 'arx-outskirts'
+  | 'arx-city'
+  | 'kemms-mansion-vault'
+  | 'arx-sewers-consulate'
+  | 'doctors-house'
+  | 'path-of-blood-tomb';
+
+export type RegionId = Act1RegionId | Act2RegionId | Act3RegionId | Act4RegionId;
 
 export type EntryCategory =
   | 'quest'
@@ -66,6 +93,13 @@ export type MissableCutoffId =
   | 'escape-fort-joy'
   | 'leave-reapers-eye'
   | 'lady-vengeance-battle'
+  | 'stonegarden-ryker-choice'
+  | 'bloodmoon-advocate-choice'
+  | 'leave-reapers-coast'
+  | 'enter-the-academy'
+  | 'leave-nameless-isle'
+  | 'enter-lucians-tomb'
+  | 'endgame-divinity-choice'
   | 'none';
 
 export type MultiActSetId =
@@ -99,7 +133,7 @@ export type EntryStatus = 'todo' | 'done' | 'missed' | 'skipped';
 export type SpoilerLevel = 'blind' | 'hint' | 'walkthrough';
 
 export interface GrimoireEntry {
-  /** Namespaced stable ID: q-a1-*, u-a1-*, ach-a1-*, sk-a1-*, col-a1-*, sec-a1-* */
+  /** Namespaced stable ID: q-a<1-4>-*, u-a<1-4>-*, ach-a<1-4>-*, sk-a<1-4>-*, col-a<1-4>-*, sec-a<1-4>-* */
   id: string;
   title: string;
   /** Short spoiler-free label, e.g. "Unique Gloves • Level 2" or "Origin Quest — Sebille" */

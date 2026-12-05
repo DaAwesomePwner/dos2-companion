@@ -2,11 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, Compass, Lock, RotateCcw } from 'lucide-react';
 import type { ActId, EntryCategory, GrimoireEntry, SaveProfile, SpoilerLevel } from './types/grimoire';
 import {
-  ACT1_CUTOFFS,
   ACT_METADATA,
   ALL_ENTRIES,
+  CUTOFFS_BY_ACT,
   ENTRIES_BY_ID,
   MULTI_ACT_SETS,
+  REGIONS_BY_ACT,
 } from './data';
 import { useGrimoireStore } from './state/profileStore';
 import {
@@ -63,6 +64,13 @@ function clearConflictingFilters(
   return next;
 }
 
+const ACT_ROMAN_LABEL: Record<ActId, string> = {
+  act1: 'Act I',
+  act2: 'Act II',
+  act3: 'Act III',
+  act4: 'Act IV',
+};
+
 export default function App() {
   const store = useGrimoireStore(ALL_ENTRIES);
   const { state, activeProfile } = store;
@@ -74,24 +82,52 @@ export default function App() {
   const [highlightedEntryId, setHighlightedEntryId] = useState<string | null>(null);
   const highlightTimerRef = useRef<number | null>(null);
 
-  const act1Entries = useMemo(
-    () => ALL_ENTRIES.filter((entry) => entry.act === 'act1'),
-    [],
+  const actEntries = useMemo(
+    () => ALL_ENTRIES.filter((entry) => entry.act === selectedAct),
+    [selectedAct],
   );
 
+  const actRegions = REGIONS_BY_ACT[selectedAct];
+  const actCutoffs = CUTOFFS_BY_ACT[selectedAct];
+  const actLabel = ACT_ROMAN_LABEL[selectedAct];
+
+  const actProgressById = useMemo(() => {
+    const map: Partial<Record<ActId, { done: number; total: number; percent: number }>> = {};
+    for (const actMeta of ACT_METADATA) {
+      const items = ALL_ENTRIES.filter((e) => e.act === actMeta.id);
+      const done = items.filter((e) => getEntryStatus(activeProfile, e.id) === 'done').length;
+      const total = items.length;
+      map[actMeta.id] = {
+        done,
+        total,
+        percent: total > 0 ? Math.round((done / total) * 100) : 0,
+      };
+    }
+    return map;
+  }, [activeProfile]);
+
+  const campaignAchievements = useMemo(() => {
+    const allAch = ALL_ENTRIES.filter((e) => e.category === 'achievement');
+    const accountDone = allAch.filter((e) => state.accountAchievements[e.id] === true).length;
+    return {
+      accountDone,
+      accountTotal: allAch.length,
+    };
+  }, [state.accountAchievements]);
+
   const stats = useMemo(
-    () => computeProgressStats(act1Entries, activeProfile, state.accountAchievements),
-    [act1Entries, activeProfile, state.accountAchievements],
+    () => computeProgressStats(actEntries, activeProfile, state.accountAchievements),
+    [actEntries, activeProfile, state.accountAchievements],
   );
 
   const filteredEntries = useMemo(
-    () => filterEntries(act1Entries, activeProfile, filters, state.globalSpoilerMode),
-    [act1Entries, activeProfile, filters, state.globalSpoilerMode],
+    () => filterEntries(actEntries, activeProfile, filters, state.globalSpoilerMode),
+    [actEntries, activeProfile, filters, state.globalSpoilerMode],
   );
 
   const cutoffGroups = useMemo(
-    () => groupEntriesByCutoff(act1Entries, ACT1_CUTOFFS, activeProfile),
-    [act1Entries, activeProfile],
+    () => groupEntriesByCutoff(actEntries, actCutoffs, activeProfile),
+    [actEntries, actCutoffs, activeProfile],
   );
 
   const ponrRemainingCount = useMemo(
@@ -100,9 +136,14 @@ export default function App() {
   );
 
   const setGroups = useMemo(
-    () => groupEntriesByMultiActSet(act1Entries, MULTI_ACT_SETS, activeProfile),
-    [act1Entries, activeProfile],
+    () => groupEntriesByMultiActSet(ALL_ENTRIES, MULTI_ACT_SETS, activeProfile),
+    [activeProfile],
   );
+
+  const handleSelectAct = useCallback((actId: ActId) => {
+    setSelectedAct(actId);
+    setFilters((prev) => ({ ...prev, region: 'all' }));
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -115,7 +156,9 @@ export default function App() {
   const handleJumpToEntry = useCallback(
     (entryId: string) => {
       const target = ENTRIES_BY_ID.get(entryId);
-      setSelectedAct('act1');
+      if (target) {
+        setSelectedAct(target.act);
+      }
       setActiveTab('quest-book');
       if (target) {
         setFilters((prev) =>
@@ -146,7 +189,6 @@ export default function App() {
   );
 
   const handleQuickFilterCategory = useCallback((category: EntryCategory) => {
-    setSelectedAct('act1');
     setActiveTab('quest-book');
     setFilters((prev) => ({
       ...prev,
@@ -175,7 +217,8 @@ export default function App() {
         <ActRibbon
           acts={ACT_METADATA}
           selectedAct={selectedAct}
-          onSelectAct={setSelectedAct}
+          actProgressById={actProgressById}
+          onSelectAct={handleSelectAct}
         />
 
         {selectedActMeta.status === 'coming_soon' ? (
@@ -190,7 +233,7 @@ export default function App() {
             <button
               type="button"
               className="btn btn--gold"
-              onClick={() => setSelectedAct('act1')}
+              onClick={() => handleSelectAct('act1')}
             >
               <Compass size={16} aria-hidden="true" />
               Return to Act I — Fort Joy &amp; Reaper’s Eye
@@ -199,7 +242,9 @@ export default function App() {
         ) : (
           <main>
             <ProgressDashboard
+              actLabel={actLabel}
               stats={stats}
+              campaignAchievements={campaignAchievements}
               activeTab={activeTab}
               ponrRemainingCount={ponrRemainingCount}
               setsCount={MULTI_ACT_SETS.length}
@@ -209,25 +254,27 @@ export default function App() {
             />
 
             {activeTab === 'quest-book' && (
-              <section aria-label="Act I Quest Book">
+              <section aria-label={`${actLabel} Quest Book`}>
                 <FilterBar
+                  actLabel={actLabel}
+                  regions={actRegions}
                   filters={filters}
                   globalSpoilerMode={state.globalSpoilerMode}
                   stats={stats}
                   visibleCount={filteredEntries.length}
-                  totalCount={act1Entries.length}
+                  totalCount={actEntries.length}
                   onChangeFilters={setFilters}
                   onResetFilters={() => setFilters(DEFAULT_FILTERS)}
                 />
 
-                {act1Entries.length === 0 ? (
+                {actEntries.length === 0 ? (
                   <div className="empty-state">
                     <BookOpen size={34} className="text-gold" aria-hidden="true" />
-                    <h3>Act I Pages Awaiting Inscription</h3>
+                    <h3>{actLabel} Pages Awaiting Inscription</h3>
                     <p>
-                      The Rivellon Grimoire framework is active and ready. Once Act I quests,
-                      uniques, skills, achievements, collectables, and secrets are populated in{' '}
-                      <code>src/data/act1</code>, they will appear here automatically.
+                      The Rivellon Grimoire framework is active and ready. Once {actLabel} quests,
+                      uniques, skills, achievements, collectables, and secrets are populated, they
+                      will appear here automatically.
                     </p>
                   </div>
                 ) : filteredEntries.length === 0 ? (
@@ -275,6 +322,7 @@ export default function App() {
 
             {activeTab === 'ponr' && (
               <PonrView
+                actLabel={actLabel}
                 cutoffGroups={cutoffGroups}
                 profile={activeProfile}
                 globalSpoilerMode={state.globalSpoilerMode}

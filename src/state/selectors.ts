@@ -1,4 +1,5 @@
 import type {
+  ActId,
   CutoffMetadata,
   EntryCategory,
   EntryStatus,
@@ -10,7 +11,7 @@ import type {
   SaveProfile,
   SpoilerLevel,
 } from '../types/grimoire';
-import { ACT1_REGIONS, ORIGIN_CHARACTERS, REQUIREMENT_LABELS } from '../data/meta';
+import { ALL_REGIONS, ORIGIN_CHARACTERS, REQUIREMENT_LABELS } from '../data/meta';
 
 export const CATEGORY_ORDER: EntryCategory[] = [
   'quest',
@@ -93,18 +94,25 @@ export interface CutoffGroup {
 
 export interface MultiActSetGroup {
   set: MultiActSetMetadata;
-  act1Entries: GrimoireEntry[];
-  act1Done: number;
-  act1Total: number;
+  entries: GrimoireEntry[];
+  done: number;
+  total: number;
   percent: number;
 }
 
+const ACT_ORDER: Record<ActId, number> = {
+  act1: 1,
+  act2: 2,
+  act3: 3,
+  act4: 4,
+};
+
 const REGION_ORDER_MAP = new Map<RegionId, number>(
-  ACT1_REGIONS.map((region) => [region.id, region.order]),
+  ALL_REGIONS.map((region) => [region.id, ACT_ORDER[region.act] * 100 + region.order]),
 );
 
 const REGION_NAME_MAP = new Map<RegionId, string>(
-  ACT1_REGIONS.map((region) => [region.id, region.name]),
+  ALL_REGIONS.map((region) => [region.id, region.name]),
 );
 
 const ORIGIN_NAME_MAP = new Map<OriginCharacter, string>(
@@ -253,8 +261,8 @@ export function filterEntries(
       return true;
     })
     .sort((a, b) => {
-      const regionA = REGION_ORDER_MAP.get(a.region) ?? 99;
-      const regionB = REGION_ORDER_MAP.get(b.region) ?? 99;
+      const regionA = REGION_ORDER_MAP.get(a.region) ?? 999;
+      const regionB = REGION_ORDER_MAP.get(b.region) ?? 999;
       if (regionA !== regionB) return regionA - regionB;
       return 0;
     });
@@ -387,8 +395,8 @@ export function groupEntriesByCutoff(
     const matching = entries
       .filter((entry) => entry.cutoff === cutoff.id)
       .sort((a, b) => {
-        const regionA = REGION_ORDER_MAP.get(a.region) ?? 99;
-        const regionB = REGION_ORDER_MAP.get(b.region) ?? 99;
+        const regionA = REGION_ORDER_MAP.get(a.region) ?? 999;
+        const regionB = REGION_ORDER_MAP.get(b.region) ?? 999;
         return regionA - regionB;
       });
 
@@ -427,25 +435,25 @@ export function groupEntriesByMultiActSet(
   profile: SaveProfile,
 ): MultiActSetGroup[] {
   return sets.map((set) => {
-    const act1Entries = entries
+    const matching = entries
       .filter((entry) => entry.multiActSet === set.id)
       .sort((a, b) => {
-        const regionA = REGION_ORDER_MAP.get(a.region) ?? 99;
-        const regionB = REGION_ORDER_MAP.get(b.region) ?? 99;
+        const regionA = REGION_ORDER_MAP.get(a.region) ?? 999;
+        const regionB = REGION_ORDER_MAP.get(b.region) ?? 999;
         return regionA - regionB;
       });
 
-    const act1Done = act1Entries.filter(
+    const done = matching.filter(
       (entry) => getEntryStatus(profile, entry.id) === 'done',
     ).length;
-    const act1Total = act1Entries.length;
-    const percent = act1Total > 0 ? Math.round((act1Done / act1Total) * 100) : 0;
+    const total = matching.length;
+    const percent = total > 0 ? Math.round((done / total) * 100) : 0;
 
     return {
       set,
-      act1Entries,
-      act1Done,
-      act1Total,
+      entries: matching,
+      done,
+      total,
       percent,
     };
   });

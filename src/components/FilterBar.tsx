@@ -10,10 +10,11 @@ import type {
   EntryCategory,
   EntryStatus,
   RegionId,
+  RegionMetadata,
   RequirementTag,
   SpoilerLevel,
 } from '../types/grimoire';
-import { ACT1_REGIONS, CATEGORY_LABELS, REQUIREMENT_LABELS } from '../data/meta';
+import { CATEGORY_LABELS, REQUIREMENT_LABELS } from '../data/meta';
 import {
   CATEGORY_ORDER,
   countActiveFilters,
@@ -22,6 +23,8 @@ import {
 } from '../state/selectors';
 
 interface FilterBarProps {
+  actLabel: string;
+  regions: RegionMetadata[];
   filters: EntryFilterState;
   globalSpoilerMode: SpoilerLevel;
   stats: ProgressStats;
@@ -36,6 +39,8 @@ const REQUIREMENT_ENTRIES = (Object.entries(REQUIREMENT_LABELS) as [RequirementT
 );
 
 export function FilterBar({
+  actLabel,
+  regions,
   filters,
   globalSpoilerMode,
   stats,
@@ -124,8 +129,8 @@ export function FilterBar({
             value={filters.region}
             onChange={(e) => patch({ region: e.target.value as RegionId | 'all' })}
           >
-            <option value="all">All Act I Regions</option>
-            {ACT1_REGIONS.map((region) => (
+            <option value="all">All {actLabel} Regions</option>
+            {regions.map((region) => (
               <option key={region.id} value={region.id}>
                 {region.order}. {region.name}
               </option>
@@ -189,7 +194,7 @@ export function FilterBar({
 
       <div className="filter-panel__footer">
         <span className="filter-panel__summary">
-          Showing <strong>{visibleCount}</strong> of <strong>{totalCount}</strong> Act I entries
+          Showing <strong>{visibleCount}</strong> of <strong>{totalCount}</strong> {actLabel} entries
         </span>
         {activeFilterCount > 0 && (
           <button type="button" className="btn btn--text" onClick={onResetFilters}>
