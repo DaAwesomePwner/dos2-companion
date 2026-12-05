@@ -25,7 +25,7 @@ export const ACT3_QUESTS: GrimoireEntry[] = [
       'Explore all seven temples across the island (and pray at every altar BEFORE entering the Academy for "The Seven Altars" achievement!): Amadia (floating southwest temple), Rhalic (south-central), Zorl-Stissa (southwest/west), Vrogir (flooded northwest temple), Tir-Cendelius (northern Elven temple), Duna (eastern sanctuary), and Xantezza (Impish Pocket Realm accessed via the stolen Imp Gem near the Lunar Gate).',
       'Exact Lunar Gate Sun/Moon Solution (3 Sun, 4 Moon): Rhalic (Human) = Sun; Vrogir (Orc) = Sun; Zorl-Stissa (Lizard) = Sun; Tir-Cendelius (Elf) = Moon; Duna (Dwarf) = Moon; Xantezza (Imp) = Moon; Amadia (Wizard) = Moon.',
       'Place a Phase Capacitor (found near the gate, in the Sallow Man’s camp, or near automatons) onto the power plate beside the Lunar Gate and pull the lever once all seven pillars match their alignments to unseal the Academy entrance.',
-      'Alternative Route (Secret Rear Entrance): Jump across the northeastern lava field behind the temples (around X:378, Y:693) with 18+ Wits and a Shovel to unearth the buried rear passage into the Academy (unlocks "Serious Academic", though you should still finish all outer-island quests before stepping inside!).',
+      'Alternative Route (Secret Rear Entrance): Jump across the northeastern lava field behind the temples (around X:378, Y:693) with 18+ Wits and a Shovel to uncover the buried rear hatch into the Academy. Note that digging only uncovers the hatch — "Serious Academic" unlocks only upon entering the hatch/service tunnel into the Academy, which simultaneously triggers "Back to School" and trips the enter-the-academy cutoff (resolving outer-island quests). Complete all outer-island quests and solve the Lunar Gate for XP first, or make a hard save before entering the hatch!',
     ],
     statsOrReward:
       'Major Act III exploration & main-story XP, unlocks the Lunar Gate into the Academy of the Seven, and transitions directly into "The Academy".',
@@ -33,9 +33,14 @@ export const ACT3_QUESTS: GrimoireEntry[] = [
       'Complete all seven shrine prayers, the Sallow Man / Alexandar conflict, the Mother Tree / Shadow Prince chapters, and The Devourer’s Eminence BEFORE crossing into the Academy.',
     relatedIds: [
       'q-a3-the-academy',
+      'q-a3-invaders',
+      'q-a3-a-familiar-face',
+      'q-a3-origin-beast',
       'q-a3-up-in-the-clouds',
       'q-a3-the-watchers-mercy',
       'q-a3-running-like-clockwork',
+      'q-a3-a-hunger-from-beyond-act3',
+      'q-a3-seeking-revenge',
       'q-a3-the-drowned-temple',
       'q-a3-the-sallow-man',
       'q-a3-an-unlikely-patron',
@@ -333,6 +338,8 @@ export const ACT3_QUESTS: GrimoireEntry[] = [
       'If you have an Elf in your party, eating the Sallow Man’s severed hand teaches the Infect skill and reveals Lunar Gate clues.',
     relatedIds: [
       'q-a3-the-nameless-isle',
+      'q-a3-invaders',
+      'q-a3-a-familiar-face',
       'q-a3-seeking-revenge',
       'q-a3-the-sallow-man',
       'q-a3-thinning-the-herd',
@@ -407,6 +414,8 @@ export const ACT3_QUESTS: GrimoireEntry[] = [
       'Even if you side with Bishop Alexandar ("An Unlikely Patron") instead, you STILL enter this exact cavern to kill the Sallow Man and loot the Haft of the Swornbreaker from his hidden War Room chest.',
     relatedIds: [
       'q-a3-the-nameless-isle',
+      'q-a3-invaders',
+      'q-a3-seeking-revenge',
       'q-a3-an-unlikely-patron',
       'q-a3-thinning-the-herd',
       'q-a3-the-key-to-freedom',
@@ -568,13 +577,13 @@ export const ACT3_QUESTS: GrimoireEntry[] = [
       'Step 1 (Earn Sebille’s Song): Before approaching the Shadow Prince, talk to Sebille (with high Attitude) until she confides in you and teaches you the secret song that breaks her Master’s mind-control compulsion.',
       'Step 2 (Confront the Shadow Prince — X:155, Y:755): Approach the Shadow Prince near the Temple of Zorl-Stissa with Sebille. When he attempts to invoke his control song over her, sing Sebille’s counter-song to break his hold permanently! Defeat the Shadow Prince and his assassins to unlock **"A Song Unsung"**, then loot the Shadow Prince’s Heart.',
       'Step 3 (The Mother Tree & Rooted Talent — X:235, Y:805): Bring the Shadow Prince’s Heart into the inner chamber of the Temple of Tir-Cendelius and have Sebille speak to the Elven Scion. Make a hard save right here!',
-      'Step 4 (Mutually Exclusive Achievement Choice): Agreeing to serve the Mother Tree and become the Prime Scion awards Sebille the permanent **Rooted** talent (**+3 Memory**, no combat drawback!) and unlocks **"Stay Grounded"**. Refusing and destroying the Heart of the Mother Tree (which Saheila urges to free the elves from the tree’s tyrannical hive-mind) unlocks **"Liberator"**.',
-      'Pro Optimization: With Sebille, you can accept becoming Rooted first to permanently claim the **+3 Memory** Rooted talent, and THEN still turn around and destroy the Mother Tree if you wish to liberate the elves (she keeps Rooted either way!).',
+      'Step 4 (Order-Sensitive Chamber Outcomes): Agreeing to serve the Mother Tree and become the Prime Scion FIRST awards Sebille the permanent **Rooted** talent (**+3 Memory**, no combat drawback!) and unlocks **"Stay Grounded"**. Immediately afterward — at Saheila’s urging or on your own initiative — you can turn and destroy the Heart of the Mother Tree to also unlock **"Liberator"** on the very same continuous save while keeping **Rooted** (+3 Memory)!',
+      'Warning: Only destroying the Heart of the Mother Tree FIRST (before accepting Rooted) permanently locks out **"Stay Grounded"** and the Rooted talent — so always make a hard save before entering the chamber.',
     ],
     statsOrReward:
-      'Permanent Rooted talent (+3 Memory) for Sebille, Shadow Prince combat loot, huge Origin XP, and unlocks A Song Unsung + either Stay Grounded or Liberator.',
+      'Permanent Rooted talent (+3 Memory) for Sebille, Shadow Prince combat loot, huge Origin XP, and unlocks A Song Unsung plus Stay Grounded and/or Liberator (both earnable on one continuous save by accepting Rooted first, then destroying the Heart).',
     deNotes:
-      'Stay Grounded and Liberator are mutually exclusive on a single continuous save — reload your pre-Mother-Tree hard save if you want both Steam achievements in one playthrough.',
+      'Accepting Rooted first (Stay Grounded) and then destroying the Heart of the Mother Tree (Liberator) unlocks both Steam achievements and keeps Rooted (+3 Memory) on a single continuous save; only destroying the Mother Tree first locks out Stay Grounded.',
     relatedIds: [
       'q-a3-the-mother-tree',
       'q-a3-origin-red-prince',
@@ -650,9 +659,12 @@ export const ACT3_QUESTS: GrimoireEntry[] = [
     relatedIds: [
       'q-a3-the-nameless-isle',
       'q-a3-the-covenant',
+      'q-a3-thinning-the-herd',
       'q-a3-unscholarly-pursuits',
       'q-a3-proving-ground',
       'q-a3-the-arena-of-the-one',
+      'q-a3-origin-beast',
+      'q-a3-origin-ifan',
       'q-a3-origin-fane',
       'q-a3-origin-lohse',
       'ach-a3-back-to-school',
