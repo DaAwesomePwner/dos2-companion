@@ -12,7 +12,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     region: 'merryweather',
     category: 'quest',
     subCategory: 'Main Quest',
-    missable: true,
+    missable: false,
     cutoff: 'leave-merryweather',
     missableWarning:
       'You can never return to the prison ship once you depart. Speak with every captive, loot essentials, and finish all shipboard interactions before leaving.',
@@ -26,9 +26,10 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'Before boarding the lifeboat on the starboard side, choose whether to rush directly to the boat or head back down to warn the remaining captives below decks (saving them earns extra XP and sets friendly reunion dialogue on Fort Joy).',
       'Board the lifeboat with the surviving Magisters and captives to trigger the Kraken attack and wash ashore on Reaper’s Eye.',
     ],
-    statsOrReward: 'Tutorial XP (~450+ XP across ship encounters), Bedroll, early gear, and companion attitude setup.',
+    statsOrReward:
+      'Tutorial XP (~450+ XP across ship encounters), Bedroll, early gear, companion attitude setup, and the "Thunders of the Upper Deep" Steam achievement.',
     deNotes:
-      'Definitive Edition adds a clearer tutorial flow on The Merryweather and preserves the choice to rescue companions below decks (tied to the "All Aboard" / prologue rescue path).',
+      'Definitive Edition adds a clearer tutorial flow on The Merryweather and preserves the choice to rescue companions below decks before escaping to earn "Thunders of the Upper Deep".',
     relatedIds: ['q-a1-death-belowdecks', 'q-a1-the-voices', 'q-a1-the-collar', 'ach-a1-the-hold', 'col-a1-bedroll'],
   },
   {
@@ -134,7 +135,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'Climb down into the secret chamber and speak to Lord Withermoore, who is pinned to the wall by a spear. Pull the spear free (requires 12+ Strength, or pass a Wits/Finesse dialogue option).',
       'Withermoore reveals a secret entrance into the Fort Joy Dungeon via a hidden switch at the base of the Shrine of the Seven in Fort Joy Square, and begs you to destroy his Soul Jar inside the Ancient Passage.',
       'Enter the Fort Joy Holding Cells / Dungeon (via the Square Shrine hatch or Kniles’s basement) and locate the secret illusion wall / locked passage into the Ancient Passage (also reachable from the Fire Slug caves).',
-      'In the chamber with four Soul Jars, inspect each jar carefully (requires Scholar/inspection) and smash ONLY "Withermoore’s Soul Jar" (the decoy jars spawn undead or trigger traps; keep Tyrant’s Stride in mind on the nearby Braccus statue with 15+ Wits!).',
+      'In the chamber with five Soul Jars, inspect each jar carefully and smash ONLY "Withermoore the Supplicant" (the four decoys — Cold-Hearted, Yellow-Bellied, Sage, and Noxious — spawn undead or trigger traps; also inspect the nearby Braccus statue with 15+ Wits for Tyrant’s Stride!).',
       'Destroying his jar grants XP, frees Withermoore’s spirit, and causes him to appear later inside Braccus Rex’s Tower (past Gargoyle’s Maze) to dispel a Source barrier for free.',
     ],
     statsOrReward:
@@ -155,7 +156,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     cutoff: 'leave-reapers-eye',
     missableWarning:
       'Must free the captive elf in Fort Joy Ghetto and speak with him back in the Elf Cavern before leaving Reaper’s Eye to initiate this multi-act thread.',
-    requirements: ['elf'],
+    requirements: [],
     coordinates: 'X:154, Y:114',
     hint: 'After rescuing the captive elf from the Fort Joy Ghetto kitchen, return to the Elf Cavern and check in with both elves.',
     walkthrough: [
@@ -311,7 +312,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'Crossing into the Hollow Marshes completes "The Escape" (granting escape XP) and opens the rest of Reaper’s Eye.',
     ],
     statsOrReward:
-      'Escape XP (~1,200–1,400 XP), access to Hollow Marshes, and "Summon Cat Familiar" if the Black Cat survived the escape with you.',
+      'Escape XP (~1,200–1,400 XP), "The Great Escape" Steam achievement, access to Hollow Marshes, and "Summon Cat Familiar" if the Black Cat survived the escape with you.',
     deNotes:
       'Pro tip for XP maximizers: you can discover and clear every route (Dungeon, Kniles, Orivand, Paladin Cork’s Harbour) BEFORE crossing the boundary, or return afterward to fight the hostile Magisters for extra XP.',
     relatedIds: [
@@ -422,22 +423,23 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'escape-fort-joy',
     missableWarning:
-      'Complete before escaping Fort Joy — once Magisters inside the fort turn hostile, you cannot complete the peaceful reunion.',
+      'Complete before escaping Fort Joy — once Magisters inside the fort turn hostile, you cannot finish this quest peacefully.',
     requirements: ['combat'],
     coordinates: 'X:190, Y:196',
-    hint: 'Speak with the Magister standing atop the ghetto’s stone wall overlooking the gate, keep a local yellow flower in your pack, and inspect the rocky beach below.',
+    hint: 'Speak with the Magister standing atop the ghetto’s stone wall overlooking the gate, then inspect the rocky beach below.',
     walkthrough: [
       'Climb the ladder onto the stone rampart overlooking Fort Joy Ghetto (X:190, Y:196) and speak with Magister Yarrow, who is searching for a missing man named Migo.',
       'Pick up a Yarrow Flower before heading down (one grows near the Fort Joy Beach ruins / entrance gate).',
       'Head down to the southern beach (east of the initial landing point, past the gate walls) where the mutated Gheist Migo is hunched over a corpse.',
       'Peaceful Path (Recommended): Speak to Migo and offer him the Yarrow Flower. He calms down instantly and gifts you Migo’s Ring (a unique ring granting Restoration!).',
-      'Return to Magister Yarrow and show her Migo’s Ring. She rushes down to the beach to reunite with her father, rewarding you with the Magister’s Key (opens the Fort Joy courtyard gate/doors) and quest XP.',
+      'Return to Magister Yarrow and hand her Migo’s Ring. WARNING: Handing over Migo’s Ring removes it from your inventory! She rushes down to the beach to reunite with her father, rewarding you with the Magister’s Key (opens the Fort Joy courtyard gate/doors) and quest XP.',
+      'Keeping Migo’s Ring for "Healing Touch": If you want the ring’s free Restoration skill for the wounded Seekers at the Sanctuary of Amadia, hold onto Migo’s Ring temporarily (or reclaim it from Yarrow afterward via pickpocketing/looting).',
       'Optional Murder-Hobo Path: Killing Migo (after the reunion or immediately) drops Migo’s Breastplate (strong early chestpiece), though sparing them preserves a touching reunion.',
     ],
     statsOrReward:
-      'Migo’s Ring (unique ring granting Restoration), Magister’s Key (from Yarrow), ~1,200+ XP; optional Migo’s Breastplate if killed.',
+      'Migo’s Ring (unique ring granting Restoration; surrendered to Yarrow upon turn-in unless held or reclaimed), Magister’s Key (from Yarrow), ~1,200+ XP; optional Migo’s Breastplate if killed.',
     deNotes:
-      'Migo’s Ring is one of the strongest early accessories in Act I because it grants Restoration without needing a Hydrosophist point — invaluable for "Healing Touch" later.',
+      'Because handing Migo’s Ring to Yarrow removes it from your inventory, players relying on its free Restoration for "Healing Touch" should keep the ring until needed or reclaim it from Yarrow afterward.',
     relatedIds: ['u-a1-migos-ring', 'u-a1-migos-breastplate', 'q-a1-healing-touch'],
   },
   {
@@ -512,7 +514,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     hint: 'Look for a hatch tucked near Griff’s kitchen camp in the Fort Joy Ghetto and speak with the battle-scarred arena master below.',
     walkthrough: [
       'Locate the hatch beside Noosey near Griff’s camp kitchen (X:221, Y:163) and descend into the Arena of Fort Joy.',
-      'Speak with Thola, the One-Eyed Arena Master, and accept her challenge to fight for the title of "The One" (recommended Level 3–4).',
+      'Speak with Thola, the Thorny One, and accept her challenge to fight for the title of "The One" (recommended Level 3–4).',
       'Defeat the four Arena challengers in tactical combat (take the high ground immediately, watch out for the archer and mage, and use teleport/CC to control positioning).',
       'In multiplayer or with companions, you may optionally duel among yourselves to crown a single champion; in single-player, your main character is crowned Champion of Fort Joy.',
       'Speak with Thola afterward to claim the Arena title and loot the Arena reward chest, then visit Nebora near the Ghetto gate to remove the Champion’s Source collar.',
@@ -576,7 +578,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'Bring Ifan to the final Act I battle against Bishop Alexandar at the Abandoned Camp / Harbour during "Call to Arms", then speak with him aboard the Lady Vengeance.',
     ],
     statsOrReward:
-      'Shadow’s Eye (powerful unique Level 5 crossbow with piercing damage and bonus stats), Roost’s Contract, and Origin XP.',
+      'Shadow’s Eye (unique Level 5 crossbow dealing Physical damage, +5% Crit Chance, +25% Accuracy, -1 Movement, grants Chameleon Cloak), Roost’s Contract, and Origin XP.',
     deNotes:
       'Shadow’s Eye is one of the strongest Act I ranged weapons in the game and scales Ifan’s archer build cleanly all the way into Act II.',
     relatedIds: ['q-a1-origin-sebille', 'q-a1-call-to-arms', 'u-a1-shadows-eye'],
@@ -664,10 +666,10 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'Reach the upper floor of Fort Joy Castle (either by defeating High Judge Orivand in the Hall of Penitence or sneaking/teleporting into his chambers from the exterior battlements).',
       'Inspect the desk inside High Judge Orivand’s private chamber (approx. X:255, Y:125) and pick up the book "Dwarven Customs and Traditions".',
       'Read the book to log "Keep Calm and Carrion" in your journal and learn the crafting recipe for Source-infused Meat (Raw Mutton + Earth Essence + Source Orb).',
-      'Hold onto this clue until Act II (Reaper’s Coast), where you will perform the ritual at Duna’s altar southwest of Driftwood to forge the 4-piece Vulture Armor set.',
+      'Hold onto this clue until Act II (Reaper’s Coast), where you will perform the ritual at Duna’s altar southwest of Driftwood to obtain 5 Blessed Vulture Feathers and forge the 5-piece Vulture Armor set (Mask, Mantle, Claws, Legs, and Talons).',
     ],
     statsOrReward:
-      'Logs "Keep Calm and Carrion" and unlocks the Source-infused Meat recipe for crafting the Act II Vulture Armor set (permanent Floating & Flight).',
+      'Logs "Keep Calm and Carrion" and unlocks the Source-infused Meat recipe for crafting the 5-piece Act II Vulture Armor set (permanent Floating & Flight).',
     deNotes:
       'Added in Definitive Edition ("Four Relics of Rivellon" — built-in, does not disable Steam achievements). Even if missed in Act I, a second clue in Act II still allows crafting the Vulture set.',
     relatedIds: ['q-a1-the-escape', 'col-a1-dwarven-customs-book'],
@@ -723,7 +725,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-reapers-eye',
     missableWarning:
-      'Be careful how you respond to the Sanctuary’s goddess statue before sending any survivor to bathe in its pool, or the healing pool can turn deadly.',
+      'Be careful how you respond to the Sanctuary’s goddess statue — offending it can turn its healing waters deadly and lock out the best outcome.',
     requirements: ['bless', 'source', 'pet-pal', 'persuasion'],
     coordinates: 'X:433, Y:177',
     hint: 'North of the Sanctuary of Amadia, find a frantic herd of animals trapped in unnatural flames — ordinary water will not help them.',
@@ -799,7 +801,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     statsOrReward:
       'Complete 5-piece Tyrant’s Armor Set (Level 6–7 early powerhouse, removes all piece curses when all 5 are worn together) + quest XP.',
     deNotes:
-      'Do NOT equip individual Tyrant pieces until you have all five (each inflicts Warm/Crippled/Blind/Silenced/Shackled curses alone). With the "Sourcerous Sundries" Gift Bag, you can even upgrade the set in later Acts.',
+      'Do NOT equip individual Tyrant pieces until you have all five — each applies a curse when worn alone: Warm (Helm), Burning (Chest), Diseased (Gloves), Slowed (Leggings), and Crippled (Boots). With the "Sourcerous Sundries" Gift Bag, you can even upgrade the set in later Acts.',
     relatedIds: [
       'q-a1-withermoores-soul-jar',
       'q-a1-the-vault-of-braccus-rex',
@@ -901,7 +903,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-reapers-eye',
     missableWarning:
-      'Equipping the ring inflicts a stubborn status that lingers even after you take it off — wait until you have learned Bless before slipping it on.',
+      'Equipping this ring inflicts a stubborn status that lingers even after you remove it — hold off on slipping it on until you have a reliable way to lift curses.',
     requirements: ['bless', 'source'],
     coordinates: 'X:514, Y:69',
     hint: 'Examine the ominous ring recovered from the illusionist inside the Dark Cavern — and have divine cleansing ready before testing it.',
@@ -928,7 +930,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-reapers-eye',
     missableWarning:
-      'Complete before sailing off Reaper’s Eye; you will need Bless and an active Source Point to claim the relic inside.',
+      'Complete before sailing off Reaper’s Eye; make sure you have progressed your awakening in the marshes before tackling this sealed cellar.',
     requirements: ['bless', 'source', 'combat'],
     coordinates: 'X:467, Y:229',
     hint: 'Explore the ruined cellar right beside the castle where the Seekers’ leader is cornered, and cleanse the mechanism sealing its heavy vault door.',
@@ -965,7 +967,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-reapers-eye',
     missableWarning:
-      'Taking the ring shortcut skips straight to the tower door and forfeits the maze’s bonus reward chest unless you still explore the labyrinth afterward.',
+      'Accepting an immediate bypass at the entrance forfeits the labyrinth’s bonus completion reward unless you still explore the maze afterward.',
     requirements: ['bless', 'source', 'teleport', 'combat'],
     coordinates: 'X:625, Y:180',
     hint: 'Climb the vines near the southeastern marsh coast to face a talking Gargoyle — collect ancient skulls inside to open its gates, and rescue an endlessly burning scholar.',
@@ -999,7 +1001,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-reapers-eye',
     missableWarning:
-      'Fighting the tower’s occupants before handling their hidden vessels in the Dark Cavern causes them to endlessly resurrect.',
+      'Attacking the tower’s occupants immediately without first uncovering the secret behind their survival leads to an unwinnable battle.',
     requirements: ['persuasion', 'combat', 'source'],
     coordinates: 'X:589, Y:678',
     hint: 'Enter the ruined tower beyond the Gargoyle’s Maze to meet three endlessly bickering undead sorcerers bound to objects stored elsewhere in the marshes.',
@@ -1066,19 +1068,19 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     cutoff: 'leave-reapers-eye',
     missableWarning:
       'HIGHLY MISSABLE TIMING: You MUST heal all three wounded Seekers BEFORE rescuing the Seekers’ missing leader north of the sanctuary — rescuing them immediately causes any unhealed patients to perish.',
-    requirements: ['source'],
+    requirements: [],
     coordinates: 'X:425, Y:28',
     hint: 'As soon as you first reach the Seekers’ camp in the Hollow Marshes, speak to the overwhelmed healer near the medical tents.',
     walkthrough: [
       'Immediately upon arriving at the Sanctuary of Amadia (BEFORE doing "Most Dangerous When Cornered"), speak to Simone in the infirmary area (X:425, Y:28).',
       'Locate the three gravely injured Seekers lying in the infirmary: Jules, Klaud, and Matis.',
-      'Cast a direct healing skill on each of the three wounded Seekers — valid skills include Restoration (available on Migo’s Ring or Hydrosophist), First Aid (Huntsman), Cleanse Wounds (Hydrosophist + Warfare), or Blood Sucker.',
+      'Cast a standard non-Source healing skill on each of the three wounded Seekers — valid skills include Restoration (Hydrosophist or Migo’s Ring), First Aid (Huntsman), Cleanse Wounds (Hydrosophist + Warfare), or Blood Sucker (Necromancer).',
       'Wait a few seconds for each patient to stand up and thank you (1,500 XP each = 4,500 XP total!).',
       'Collect bonus gifts from the recovered Seekers (Jules gives a Bleed Fire skillbook; Klaud gives an amulet) and check back with Simone to complete the quest.',
     ],
     statsOrReward: '4,500 XP total (1,500 XP per patient), Bleed Fire skillbook (from Jules), and an amulet (from Klaud).',
     deNotes:
-      'Even if nobody in your party trained Hydrosophist or Huntsman, equipping Migo’s Ring (from "The Murderous Gheist") grants Restoration so any character can save all three Seekers effortlessly.',
+      'None of the required heals cost Source, so do NOT wait to remove collars via Gareth. If relying on Migo’s Ring for Restoration, note that handing the ring to Magister Yarrow removes it from your inventory — either hold onto it temporarily or reclaim it afterward.',
     relatedIds: ['q-a1-most-dangerous-when-cornered', 'q-a1-the-murderous-gheist', 'u-a1-migos-ring'],
   },
   {
@@ -1155,7 +1157,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-reapers-eye',
     missableWarning:
-      'Approaching a Shrieker in plain sight results in instant, unavoidable death — never walk into their red vision cones without a Purge method or dragon ally.',
+      'Approaching a Shrieker in plain sight results in instant, unavoidable death — never walk into their red vision cones without first securing a dedicated countermeasure.',
     requirements: ['source', 'combat'],
     coordinates: 'X:511, Y:252',
     hint: 'Speak with Exter or Gareth about the terrifying crucified sentinels blocking the northern harbour road, and seek a way to drain their Source.',
@@ -1239,12 +1241,12 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'Inspect Alexandar (and speak with him/Gareth) to take the Strange Gem from his neck.',
       'Use the Strange Gem on the sealed door to Dallis’s Cabin on the lower deck and speak the password ("Fortitude") to unlock it. Inside, loot the cabin (including a Teleporter Pyramid!) and read the book containing the Lady Vengeance’s name/song.',
       'Return to the bow of the upper deck and speak to the wooden Figurehead to awaken the Lady Vengeance, then tell Malady you are ready to set sail.',
-      'The Naval Ambush: Dallis, Vredeman, and Gheists board the ship! Your primary objective is to protect Malady for 4–5 turns while she channels her escape spell (keep her healed/armored and teleport melee Gheists away from her). Optional Challenge: Reducing Dallis’s HP to threshold or defeating Vredeman triggers the "Swashbuckler" / Dallis retreat achievement and drops unique loot!',
+      'The Naval Ambush: Dallis, Vredeman, and Gheists board the ship! Your primary objective is to protect Malady for 4–5 turns while she channels her escape spell (keep her healed/armored and teleport melee Gheists away from her). Achievement Warning: Earning "Swashbuckler" requires killing EVERY enemy minion on deck before escaping — do NOT force Dallis to retreat (or beat Vredeman) first, as that triggers "Hammered" and ends the battle immediately, preventing "Swashbuckler"!',
     ],
     statsOrReward:
-      'Lady Vengeance becomes your mobile base for Acts II–IV (with Magic Mirror & storage chest), first Teleporter Pyramid, major XP, and optional Dallis ambush achievement/loot.',
+      'Lady Vengeance becomes your mobile base for Acts II–IV (with Magic Mirror & storage chest), first Teleporter Pyramid, major XP, and optional "Swashbuckler" or "Hammered" ambush achievements.',
     deNotes:
-      'Grab the Red Teleporter Pyramid inside Dallis’s Cabin before triggering the battle! Also note that if you kill Dallis’s Gheists/minions or force Dallis to flee before Malady finishes channeling, you earn bonus XP and a unique weapon drop.',
+      'Grab the Red Teleporter Pyramid inside Dallis’s Cabin before triggering the battle! Remember: "Swashbuckler" (kill every enemy minion before escaping) and forcing Dallis to retreat ("Hammered", which ends the fight early and drops unique loot) conflict unless you kill all minions BEFORE dropping Dallis’s HP.',
     relatedIds: [
       'q-a1-call-to-arms',
       'q-a1-to-the-hall-of-echoes',
@@ -1275,9 +1277,9 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'Speak with your companions (including optional romance/bond moments below deck) and approach the Figurehead/Malady when ready to dock at Reaper’s Coast, officially starting Act II!',
     ],
     statsOrReward:
-      'Completes Act I, unlocks the "Thar She Blows" / Act I completion achievement, and launches Act II (Reaper’s Coast).',
+      'Completes Act I, unlocks the "Sails That Glance in the Sun" Steam achievement, and launches Act II (Reaper’s Coast).',
     deNotes:
-      'Before disembarking at Reaper’s Coast, check the Lady Vengeance’s lower deck to pick up the second Teleporter Pyramid (from Dallis’s quarters if not grabbed yet) and talk to Tarquin/Han/Malady.',
+      'Before disembarking at Reaper’s Coast, check the secret room beneath Dallis’s cabin on the Lady Vengeance’s lower deck (reached via the hidden hatch/pressure plate or by using the Red Teleporter Pyramid) to pick up the second (Blue) Teleporter Pyramid, and speak with Tarquin, Han, and Malady.',
     relatedIds: ['q-a1-lady-o-war', 'q-a1-the-voices', 'ach-a1-act1-complete'],
   },
 ];
