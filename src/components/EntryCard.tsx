@@ -23,7 +23,7 @@ import type {
   SaveProfile,
   SpoilerLevel,
 } from '../types/grimoire';
-import { ACT1_CUTOFFS, CATEGORY_LABELS, REQUIREMENT_LABELS } from '../data/meta';
+import { ALL_CUTOFFS, CATEGORY_LABELS, REQUIREMENT_LABELS } from '../data/meta';
 import {
   canRehideEntry,
   getEffectiveSpoilerLevel,
@@ -49,7 +49,7 @@ interface EntryCardProps {
   onJumpToEntry: (entryId: string) => void;
 }
 
-const CUTOFF_TITLE_MAP = new Map(ACT1_CUTOFFS.map((c) => [c.id, c.title]));
+const CUTOFF_TITLE_MAP = new Map(ALL_CUTOFFS.map((c) => [c.id, c.title]));
 
 export function EntryCard({
   entry,

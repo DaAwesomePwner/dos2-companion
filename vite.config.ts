@@ -8,5 +8,17 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: true,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) return 'vendor';
+          if (id.includes('/src/data/act1/') || id.includes('\\src\\data\\act1\\')) return 'data-act1';
+          if (id.includes('/src/data/act2/') || id.includes('\\src\\data\\act2\\')) return 'data-act2';
+          if (id.includes('/src/data/act3/') || id.includes('\\src\\data\\act3\\')) return 'data-act3';
+          if (id.includes('/src/data/act4/') || id.includes('\\src\\data\\act4\\')) return 'data-act4';
+          return undefined;
+        },
+      },
+    },
   },
 });

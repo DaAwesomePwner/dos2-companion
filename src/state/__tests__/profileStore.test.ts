@@ -486,12 +486,12 @@ describe('party achievability, PONR grouping, relics & account-wide achievements
     expect(setGroups).toHaveLength(MULTI_ACT_SETS.length);
 
     const tyrant = setGroups.find((g) => g.set.id === 'tyrants-set')!;
-    expect(tyrant.act1Total).toBe(1);
-    expect(tyrant.act1Done).toBe(1);
+    expect(tyrant.total).toBe(1);
+    expect(tyrant.done).toBe(1);
     expect(tyrant.percent).toBe(100);
 
     const swornbreaker = setGroups.find((g) => g.set.id === 'swornbreaker')!;
-    expect(swornbreaker.act1Total).toBe(0);
+    expect(swornbreaker.total).toBe(0);
     expect(swornbreaker.percent).toBe(0);
   });
 
