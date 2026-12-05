@@ -117,7 +117,7 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Requires assembling all three parts (Act II Tablet + Act III Haft + Act III Blade). Unrepairable with limited uses—plan who receives or uses it!',
     requirements: ['crafting', 'source'],
     statsOrReward:
-      'Scales to Crafter Level (Two-Handed Axe; Requires [Sworn] tag to equip) • +3 Strength, +3 Intelligence, +2 Necromancer, +20% Accuracy • Unrepairable • Grants Skill: Swornbreaker (2 uses / breaks to 0 durability after severing a God King Covenant, yet can STILL be turned in to Almira, Sadha, or Windego even when broken!).',
+      'Scales to Crafter Level (Two-Handed Axe; Requires [Sworn] tag to equip) • +3 Strength, +3 Intelligence, +2 Necromancer, +20% Accuracy • Unrepairable • Grants Skill: Swornbreaker (1 use — casting it once drops durability from 20/20 to 0/20 after severing a God King Covenant, yet the depleted 0/20 blade is STILL accepted for Almira, Sadha, or Windego turn-ins!).',
     hint: 'Once you possess the ancient schematic tablet, the haft from the northern cavern, and the blade from the Academy trial, unite all three on the crafting bench.',
     walkthrough: [
       'Gather all three components: Ancient Stone Tablet (Act II Blackpits Ancient Temple), Haft of the Swornbreaker (Act III Sallow Man’s War Room), and Blade of the Swornbreaker (Act III Academy Proving Ground).',
@@ -235,14 +235,14 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
     requirements: ['undead', 'persuasion'],
     coordinates: 'X:268, Y:807',
     statsOrReward:
-      'Level 17 Two-Handed Staff (Poison Damage; 165% Crit Damage) • +1 Necromancer • Grants Skill: Annihilate (prevents the target from ever being resurrected!).',
+      'Level 17 Two-Handed Staff (Poison Damage; 165% Crit Damage) • +1 Necromancer • Grants Skill: Annihilate (prevents the target from ever being resurrected; note DE target restrictions prevent casting it on most normal enemies).',
     hint: 'Complete the Black Ring leader’s bounty against his rival bishop and speak to him with an Undead speaker before turning blades on his camp.',
     walkthrough: [
       'Contact The Sallow Man via a Black Mirror and accept his task to bring him Bishop Alexandar’s Head.',
       'Defeat Bishop Alexandar at the Temple of Tir-Cendelius and loot Alexandar’s Head (do NOT let an Elf eat it!).',
       'CRITICAL LOHSE WARNING: If Lohse is in your active party, leave her outside the cave temporarily—her inner demon triggers instant hostility upon meeting The Sallow Man.',
       'Enter the Sallow Man’s Cave (X:268, Y:807), place Alexandar’s Head on the Decrepit Altar (or use Dispel Illusion), and deliver the head to The Sallow Man with an Undead party leader (Fane or Custom Undead) aligned with his dialogue to receive And Stay Down.',
-      'Caution: The staff’s Annihilate skill permanently blocks resurrection—never test it on allies!',
+      'DE Skill Caution: Annihilate has strict target restrictions in Definitive Edition and cannot be cast on most normal enemies—and because it permanently blocks resurrection on valid targets, NEVER test it on allies!',
     ],
     relatedIds: [
       'sk-a3-annihilate',
@@ -319,15 +319,15 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'enter-the-academy',
     missableWarning:
-      'Drops from defeating the leader of the northern Black Ring cavern—complete any peaceful dialogue rewards or Sworn interactions first!',
+      'Drops from defeating the leader of the northern Black Ring cavern—complete any peaceful faction dialogue and turn-in rewards first!',
     requirements: ['combat'],
     coordinates: 'X:268, Y:807',
     statsOrReward:
-      'Level 17 Chest Armour • +3 Finesse, +2 Intelligence, +1 Geomancer, +10% Poison Resistance, Reflects 20% of melee damage as Poison, 1 Empty Rune Slot • Grants Skill: Poisonous Skin.',
+      'Level 17 Chest Armour (Req: 14 Finesse) • 214 Physical Armour, 125 Magic Armour • +3 Finesse, +2 Intelligence, +1 Geomancer, +10% Poison Resistance, Reflects 20% of melee damage as Poison, 1 Empty Rune Slot • Grants Skill: Poisonous Skin.',
     hint: 'Worn by the pale Black Ring commander deep inside the hidden northern cavern beyond the illusory rock wall.',
     walkthrough: [
       'Enter the Sallow Man’s Cavern east of Rhalic’s Temple (X:268, Y:807) by dispelling the illusion wall with the Cowl of True Sight or placing Alexandar’s Head on the Decrepit Altar.',
-      'Finish any desired peaceful turn-ins (such as claiming And Stay Down or taking the Covenant if Undead) before starting combat.',
+      'Finish any desired peaceful turn-ins (such as delivering Alexandar’s Head to claim And Stay Down) before starting combat.',
       'Defeat The Sallow Man and his Black Ring guards—note that the God King resurrects him once during the fight unless he is killed instantly via lava.',
       'Loot Sallow Chainmail (along with The Sallow Man’s Head and The Sallow Man’s Hand) from his corpse.',
     ],
@@ -352,7 +352,7 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Rewarded for solving the floating-platform rune puzzle at the Temple of Amadia before leaving the Nameless Isle.',
     requirements: ['teleport'],
     statsOrReward:
-      'Level 16 Gloves (Req: 14 Intelligence) • ~246 Physical Armour, ~35 Magic Armour (scales slightly) • +10% Fire Resistance, +10% Water Resistance, +10% Air Resistance, +1 Pyrokinetic, +1 Hydrosophist, +1 Aerotheurge.',
+      'Level 16 Gloves (Req: 14 Intelligence) • ~33–35 Physical Armour, ~236–246 Magic Armour (scales slightly) • +10% Fire Resistance, +10% Water Resistance, +10% Air Resistance, +1 Pyrokinetic, +1 Hydrosophist, +1 Aerotheurge.',
     hint: 'Leap across the floating sky-islands above the southwestern cliffs and deactivate the hovering arcane runes binding a trapped knight.',
     walkthrough: [
       'Use a jump/teleport skill (Tactical Retreat, Cloak and Dagger, Phoenix Dive, or Teleportation) to reach the floating Temple of Amadia in the southwest of the Nameless Isle.',
@@ -406,7 +406,7 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-nameless-isle',
     missableWarning:
-      'Sealed inside the secret armory of the Drowned Temple of Vrogir—unlock via high Strength or the hidden waterfall key before leaving the Nameless Isle.',
+      'Sealed inside the secret armory of the Drowned Temple of Vrogir—unlock via high Strength or the hidden alternate key before leaving the Nameless Isle.',
     requirements: ['wits', 'teleport'],
     coordinates: 'X:311, Y:432',
     statsOrReward:
@@ -806,12 +806,12 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
       'One of Act III’s final Eternal Artefacts sits inside a side table right inside the Arena of the One—grab it BEFORE triggering the Wellspring climax!',
     requirements: ['crafting', 'wits', 'shovel'],
     statsOrReward:
-      'Unique Permanent Enchanting Relic • Combines in Crafting with endgame gear for permanent bonuses (Helmet: +1 Huntsman, +10% Air Res | Chest: +2 Warfare, +15% Air Res | Gloves: +2 Thievery, +10% Air Res | Belt: +10% Air Res, +15% Poison Res | Boots: +1 Scoundrel, +10% Air Res | Rings/Amulets: +15% Air Res, +10% Poison Res | Weapons: +Air Damage, 25% Shocked chance).',
+      'Unique Permanent Enchanting Relic • Combines in Crafting with endgame gear for permanent bonuses (Helmet: +2 Finesse, +1 Huntsman | Chest: +10% Air Res | Gloves: +2 Constitution, +10% Earth Res | Belt: +2 Strength, +1 Warfare | Leggings: +1 Polymorph, +10% Air Res | Boots: +1 Thievery, +0.1 Movement | Amulet: +10% Fire Res, +2% Crit Chance, +5% Dodging | Ring: +10% Poison Res, +1 Scoundrel | Weapons [non-staff/wand]: +25% Air Damage, 15% chance to set Shocked [1 turn]).',
     hint: 'Check ancient reliquaries, Wits dig mounds, Academy desks, AND the left-hand table inside the final Arena chamber before claiming your destiny.',
     walkthrough: [
       'Act III hosts multiple Eternal Artefacts across the island—most missable of all is the one tucked inside the desk/table on the LEFT side of the Arena of the One (facing the Well of Ascension). Loot it before activating the Wellspring!',
       'Other reliable Act III Eternal Artefact locations include: buried dig mound in the southeast corner of the Drowned Temple of Vrogir, chest inside the Eternal Stormblade cave, hidden dig mound near the Place of Longing, hidden dig mound in the far southeastern Lava Fields (requires Jump/Flight), Academy Library desk, chest beside the Proving Ground portal, and an Eternal Sentinel inside the Proving Ground.',
-      'Save your Eternal Artefacts to permanently enchant Level 18–20 Arx endgame weapons, chests (+2 Warfare!), or gloves (+2 Thievery!).',
+      'Save your Eternal Artefacts to permanently enchant Level 18–20 Arx endgame gear—standouts include Belts (+2 Strength, +1 Warfare!), Helmets (+2 Finesse, +1 Huntsman!), Boots (+1 Thievery!), Amulets (+2% Crit, +5% Dodging!), and non-staff/wand Weapons (+25% Air Damage!).',
     ],
     relatedIds: ['col-a3-eternal-artefacts', 'u-a3-phase-capacitor', 'sec-a3-arena-of-the-one-tactics'],
   },

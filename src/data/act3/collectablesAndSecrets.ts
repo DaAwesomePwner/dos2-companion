@@ -6,34 +6,34 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   // ============================================================================
   {
     id: 'sk-a3-curse',
-    title: 'Curse (Covenant Innate Skill)',
+    title: 'Curse (Dark Pact Innate Skill)',
     subtitle: 'Innate Pact Skill • 1 AP, 1 Source • Replaces Bless',
     act: 'act3',
-    region: 'sallow-mans-camp',
+    region: 'the-academy',
     category: 'skill',
     subCategory: 'Covenant Skill',
     missable: true,
-    cutoff: 'enter-the-academy',
+    cutoff: 'leave-nameless-isle',
     missableWarning:
-      'Only available to an Undead avatar who accepts a dark bargain in Act III—and it permanently replaces Bless for as long as the pact holds.',
+      'Exclusive to an Undead avatar inside the Academy—accepting the pact replaces Bless for as long as the bond holds.',
     requirements: ['undead', 'source'],
     originLock: ['fane', 'custom'],
     originMainOnly: true,
     statsOrReward:
       'Innate Skill (0 Memory) • 1 AP, 1 Source Point • Replaces Bless while [Sworn] • Applies Cursed (-15% All Resistances, -10% Accuracy, -30% Dodging) to a target or curses elemental surfaces (e.g., turning Fire into Necrofire or Poison into Cursed Poison).',
-    hint: 'Play as Fane or a Custom Undead avatar and heed the Voidwoken emissary who offers an ancient pact on the Nameless Isle.',
+    hint: 'Play as Fane or a Custom Undead avatar and heed the Voidwoken emissary waiting immediately inside the entrance of The Academy of the Seven.',
     walkthrough: [
       'Play as an Undead Main Character (Fane or a Custom Undead Avatar).',
-      'Accept the God King’s Covenant when offered on the Nameless Isle (via the Voidwoken emissary outside the Academy / Sallow Man questline).',
-      'Your Bless skill is immediately replaced by Curse (1 AP, 1 SP), allowing you to strip resistances and corrupt ground surfaces at will.',
+      'Enter The Academy of the Seven—immediately inside the entrance, the Voidwoken Delegate stops your Undead avatar and offers the God King’s Covenant.',
+      'Accepting the Covenant immediately replaces your Bless skill with Curse (1 AP, 1 SP), allowing you to strip resistances and corrupt ground surfaces at will.',
       'Reversal tip: If you later sever your Covenant using a Swornbreaker, Curse reverts back to Bless while you permanently keep the Covenant’s +2 Attributes, +2 Combat Abilities, and +2 Talents!',
     ],
     relatedIds: ['col-a3-sworn-covenant', 'sk-a3-swornbreaker', 'u-a3-swornbreaker'],
   },
   {
     id: 'sk-a3-swornbreaker',
-    title: 'Swornbreaker (Covenant-Severing Skill)',
-    subtitle: 'Unique Weapon Skill • Severs a God King Covenant',
+    title: 'Swornbreaker (Pact-Severing Skill)',
+    subtitle: 'Unique Weapon Skill • Severs a Dark Pact',
     act: 'act3',
     region: 'the-academy',
     category: 'skill',
@@ -45,13 +45,13 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     requirements: ['crafting', 'source'],
     multiActSet: 'swornbreaker',
     statsOrReward:
-      'Unique Item Skill (Granted by equipping Swornbreaker) • Severs a character’s [Sworn] bond with the God King • Consumes durability (breaks to 0 durability after 2 uses and cannot be repaired, yet a broken Swornbreaker still satisfies quest turn-ins!).',
+      'Unique Item Skill (Granted by equipping Swornbreaker) • Severs a character’s [Sworn] bond with the God King • 1 use only (casting it once drops durability from 20/20 to 0/20 and cannot be repaired, yet the depleted 0/20 Swornbreaker still satisfies Almira, Sadha, or Windego quest turn-ins!).',
     hint: 'Forge the ancient three-piece blade using the Blackpits tablet, northern cavern haft, and Academy trial blade, then equip it on a bound character.',
     walkthrough: [
       'Forge the Swornbreaker in the Crafting menu by combining Ancient Stone Tablet (Act II) + Haft of the Swornbreaker (Sallow Man’s War Room) + Blade of the Swornbreaker (Academy Proving Ground).',
       'Equip the Swornbreaker on a [Sworn] character to add the Swornbreaker skill to their hotbar.',
-      'Cast Swornbreaker on yourself BEFORE defying a direct mandate from the God King—this cleanly removes [Sworn], restores Bless, frees your ending choices, and permanently preserves your +2 Attributes, +2 Combat Abilities, and +2 Talents!',
-      'Even after durability hits 0, keep the Swornbreaker to hand over to Almira (Lady Vengeance), Sadha, or Windego (Act IV).',
+      'Cast Swornbreaker on yourself BEFORE defying a direct mandate from the God King—this 1-use cast drops durability from 20/20 to 0/20, cleanly removes [Sworn], restores Bless, frees your ending choices, and permanently preserves your +2 Attributes, +2 Combat Abilities, and +2 Talents!',
+      'Even at 0/20 durability, keep the depleted Swornbreaker—it is still accepted for turning in to Almira (Lady Vengeance), Sadha, or Windego (Act IV).',
     ],
     relatedIds: [
       'u-a3-swornbreaker',
@@ -125,12 +125,12 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Only available via the unique staff rewarded by the northern Black Ring leader—and beware its permanent anti-resurrection effect!',
     requirements: ['undead', 'persuasion'],
     statsOrReward:
-      'Unique Staff Skill (Granted by wielding And Stay Down) • Deals heavy damage and permanently destroys the target’s body/soul so they can NEVER be resurrected (even with Resurrection Scrolls!).',
+      'Unique Staff Skill (Granted by wielding And Stay Down) • Permanently destroys a valid target’s body/soul so they can NEVER be resurrected (even with Resurrection Scrolls) • DE Limitation: strict target restrictions prevent casting Annihilate on most normal enemies.',
     hint: 'Granted by the unique poison staff awarded for completing the Sallow Man’s bounty with an Undead leader.',
     walkthrough: [
       'Deliver Bishop Alexandar’s Head to The Sallow Man inside his northern cavern (X:268, Y:807) with an Undead avatar to receive the Level 17 unique staff And Stay Down.',
       'Equip And Stay Down to unlock the Annihilate skill on your hotbar.',
-      'WARNING: Never cast Annihilate anywhere near friendly party members or NPCs you care about—any character killed by Annihilate is permanently erased and cannot be resurrected.',
+      'DE TARGET RESTRICTION & WARNING: In Definitive Edition, Annihilate cannot target most ordinary enemies (its targeting is heavily restricted, primarily affecting resurrectable characters/allies). Never test it on friendly party members or important NPCs—anyone killed by Annihilate is permanently erased and cannot be resurrected.',
     ],
     relatedIds: ['u-a3-and-stay-down', 'u-a3-alexandars-head'],
   },
@@ -170,7 +170,7 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   {
     id: 'col-a3-master-strength',
     title: 'Academy Lesson — Spirit of the Strength Master',
-    subtitle: 'Permanent Attribute Lesson • The Academy (Bypasses Stat Cap)',
+    subtitle: 'Permanent Attribute Lesson • Once Per Playthrough (Party-Wide)',
     act: 'act3',
     region: 'the-academy',
     category: 'collectable',
@@ -178,17 +178,17 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-nameless-isle',
     missableWarning:
-      'Permanent, irreversible attribute trade inside the Academy—must be claimed BEFORE entering the Arena of the One, and note Magic Mirror respec quirks!',
+      'ONLY ONE party member can claim this Master’s lesson per playthrough (and using the Magic Mirror afterward can strip Academy lesson bonuses)—choose carefully before entering the Arena of the One!',
     requirements: ['spirit-vision'],
     statsOrReward:
-      'Permanent Stat Trade: +5 Strength, -5 Wits (bypasses the standard 40-point base Attribute cap; claimable once per party member).',
-    hint: 'Cast Spirit Vision inside the Academy’s Library / Teacher’s chambers to converse with the six ancient Master spirits offering permanent attribute bargains.',
+      'Permanent Stat Trade: +5 Strength, -5 Wits (bypasses the standard 40-point base Attribute cap; granted ONCE globally per playthrough across the entire party—though one character may take lessons from multiple different Masters).',
+    hint: 'Cast Spirit Vision inside the Academy’s Library / Teacher’s chambers to converse with the six ancient Master spirits offering one-per-party permanent attribute bargains.',
     walkthrough: [
       'Enter the Academy of the Seven and proceed to the Library / Teacher’s Hall chambers.',
       'Cast Spirit Vision to reveal all six ancient Academy Master spirits waiting inside.',
-      'Speak with the Spirit of the Strength Master on any Strength-scaling warrior (Warfare / Two-Handed / Knight) to accept +5 Strength in exchange for -5 Wits.',
-      'Optimization & Cap Note: These +5 gains exceed the normal 40-point Attribute soft cap—ideal for pure Strength builds that rely on another high-Wits party member to win Round 1 Initiative (or pair with Enrage for guaranteed crits).',
-      'Respec Caution: In some DOS2:DE setups, respeccing heavily at the Magic Mirror after taking Academy lessons can display or interact awkwardly with capped stats—save before respeccing a lesson-boosted character.',
+      'GLOBAL LIMIT: Each Master Teacher grants their lesson ONLY ONCE per playthrough across the entire party—once any character accepts, that Master refuses to teach anyone else (however, a single character can take lessons from multiple different Masters).',
+      'Speak with the Spirit of the Strength Master on your chosen Strength-scaling warrior (Warfare / Two-Handed / Knight) to accept +5 Strength in exchange for -5 Wits, pushing Strength past the standard 40-point base cap.',
+      'MAGIC MIRROR WARNING: Using the Lady Vengeance Magic Mirror afterward can erase/strip Academy Master lesson stat trades (or leave penalties stuck)—finalize your build BEFORE taking lessons, or avoid respeccing that character afterward!',
     ],
     relatedIds: [
       'col-a3-master-finesse',
@@ -202,7 +202,7 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   {
     id: 'col-a3-master-finesse',
     title: 'Academy Lesson — Spirit of the Finesse Master',
-    subtitle: 'Permanent Attribute Lesson • The Academy (Bypasses Stat Cap)',
+    subtitle: 'Permanent Attribute Lesson • Once Per Playthrough (Party-Wide)',
     act: 'act3',
     region: 'the-academy',
     category: 'collectable',
@@ -210,16 +210,16 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-nameless-isle',
     missableWarning:
-      'Permanent, irreversible attribute trade inside the Academy—claim before entering the Arena of the One.',
+      'ONLY ONE party member can claim this Master’s lesson per playthrough (and using the Magic Mirror afterward can strip Academy lesson bonuses)—claim before entering the Arena of the One!',
     requirements: ['spirit-vision'],
     statsOrReward:
-      'Permanent Stat Trade: +5 Finesse, -5 Memory (bypasses the standard 40-point base Attribute cap; claimable once per party member).',
+      'Permanent Stat Trade: +5 Finesse, -5 Memory (bypasses the standard 40-point base Attribute cap; granted ONCE globally per playthrough across the entire party).',
     hint: 'Use Spirit Vision in the Academy’s scholar rooms to speak with the Finesse Master about trading spell-slot capacity for lethal agility.',
     walkthrough: [
       'Inside the Academy’s Library / Teacher’s chambers, cast Spirit Vision to reveal the Spirit of the Finesse Master.',
-      'Speak with the Finesse Master on your Archer (Huntsman), Rogue (Scoundrel), or Spear warrior to accept +5 Finesse in exchange for -5 Memory.',
-      'Because archers and rogues rely on compact skill bars (and can compensate for Memory with gear or Mnemonic if needed), pushing Finesse to 45+ is a massive endgame physical damage spike!',
-      'Be sure your character has at least 5 spare Memory points (or unmemorize excess spells temporarily) so losing 5 Memory does not strip essential skills mid-fight.',
+      'GLOBAL LIMIT: Only ONE party member can receive the Finesse Master’s lesson per playthrough—pick your primary Archer (Huntsman), Rogue (Scoundrel), or Spear carry carefully (that same character can still take lessons from other Masters, such as Authority Master).',
+      'Accept +5 Finesse in exchange for -5 Memory to push Finesse past the 40-point base cap for a huge endgame physical damage spike.',
+      'Ensure your chosen character has at least 5 spare Memory (or unmemorize excess skills first), and WARNING: using the Magic Mirror afterward can erase/strip Academy lesson stat trades!',
     ],
     relatedIds: [
       'col-a3-master-strength',
@@ -232,7 +232,7 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   {
     id: 'col-a3-master-intelligence',
     title: 'Academy Lesson — Spirit of the Intelligence Master',
-    subtitle: 'Permanent Attribute Lesson • The Academy (Bypasses Stat Cap)',
+    subtitle: 'Permanent Attribute Lesson • Once Per Playthrough (Party-Wide)',
     act: 'act3',
     region: 'the-academy',
     category: 'collectable',
@@ -240,15 +240,16 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-nameless-isle',
     missableWarning:
-      'Permanent, irreversible attribute trade inside the Academy—claim before entering the Arena of the One.',
+      'ONLY ONE party member can claim this Master’s lesson per playthrough (and using the Magic Mirror afterward can strip Academy lesson bonuses)—claim before entering the Arena of the One!',
     requirements: ['spirit-vision'],
     statsOrReward:
-      'Permanent Stat Trade: +5 Intelligence, -5 Finesse (bypasses the standard 40-point base Attribute cap; claimable once per party member).',
-    hint: 'Use Spirit Vision in the Academy’s scholar chambers to seek out the Intelligence Master—virtually a free upgrade for pure spellcasters.',
+      'Permanent Stat Trade: +5 Intelligence, -5 Finesse (bypasses the standard 40-point base Attribute cap; granted ONCE globally per playthrough across the entire party).',
+    hint: 'Use Spirit Vision in the Academy’s scholar chambers to seek out the Intelligence Master—virtually a free upgrade for your lead spellcaster.',
     walkthrough: [
       'Cast Spirit Vision inside the Academy’s Library / Teacher’s chambers and speak with the Spirit of the Intelligence Master.',
-      'Accept the lesson on every Intelligence-based Mage, Necromancer, or Staff Battlemage to gain +5 Intelligence at the cost of -5 Finesse.',
-      'Since pure spellcasters almost never need Finesse (unless wearing specific Finesse armour—check equipment requirements first!), this is widely considered the single cleanest, zero-downside Academy Master lesson in DOS2:DE!',
+      'GLOBAL LIMIT: Granted ONCE globally per playthrough across the entire party—select your single strongest Intelligence carry (Mage, Necromancer, or Staff Battlemage) to accept +5 Intelligence for -5 Finesse.',
+      'Since pure spellcasters almost never need Finesse (verify they aren’t wearing Finesse-requirement armour first), this is widely considered the cleanest Academy lesson in DOS2:DE.',
+      'MAGIC MIRROR WARNING: Finalize your respec before taking this lesson—using the Magic Mirror afterward can erase/strip Academy Master stat trades!',
     ],
     relatedIds: [
       'col-a3-master-strength',
@@ -261,7 +262,7 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   {
     id: 'col-a3-master-constitution',
     title: 'Academy Lesson — Spirit of the Constitution Master',
-    subtitle: 'Permanent Attribute Lesson • The Academy (Bypasses Stat Cap)',
+    subtitle: 'Permanent Attribute Lesson • Once Per Playthrough (Party-Wide)',
     act: 'act3',
     region: 'the-academy',
     category: 'collectable',
@@ -269,15 +270,16 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-nameless-isle',
     missableWarning:
-      'Permanent, irreversible attribute trade inside the Academy—claim before entering the Arena of the One.',
+      'ONLY ONE party member can claim this Master’s lesson per playthrough (and using the Magic Mirror afterward can strip Academy lesson bonuses)—claim before entering the Arena of the One!',
     requirements: ['spirit-vision'],
     statsOrReward:
-      'Permanent Stat Trade: +5 Constitution, -5 Intelligence (bypasses the standard 40-point base Attribute cap; claimable once per party member).',
-    hint: 'Use Spirit Vision in the Academy’s scholar rooms to speak with the Constitution Master—ideal for physical shield-bearers who never cast Intelligence spells.',
+      'Permanent Stat Trade: +5 Constitution, -5 Intelligence (bypasses the standard 40-point base Attribute cap; granted ONCE globally per playthrough across the entire party).',
+    hint: 'Use Spirit Vision in the Academy’s scholar rooms to speak with the Constitution Master—ideal for a physical shield-bearer who never casts Intelligence spells.',
     walkthrough: [
       'Cast Spirit Vision in the Academy’s Library / Teacher’s chambers and talk to the Spirit of the Constitution Master.',
-      'Accept the lesson on non-Intelligence characters (Warriors, Archers, Rogues, or pure Summoners) to gain +5 Constitution for -5 Intelligence.',
-      'Synergy tip: Pairs brilliantly with taking the Wits Master lesson (+5 Wits, -5 Constitution) on the SAME physical character—netting +5 Wits and 0 Constitution lost in exchange for -5 useless Intelligence (and keeps Shield Constitution requirements effortlessly met even after Flesh Sacrifice)!',
+      'GLOBAL LIMIT: Granted ONCE globally per playthrough across the entire party—choose one non-Intelligence character (Warrior, Archer, Rogue, or pure Summoner) to accept +5 Constitution for -5 Intelligence.',
+      'Synergy tip: Because a single character CAN take lessons from multiple different Masters, pairing Constitution Master (+5 CON, -5 INT) with Wits Master (+5 WITS, -5 CON) on the same physical carry nets +5 Wits and 0 Constitution lost for -5 unused Intelligence!',
+      'MAGIC MIRROR WARNING: Using the Magic Mirror afterward can erase/strip Academy Master lesson stat trades—respec BEFORE accepting!',
     ],
     relatedIds: [
       'col-a3-master-strength',
@@ -290,7 +292,7 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   {
     id: 'col-a3-master-authority',
     title: 'Academy Lesson — Spirit of the Authority Master',
-    subtitle: 'Permanent Attribute Lesson • The Academy (Bypasses Stat Cap)',
+    subtitle: 'Permanent Attribute Lesson • Once Per Playthrough (Party-Wide)',
     act: 'act3',
     region: 'the-academy',
     category: 'collectable',
@@ -298,16 +300,16 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-nameless-isle',
     missableWarning:
-      'Permanent, irreversible attribute trade inside the Academy—claim before entering the Arena of the One.',
+      'ONLY ONE party member can claim this Master’s lesson per playthrough (and using the Magic Mirror afterward can strip Academy lesson bonuses)—claim before entering the Arena of the One!',
     requirements: ['spirit-vision'],
     statsOrReward:
-      'Permanent Stat Trade: +5 Memory, -5 Strength (bypasses the standard 40-point base Attribute cap; claimable once per party member).',
-    hint: 'Use Spirit Vision in the Academy’s scholar rooms to converse with the Authority Master—a dream bargain for spell-hungry mages and summoners.',
+      'Permanent Stat Trade: +5 Memory, -5 Strength (bypasses the standard 40-point base Attribute cap; granted ONCE globally per playthrough across the entire party).',
+    hint: 'Use Spirit Vision in the Academy’s scholar rooms to converse with the Authority Master—a dream bargain for a spell-hungry mage, summoner, or archer.',
     walkthrough: [
       'Cast Spirit Vision inside the Academy’s Library / Teacher’s chambers and locate the Spirit of the Authority Master.',
-      'Accept the lesson on Mages, Summoners, or Finesse builds that do not require Strength gear to gain +5 Memory at the cost of -5 Strength.',
-      'Note: Reduces maximum carry weight slightly due to -5 Strength, so keep your party’s mule loot on a Strength warrior, and double-check that your caster isn’t wearing Strength-requirement heavy boots/belts before accepting!',
-      'Pairing Authority Master (+5 MEM, -5 STR) with Finesse Master (+5 FIN, -5 MEM) on an archer/rogue nets +5 Finesse for -5 Strength with zero net Memory loss!',
+      'GLOBAL LIMIT: Granted ONCE globally per playthrough across the entire party—choose one Mage, Summoner, or Finesse build (without Strength gear requirements) to accept +5 Memory at the cost of -5 Strength.',
+      'Multi-Master Synergy: Because one character can learn from multiple different Masters, pairing Authority Master (+5 MEM, -5 STR) with Finesse Master (+5 FIN, -5 MEM) on your lead Archer/Rogue nets +5 Finesse for -5 Strength with zero net Memory loss!',
+      'MAGIC MIRROR WARNING: Using the Magic Mirror afterward can erase/strip Academy Master lesson stat trades—respec BEFORE accepting!',
     ],
     relatedIds: [
       'col-a3-master-strength',
@@ -320,7 +322,7 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   {
     id: 'col-a3-master-wits',
     title: 'Academy Lesson — Spirit of the Wits Master',
-    subtitle: 'Permanent Attribute Lesson • The Academy (Bypasses Stat Cap)',
+    subtitle: 'Permanent Attribute Lesson • Once Per Playthrough (Party-Wide)',
     act: 'act3',
     region: 'the-academy',
     category: 'collectable',
@@ -328,15 +330,16 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-nameless-isle',
     missableWarning:
-      'Permanent, irreversible attribute trade inside the Academy—watch Shield Constitution requirements before accepting!',
+      'ONLY ONE party member can claim this Master’s lesson per playthrough (and using the Magic Mirror afterward can strip Academy lesson bonuses)—watch Shield Constitution requirements!',
     requirements: ['spirit-vision'],
     statsOrReward:
-      'Permanent Stat Trade: +5 Wits, -5 Constitution (bypasses the standard 40-point base Attribute cap; +5% Critical Chance & +5 Initiative; claimable once per party member).',
+      'Permanent Stat Trade: +5 Wits, -5 Constitution (bypasses the standard 40-point base Attribute cap; +5% Critical Chance & +5 Initiative; granted ONCE globally per playthrough across the entire party).',
     hint: 'Use Spirit Vision in the Academy’s scholar rooms to speak with the Wits Master about sacrificing Vitality for sharper initiative and critical strikes.',
     walkthrough: [
       'Cast Spirit Vision inside the Academy’s Library / Teacher’s chambers and speak with the Spirit of the Wits Master.',
-      'Accept +5 Wits (+5% Critical Chance and +5 Initiative) in exchange for -5 Constitution on your primary alpha-striker (Archer, Savage Sortilege Mage, or Initiative lead).',
-      'SHIELD WARNING: If your character equips a shield (which requires 13–14 Constitution) or uses Elf Flesh Sacrifice (which temporarily lowers Constitution), verify you will still meet your shield’s Constitution requirement—or offset it with the Constitution Master lesson (+5 CON, -5 INT) on physical builds!',
+      'GLOBAL LIMIT: Granted ONCE globally per playthrough across the entire party—select your single primary alpha-striker (Archer, Savage Sortilege Mage, or Round-1 Initiative lead) to accept +5 Wits (+5% Crit Chance, +5 Initiative) for -5 Constitution.',
+      'SHIELD WARNING: If that character wears a shield (13–14 CON requirement) or uses Flesh Sacrifice, verify they keep enough Constitution—or pair with the Constitution Master lesson (+5 CON, -5 INT) on a physical carry!',
+      'MAGIC MIRROR WARNING: Using the Magic Mirror afterward can erase/strip Academy Master lesson stat trades—finalize your respec BEFORE accepting!',
     ],
     relatedIds: [
       'col-a3-master-strength',
@@ -352,32 +355,32 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   // ============================================================================
   {
     id: 'col-a3-sworn-covenant',
-    title: 'The Covenant of the God King (Sworn Permanent Boost)',
-    subtitle: 'Permanent Undead Pact • Huge Stat Boosts & Severing Loophole',
+    title: 'An Undead’s Dark Pact (Permanent Boost)',
+    subtitle: 'Permanent Undead Choice • Major Stat Bonuses',
     act: 'act3',
-    region: 'sallow-mans-camp',
+    region: 'the-academy',
     category: 'collectable',
     subCategory: 'Permanent Stat Boost',
     missable: true,
-    cutoff: 'enter-the-academy',
+    cutoff: 'leave-nameless-isle',
     missableWarning:
-      'Available ONLY to an Undead Main Character (Fane or Custom Undead) in Act III. Carries major story obligations unless severed with a legendary blade!',
+      'Exclusive to Undead avatars inside the Academy — accepting locks into a binding endgame obligation unless undone later.',
     requirements: ['undead', 'source'],
     originLock: ['fane', 'custom'],
     originMainOnly: true,
     multiActSet: 'swornbreaker',
     statsOrReward:
-      'Permanent Undead Power Spike: +2 Attribute Points, +2 Combat Ability Points, +2 Talent Points, replaces Bless with Curse, and grants up to 2 automatic God King revives • Loophole: Severing the pact later with a Swornbreaker removes all obligations while PERMANENTLY keeping the +2 Attributes, +2 Combat Abilities, and +2 Talents!',
-    hint: 'As Fane or a Custom Undead avatar, listen closely when a Voidwoken emissary approaches you on the Nameless Isle with an ancient offer—and remember what a forged Swornbreaker can undo.',
+      'God King’s Covenant (Permanent Undead Power Spike): +2 Attribute Points, +2 Combat Ability Points, +2 Talent Points, replaces Bless with Curse, and grants up to 2 automatic God King revives • Loophole: Severing the Covenant later with a Swornbreaker removes all obligations while PERMANENTLY keeping the +2 Attributes, +2 Combat Abilities, and +2 Talents!',
+    hint: 'As Fane or a Custom Undead avatar, step through the entrance of The Academy of the Seven and listen closely to the Voidwoken Delegate waiting right inside—and remember what a forged Swornbreaker can undo.',
     walkthrough: [
       'Requirement: Your Main Character / Avatar must be Undead (Fane or a Custom Undead). Living characters are never offered the Covenant.',
-      'When approached by the Voidwoken emissary on the Nameless Isle (near the Academy entrance / through the Sallow Man’s path), swear allegiance to the God King to gain the [Sworn] tag.',
-      'Immediate Permanent Gains: +2 Attribute Points, +2 Combat Ability Points, +2 Talent Points, Bless replaced by Curse, plus two free God King resurrections if you die.',
-      'THE SWORNBREAKER LOOPHOLE (Best of Both Worlds): Forge the Swornbreaker in Act III (or claim the intact copy in Act IV Kemm’s Vault), equip it, and cast Swornbreaker on yourself BEFORE disobeying any direct mandate from the God King in dialogue (defying him first risks instant death or permanent curses!).',
+      'Enter The Academy of the Seven: immediately inside the entrance, the Voidwoken Delegate intercepts your Undead avatar and offers the God King’s Covenant.',
+      'Accepting grants the [Sworn] tag plus immediate permanent gains: +2 Attribute Points, +2 Combat Ability Points, +2 Talent Points, Bless replaced by Curse, and up to two automatic God King revives on death.',
+      'THE SWORNBREAKER LOOPHOLE (Best of Both Worlds): Forge the Swornbreaker in Act III (or claim the intact copy in Act IV Kemm’s Vault), equip it, and cast its 1-use Swornbreaker skill on yourself BEFORE disobeying any direct mandate from the God King in dialogue (defying him first risks instant death or permanent curses!).',
       'Severing the pact clears [Sworn], restores Bless, and unlocks every non-Sworn ending—while your character PERMANENTLY retains all +2 Attributes, +2 Combat Abilities, and +2 Talents!',
     ],
     deNotes:
-      'Even on Honour Mode or Lone Wolf builds, swearing and immediately severing with the forged Act III Swornbreaker is the single largest permanent build boost in Divinity: Original Sin 2: Definitive Edition.',
+      'Even on Honour Mode or Lone Wolf builds, swearing immediately inside the Academy entrance and later severing with a Swornbreaker is the single largest permanent build boost in Divinity: Original Sin 2: Definitive Edition.',
     relatedIds: ['sk-a3-curse', 'sk-a3-swornbreaker', 'u-a3-swornbreaker', 'u-a3-and-stay-down'],
   },
   {
@@ -477,7 +480,7 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Act III contains the richest concentration of Eternal Artefacts in DOS2—sweep all temple dig mounds, Academy desks, and the Arena table before leaving!',
     requirements: ['wits', 'shovel', 'teleport', 'crafting'],
     statsOrReward:
-      'Permanent Crafting Enchantments (Combine Eternal Artefact + Equipment): Chest (+2 Warfare, +15% Air Res), Gloves (+2 Thievery, +10% Air Res), Helmet (+1 Huntsman, +10% Air Res), Boots (+1 Scoundrel, +10% Air Res), Belt/Jewelry (+Air/Poison Res), Weapons (+Air Damage, 25% Shocked).',
+      'Permanent Crafting Enchantments (Combine Eternal Artefact + Equipment): Helmet (+2 Finesse, +1 Huntsman), Chest (+10% Air Res), Gloves (+2 Constitution, +10% Earth Res), Belt (+2 Strength, +1 Warfare), Leggings (+1 Polymorph, +10% Air Res), Boots (+1 Thievery, +0.1 Movement), Amulet (+10% Fire Res, +2% Crit Chance, +5% Dodging), Ring (+10% Poison Res, +1 Scoundrel), Weapons [non-staff/wand] (+25% Air Damage, 15% chance to set Shocked [1 turn]).',
     hint: 'Bring high Wits, a shovel, and jump skills across the Drowned Temple, Stormblade Cave, Lava Fields, Academy rooms, and the final Arena chamber.',
     walkthrough: [
       'Verified Act III Eternal Artefact Locations (check every single one before departing!):',
@@ -722,8 +725,8 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   },
   {
     id: 'sec-a3-drowned-temple-armory',
-    title: 'Drowned Temple of Vrogir Secret Armory & Waterfall Key',
-    subtitle: 'Hidden Armory • Dual Unlock (Strength vs. Waterfall Key)',
+    title: 'Drowned Temple of Vrogir Secret Armory & Alternate Key',
+    subtitle: 'Hidden Armory • Dual Unlock (Strength vs. Alternate Key)',
     act: 'act3',
     region: 'black-ring-camp',
     category: 'secret',
@@ -731,7 +734,7 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-nameless-isle',
     missableWarning:
-      'Easy to leave sealed if nobody in your party meets the Strength threshold—use the hidden waterfall key fallback before leaving Act III!',
+      'Easy to leave sealed if nobody in your party meets the Strength threshold—use the hidden alternate key fallback before leaving Act III!',
     requirements: ['wits', 'teleport', 'shovel'],
     coordinates: 'X:311, Y:432',
     statsOrReward:
