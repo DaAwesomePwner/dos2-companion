@@ -19,7 +19,7 @@
   --text-parchment: #f1f5f9;
   --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
-  --text-subtle: #7889a4;
+  --text-subtle: #8899b4;
 
   /* Core Gold & Status Accents */
   --gold-primary: #f59e0b;
@@ -1004,7 +1004,8 @@ textarea:focus-visible {
   color: var(--text-parchment);
 }
 
-.view-tab--active {
+.view-tab--active,
+.view-tab--quest-book.view-tab--active {
   background: linear-gradient(180deg, rgba(251, 191, 36, 0.2), rgba(28, 40, 66, 0.92));
   border-color: var(--gold-bright);
   color: var(--gold-soft);
@@ -1693,51 +1694,118 @@ textarea:focus-visible {
   border-bottom-color: rgba(251, 113, 133, 0.38);
 }
 
-/* Relics of Rivellon — Luminous Amethyst-Gold Prestige */
+/* Relics of Rivellon — Luminous Amethyst-Gold Prestige (with per-set signature aura) */
 .entry-card--relic {
-  border-top-color: rgba(192, 132, 252, 0.56);
-  border-right-color: rgba(251, 191, 36, 0.44);
-  border-bottom-color: rgba(192, 132, 252, 0.46);
-  border-left: 4px solid var(--relic-bright);
+  --relic-card-accent: var(--relic-bright);
+  --relic-card-top: rgba(192, 132, 252, 0.56);
+  --relic-card-right: rgba(251, 191, 36, 0.44);
+  --relic-card-bottom: rgba(192, 132, 252, 0.46);
+  --relic-card-corner: rgba(168, 85, 247, 0.2);
+  --relic-card-ring: rgba(192, 132, 252, 0.22);
+  --relic-card-glow: rgba(88, 28, 135, 0.24);
+  border-top-color: var(--relic-card-top);
+  border-right-color: var(--relic-card-right);
+  border-bottom-color: var(--relic-card-bottom);
+  border-left: 4px solid var(--relic-card-accent);
   background:
-    radial-gradient(ellipse 48% 72% at 100% 0%, rgba(168, 85, 247, 0.2), transparent 68%),
+    radial-gradient(ellipse 48% 72% at 100% 0%, var(--relic-card-corner), transparent 68%),
     radial-gradient(ellipse 34% 55% at 96% 100%, rgba(251, 191, 36, 0.11), transparent 70%),
     linear-gradient(180deg, rgba(26, 32, 58, 0.97), rgba(16, 22, 40, 0.99));
   box-shadow:
-    0 0 0 1px rgba(192, 132, 252, 0.22),
-    0 10px 30px rgba(88, 28, 135, 0.24),
+    0 0 0 1px var(--relic-card-ring),
+    0 10px 30px var(--relic-card-glow),
     var(--shadow-card);
 }
 
-.entry-card--relic:hover {
-  border-top-color: rgba(192, 132, 252, 0.78);
-  border-right-color: rgba(251, 191, 36, 0.62);
-  border-bottom-color: rgba(192, 132, 252, 0.68);
+.entry-card--relic-tyrants-set {
+  --relic-card-accent: #fb7185;
+  --relic-card-top: rgba(251, 113, 133, 0.52);
+  --relic-card-right: rgba(251, 191, 36, 0.48);
+  --relic-card-bottom: rgba(251, 113, 133, 0.42);
+  --relic-card-corner: rgba(244, 63, 94, 0.18);
+  --relic-card-ring: rgba(251, 113, 133, 0.2);
+  --relic-card-glow: rgba(159, 18, 57, 0.22);
+}
+
+.entry-card--relic-captains-set {
+  --relic-card-accent: #2dd4bf;
+  --relic-card-top: rgba(45, 212, 191, 0.52);
+  --relic-card-right: rgba(251, 191, 36, 0.46);
+  --relic-card-bottom: rgba(45, 212, 191, 0.42);
+  --relic-card-corner: rgba(45, 212, 191, 0.18);
+  --relic-card-ring: rgba(45, 212, 191, 0.2);
+  --relic-card-glow: rgba(13, 148, 136, 0.22);
+}
+
+.entry-card--relic-devourer-set {
+  --relic-card-accent: #c084fc;
+  --relic-card-top: rgba(192, 132, 252, 0.58);
+  --relic-card-right: rgba(251, 146, 60, 0.48);
+  --relic-card-bottom: rgba(192, 132, 252, 0.48);
+  --relic-card-corner: rgba(168, 85, 247, 0.22);
+  --relic-card-ring: rgba(192, 132, 252, 0.24);
+  --relic-card-glow: rgba(88, 28, 135, 0.26);
+}
+
+.entry-card--relic-contamination-set {
+  --relic-card-accent: #34d399;
+  --relic-card-top: rgba(52, 211, 153, 0.52);
+  --relic-card-right: rgba(132, 204, 22, 0.44);
+  --relic-card-bottom: rgba(52, 211, 153, 0.42);
+  --relic-card-corner: rgba(16, 185, 129, 0.18);
+  --relic-card-ring: rgba(52, 211, 153, 0.2);
+  --relic-card-glow: rgba(6, 95, 70, 0.24);
+}
+
+.entry-card--relic-vulture-set {
+  --relic-card-accent: #60a5fa;
+  --relic-card-top: rgba(96, 165, 250, 0.54);
+  --relic-card-right: rgba(56, 189, 248, 0.46);
+  --relic-card-bottom: rgba(96, 165, 250, 0.44);
+  --relic-card-corner: rgba(59, 130, 246, 0.19);
+  --relic-card-ring: rgba(96, 165, 250, 0.22);
+  --relic-card-glow: rgba(30, 64, 175, 0.24);
+}
+
+.entry-card--relic-swornbreaker {
+  --relic-card-accent: #c084fc;
+  --relic-card-top: rgba(192, 132, 252, 0.56);
+  --relic-card-right: rgba(253, 224, 71, 0.5);
+  --relic-card-bottom: rgba(192, 132, 252, 0.46);
+  --relic-card-corner: rgba(168, 85, 247, 0.21);
+  --relic-card-ring: rgba(253, 224, 71, 0.2);
+  --relic-card-glow: rgba(88, 28, 135, 0.24);
+}
+
+.entry-card--relic:not(.entry-card--done):not(.entry-card--missed):not(.entry-card--skipped):hover {
+  border-top-color: var(--relic-card-accent);
+  border-right-color: rgba(251, 191, 36, 0.66);
+  border-bottom-color: var(--relic-card-accent);
 }
 
 /* BOTH Active Missable AND Relic — Preserves BOTH Signals Clearly */
 .entry-card--missable.entry-card--relic {
   border-left: 4px solid var(--crimson);
-  border-top-color: rgba(192, 132, 252, 0.62);
-  border-right-color: rgba(251, 191, 36, 0.52);
-  border-bottom-color: rgba(192, 132, 252, 0.54);
+  border-top-color: var(--relic-card-top);
+  border-right-color: var(--relic-card-right);
+  border-bottom-color: var(--relic-card-bottom);
   background:
     radial-gradient(ellipse 32% 90% at 0% 50%, rgba(244, 63, 94, 0.14), transparent 72%),
-    radial-gradient(ellipse 48% 72% at 100% 0%, rgba(168, 85, 247, 0.22), transparent 68%),
+    radial-gradient(ellipse 48% 72% at 100% 0%, var(--relic-card-corner), transparent 68%),
     radial-gradient(ellipse 34% 55% at 96% 100%, rgba(251, 191, 36, 0.12), transparent 70%),
     linear-gradient(180deg, rgba(26, 31, 56, 0.97), rgba(16, 22, 40, 0.99));
   box-shadow:
     inset 4px 0 18px -6px rgba(244, 63, 94, 0.48),
-    0 0 0 1px rgba(192, 132, 252, 0.24),
-    0 10px 30px rgba(88, 28, 135, 0.22),
+    0 0 0 1px var(--relic-card-ring),
+    0 10px 30px var(--relic-card-glow),
     var(--shadow-card);
 }
 
 .entry-card--missable.entry-card--relic:hover {
   border-left-color: var(--crimson-bright);
-  border-top-color: rgba(192, 132, 252, 0.8);
+  border-top-color: var(--relic-card-accent);
   border-right-color: rgba(251, 191, 36, 0.68);
-  border-bottom-color: rgba(192, 132, 252, 0.72);
+  border-bottom-color: var(--relic-card-accent);
 }
 
 /* Completed Entry — Quiet Emerald Verification so Remaining Entries Pop Above */
@@ -1771,7 +1839,9 @@ textarea:focus-visible {
   color: var(--text-muted);
 }
 
-.entry-card--done .badge--relic {
+.entry-card--done .badge--relic,
+.entry-card--missed .badge--relic,
+.entry-card--skipped .badge--relic {
   box-shadow: none;
   opacity: 0.82;
 }
@@ -1781,12 +1851,33 @@ textarea:focus-visible {
   border-right-color: rgba(244, 63, 94, 0.32);
   border-bottom-color: rgba(244, 63, 94, 0.34);
   border-left: 4px solid var(--crimson-deep);
+  background: linear-gradient(180deg, rgba(28, 19, 32, 0.94), rgba(18, 16, 28, 0.97));
+  box-shadow: 0 4px 16px rgba(2, 6, 23, 0.36);
   opacity: 0.86;
+}
+
+.entry-card--missed:hover {
+  border-top-color: rgba(251, 113, 133, 0.5);
+  border-right-color: rgba(251, 113, 133, 0.44);
+  border-bottom-color: rgba(251, 113, 133, 0.46);
+  opacity: 0.95;
 }
 
 .entry-card--skipped {
   opacity: 0.66;
-  border-left-color: var(--text-subtle);
+  border-top-color: var(--border-subtle);
+  border-right-color: var(--border-subtle);
+  border-bottom-color: var(--border-subtle);
+  border-left: 3px solid var(--text-subtle);
+  background: linear-gradient(180deg, rgba(16, 23, 38, 0.9), rgba(12, 18, 32, 0.94));
+  box-shadow: 0 4px 14px rgba(2, 6, 23, 0.28);
+}
+
+.entry-card--skipped:hover {
+  opacity: 0.84;
+  border-top-color: var(--border-hover);
+  border-right-color: var(--border-hover);
+  border-bottom-color: var(--border-hover);
 }
 
 .entry-card--highlighted {
@@ -1861,7 +1952,7 @@ textarea:focus-visible {
 .wax-seal--done {
   background: radial-gradient(circle at 32% 28%, #34d399, #059669 72%);
   border-color: #a7f3d0;
-  color: #ffffff;
+  color: #061410;
   box-shadow:
     0 2px 14px rgba(16, 185, 129, 0.45),
     inset 0 1px 2px rgba(255, 255, 255, 0.42);
@@ -2515,7 +2606,7 @@ textarea:focus-visible {
 }
 
 .relic-card--swornbreaker {
-  --set-primary: #a855f7;
+  --set-primary: #c084fc;
   --set-secondary: #fde047;
   --set-bg: rgba(168, 85, 247, 0.16);
   --set-border: rgba(192, 132, 252, 0.54);
