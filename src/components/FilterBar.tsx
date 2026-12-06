@@ -111,10 +111,11 @@ export function FilterBar({
             <button
               key={category}
               type="button"
-              className={`pill-btn ${active ? 'pill-btn--active' : ''}`}
+              className={`pill-btn pill-btn--cat-${category} ${active ? 'pill-btn--active' : ''}`}
               aria-pressed={active}
               onClick={() => patch({ category })}
             >
+              <span className="pill-btn__dot" aria-hidden="true" />
               <span>{meta.shortLabel}</span>
               <span className="pill-btn__count">{count}</span>
             </button>
@@ -172,7 +173,9 @@ export function FilterBar({
         <div className="filter-toggles">
           <button
             type="button"
-            className={`toggle-chip ${filters.missableOnly ? 'toggle-chip--crimson' : ''}`}
+            className={`toggle-chip toggle-chip--missable ${
+              filters.missableOnly ? 'toggle-chip--crimson' : ''
+            }`}
             aria-pressed={filters.missableOnly}
             onClick={() => patch({ missableOnly: !filters.missableOnly })}
           >

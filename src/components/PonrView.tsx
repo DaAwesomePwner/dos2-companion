@@ -86,8 +86,14 @@ export function PonrView({
             ? group.entries.filter((e) => (profile.entries[e.id] ?? 'todo') === 'todo')
             : group.entries;
 
+          const ponrStateClass = allClear
+            ? 'ponr-card--clear'
+            : group.total > 0
+              ? 'ponr-card--urgent'
+              : '';
+
           return (
-            <section key={group.cutoff.id} className="ponr-card">
+            <section key={group.cutoff.id} className={`ponr-card ${ponrStateClass}`.trim()}>
               <div className="ponr-card__header">
                 <button
                   type="button"
