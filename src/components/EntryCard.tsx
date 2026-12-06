@@ -7,6 +7,7 @@ import {
   Compass,
   Eye,
   EyeOff,
+  Gem,
   GitFork,
   Link2,
   MapPin,
@@ -20,6 +21,7 @@ import {
 import type {
   EntryStatus,
   GrimoireEntry,
+  MultiActSetId,
   SaveProfile,
   SpoilerLevel,
 } from '../types/grimoire';
@@ -51,6 +53,15 @@ interface EntryCardProps {
 
 const CUTOFF_TITLE_MAP = new Map(ALL_CUTOFFS.map((c) => [c.id, c.title]));
 
+const RELIC_SET_BADGE_LABELS: Record<MultiActSetId, string> = {
+  'tyrants-set': 'Set: Tyrant',
+  'captains-set': 'Relic: Captain',
+  'devourer-set': 'Relic: Devourer',
+  'contamination-set': 'Relic: Contamination',
+  'vulture-set': 'Relic: Vulture',
+  swornbreaker: 'Relic: Swornbreaker',
+};
+
 export function EntryCard({
   entry,
   profile,
@@ -79,14 +90,23 @@ export function EntryCard({
     entry.cutoff && entry.cutoff !== 'none' ? CUTOFF_TITLE_MAP.get(entry.cutoff) : undefined;
   const hasExclusive = Boolean(entry.exclusiveWith && entry.exclusiveWith.length > 0);
   const hasRelated = entry.relatedIds.length > 0;
+  const isActiveMissable = entry.missable && status === 'todo';
+  const relicSetId = entry.multiActSet;
+
+  const cardClasses = [
+    'entry-card',
+    `entry-card--${status}`,
+    `entry-card--cat-${entry.category}`,
+    isActiveMissable ? 'entry-card--missable' : '',
+    relicSetId ? `entry-card--relic entry-card--relic-${relicSetId}` : '',
+    highlighted ? 'entry-card--highlighted' : '',
+    lockReason ? 'entry-card--origin-locked' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <article
-      id={`${domIdPrefix}-${entry.id}`}
-      className={`entry-card entry-card--${status} ${
-        highlighted ? 'entry-card--highlighted' : ''
-      } ${lockReason ? 'entry-card--origin-locked' : ''}`}
-    >
+    <article id={`${domIdPrefix}-${entry.id}`} className={cardClasses}>
       <div className="entry-card__main">
         <div className="entry-card__seal-col">
           <button
@@ -152,6 +172,16 @@ export function EntryCard({
               <Compass size={11} aria-hidden="true" />
               {getRegionName(entry.region)}
             </span>
+
+            {relicSetId && (
+              <span
+                className={`badge badge--relic badge--relic-${relicSetId}`}
+                title="Multi-Act Relic / Iconic Armor Set"
+              >
+                <Gem size={11} aria-hidden="true" />
+                {RELIC_SET_BADGE_LABELS[relicSetId]}
+              </span>
+            )}
 
             {entry.missable && (
               <span className="badge badge--crimson" title={cutoffLabel ?? 'Missable entry'}>

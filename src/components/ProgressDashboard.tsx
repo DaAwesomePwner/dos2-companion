@@ -156,7 +156,9 @@ export function ProgressDashboard({
             <button
               key={cat}
               type="button"
-              className={`category-tile ${isSelected ? 'category-tile--active' : ''}`}
+              className={`category-tile category-tile--cat-${cat} ${
+                isSelected ? 'category-tile--active' : ''
+              }`}
               aria-pressed={isSelected}
               onClick={() => onQuickFilterCategory(cat)}
               title={`Filter Quest Book to ${meta.label}`}
@@ -180,7 +182,9 @@ export function ProgressDashboard({
           type="button"
           role="tab"
           aria-selected={activeTab === 'quest-book'}
-          className={`view-tab ${activeTab === 'quest-book' ? 'view-tab--active' : ''}`}
+          className={`view-tab view-tab--quest-book ${
+            activeTab === 'quest-book' ? 'view-tab--active' : ''
+          }`}
           onClick={() => onSelectTab('quest-book')}
         >
           <BookOpen size={16} aria-hidden="true" />
@@ -192,7 +196,7 @@ export function ProgressDashboard({
           type="button"
           role="tab"
           aria-selected={activeTab === 'ponr'}
-          className={`view-tab ${activeTab === 'ponr' ? 'view-tab--active' : ''}`}
+          className={`view-tab view-tab--ponr ${activeTab === 'ponr' ? 'view-tab--active' : ''}`}
           onClick={() => onSelectTab('ponr')}
         >
           <AlertOctagon size={16} aria-hidden="true" />
@@ -210,12 +214,14 @@ export function ProgressDashboard({
           type="button"
           role="tab"
           aria-selected={activeTab === 'relics'}
-          className={`view-tab ${activeTab === 'relics' ? 'view-tab--active' : ''}`}
+          className={`view-tab view-tab--relics ${
+            activeTab === 'relics' ? 'view-tab--active' : ''
+          }`}
           onClick={() => onSelectTab('relics')}
         >
           <Gem size={16} aria-hidden="true" />
           <span>Relics &amp; Sets</span>
-          <span className="view-tab__badge">{setsCount}</span>
+          <span className="view-tab__badge view-tab__badge--relic">{setsCount}</span>
         </button>
       </div>
     </section>

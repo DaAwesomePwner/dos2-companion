@@ -87,7 +87,7 @@ export function HeaderBar({
                   <button
                     key={opt.id}
                     type="button"
-                    className={`spoiler-segmented__btn ${
+                    className={`spoiler-segmented__btn spoiler-segmented__btn--${opt.id} ${
                       active ? 'spoiler-segmented__btn--active' : ''
                     }`}
                     aria-pressed={active}
