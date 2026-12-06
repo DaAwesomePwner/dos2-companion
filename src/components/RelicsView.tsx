@@ -27,7 +27,7 @@ export function RelicsView({
       <div className="section-intro">
         <div>
           <h2 className="section-intro__title">
-            <Gem size={20} className="text-gold" aria-hidden="true" />
+            <Gem size={20} className="text-relic" aria-hidden="true" />
             Relics of Rivellon &amp; Iconic Armor Sets
           </h2>
           <p className="section-intro__desc">
@@ -40,7 +40,7 @@ export function RelicsView({
       <div className="relics-grid">
         {setGroups.map(({ set, entries, done, total, percent }) => {
           return (
-            <article key={set.id} className="relic-card">
+            <article key={set.id} className={`relic-card relic-card--${set.id}`}>
               <div className="relic-card__header">
                 <div>
                   <div className="relic-card__acts">

@@ -18,7 +18,7 @@ export function ActRibbon({ acts, selectedAct, actProgressById, onSelectAct }: A
           <button
             key={act.id}
             type="button"
-            className={`act-pill ${isSelected ? 'act-pill--active' : ''} ${
+            className={`act-pill act-pill--${act.id} ${isSelected ? 'act-pill--active' : ''} ${
               isComingSoon ? 'act-pill--soon' : 'act-pill--complete'
             }`}
             aria-pressed={isSelected}
