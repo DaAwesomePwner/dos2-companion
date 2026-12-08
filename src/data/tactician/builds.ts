@@ -1,0 +1,642 @@
+import type { TacticianBuild } from '../../types/tacticianBuilds';
+
+export type {
+  AbilityPriority,
+  BuildDifficulty,
+  BuildRole,
+  CivilAbility,
+  CombatAbility,
+  CoreSkillPlan,
+  EarlyGamePlan,
+  PrimaryAttribute,
+  TacticianBuild,
+} from '../../types/tacticianBuilds';
+
+export const TACTICIAN_BUILDS: TacticianBuild[] = [
+  {
+    id: 'build-two-handed-knight',
+    name: 'Two-Handed Warfare Knight',
+    role: 'physical',
+    tagline: 'Strength juggernaut that strips Physical Armour and knocks the room down.',
+    damageTypes: ['Physical'],
+    primaryAttributes: ['Strength', 'Wits', 'Constitution', 'Memory'],
+    attributeNotes:
+      'Pour Strength every level; a few points of Wits for crit and initiative once Strength is comfortably ahead. Memory only to 3–4 extra slots for Warfare utility. Constitution from gear, not levels.',
+    combatAbilities: [
+      { ability: 'Warfare', note: 'Main damage multiplier for every physical skill and auto-attack; max it.' },
+      { ability: 'Two-Handed', note: 'Extra crit multiplier and accuracy; 2–3 points mid-game.' },
+      { ability: 'Polymorph', note: 'One point for Chicken Claw and Tentacle Lash, later more for free attribute points.' },
+      { ability: 'Aerotheurge', note: 'One point for Teleportation to drag ranged enemies into melee.' },
+    ],
+    civilAbilities: ['Persuasion', 'Telekinesis'],
+    keyTalents: ['Executioner', 'Opportunist', 'Picture of Health', 'Hothead', 'The Pawn'],
+    earlyGame: {
+      levelRange: 'Fort Joy, Levels 1–4',
+      skillbooks: ['Battering Ram', 'Battle Stomp', 'Bouncing Shield', 'Chicken Claw', 'Teleportation'],
+      gear: [
+        'Best two-handed axe, sword or mace you can loot or buy — weapon damage drives every Warfare skill',
+        'Strength-focused plate pieces to stack Physical Armour',
+        'Any +Warfare amulet or ring',
+      ],
+      notes: [
+        'Start with Battering Ram and Battle Stomp: knockdown on a single Physical Armour pool is the whole game plan at Level 1.',
+        'Pick Executioner for the extra AP after kills; chain Battering Ram through two enemies to set it up.',
+        'Do not split points into magic schools before Level 4 — Warfare and Strength first.',
+      ],
+    },
+    coreSkills: {
+      midGame: ['Battering Ram', 'Battle Stomp', 'Whirlwind', 'Crippling Blow', 'Enrage', 'Blitz Attack', 'Chicken Claw', 'Tentacle Lash'],
+      lateGame: ['Onslaught', 'Thick of the Fight', 'Overpower', 'Phoenix Dive', 'Medusa Head', 'Apotheosis'],
+    },
+    combatLoop: [
+      'Turn 1: Battering Ram into the densest enemy cluster, then Battle Stomp the line once their Physical Armour is low.',
+      'Use Teleportation to drop a ranged enemy next to you if nothing is in reach.',
+      'Kill a stripped target to trigger Executioner and spend the bonus AP on Whirlwind or auto-attacks.',
+      'Enrage for guaranteed crits on the turn you plan a big Onslaught or Overpower.',
+      'Save Chicken Claw for an enemy with zero Physical Armour that would otherwise act next.',
+    ],
+    synergies: [
+      'Pairs with any physical damage dealer so enemy Physical Armour drops once and stays down.',
+      'Loves a Huntsman on high ground to finish targets the Knight knocked down.',
+      'Peace of Mind or Encourage from a support adds Strength and accuracy on burst turns.',
+    ],
+    originFits: ['red-prince', 'beast', 'fane'],
+    originNotes:
+      'The Red Prince is the classic Strength melee origin and Lizard Dragon’s Blaze adds a cheap fire opener. Beast’s Dwarf Petrifying Touch is a strong extra CC. Fane works but loses the racial perks the others bring to melee.',
+    difficulty: 'easy',
+  },
+  {
+    id: 'build-huntsman-ranger',
+    name: 'Huntsman Ranger',
+    role: 'physical',
+    tagline: 'High-ground bow sniper with elemental arrows and safe, reliable damage.',
+    damageTypes: ['Physical', 'Fire', 'Poison', 'Water', 'Air'],
+    primaryAttributes: ['Finesse', 'Wits', 'Memory', 'Constitution'],
+    attributeNotes:
+      'Finesse every level. Wits to ~20 by mid-game for crit and initiative. Memory just enough to slot Huntsman utility and Teleportation.',
+    combatAbilities: [
+      { ability: 'Huntsman', note: 'Extra damage from high ground; core of the build.' },
+      { ability: 'Warfare', note: 'Increases all physical damage; split with Huntsman (or favour Warfare late).' },
+      { ability: 'Ranged', note: 'Crit chance and range; a couple of points mid-game.' },
+      { ability: 'Aerotheurge', note: 'One point for Teleportation and Netherswap.' },
+    ],
+    civilAbilities: ['Lucky Charm', 'Sneaking'],
+    keyTalents: ['Elemental Ranger', 'Far Out Man', 'Arrow Recovery', 'Executioner', 'Hothead'],
+    earlyGame: {
+      levelRange: 'Fort Joy, Levels 1–4',
+      skillbooks: ['Ricochet', 'Elemental Arrowheads', 'First Aid', 'Pin Down', 'Tactical Retreat'],
+      gear: [
+        'Best bow or crossbow available — bows for more attacks, crossbows for bigger hits',
+        'Finesse leather armour with Wits or Ranged bonuses',
+        'Stockpile special arrows (knockdown, freezing, stun) from loot and crafting',
+      ],
+      notes: [
+        'Ricochet and Elemental Arrowheads are the best Level 1 Huntsman combo; arrowheads let surfaces turn every shot elemental.',
+        'Always start combat from high ground — Huntsman bonus damage applies to every shot.',
+        'Far Out Man is valuable early because it extends both Ricochet and Elemental Arrowheads range.',
+      ],
+    },
+    coreSkills: {
+      midGame: ['Ricochet', 'Ballistic Shot', 'Marksman’s Fang', 'Sky Shot', 'Pin Down', 'Reactive Shot', 'Glitter Dust', 'Tactical Retreat'],
+      lateGame: ['Arrow Spray', 'Barrage', 'Arrow Storm', 'Teleportation', 'Netherswap'],
+    },
+    combatLoop: [
+      'Pre-position on high ground with a clear line of sight before triggering dialogue or combat.',
+      'Open with Elemental Arrowheads on a surface, then Ricochet or Marksman’s Fang on the target the melee is stripping.',
+      'Fire special arrows (knockdown, freezing) at targets with zero Physical Armour.',
+      'Tactical Retreat away when melee closes in; Reactive Shot to cover the frontline.',
+      'Use Arrow Storm or Barrage only once a single enemy is low enough to die in one turn.',
+    ],
+    synergies: [
+      'Ideal finisher behind a Warfare Knight; both chew through Physical Armour.',
+      'Elemental Arrowheads turn a Pyro or Hydro ally’s surfaces into bonus damage.',
+      'Netherswap and Teleportation can rescue an ally or pull a caster into melee range.',
+    ],
+    originFits: ['ifan', 'sebille', 'lohse'],
+    originNotes:
+      'Ifan starts as a Wayfarer with bow skills and the Summon Wolf origin skill. Sebille’s Elf Flesh Sacrifice gives cheap bonus damage and AP. Lohse works if you prefer her story with a physical role.',
+    difficulty: 'easy',
+  },
+  {
+    id: 'build-scoundrel-assassin',
+    name: 'Scoundrel Assassin',
+    role: 'physical',
+    tagline: 'Dagger backstabber with huge crits, mobility and hard single-target removal.',
+    damageTypes: ['Physical'],
+    primaryAttributes: ['Finesse', 'Wits', 'Memory', 'Constitution'],
+    attributeNotes:
+      'Finesse first, then Wits for initiative so you act before targets do. Memory only for a few Scoundrel and Polymorph utility skills.',
+    combatAbilities: [
+      { ability: 'Scoundrel', note: 'Raises critical damage multiplier and movement speed.' },
+      { ability: 'Warfare', note: 'Raises all physical damage; take it to 10 by late game.' },
+      { ability: 'Dual Wielding', note: 'Two daggers for higher dodge and damage; a few points.' },
+      { ability: 'Polymorph', note: 'Chicken Claw and Spread Your Wings for mobility and CC.' },
+    ],
+    civilAbilities: ['Thievery', 'Sneaking', 'Lucky Charm'],
+    keyTalents: ['Executioner', 'Guerrilla', 'Escapist', 'What a Rush', 'Opportunist'],
+    earlyGame: {
+      levelRange: 'Fort Joy, Levels 1–4',
+      skillbooks: ['Adrenaline', 'Chloroform', 'Backlash', 'Throwing Knife', 'Sawtooth Knife'],
+      gear: [
+        'Pair of daggers — backstabs only work with daggers',
+        'Finesse leather armour with Scoundrel or Dual Wielding bonuses',
+        'Any +Wits accessory for initiative and crit',
+      ],
+      notes: [
+        'Adrenaline grants +2 AP now at the cost of 2 AP next turn — use it only on a turn that kills; Backlash closes distance and lands you behind the target for a backstab.',
+        'Chloroform puts a target to sleep once its Magic Armour is gone — save it for casters already stripped by magic damage or a magic ally.',
+        'Thievery in Fort Joy funds better gear early; Sebille or Lohse can pickpocket keys and gold.',
+      ],
+    },
+    coreSkills: {
+      midGame: ['Backlash', 'Cloak and Dagger', 'Adrenaline', 'Sawtooth Knife', 'Gag Order', 'Daggers Drawn', 'Chicken Claw'],
+      lateGame: ['Coup de Grace', 'Fan of Knives', 'Spread Your Wings', 'Onslaught', 'Enrage'],
+    },
+    combatLoop: [
+      'Start the fight from Sneaking behind a priority target (healer or archer).',
+      'Adrenaline, then backstab with Daggers Drawn or Sawtooth Knife to delete the target in one turn.',
+      'Kill triggers Executioner for an extra AP; use it on Cloak and Dagger to escape.',
+      'Gag Order a caster you can’t kill this turn once its armour is down, so it loses its next spell.',
+      'Coup de Grace low-vitality enemies late game for an execute.',
+    ],
+    synergies: [
+      'Benefits from Leadership aura and Peace of Mind for crit and accuracy buffs.',
+      'Works best when the party focuses Physical Armour, letting CC land on the rogue’s target.',
+      'Teleportation from an ally can place the rogue behind the backline.',
+    ],
+    originFits: ['sebille', 'red-prince', 'fane'],
+    originNotes:
+      'Sebille starts with Scoundrel skills and Breaking the Shackles; Elf Flesh Sacrifice adds burst. Fane’s undead immunity to poison helps in poisonous areas, and the Red Prince is viable as a Lizard rogue.',
+    difficulty: 'moderate',
+  },
+  {
+    id: 'build-polymorph-shapeshifter',
+    name: 'Polymorph Shapeshifter',
+    role: 'physical',
+    tagline: 'Melee bruiser that turns Polymorph into extra stats, wings and petrification.',
+    damageTypes: ['Physical'],
+    primaryAttributes: ['Strength', 'Wits', 'Constitution', 'Memory'],
+    attributeNotes:
+      'Every point of Polymorph grants a free attribute point, so the character can afford Strength and Wits together. Use Constitution for survivability once Strength is high.',
+    combatAbilities: [
+      { ability: 'Polymorph', note: 'Free attribute point per level; unlocks Bull Horns, Medusa Head and Spread Your Wings.' },
+      { ability: 'Warfare', note: 'Primary damage multiplier for physical skills.' },
+      { ability: 'Two-Handed', note: 'Crit damage boost; a few points with a two-handed weapon.' },
+      { ability: 'Aerotheurge', note: 'Teleportation for positioning.' },
+    ],
+    civilAbilities: ['Persuasion', 'Telekinesis'],
+    keyTalents: ['Executioner', 'Opportunist', 'Picture of Health', 'Living Armour', 'What a Rush'],
+    earlyGame: {
+      levelRange: 'Fort Joy, Levels 1–4',
+      skillbooks: ['Chicken Claw', 'Tentacle Lash', 'Bull Horns', 'Battering Ram', 'Battle Stomp'],
+      gear: [
+        'Two-handed weapon with Strength scaling',
+        'Strength plate armour for Physical Armour',
+        '+Polymorph gear where available',
+      ],
+      notes: [
+        'Bull Horns grants the Bull Rush charge — a cheap gap-closer that hits everything in its path.',
+        'Tentacle Lash disarms enemies once their Physical Armour is gone.',
+        'Polymorph points pay back immediately as extra Strength — keep Warfare level with Polymorph.',
+      ],
+    },
+    coreSkills: {
+      midGame: ['Bull Horns', 'Tentacle Lash', 'Chicken Claw', 'Heart of Steel', 'Spread Your Wings', 'Battering Ram', 'Whirlwind'],
+      lateGame: ['Medusa Head', 'Apotheosis', 'Flay Skin', 'Skin Graft', 'Onslaught'],
+    },
+    combatLoop: [
+      'Spread Your Wings early to bypass terrain and reach backline targets.',
+      'Bull Horns or Battering Ram into enemies to knock them down once armour is low.',
+      'Tentacle Lash or Chicken Claw an armourless enemy.',
+      'Skin Graft late game to reset your skill cooldowns for a second burst turn.',
+      'Medusa Head petrifies a group of enemies with depleted Magic Armour.',
+    ],
+    synergies: [
+      'Excellent with other physical builds since all CC targets Physical Armour.',
+      'Medusa Head pairs with magic allies who strip Magic Armour.',
+      'Flay Skin lowers enemy resistances for elemental damage dealers.',
+    ],
+    originFits: ['fane', 'beast', 'red-prince'],
+    originNotes:
+      'Fane’s Time Warp and undead resilience suit a flexible shapeshifter. Beast and the Red Prince bring strong melee racials (Petrifying Touch, Dragon’s Blaze).',
+    difficulty: 'moderate',
+  },
+  {
+    id: 'build-necro-death-knight',
+    name: 'Necro-Warfare Death Knight',
+    role: 'physical',
+    tagline: 'Self-healing Strength melee that converts damage into Vitality via Necromancer.',
+    damageTypes: ['Physical'],
+    primaryAttributes: ['Strength', 'Constitution', 'Wits', 'Memory'],
+    attributeNotes:
+      'Strength first; Constitution for a bigger Vitality pool to heal back into. Memory for Necromancer skills like Bone Cage and Grasp of the Starved.',
+    combatAbilities: [
+      { ability: 'Warfare', note: 'Primary physical damage scaling.' },
+      { ability: 'Necromancer', note: 'Heals you for a portion of Vitality damage dealt.' },
+      { ability: 'Two-Handed', note: 'Crit bonus; a few points.' },
+      { ability: 'Polymorph', note: 'Optional for Chicken Claw.' },
+    ],
+    civilAbilities: ['Persuasion', 'Telekinesis'],
+    keyTalents: ['Executioner', 'Opportunist', 'Picture of Health', 'Leech', 'Comeback Kid'],
+    earlyGame: {
+      levelRange: 'Fort Joy, Levels 1–4',
+      skillbooks: ['Battering Ram', 'Battle Stomp', 'Mosquito Swarm', 'Blood Sucker', 'Raining Blood'],
+      gear: [
+        'Two-handed weapon with Strength scaling',
+        'Strength plate armour',
+        '+Necromancer or +Warfare accessories',
+      ],
+      notes: [
+        'Raining Blood creates blood surfaces for Blood Sucker heals and Leech sustain.',
+        'Mosquito Swarm is a ranged Physical damage + Bleeding opener for turns when melee isn’t possible.',
+        'Keep Warfare ahead of Necromancer; healing comes from damage dealt.',
+      ],
+    },
+    coreSkills: {
+      midGame: ['Battering Ram', 'Battle Stomp', 'Whirlwind', 'Bone Cage', 'Blood Sucker', 'Decaying Touch', 'Death Wish'],
+      lateGame: ['Onslaught', 'Grasp of the Starved', 'Living on the Edge', 'Thick of the Fight', 'Enrage'],
+    },
+    combatLoop: [
+      'Open with Battering Ram or Battle Stomp into clustered enemies.',
+      'Decaying Touch an enemy healer or undead target — Decaying turns their healing into damage.',
+      'Bone Cage after kills: it grants Physical Armour scaled by nearby corpses.',
+      'Living on the Edge before a big trade to avoid dying for a turn.',
+      'Death Wish late game for massive damage while low on Vitality.',
+    ],
+    synergies: [
+      'Fits all-physical parties; heals reduce support load.',
+      'Decaying Touch on enemies lets healing skills from enemies backfire.',
+      'Works with Huntsman/Scoundrel to keep Physical Armour pressure.',
+    ],
+    originFits: ['fane', 'red-prince', 'beast'],
+    originNotes:
+      'Fane is the thematic Necromancer origin. Red Prince and Beast offer strong melee racials.',
+    difficulty: 'moderate',
+  },
+  {
+    id: 'build-pyro-geo-conjurer',
+    name: 'Pyro/Geo Fire-Poison Caster',
+    role: 'magical',
+    tagline: 'Intelligence caster that blasts Magic Armour with fire and poison combos.',
+    damageTypes: ['Fire', 'Poison'],
+    primaryAttributes: ['Intelligence', 'Wits', 'Memory', 'Constitution'],
+    attributeNotes:
+      'Intelligence every level; Wits for crit and initiative. Memory for core spells, Constitution from gear.',
+    combatAbilities: [
+      { ability: 'Pyrokinetic', note: 'Fire damage multiplier and core damage spells.' },
+      { ability: 'Geomancer', note: 'Poison damage, armour restoration, surfaces.' },
+      { ability: 'Aerotheurge', note: 'Teleportation for positioning.' },
+      { ability: 'Summoning', note: 'Optional Elemental Totem for extra damage.' },
+    ],
+    civilAbilities: ['Loremaster', 'Persuasion'],
+    keyTalents: ['Savage Sortilege', 'Elemental Affinity', 'Hothead', 'Glass Cannon', 'Torturer'],
+    earlyGame: {
+      levelRange: 'Fort Joy, Levels 1–4',
+      skillbooks: ['Searing Daggers', 'Ignition', 'Fossil Strike', 'Poison Dart', 'Fortify'],
+      gear: [
+        'Wand or staff with fire/poison damage',
+        'Intelligence robes or mage armour',
+        '+Pyrokinetic or +Geomancer accessories',
+      ],
+      notes: [
+        'Fossil Strike and Searing Daggers make strong early burst against Magic Armour.',
+        'Ignition triggers fire surfaces and can detonate poison clouds.',
+        'Fortify is valuable for keeping Physical Armour up on frontline allies.',
+      ],
+    },
+    coreSkills: {
+      midGame: ['Fireball', 'Laser Ray', 'Poison Wave', 'Siphon Poison', 'Acid Spores', 'Worm Tremor', 'Peace of Mind'],
+      lateGame: ['Epidemic of Fire', 'Meteor Shower', 'Earthquake', 'Supernova', 'Pyroclastic Eruption'],
+    },
+    combatLoop: [
+      'Create poison surfaces with Poison Dart or Fossil Strike, then ignite with Searing Daggers or Ignition.',
+      'Use Laser Ray or Fireball to strip Magic Armour across multiple enemies.',
+      'Keep a Geomancer armour skill ready for allies.',
+      'Save Supernova or Meteor Shower for clustered enemies after their Magic Armour is low.',
+      'Keep living allies out of poison clouds before igniting; undead allies like Fane are healed by poison instead.',
+    ],
+    synergies: [
+      'Pairs with Hydro/Aero to swap surfaces and stack Magic Armour pressure.',
+      'Elemental Totem adds extra damage and can absorb attacks.',
+      'Supports physical allies with Fortify and Peace of Mind.',
+    ],
+    originFits: ['lohse', 'fane', 'red-prince'],
+    originNotes:
+      'Lohse is a natural mage; Fane benefits from poison healing. The Red Prince can lean into fire with Dragon’s Blaze.',
+    difficulty: 'easy',
+  },
+  {
+    id: 'build-hydro-aero-stormcaller',
+    name: 'Hydro/Aero Storm-Freeze Caster',
+    role: 'magical',
+    tagline: 'Control mage that freezes and shocks enemies while keeping allies safe.',
+    damageTypes: ['Water', 'Air'],
+    primaryAttributes: ['Intelligence', 'Wits', 'Memory', 'Constitution'],
+    attributeNotes:
+      'Intelligence for damage, Wits for initiative and crits, Memory for a broad toolkit of control skills.',
+    combatAbilities: [
+      { ability: 'Hydrosophist', note: 'Water damage, healing and Magic Armour restoration.' },
+      { ability: 'Aerotheurge', note: 'Air damage, teleports and stuns.' },
+      { ability: 'Summoning', note: 'Optional Elemental Totem.' },
+      { ability: 'Leadership', note: 'Optional aura for party buffs.' },
+    ],
+    civilAbilities: ['Loremaster', 'Persuasion'],
+    keyTalents: ['Savage Sortilege', 'Elemental Affinity', 'Torturer', 'Glass Cannon', 'Far Out Man'],
+    earlyGame: {
+      levelRange: 'Fort Joy, Levels 1–4',
+      skillbooks: ['Hail Strike', 'Electric Discharge', 'Blinding Radiance', 'Rain', 'Armour of Frost'],
+      gear: [
+        'Wand or staff with water/air damage',
+        'Intelligence robes',
+        '+Hydrosophist or +Aerotheurge accessories',
+      ],
+      notes: [
+        'Rain + Electric Discharge is a classic early stun setup once Magic Armour drops.',
+        'Hail Strike adds water damage and freezes on wet targets.',
+        'Armour of Frost keeps allies safe from magical CC.',
+      ],
+    },
+    coreSkills: {
+      midGame: ['Ice Fan', 'Winter Blast', 'Global Cooling', 'Chain Lightning', 'Superconductor', 'Shocking Touch', 'Teleportation'],
+      lateGame: ['Hail Storm', 'Thunderstorm', 'Closed Circuit', 'Pressure Spike', 'Tornado'],
+    },
+    combatLoop: [
+      'Use Rain or Winter Blast to create water/ice surfaces.',
+      'Strip Magic Armour with Hail Strike and Ice Fan.',
+      'Follow with Electric Discharge or Chain Lightning to stun.',
+      'Freeze or stun the priority target before it acts.',
+      'Use Armour of Frost or Restoration to protect allies.',
+    ],
+    synergies: [
+      'Pairs with Pyro/Geo for armour pressure; avoid mixing fire with water surfaces.',
+      'Enables physical allies by locking down casters.',
+      'Teleportation and Netherswap provide positioning tools.',
+    ],
+    originFits: ['lohse', 'fane', 'ifan'],
+    originNotes:
+      'Lohse and Fane are natural casters. Ifan can pivot into Hydro/Aero if you want his story in a magic party.',
+    difficulty: 'moderate',
+  },
+  {
+    id: 'build-incarnate-summoner',
+    name: 'Incarnate Summoner',
+    role: 'magical',
+    tagline: 'Summoning specialist that fields a powerful Incarnate and Elemental Totems.',
+    damageTypes: ['Fire', 'Water', 'Poison', 'Air', 'Physical'],
+    primaryAttributes: ['Constitution', 'Wits', 'Memory', 'Intelligence'],
+    attributeNotes:
+      'Summoning scales from the ability itself, so invest in Constitution and Wits for survivability and initiative. Memory to keep infusions on hand.',
+    combatAbilities: [
+      { ability: 'Summoning', note: 'Primary scaling for summons and totems.' },
+      { ability: 'Aerotheurge', note: 'Teleportation and mobility.' },
+      { ability: 'Hydrosophist', note: 'Optional healing or armour restore.' },
+      { ability: 'Leadership', note: 'Optional aura for summons and party.' },
+    ],
+    civilAbilities: ['Persuasion', 'Loremaster'],
+    keyTalents: ['Far Out Man', 'The Pawn', 'Comeback Kid', 'Mnemonic'],
+    earlyGame: {
+      levelRange: 'Fort Joy, Levels 1–4',
+      skillbooks: ['Conjure Incarnate', 'Elemental Totem', 'Dimensional Bolt', 'Fire Infusion'],
+      gear: [
+        'Gear with +Summoning',
+        'Constitution armour for survivability',
+        'Any +Wits accessories',
+      ],
+      notes: [
+        'Conjure Incarnate on an elemental surface to determine its damage type.',
+        'Elemental Totem adds extra damage and can absorb hits.',
+        'Fire Infusion is a crafted Summoning + Pyrokinetic book — put 1 point in Pyrokinetic to use it on the Incarnate.',
+      ],
+    },
+    coreSkills: {
+      midGame: ['Conjure Incarnate', 'Elemental Totem', 'Farsight Infusion', 'Power Infusion', 'Planar Gateway', 'Dimensional Bolt'],
+      lateGame: ['Dominate Mind', 'Cannibalize', 'Shadow Infusion', 'Poison Infusion', 'Electric Infusion'],
+    },
+    combatLoop: [
+      'Summon Incarnate on a surface that matches your desired element.',
+      'Drop Elemental Totems near enemies or chokepoints.',
+      'Use Farsight Infusion or Power Infusion to buff your Incarnate.',
+      'Dimensional Bolt for extra elemental damage.',
+      'Dominate Mind a stripped enemy to turn it against its allies.',
+    ],
+    synergies: [
+      'Summons serve as frontline bodies for any composition.',
+      'Elemental Totems benefit from surfaces created by mages.',
+      'Planar Gateway repositions summons or allies.',
+    ],
+    originFits: ['ifan', 'lohse', 'fane'],
+    originNotes:
+      'Ifan starts with Summon Wolf and fits summoning themes. Lohse and Fane can easily pivot into Summoning.',
+    difficulty: 'easy',
+  },
+  {
+    id: 'build-necro-blood-mage',
+    name: 'Necromancer Blood Mage',
+    role: 'hybrid',
+    tagline: 'Intelligence caster dealing Physical damage with blood magic and sustain.',
+    damageTypes: ['Physical'],
+    primaryAttributes: ['Intelligence', 'Wits', 'Memory', 'Constitution'],
+    attributeNotes:
+      'Necromancer spells scale with Intelligence but deal Physical damage, so they hit Physical Armour. Wits for initiative, Memory for a deep spell bar.',
+    combatAbilities: [
+      { ability: 'Necromancer', note: 'Primary damage and lifesteal.' },
+      { ability: 'Warfare', note: 'Boosts Physical damage from Necromancer spells.' },
+      { ability: 'Aerotheurge', note: 'Teleportation for positioning.' },
+      { ability: 'Summoning', note: 'Optional Elemental Totem.' },
+    ],
+    civilAbilities: ['Loremaster', 'Persuasion'],
+    keyTalents: ['Savage Sortilege', 'Torturer', 'Leech', 'Comeback Kid', 'Executioner'],
+    earlyGame: {
+      levelRange: 'Fort Joy, Levels 1–4',
+      skillbooks: ['Mosquito Swarm', 'Blood Sucker', 'Decaying Touch', 'Raining Blood', 'Raise Bloated Corpse'],
+      gear: [
+        'Wand or staff with Intelligence scaling',
+        'Intelligence armour',
+        '+Necromancer accessories',
+      ],
+      notes: [
+        'Raining Blood sets up blood surfaces for Blood Sucker heals.',
+        'Mosquito Swarm is a strong opener that also bleeds.',
+        'Raise Bloated Corpse adds a summon to absorb hits.',
+      ],
+    },
+    coreSkills: {
+      midGame: ['Infect', 'Shackles of Pain', 'Silencing Stare', 'Last Rites', 'Raise Bone Widow', 'Death Wish'],
+      lateGame: ['Grasp of the Starved', 'Blood Storm', 'Totems of the Necromancer', 'Bone Cage', 'Living on the Edge'],
+    },
+    combatLoop: [
+      'Raining Blood to create blood surfaces; Blood Sucker to heal.',
+      'Mosquito Swarm and Decaying Touch to apply bleed and decay.',
+      'Shackles of Pain on an enemy before allies focus it.',
+      'Grasp of the Starved or Blood Storm for big Physical damage.',
+      'Living on the Edge to survive burst turns.',
+    ],
+    synergies: [
+      'Fits all-physical parties as a ranged Physical damage dealer.',
+      'Works with Warfare melee to keep enemy Physical Armour low.',
+      'Decaying Touch turns enemy heals into damage.',
+    ],
+    originFits: ['fane', 'lohse'],
+    originNotes:
+      'Fane’s undead nature makes him the iconic necromancer. Lohse can pivot into blood magic for a different flavour.',
+    difficulty: 'moderate',
+  },
+  {
+    id: 'build-hydro-battle-medic',
+    name: 'Hydro Battle Medic',
+    role: 'support',
+    tagline: 'Healer and armour restorer who keeps the party standing.',
+    damageTypes: ['Water'],
+    primaryAttributes: ['Intelligence', 'Wits', 'Memory', 'Constitution'],
+    attributeNotes:
+      'Intelligence for damage and healing; Wits for initiative so you act before enemies. Memory for heals and armour skills.',
+    combatAbilities: [
+      { ability: 'Hydrosophist', note: 'Healing and Magic Armour restoration.' },
+      { ability: 'Geomancer', note: 'Physical Armour restoration with Fortify and Mend Metal.' },
+      { ability: 'Aerotheurge', note: 'Teleportation and mobility.' },
+      { ability: 'Leadership', note: 'Party buffs.' },
+    ],
+    civilAbilities: ['Persuasion', 'Loremaster'],
+    keyTalents: ['Elemental Affinity', 'Comeback Kid', 'Mnemonic', 'Far Out Man', 'The Pawn'],
+    earlyGame: {
+      levelRange: 'Fort Joy, Levels 1–4',
+      skillbooks: ['Restoration', 'Armour of Frost', 'Fortify', 'Rain', 'Hail Strike'],
+      gear: [
+        'Wand or staff with water damage',
+        'Intelligence robes',
+        '+Hydrosophist or +Geomancer accessories',
+      ],
+      notes: [
+        'Restoration and Armour of Frost keep allies alive.',
+        'Fortify restores Physical Armour for melee allies.',
+        'Rain can extinguish fire and set up stun combos for allies.',
+      ],
+    },
+    coreSkills: {
+      midGame: ['Healing Ritual', 'Mass Cleanse Wounds', 'Mend Metal', 'Global Cooling', 'Soothing Cold', 'Teleportation'],
+      lateGame: ['Hail Storm', 'Healing Tears', 'Bless', 'Ice Fan'],
+    },
+    combatLoop: [
+      'Restore armour to whoever is targeted most.',
+      'Use Rain to set up stun combos for allies.',
+      'Heal allies or restore armour before they drop.',
+      'Hail Strike or Global Cooling to add Magic Armour pressure.',
+      'Bless to buff accuracy and saving throws, and to cleanse cursed surfaces.',
+    ],
+    synergies: [
+      'Pairs with any comp; armour restore is always useful.',
+      'Rain combos with Aero for stuns.',
+      'Teleportation to rescue allies.',
+      'Remember undead allies (Fane) are damaged by healing — heal them with poison instead.',
+    ],
+    originFits: ['lohse', 'beast'],
+    originNotes:
+      'Lohse fits the healer role and Beast’s dwarf racial gives Petrifying Touch for CC.',
+    difficulty: 'easy',
+  },
+  {
+    id: 'build-leadership-aero-enabler',
+    name: 'Leadership/Aero Enabler',
+    role: 'support',
+    tagline: 'Buffer and repositioner who speeds the party up and controls the battlefield.',
+    damageTypes: ['Air'],
+    primaryAttributes: ['Intelligence', 'Wits', 'Memory', 'Constitution'],
+    attributeNotes:
+      'Wits for initiative, Intelligence for Air damage, Memory for utility spells.',
+    combatAbilities: [
+      { ability: 'Leadership', note: 'Aura that buffs nearby allies’ Dodging and resistances.' },
+      { ability: 'Aerotheurge', note: 'Teleportation, Netherswap, Uncanny Evasion.' },
+      { ability: 'Pyrokinetic', note: 'Haste and Peace of Mind.' },
+      { ability: 'Hydrosophist', note: 'Optional healing.' },
+    ],
+    civilAbilities: ['Persuasion', 'Bartering'],
+    keyTalents: ['Far Out Man', 'The Pawn', 'Mnemonic', 'Elemental Affinity', 'Comeback Kid'],
+    earlyGame: {
+      levelRange: 'Fort Joy, Levels 1–4',
+      skillbooks: ['Teleportation', 'Uncanny Evasion', 'Blinding Radiance', 'Haste', 'Peace of Mind'],
+      gear: [
+        'Intelligence robes',
+        'Wits accessories',
+        '+Leadership gear',
+      ],
+      notes: [
+        'Teleportation pulls key enemies into melee.',
+        'Haste lets allies act more often.',
+        'Peace of Mind boosts allies’ attributes and removes debuffs.',
+      ],
+    },
+    coreSkills: {
+      midGame: ['Netherswap', 'Favourable Wind', 'Shocking Touch', 'Chain Lightning', 'Teleportation', 'Haste'],
+      lateGame: ['Thunderstorm', 'Tornado', 'Pressure Spike', 'Closed Circuit', 'Bless'],
+    },
+    combatLoop: [
+      'Haste or Peace of Mind on the main damage dealer.',
+      'Teleportation to pull enemies into melee range.',
+      'Netherswap to rescue allies or move enemies.',
+      'Blinding Radiance to reduce accuracy.',
+      'Use Thunderstorm late game for area pressure.',
+    ],
+    synergies: [
+      'Makes physical carries far stronger with buffs.',
+      'Repositions enemies for burst combos.',
+      'Leadership aura benefits any comp.',
+    ],
+    originFits: ['lohse', 'ifan', 'fane'],
+    originNotes:
+      'Lohse and Ifan are Humans, so the racial Encourage stacks with Leadership buffs. Fane can fill the role and adds his Time Warp origin skill to the toolkit.',
+    difficulty: 'moderate',
+  },
+  {
+    id: 'build-retribution-tank',
+    name: 'Retribution/Perseverance Tank',
+    role: 'support',
+    tagline: 'Shield wall that reflects damage and restores armour after CC.',
+    damageTypes: ['Physical'],
+    primaryAttributes: ['Constitution', 'Strength', 'Wits', 'Memory'],
+    attributeNotes:
+      'Constitution for Vitality, Strength for shield skills, Wits for initiative.',
+    combatAbilities: [
+      { ability: 'Retribution', note: 'Reflects a portion of received damage back to attackers.' },
+      { ability: 'Perseverance', note: 'Restores armour after recovering from CC.' },
+      { ability: 'Warfare', note: 'Physical damage scaling.' },
+      { ability: 'Single-Handed', note: 'Accuracy and armour with a one-handed weapon and shield.' },
+      { ability: 'Geomancer', note: 'One or two points for Fortify, Mend Metal and Reactive Armour.' },
+    ],
+    civilAbilities: ['Persuasion', 'Telekinesis'],
+    keyTalents: ['Picture of Health', 'Living Armour', 'Comeback Kid', 'Opportunist'],
+    earlyGame: {
+      levelRange: 'Fort Joy, Levels 1–4',
+      skillbooks: ['Bouncing Shield', 'Fortify', 'Battering Ram', 'Battle Stomp', 'Shields Up'],
+      gear: [
+        'Shield with high Physical Armour',
+        'One-handed weapon',
+        'Strength/Constitution plate armour',
+      ],
+      notes: [
+        'Shields Up restores armour and makes you harder to kill.',
+        'Bouncing Shield adds damage while staying defensive.',
+        'Fortify helps keep Physical Armour high.',
+      ],
+    },
+    coreSkills: {
+      midGame: ['Deflective Barrier', 'Mend Metal', 'Reactive Armour', 'Battering Ram', 'Battle Stomp'],
+      lateGame: ['Onslaught', 'Thick of the Fight', 'Shields Up', 'Bouncing Shield', 'Whirlwind'],
+    },
+    combatLoop: [
+      'Position at a chokepoint or in front of squishy allies.',
+      'Use Shields Up or Fortify before enemies act.',
+      'Bouncing Shield or Battering Ram to contribute damage.',
+      'Deflective Barrier against ranged-heavy encounters.',
+      'Reactive Armour late game for damage scaling off armour.',
+    ],
+    synergies: [
+      'Protects casters in all-magic comps.',
+      'Pairs with healers to keep armour high.',
+      'Retribution punishes enemy focus fire.',
+    ],
+    originFits: ['beast', 'red-prince'],
+    originNotes:
+      'Beast’s dwarf racial and the Red Prince’s Lizard bonuses make them natural tanks.',
+    difficulty: 'moderate',
+  },
+];
