@@ -156,7 +156,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
     combatLoop: [
       'Start the fight from Sneaking behind a priority target (healer or archer).',
       'Adrenaline, then backstab with Daggers Drawn or Sawtooth Knife to delete the target in one turn.',
-      'Kill triggers Executioner for an extra AP; use it on Cloak and Dagger to escape.',
+      'A kill triggers Executioner (+2 AP, once per turn); spend it on Cloak and Dagger to escape.',
       'Gag Order a caster you can’t kill this turn once its Magic Armour is down, so it loses its next spell.',
       'Mortal Blow finishes targets: it kills outright below 20% Vitality and hits twice as hard from Sneaking or Invisible.',
     ],
@@ -406,7 +406,8 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
       notes: [
         'Conjure Incarnate on an elemental surface to determine its damage type.',
         'Elemental Totem adds extra damage and can absorb hits.',
-        'Fire Infusion is a crafted Summoning + Pyrokinetic book — put 1 point in Pyrokinetic to use it on the Incarnate.',
+        'Fire Infusion is crafted from a non-Source Summoning book plus a non-Source Pyrokinetic book (Electric Infusion: Summoning + Aerotheurge); put 1 point in Pyrokinetic to use it on the Incarnate.',
+        'Savage Sortilege only lets your own spells such as Dimensional Bolt crit — the Incarnate and Elemental Totems do not benefit.',
       ],
     },
     coreSkills: {
@@ -443,7 +444,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
       { ability: 'Necromancer', note: 'Unlocks the spell list and heals you for part of the Vitality damage you deal; it does not scale spell damage.' },
       { ability: 'Warfare', note: 'Scales all Physical damage, including Necromancer spells — the real damage ability.' },
       { ability: 'Aerotheurge', note: 'Teleportation for positioning.' },
-      { ability: 'Hydrosophist', note: 'One or two points to use the crafted Necromancer + Hydrosophist books Raining Blood and Blood Storm.' },
+      { ability: 'Hydrosophist', note: 'One point for the crafted Raining Blood (Hydrosophist 1 + Necromancer 1); raise to 3 late game for Blood Storm (Hydrosophist 3 + Necromancer 3).' },
     ],
     civilAbilities: ['Loremaster', 'Persuasion'],
     keyTalents: ['Savage Sortilege', 'Torturer', 'Leech', 'Comeback Kid', 'Executioner'],
@@ -456,7 +457,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
         '+Necromancer accessories',
       ],
       notes: [
-        'Raining Blood is a crafted book: combine any Necromancer skillbook with any Hydrosophist skillbook. It sets up blood surfaces for Blood Sucker heals.',
+        'Raining Blood is crafted from two non-Source books, one Necromancer and one Hydrosophist (adding a Source book crafts Blood Storm instead). It sets up blood surfaces for Blood Sucker heals.',
         'Mosquito Swarm is a strong opener that also bleeds.',
         'Raise Bloated Corpse adds a summon to absorb hits.',
       ],
@@ -490,7 +491,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
     damageTypes: ['Water'],
     primaryAttributes: ['Intelligence', 'Wits', 'Memory', 'Constitution'],
     attributeNotes:
-      'Healing and armour restoration scale with level and Hydrosophist, not Intelligence — Intelligence only raises Water damage. Wits for initiative so you act before enemies; Memory for heals and armour skills.',
+      'Healing and Magic Armour restoration scale with Hydrosophist; Physical Armour restoration (Fortify, Mend Metal) scales with Geomancer. Neither uses Intelligence — it only raises Water damage. Wits for initiative so you act before enemies; Memory for heals and armour skills.',
     combatAbilities: [
       { ability: 'Hydrosophist', note: 'Healing and Magic Armour restoration.' },
       { ability: 'Geomancer', note: 'Physical Armour restoration with Fortify and Mend Metal.' },
@@ -514,8 +515,8 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
       ],
     },
     coreSkills: {
-      midGame: ['Healing Ritual', 'Mend Metal', 'Soothing Cold', 'Ice Fan', 'Winter Blast', 'Teleportation'],
-      lateGame: ['Hail Storm', 'Global Cooling', 'Bless'],
+      midGame: ['Healing Ritual', 'Mend Metal', 'Soothing Cold', 'Ice Fan', 'Winter Blast', 'Global Cooling', 'Teleportation'],
+      lateGame: ['Hail Storm', 'Bless'],
     },
     combatLoop: [
       'Restore armour to whoever is targeted most.',

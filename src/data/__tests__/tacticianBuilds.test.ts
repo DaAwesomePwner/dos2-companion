@@ -80,6 +80,9 @@ const EXCLUSIVE_TALENTS: readonly (readonly [string, string])[] = [
 const TALENT_REQUIREMENTS: Readonly<Record<string, CombatAbility>> = {
   'The Pawn': 'Scoundrel',
   'Elemental Ranger': 'Huntsman',
+  'Picture of Health': 'Warfare',
+  Demon: 'Pyrokinetic',
+  'Ice King': 'Hydrosophist',
 };
 
 const BUILD_ROLES: Record<BuildRole, true> = {

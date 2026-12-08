@@ -107,7 +107,7 @@ export const PARTY_COMPOSITIONS: PartyComposition[] = [
     loneWolf: true,
     buildIds: ['build-two-handed-knight', 'build-scoundrel-assassin'],
     summary:
-      'Two characters who both take the Lone Wolf talent, focusing Physical Armour. In DE, Lone Wolf doubles invested attribute points (up to 40) and combat ability points (up to 10) and adds AP, Vitality and armour — but only while the party has two or fewer members.',
+      'Two characters who both take the Lone Wolf talent, focusing Physical Armour. In DE, Lone Wolf doubles invested attribute points (up to 40) and combat ability points (up to 10, Polymorph excluded) and adds AP, Vitality and armour — but only while the party has two or fewer members.',
     strengths: [
       'Lone Wolf bonuses give extra AP and effectively doubled stats, so Warfare hits 10 far earlier.',
       'Both characters strip Physical Armour quickly.',
@@ -135,7 +135,7 @@ export const PARTY_COMPOSITIONS: PartyComposition[] = [
     loneWolf: true,
     buildIds: ['build-pyro-geo-conjurer', 'build-hydro-aero-stormcaller'],
     summary:
-      'Two casters who both take the Lone Wolf talent, focusing Magic Armour and using surfaces for chain CC and AoE damage. Lone Wolf doubles invested attribute points (up to 40) and combat ability points (up to 10) while the party has two or fewer members.',
+      'Two casters who both take the Lone Wolf talent, focusing Magic Armour and using surfaces for chain CC and AoE damage. Lone Wolf doubles invested attribute points (up to 40) and combat ability points (up to 10, Polymorph excluded) while the party has two or fewer members.',
     strengths: [
       'Huge AoE damage from doubled Intelligence and ability points.',
       'Magic CC lands fast once Magic Armour is gone.',
