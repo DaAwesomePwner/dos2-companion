@@ -74,6 +74,7 @@ const DAMAGE_TYPES: Record<DamageType, true> = {
 const EXCLUSIVE_TALENTS: readonly (readonly [string, string])[] = [
   ['Executioner', 'The Pawn'],
   ['Lone Wolf', 'Glass Cannon'],
+  ['Demon', 'Ice King'],
 ];
 
 // Talents gated behind a combat ability point.
@@ -81,6 +82,7 @@ const TALENT_REQUIREMENTS: Readonly<Record<string, CombatAbility>> = {
   'The Pawn': 'Scoundrel',
   'Elemental Ranger': 'Huntsman',
   'Picture of Health': 'Warfare',
+  Executioner: 'Warfare',
   Demon: 'Pyrokinetic',
   'Ice King': 'Hydrosophist',
 };

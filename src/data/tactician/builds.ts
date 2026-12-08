@@ -457,7 +457,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
         '+Necromancer accessories',
       ],
       notes: [
-        'Raining Blood is crafted from two non-Source books, one Necromancer and one Hydrosophist (adding a Source book crafts Blood Storm instead). It sets up blood surfaces for Blood Sucker heals.',
+        'Raining Blood is crafted from two non-Source books, one Necromancer and one Hydrosophist (using a Source skillbook as one of the two crafts Blood Storm instead). It sets up blood surfaces for Blood Sucker heals.',
         'Mosquito Swarm is a strong opener that also bleeds.',
         'Raise Bloated Corpse adds a summon to absorb hits.',
       ],
