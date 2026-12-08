@@ -240,6 +240,8 @@ export interface SaveProfile {
   entries: Record<string, EntryStatus>;
   notes: Record<string, string>;
   revealed: Record<string, SpoilerLevel>;
+  /** Tactician walkthrough step ids marked done for this profile (only `true` values are stored). */
+  tacticianProgress: Record<string, boolean>;
 }
 
 export interface GrimoireAccountState {

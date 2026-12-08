@@ -11,15 +11,19 @@ import {
   importGrimoireStateJson,
   loadGrimoireState,
   normalizeParty,
+  resetTacticianProgressInState,
   saveGrimoireState,
   setActiveProfileInState,
   setEntryNoteInState,
   setEntryRevealedInState,
   setEntryStatusInState,
   setGlobalSpoilerModeInState,
+  setTacticianStepsInState,
+  STATE_VERSION,
   STORAGE_KEY,
   toggleAccountAchievementInState,
   toggleEntryDoneInState,
+  toggleTacticianStepInState,
   updateProfileInState,
   type StorageLike,
 } from '../profileStore';
@@ -369,6 +373,227 @@ describe('JSON import/export validation', () => {
       // Also verifies sanitizeProfile defaults giftBagsEnabled to true when enabledGiftBags is non-empty
       expect(profile.giftBagsEnabled).toBe(true);
     }
+  });
+});
+
+describe('Tactician walkthrough progress (schema v2)', () => {
+  const v1Profile = {
+    id: 'legacy-1',
+    name: 'Legacy Honour Run',
+    createdAt: '2025-01-02T03:04:05.000Z',
+    updatedAt: '2025-02-03T04:05:06.000Z',
+    difficulty: 'honour',
+    loneWolf: true,
+    mainCharacter: 'fane',
+    party: ['fane', 'sebille'],
+    giftBagsEnabled: true,
+    enabledGiftBags: ['endless-runner'],
+    scriptExtenderAchievements: true,
+    currentAct: 'act2',
+    entries: { 'q-a1-black-cat': 'done', 'u-a1-tyrant-helm': 'missed' },
+    notes: { 'q-a1-black-cat': 'Saved the cat' },
+    revealed: { 'q-a1-black-cat': 'hint' },
+  };
+  const v1State = {
+    version: 1,
+    profiles: [v1Profile],
+    activeProfileId: 'legacy-1',
+    globalSpoilerMode: 'walkthrough',
+    accountAchievements: { 'ach-a1-hammered': true },
+  };
+
+  it('uses schema version 2 and the unchanged storage key', () => {
+    expect(STATE_VERSION).toBe(2);
+    expect(STORAGE_KEY).toBe('dos2-grimoire-v1');
+    const state = createInitialState();
+    expect(state.version).toBe(2);
+    expect(getActiveProfile(state).tacticianProgress).toEqual({});
+  });
+
+  it('migrates a v1 localStorage save without tacticianProgress with zero data loss', () => {
+    const storage = createMemoryStorage({ [STORAGE_KEY]: JSON.stringify(v1State) });
+    const loaded = loadGrimoireState(storage);
+
+    expect(loaded.version).toBe(2);
+    expect(loaded.activeProfileId).toBe('legacy-1');
+    expect(loaded.globalSpoilerMode).toBe('walkthrough');
+    expect(loaded.accountAchievements).toEqual({ 'ach-a1-hammered': true });
+    expect(loaded.profiles).toHaveLength(1);
+    expect(loaded.profiles[0]).toEqual({ ...v1Profile, tacticianProgress: {} });
+  });
+
+  it('imports a v1 JSON backup and fills in empty Tactician progress', () => {
+    const res = importGrimoireStateJson(createInitialState(), JSON.stringify(v1State));
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.state.version).toBe(2);
+      expect(res.state.profiles[0]).toEqual({ ...v1Profile, tacticianProgress: {} });
+    }
+  });
+
+  it('round-trips v2 progress through storage and JSON export/import', () => {
+    let state = createInitialState();
+    const id = state.activeProfileId;
+    state = setTacticianStepsInState(state, id, ['ts-a1-beach-turtles', 'ts-a1-ghetto-griff'], true);
+
+    const storage = createMemoryStorage();
+    saveGrimoireState(state, storage);
+    expect(getActiveProfile(loadGrimoireState(storage)).tacticianProgress).toEqual({
+      'ts-a1-beach-turtles': true,
+      'ts-a1-ghetto-griff': true,
+    });
+
+    const json = exportGrimoireStateJson(state);
+    expect(JSON.parse(json).version).toBe(2);
+    const res = importGrimoireStateJson(createInitialState(), json);
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(getActiveProfile(res.state).tacticianProgress).toEqual({
+        'ts-a1-beach-turtles': true,
+        'ts-a1-ghetto-griff': true,
+      });
+    }
+
+    const single = importGrimoireStateJson(
+      createInitialState(),
+      JSON.stringify(getActiveProfile(state)),
+    );
+    expect(single.ok).toBe(true);
+    if (single.ok) {
+      expect(getActiveProfile(single.state).tacticianProgress['ts-a1-beach-turtles']).toBe(true);
+    }
+  });
+
+  it('keeps existing lenient version handling: missing or newer versions still import as v2', () => {
+    for (const version of [undefined, 3, 'two']) {
+      const res = importGrimoireStateJson(
+        createInitialState(),
+        JSON.stringify({
+          ...v1State,
+          version,
+          profiles: [{ ...v1Profile, tacticianProgress: { 'ts-a1-beach-turtles': true } }],
+        }),
+      );
+      expect(res.ok).toBe(true);
+      if (res.ok) {
+        expect(res.state.version).toBe(2);
+        expect(res.state.profiles[0].tacticianProgress).toEqual({ 'ts-a1-beach-turtles': true });
+      }
+    }
+  });
+
+  it('sanitizes malformed tacticianProgress instead of failing', () => {
+    const longKey = 'x'.repeat(129);
+    const okKey = 'y'.repeat(128);
+    const junkProgress = `{
+      "ts-a1-beach-turtles": true,
+      "ts-false": false,
+      "ts-string": "true",
+      "ts-number": 1,
+      "ts-null": null,
+      "ts-object": {},
+      "__proto__": true,
+      "constructor": true,
+      "toString": true,
+      "${longKey}": true,
+      "${okKey}": true,
+      "": true
+    }`;
+    const raw = `{
+      "version": 2,
+      "activeProfileId": "p1",
+      "profiles": [
+        { "id": "p1", "name": "Junk", "tacticianProgress": ${junkProgress} },
+        { "id": "p2", "name": "Array", "tacticianProgress": ["ts-a1-beach-turtles"] },
+        { "id": "p3", "name": "String", "tacticianProgress": "all" },
+        { "id": "p4", "name": "Null", "tacticianProgress": null }
+      ]
+    }`;
+
+    const res = importGrimoireStateJson(createInitialState(), raw);
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      const [p1, p2, p3, p4] = res.state.profiles;
+      expect(p1.tacticianProgress).toEqual({ 'ts-a1-beach-turtles': true, [okKey]: true });
+      expect(Object.prototype.hasOwnProperty.call(p1.tacticianProgress, '__proto__')).toBe(false);
+      expect(p2.tacticianProgress).toEqual({});
+      expect(p3.tacticianProgress).toEqual({});
+      expect(p4.tacticianProgress).toEqual({});
+    }
+  });
+
+  it('toggles a step on and off, deleting the key when unchecked, and bumps updatedAt', () => {
+    let state = createInitialState();
+    const id = state.activeProfileId;
+    state = {
+      ...state,
+      profiles: state.profiles.map((p) => ({ ...p, updatedAt: '2000-01-01T00:00:00.000Z' })),
+    };
+
+    state = toggleTacticianStepInState(state, id, 'ts-a1-beach-turtles');
+    expect(getActiveProfile(state).tacticianProgress).toEqual({ 'ts-a1-beach-turtles': true });
+    expect(getActiveProfile(state).updatedAt).not.toBe('2000-01-01T00:00:00.000Z');
+
+    state = toggleTacticianStepInState(state, id, 'ts-a1-beach-turtles');
+    expect(getActiveProfile(state).tacticianProgress).toEqual({});
+    expect('ts-a1-beach-turtles' in getActiveProfile(state).tacticianProgress).toBe(false);
+
+    expect(toggleTacticianStepInState(state, 'no-such-profile', 'ts-a1-beach-turtles')).toBe(state);
+    expect(setTacticianStepsInState(state, 'no-such-profile', ['a'], true)).toBe(state);
+    expect(resetTacticianProgressInState(state, 'no-such-profile')).toBe(state);
+  });
+
+  it('bulk-marks, bulk-unmarks, and resets all or selected steps for one profile only', () => {
+    let state = createInitialState();
+    const firstId = state.activeProfileId;
+    state = createProfileInState(state, { name: 'Second Run' });
+    const secondId = state.activeProfileId;
+
+    const act1 = ['ts-a1-beach-turtles', 'ts-a1-ghetto-griff', 'ts-a1-magisters'];
+    state = setTacticianStepsInState(state, firstId, act1, true);
+    state = setTacticianStepsInState(state, secondId, ['ts-a2-driftwood'], true);
+
+    const first = () => state.profiles.find((p) => p.id === firstId)!;
+    const second = () => state.profiles.find((p) => p.id === secondId)!;
+    expect(Object.keys(first().tacticianProgress).sort()).toEqual([...act1].sort());
+
+    state = setTacticianStepsInState(state, firstId, ['ts-a1-ghetto-griff'], false);
+    expect(first().tacticianProgress).toEqual({
+      'ts-a1-beach-turtles': true,
+      'ts-a1-magisters': true,
+    });
+
+    state = resetTacticianProgressInState(state, firstId, ['ts-a1-magisters']);
+    expect(first().tacticianProgress).toEqual({ 'ts-a1-beach-turtles': true });
+
+    state = resetTacticianProgressInState(state, firstId);
+    expect(first().tacticianProgress).toEqual({});
+    expect(second().tacticianProgress).toEqual({ 'ts-a2-driftwood': true });
+  });
+
+  it('duplicates progress as an independent deep copy', () => {
+    let state = createInitialState();
+    const sourceId = state.activeProfileId;
+    state = toggleTacticianStepInState(state, sourceId, 'ts-a1-beach-turtles');
+    state = duplicateProfileInState(state, sourceId);
+    const copyId = state.activeProfileId;
+
+    const source = state.profiles.find((p) => p.id === sourceId)!;
+    const copy = state.profiles.find((p) => p.id === copyId)!;
+    expect(copy.tacticianProgress).toEqual({ 'ts-a1-beach-turtles': true });
+    expect(copy.tacticianProgress).not.toBe(source.tacticianProgress);
+
+    state = toggleTacticianStepInState(state, copyId, 'ts-a1-ghetto-griff');
+    state = toggleTacticianStepInState(state, copyId, 'ts-a1-beach-turtles');
+    expect(state.profiles.find((p) => p.id === sourceId)!.tacticianProgress).toEqual({
+      'ts-a1-beach-turtles': true,
+    });
+    expect(state.profiles.find((p) => p.id === copyId)!.tacticianProgress).toEqual({
+      'ts-a1-ghetto-griff': true,
+    });
+
+    state = deleteProfileInState(state, copyId);
+    expect(getActiveProfile(state).tacticianProgress).toEqual({ 'ts-a1-beach-turtles': true });
   });
 });
 
