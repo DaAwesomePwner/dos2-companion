@@ -311,6 +311,83 @@ textarea:focus-visible {
   gap: 0.9rem;
 }
 
+/* Top-level Page Navigation (Grimoire ↔ Tactician Guide) */
+.page-nav {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.page-nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.page-nav__item {
+  min-width: 0;
+}
+
+.page-nav__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 42px;
+  padding: 0.5rem 1.05rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.page-nav__link:hover {
+  border-color: var(--border-gold);
+  color: var(--text-parchment);
+  background: var(--bg-elevated);
+}
+
+.page-nav__link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.page-nav__link[aria-current='page'] {
+  background: var(--gold-bg);
+  border-color: var(--border-gold-strong);
+  color: var(--gold-soft);
+  box-shadow: inset 0 -2px 0 var(--gold-bright), 0 0 18px rgba(245, 158, 11, 0.16);
+}
+
+.page-nav__link svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .page-nav__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .page-nav__link {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.5rem 0.6rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+    text-align: center;
+  }
+}
+
 /* Spoiler Shield Segmented Control */
 .spoiler-control {
   display: flex;

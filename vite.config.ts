@@ -16,6 +16,9 @@ export default defineConfig({
           if (id.includes('/src/data/act2/') || id.includes('\\src\\data\\act2\\')) return 'data-act2';
           if (id.includes('/src/data/act3/') || id.includes('\\src\\data\\act3\\')) return 'data-act3';
           if (id.includes('/src/data/act4/') || id.includes('\\src\\data\\act4\\')) return 'data-act4';
+          if (id.includes('/src/data/tactician/') || id.includes('\\src\\data\\tactician\\')) {
+            return 'data-tactician';
+          }
           return undefined;
         },
       },
