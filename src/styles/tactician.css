@@ -1,0 +1,1085 @@
+/* Tactician Guide — lazy-loaded view. Uses the :root tokens from grimoire.css; defines none. */
+
+.tactician-view {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+/* :where() keeps these resets at single-class specificity so component rules override them. */
+.tactician-view :where(h2, h3, h4, h5, p, ul, ol, dl, dd) {
+  margin: 0;
+}
+
+.tactician-view :where(ul, ol) {
+  padding-left: 1.15rem;
+}
+
+.tactician-view :where(li + li) {
+  margin-top: 0.25rem;
+}
+
+.tactician-intro {
+  margin-bottom: 0;
+}
+
+.tactician-intro__icon {
+  color: var(--source-teal);
+}
+
+.tactician-intro__progress {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--emerald-border);
+  background: var(--emerald-bg);
+  font-variant-numeric: tabular-nums;
+}
+
+.tactician-intro__progress strong {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--emerald-bright);
+}
+
+.tactician-intro__progress span {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.tactician-tab {
+  min-height: 42px;
+}
+
+.tactician-panel:focus-visible,
+.tactician-step article:focus-visible,
+.tactician-build:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  border-radius: var(--radius-lg);
+}
+
+.tactician-panel:focus:not(:focus-visible),
+.tactician-step article:focus:not(:focus-visible),
+.tactician-build:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.tactician-walkthrough,
+.tactician-builds {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tactician-builds {
+  gap: 1.75rem;
+}
+
+/* ---------- Act selector ---------- */
+
+.tactician-acts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.tactician-act {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.2rem 0.7rem;
+  padding: 0.7rem 0.85rem 0.95rem;
+  min-height: 64px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  text-align: left;
+  overflow: hidden;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.tactician-act:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-card);
+}
+
+.tactician-act--active {
+  border-color: var(--source-border);
+  background: linear-gradient(180deg, var(--source-bg), var(--bg-card));
+  color: var(--text-parchment);
+  box-shadow: 0 0 0 1px var(--source-border);
+}
+
+.tactician-act__numeral {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--source-teal);
+  min-width: 1.6ch;
+  text-align: center;
+}
+
+.tactician-act__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tactician-act__title {
+  font-weight: 600;
+  font-size: 0.86rem;
+  color: var(--text-parchment);
+  overflow-wrap: anywhere;
+}
+
+.tactician-act__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tactician-act--complete .tactician-act__meta {
+  color: var(--emerald-bright);
+}
+
+.tactician-act__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.tactician-act__bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--emerald-deep), var(--emerald-bright));
+  transition: width 0.25s ease;
+}
+
+/* ---------- Overview ---------- */
+
+.tactician-overview,
+.tactician-early,
+.tactician-step article,
+.tactician-build,
+.tactician-comp {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+}
+
+.tactician-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+}
+
+.tactician-overview__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+}
+
+.tactician-overview__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  color: var(--text-parchment);
+}
+
+.tactician-overview__title svg {
+  color: var(--source-teal);
+  flex-shrink: 0;
+}
+
+.tactician-overview__progress {
+  flex: 1 1 220px;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.tactician-overview__progress-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tactician-overview__progress-row strong {
+  color: var(--emerald-bright);
+}
+
+.tactician-overview__text {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  max-width: 80ch;
+}
+
+.tactician-principles {
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--gold-primary);
+  background: var(--gold-bg);
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.tactician-principles__label,
+.tactician-step__tips-label,
+.tactician-early__steps-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+/* ---------- Early game panel ---------- */
+
+.tactician-early {
+  border-color: var(--emerald-border);
+  overflow: hidden;
+}
+
+.tactician-early__toggle {
+  display: flex;
+  border-radius: var(--radius-lg);
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 56px;
+  padding: 0.8rem 1.1rem;
+  border: 0;
+  background: linear-gradient(90deg, var(--emerald-bg), transparent 70%);
+  color: var(--emerald-bright);
+  text-align: left;
+}
+
+.tactician-early--open .tactician-early__toggle {
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+/* The panel clips with overflow:hidden, so draw the focus ring inside the toggle. */
+.tactician-early__toggle:focus-visible {
+  outline-offset: -3px;
+}
+
+.tactician-early__heading {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.tactician-early__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-parchment);
+}
+
+.tactician-early__sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.tactician-early__chevron {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+}
+
+.tactician-early--open .tactician-early__chevron {
+  transform: rotate(180deg);
+}
+
+.tactician-early__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0.25rem 1.1rem 1.1rem;
+}
+
+.tactician-early__sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.tactician-early__section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.tactician-early__section h4 {
+  font-size: 0.95rem;
+  color: var(--emerald-bright);
+}
+
+.tactician-early__section p {
+  color: var(--text-muted);
+}
+
+.tactician-early__steps ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tactician-early__steps li + li {
+  margin-top: 0;
+}
+
+.tactician-early__jump {
+  min-height: 34px;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--emerald-border);
+  background: var(--emerald-bg);
+  color: var(--text-parchment);
+  font-size: 0.78rem;
+  text-align: left;
+}
+
+.tactician-early__jump:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+
+.tactician-early__jump--done {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--emerald-bright);
+}
+
+.tactician-early__jump:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- Toolbar ---------- */
+
+.tactician-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.tactician-toolbar__filters,
+.tactician-toolbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+
+.tactician-toolbar .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tactician-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tactician-field__label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.tactician-select {
+  min-height: 36px;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hover);
+  background: var(--bg-input);
+}
+
+.tactician-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 36px;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.tactician-toggle input,
+.tactician-check input {
+  accent-color: var(--emerald);
+  cursor: pointer;
+}
+
+.tactician-toggle input {
+  width: 18px;
+  height: 18px;
+}
+
+.tactician-filter-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.tactician-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.75rem 1rem;
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--border-hover);
+  background: rgba(12, 18, 32, 0.6);
+  color: var(--text-muted);
+  text-align: center;
+  font-size: 0.88rem;
+}
+
+.tactician-empty svg {
+  color: var(--shield-indigo);
+}
+
+.tactician-empty__title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--text-parchment);
+}
+
+/* ---------- Step cards ---------- */
+
+.tactician-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tactician-steps > li + li {
+  margin-top: 0;
+}
+
+.tactician-step article {
+  border-left: 3px solid var(--border-strong);
+  transition: border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.tactician-step--danger-low article { border-left-color: var(--emerald); }
+.tactician-step--danger-moderate article { border-left-color: var(--amber-warn); }
+.tactician-step--danger-high article { border-left-color: var(--crimson); }
+.tactician-step--danger-deadly article {
+  border-left-color: var(--crimson-deep);
+  box-shadow: var(--shadow-card), inset 4px 0 14px -6px var(--crimson-bg);
+}
+
+.tactician-step--early article {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.06), var(--bg-card) 40%);
+}
+
+.tactician-step--done article {
+  border-color: var(--emerald-border);
+  border-left-color: var(--emerald-bright);
+}
+
+.tactician-step--done .tactician-step__title {
+  color: var(--text-muted);
+}
+
+.tactician-step__main {
+  display: flex;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+}
+
+.tactician-step__check-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.tactician-step__order {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.tactician-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.tactician-check:hover {
+  background: var(--emerald-bg);
+}
+
+.tactician-check input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+}
+
+.tactician-step__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.tactician-step__title {
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--text-parchment);
+  overflow-wrap: anywhere;
+}
+
+.tactician-step__meta,
+.tactician-build__badges,
+.tactician-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.tactician-step__meta .badge {
+  white-space: normal;
+}
+
+.tactician-kind--route { background: var(--source-bg); color: var(--source-teal); border: 1px solid var(--source-border); }
+.tactician-kind--fight { background: var(--cat-quest-bg); color: var(--cat-quest-bright); border: 1px solid var(--cat-quest-border); }
+.tactician-kind--boss { background: var(--relic-bg); color: var(--relic-bright); border: 1px solid var(--relic-border); }
+.tactician-kind--prep { background: var(--gold-bg); color: var(--gold-soft); border: 1px solid var(--border-gold); }
+
+.tactician-danger--low { background: var(--emerald-bg); color: var(--emerald-bright); border: 1px solid var(--emerald-border); }
+.tactician-danger--moderate { background: var(--amber-bg); color: var(--amber-bright); border: 1px solid var(--cat-unique-border); }
+.tactician-danger--high { background: var(--crimson-bg); color: var(--crimson-bright); border: 1px solid var(--crimson-border); }
+.tactician-danger--deadly { background: var(--crimson-deep); color: var(--crimson-soft); border: 1px solid var(--crimson-bright); }
+
+.tactician-priority--essential { color: var(--gold-bright); border: 1px solid var(--border-gold-strong); }
+.tactician-priority--recommended { color: var(--text-secondary); border: 1px solid var(--border-strong); }
+.tactician-priority--optional { color: var(--text-subtle); border: 1px dashed var(--border-hover); }
+
+.tactician-early-badge {
+  background: var(--emerald-bg);
+  color: var(--emerald-bright);
+  border: 1px solid var(--emerald-border);
+}
+
+.tactician-step__summary {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.tactician-step__tips {
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-md);
+  background: rgba(12, 18, 32, 0.55);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.tactician-spoilers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.tactician-spoilers:empty {
+  display: none;
+}
+
+.tactician-spoilers__details {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.tactician-spoilers__links {
+  margin: 0;
+}
+
+.tactician-spoilers__links-toggle {
+  align-self: flex-start;
+  color: var(--shield-indigo-soft);
+}
+
+.tactician-ref-chip {
+  min-height: 30px;
+}
+
+/* ---------- Builds ---------- */
+
+.tactician-subhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.tactician-subhead h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  color: var(--text-parchment);
+}
+
+.tactician-subhead h3 svg {
+  color: var(--source-teal);
+}
+
+.tactician-subhead__note {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.tactician-role-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tactician-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.tactician-filter-chip:hover {
+  border-color: var(--border-hover);
+  color: var(--text-parchment);
+}
+
+.tactician-filter-chip--active {
+  border-color: var(--gold-bright);
+  background: var(--gold-bg);
+  color: var(--gold-soft);
+}
+
+.tactician-filter-chip__count {
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tactician-build-grid,
+.tactician-comp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.tactician-build,
+.tactician-comp {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem 1.05rem;
+  border-top: 3px solid var(--border-strong);
+  scroll-margin-top: 1rem;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.tactician-build--physical { border-top-color: var(--crimson-bright); }
+.tactician-build--magical { border-top-color: var(--cat-quest-bright); }
+.tactician-build--support { border-top-color: var(--emerald-bright); }
+.tactician-build--hybrid { border-top-color: var(--relic-bright); }
+
+.tactician-build--highlighted {
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 0 2px var(--border-gold-strong), var(--shadow-elevated);
+}
+
+.tactician-step article {
+  scroll-margin-top: 1rem;
+}
+
+.tactician-role--physical { background: var(--crimson-bg); color: var(--crimson-bright); }
+.tactician-role--magical { background: var(--cat-quest-bg); color: var(--cat-quest-bright); }
+.tactician-role--support { background: var(--emerald-bg); color: var(--emerald-bright); }
+.tactician-role--hybrid { background: var(--relic-bg); color: var(--relic-bright); }
+
+.tactician-difficulty--easy { color: var(--emerald-bright); border: 1px solid var(--emerald-border); }
+.tactician-difficulty--moderate { color: var(--amber-bright); border: 1px solid var(--cat-unique-border); }
+.tactician-difficulty--advanced { color: var(--crimson-bright); border: 1px solid var(--crimson-border); }
+
+.tactician-build__header,
+.tactician-comp__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.tactician-build__name,
+.tactician-comp__name {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--text-parchment);
+}
+
+.tactician-build__tagline,
+.tactician-comp__summary {
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+}
+
+.tactician-build__facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+}
+
+.tactician-build__facts > div {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 0.6rem;
+  align-items: baseline;
+}
+
+.tactician-build__facts dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+
+.tactician-build__facts dd {
+  color: var(--text-secondary);
+  min-width: 0;
+}
+
+.tactician-build__abilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  padding-left: 1.1rem;
+}
+
+.tactician-build__abilities li + li {
+  margin-top: 0;
+}
+
+.tactician-build__abilities li::marker {
+  color: var(--gold-bright);
+  font-weight: 700;
+}
+
+.tactician-chip,
+.tactician-dmg {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(148, 163, 184, 0.08);
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.tactician-dmg--physical { color: var(--text-parchment); border-color: var(--border-strong); }
+.tactician-dmg--fire { color: var(--crimson-bright); border-color: var(--crimson-border); }
+.tactician-dmg--water { color: var(--cat-quest-bright); border-color: var(--cat-quest-border); }
+.tactician-dmg--air { color: var(--shield-indigo-soft); border-color: var(--shield-indigo-border); }
+.tactician-dmg--earth { color: var(--gold-soft); border-color: var(--border-gold); }
+.tactician-dmg--poison { color: var(--cat-collectable-bright); border-color: var(--cat-collectable-border); }
+
+.tactician-build__expand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--source-teal);
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+.tactician-build__expand:hover {
+  border-color: var(--source-border);
+}
+
+.tactician-build__expand svg {
+  transition: transform 0.2s ease;
+}
+
+.tactician-build__expand[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.tactician-build__details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.tactician-build__note {
+  color: var(--text-muted);
+}
+
+.tactician-build__block h5,
+.tactician-build__phase > h5,
+.tactician-comp__list h5,
+.tactician-comp__members h5 {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+
+.tactician-build__phase {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.tactician-build__phase--early {
+  border-color: var(--emerald-border);
+}
+
+.tactician-build__phase--early > h5 {
+  color: var(--emerald-bright);
+}
+
+.tactician-build__phase-grid,
+.tactician-comp__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+/* ---------- Party compositions ---------- */
+
+.tactician-comp {
+  border-top-color: var(--source-border);
+}
+
+.tactician-comp--lone-wolf {
+  border-top-color: var(--shield-indigo);
+}
+
+.tactician-comp--match {
+  border-color: var(--emerald-border);
+  border-top-color: var(--emerald-bright);
+  box-shadow: 0 0 0 1px var(--emerald-border), var(--shadow-card);
+}
+
+.tactician-comp__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.tactician-comp__note svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--shield-indigo);
+}
+
+.tactician-comp__members ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tactician-comp__members li + li {
+  margin-top: 0;
+}
+
+.tactician-comp__member {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 40px;
+  padding: 0.4rem 0.7rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-parchment);
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.tactician-comp__member:hover:not(:disabled) {
+  border-color: var(--border-gold);
+}
+
+.tactician-comp__member:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.tactician-comp__member-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.tactician-comp__member > svg {
+  flex-shrink: 0;
+  color: var(--text-subtle);
+}
+
+.tactician-comp__list {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.tactician-comp__list--strengths h5 { color: var(--emerald-bright); }
+.tactician-comp__list--weaknesses h5 { color: var(--crimson-bright); }
+.tactician-comp__list--tips h5 { color: var(--gold-soft); }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 960px) {
+  .tactician-acts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tactician-early__sections {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .tactician-acts,
+  .tactician-build__phase-grid,
+  .tactician-comp__grid {
+    grid-template-columns: 1fr;
+  }
+  .tactician-tabs .view-tab {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+  .tactician-intro__progress {
+    align-items: flex-start;
+  }
+  .tactician-overview__progress {
+    max-width: none;
+  }
+  .tactician-toolbar,
+  .tactician-toolbar__filters,
+  .tactician-toolbar__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .tactician-field {
+    justify-content: space-between;
+  }
+  .tactician-select,
+  .tactician-toggle,
+  .tactician-filter-chip,
+  .tactician-early__jump,
+  .tactician-ref-chip,
+  .tactician-spoilers .btn,
+  .tactician-toolbar .btn,
+  .tactician-empty .btn {
+    min-height: 40px;
+  }
+  .tactician-step__main {
+    padding: 0.8rem 0.75rem;
+    gap: 0.6rem;
+  }
+  .tactician-build__facts > div {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tactician-view *,
+  .tactician-view *::before,
+  .tactician-view *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .ref-chip.tactician-ref-chip:hover {
+    transform: none;
+  }
+}
