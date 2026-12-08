@@ -585,21 +585,20 @@ export function setEntryRevealedInState(
 function updateTacticianProgressInProfile(
   state: GrimoireAccountState,
   profileId: string,
-  update: (progress: Record<string, boolean>) => void,
+  /** Mutates the cloned progress map; returns whether anything changed. */
+  update: (progress: Record<string, boolean>) => boolean,
 ): GrimoireAccountState {
-  if (!state.profiles.some((p) => p.id === profileId)) return state;
+  const target = state.profiles.find((p) => p.id === profileId);
+  if (!target) return state;
+  const nextProgress = { ...target.tacticianProgress };
+  if (!update(nextProgress)) return state;
   return {
     ...state,
-    profiles: state.profiles.map((profile) => {
-      if (profile.id !== profileId) return profile;
-      const nextProgress = { ...profile.tacticianProgress };
-      update(nextProgress);
-      return {
-        ...profile,
-        tacticianProgress: nextProgress,
-        updatedAt: nowIso(),
-      };
-    }),
+    profiles: state.profiles.map((profile) =>
+      profile.id === profileId
+        ? { ...profile, tacticianProgress: nextProgress, updatedAt: nowIso() }
+        : profile,
+    ),
   };
 }
 
@@ -615,6 +614,7 @@ export function toggleTacticianStepInState(
     } else {
       progress[stepId] = true;
     }
+    return true;
   });
 }
 
@@ -625,14 +625,19 @@ export function setTacticianStepsInState(
   done: boolean,
 ): GrimoireAccountState {
   return updateTacticianProgressInProfile(state, profileId, (progress) => {
+    let changed = false;
     for (const stepId of stepIds) {
       if (!isValidTacticianStepId(stepId)) continue;
-      if (done) {
+      const isDone = progress[stepId] === true;
+      if (done && !isDone) {
         progress[stepId] = true;
-      } else {
+        changed = true;
+      } else if (!done && isDone) {
         delete progress[stepId];
+        changed = true;
       }
     }
+    return changed;
   });
 }
 
@@ -643,7 +648,9 @@ export function resetTacticianProgressInState(
 ): GrimoireAccountState {
   if (stepIds === undefined) {
     return updateTacticianProgressInProfile(state, profileId, (progress) => {
-      for (const key of Object.keys(progress)) delete progress[key];
+      const keys = Object.keys(progress);
+      for (const key of keys) delete progress[key];
+      return keys.length > 0;
     });
   }
   return setTacticianStepsInState(state, profileId, stepIds, false);
@@ -702,7 +709,13 @@ export function importGrimoireStateJson(
   }
 
   // Case 2: Single SaveProfile object import
-  if ('name' in parsed && ('entries' in parsed || 'difficulty' in parsed || 'mainCharacter' in parsed)) {
+  if (
+    'name' in parsed &&
+    ('entries' in parsed ||
+      'difficulty' in parsed ||
+      'mainCharacter' in parsed ||
+      'tacticianProgress' in parsed)
+  ) {
     const single = sanitizeProfile(parsed);
     if (!single) {
       return { ok: false, error: 'Single profile backup is missing a valid profile name.' };

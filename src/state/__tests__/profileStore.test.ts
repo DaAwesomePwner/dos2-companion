@@ -543,6 +543,68 @@ describe('Tactician walkthrough progress (schema v2)', () => {
     expect(resetTacticianProgressInState(state, 'no-such-profile')).toBe(state);
   });
 
+  it('rejects unsafe, empty, and over-long step ids without touching state', () => {
+    const state = createInitialState();
+    const id = state.activeProfileId;
+    const badIds = ['__proto__', '', 'z'.repeat(129)];
+
+    for (const bad of badIds) {
+      expect(toggleTacticianStepInState(state, id, bad)).toBe(state);
+    }
+    expect(setTacticianStepsInState(state, id, badIds, true)).toBe(state);
+
+    const mixed = setTacticianStepsInState(state, id, [...badIds, 'ts-a1-beach-turtles'], true);
+    const progress = getActiveProfile(mixed).tacticianProgress;
+    expect(progress).toEqual({ 'ts-a1-beach-turtles': true });
+    for (const bad of badIds) {
+      expect(Object.prototype.hasOwnProperty.call(progress, bad)).toBe(false);
+    }
+  });
+
+  it('bumps updatedAt on bulk/reset changes and returns the same state reference on no-ops', () => {
+    const stale = '2000-01-01T00:00:00.000Z';
+    const withStale = (s: ReturnType<typeof createInitialState>) => ({
+      ...s,
+      profiles: s.profiles.map((p) => ({ ...p, updatedAt: stale })),
+    });
+    let state = withStale(createInitialState());
+    const id = state.activeProfileId;
+
+    // No-ops on empty progress
+    expect(setTacticianStepsInState(state, id, [], true)).toBe(state);
+    expect(setTacticianStepsInState(state, id, ['ts-a1-beach-turtles'], false)).toBe(state);
+    expect(resetTacticianProgressInState(state, id)).toBe(state);
+    expect(resetTacticianProgressInState(state, id, ['ts-a1-beach-turtles'])).toBe(state);
+
+    state = setTacticianStepsInState(state, id, ['ts-a1-beach-turtles'], true);
+    expect(getActiveProfile(state).updatedAt).not.toBe(stale);
+
+    // Marking an already-done step is a no-op
+    state = withStale(state);
+    expect(setTacticianStepsInState(state, id, ['ts-a1-beach-turtles'], true)).toBe(state);
+
+    const afterSelectiveReset = resetTacticianProgressInState(state, id, ['ts-a1-beach-turtles']);
+    expect(afterSelectiveReset).not.toBe(state);
+    expect(getActiveProfile(afterSelectiveReset).updatedAt).not.toBe(stale);
+
+    const afterFullReset = resetTacticianProgressInState(state, id);
+    expect(getActiveProfile(afterFullReset).tacticianProgress).toEqual({});
+    expect(getActiveProfile(afterFullReset).updatedAt).not.toBe(stale);
+  });
+
+  it('recognises a single-profile import that only carries tacticianProgress', () => {
+    const res = importGrimoireStateJson(
+      createInitialState(),
+      JSON.stringify({ name: 'Guide Only', tacticianProgress: { 'ts-a1-beach-turtles': true } }),
+    );
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.state.profiles).toHaveLength(2);
+      expect(getActiveProfile(res.state).name).toBe('Guide Only');
+      expect(getActiveProfile(res.state).tacticianProgress).toEqual({ 'ts-a1-beach-turtles': true });
+    }
+  });
+
   it('bulk-marks, bulk-unmarks, and resets all or selected steps for one profile only', () => {
     let state = createInitialState();
     const firstId = state.activeProfileId;
