@@ -31,7 +31,17 @@ const SECTIONS: { id: TacticianSection; label: string; icon: typeof MapIcon }[] 
 const tabId = (section: TacticianSection) => `tactician-tab-${section}`;
 const panelId = (section: TacticianSection) => `tactician-panel-${section}`;
 
+/**
+ * Keyed by profile id: every piece of local UI state below (selected act, filters,
+ * per-step spoiler reveals, cross-link opt-ins, build filters) is per-save and must
+ * never carry over to another profile — otherwise text revealed in one save would
+ * render in another save's Blind view. Kept hook-free so the keying is testable.
+ */
 export function TacticianView(props: TacticianViewProps): JSX.Element {
+  return <TacticianViewBody key={props.profile.id} {...props} />;
+}
+
+export function TacticianViewBody(props: TacticianViewProps): JSX.Element {
   const { profile, spoilerMode, section, onSectionChange } = props;
   const [selectedAct, setSelectedAct] = useState<ActId>(profile.currentAct);
   const tabRefs = useRef<Partial<Record<TacticianSection, HTMLButtonElement | null>>>({});

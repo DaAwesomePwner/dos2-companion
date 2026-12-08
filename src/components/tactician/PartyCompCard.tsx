@@ -1,4 +1,4 @@
-import { ArrowDownRight, Info, UserCheck } from 'lucide-react';
+import { ArrowUp, Info, UserCheck } from 'lucide-react';
 import type { PartyComposition, TacticianBuild } from '../../types/tacticianBuilds';
 import { COMP_KIND_LABELS, ROLE_LABELS } from './labels';
 
@@ -77,7 +77,7 @@ export function PartyCompCard({ comp, buildsById, profileLoneWolf, onJumpToBuild
                       {ROLE_LABELS[build.role]}
                     </span>
                   )}
-                  <ArrowDownRight size={14} aria-hidden="true" />
+                  <ArrowUp size={14} aria-hidden="true" />
                 </button>
               </li>
             );

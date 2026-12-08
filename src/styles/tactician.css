@@ -267,6 +267,7 @@
 
 .tactician-early__toggle {
   display: flex;
+  border-radius: var(--radius-lg);
   align-items: center;
   gap: 0.75rem;
   width: 100%;
@@ -276,6 +277,15 @@
   background: linear-gradient(90deg, var(--emerald-bg), transparent 70%);
   color: var(--emerald-bright);
   text-align: left;
+}
+
+.tactician-early--open .tactician-early__toggle {
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+/* The panel clips with overflow:hidden, so draw the focus ring inside the toggle. */
+.tactician-early__toggle:focus-visible {
+  outline-offset: -3px;
 }
 
 .tactician-early__heading {
@@ -834,12 +844,12 @@
   color: var(--text-secondary);
 }
 
-.tactician-dmg--physical { color: var(--crimson-soft); border-color: var(--crimson-border); }
-.tactician-dmg--fire { color: #fdba74; border-color: rgba(251, 146, 60, 0.5); }
-.tactician-dmg--water { color: #93c5fd; border-color: var(--cat-quest-border); }
+.tactician-dmg--physical { color: var(--text-parchment); border-color: var(--border-strong); }
+.tactician-dmg--fire { color: var(--crimson-bright); border-color: var(--crimson-border); }
+.tactician-dmg--water { color: var(--cat-quest-bright); border-color: var(--cat-quest-border); }
 .tactician-dmg--air { color: var(--shield-indigo-soft); border-color: var(--shield-indigo-border); }
 .tactician-dmg--earth { color: var(--gold-soft); border-color: var(--border-gold); }
-.tactician-dmg--poison { color: #bef264; border-color: rgba(163, 230, 53, 0.45); }
+.tactician-dmg--poison { color: var(--cat-collectable-bright); border-color: var(--cat-collectable-border); }
 
 .tactician-build__expand {
   display: flex;
@@ -1048,7 +1058,8 @@
   .tactician-early__jump,
   .tactician-ref-chip,
   .tactician-spoilers .btn,
-  .tactician-toolbar .btn {
+  .tactician-toolbar .btn,
+  .tactician-empty .btn {
     min-height: 40px;
   }
   .tactician-step__main {

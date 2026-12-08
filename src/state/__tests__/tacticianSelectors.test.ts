@@ -7,7 +7,6 @@ import { PARTY_COMPOSITIONS } from '../../data/tactician/parties';
 import {
   clampPartyLevel,
   countBuildsByRole,
-  doesCompMatchProfile,
   filterBuildsByRole,
   filterSteps,
   getActProgress,
@@ -98,9 +97,10 @@ describe('progress', () => {
 });
 
 describe('level filtering', () => {
-  it('clampPartyLevel clamps to 1..21 and rounds', () => {
+  it('clampPartyLevel clamps to 1..22 and rounds', () => {
     expect(clampPartyLevel(0)).toBe(1);
-    expect(clampPartyLevel(25)).toBe(21);
+    expect(clampPartyLevel(25)).toBe(22);
+    expect(clampPartyLevel(22)).toBe(22);
     expect(clampPartyLevel(4.6)).toBe(5);
     expect(clampPartyLevel(Number.NaN)).toBe(1);
   });
@@ -254,12 +254,6 @@ describe('builds and party compositions', () => {
     const unchanged = sortCompsForProfile(comps, false);
     expect(unchanged.map((c) => c.id)).toEqual(['comp-1', 'comp-lw-1', 'comp-2', 'comp-lw-2']);
     expect(unchanged).not.toBe(comps);
-  });
-
-  it('doesCompMatchProfile compares lone-wolf flags', () => {
-    expect(doesCompMatchProfile(comps[1], true)).toBe(true);
-    expect(doesCompMatchProfile(comps[1], false)).toBe(false);
-    expect(doesCompMatchProfile(comps[0], false)).toBe(true);
   });
 
   it('every real comp references existing builds', () => {

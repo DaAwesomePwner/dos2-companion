@@ -116,6 +116,12 @@ export function StepSpoilers({ step, spoilerMode, onJumpToEntry, getEntryTitle }
                   {getEntryTitle(entryId) ?? entryId}
                 </button>
               ))}
+              {linksOptedIn && fields.effectiveLevel === 'blind' && (
+                <button type="button" className="btn btn--text" onClick={() => setLinksOptedIn(false)}>
+                  <EyeOff size={13} aria-hidden="true" />
+                  Hide
+                </button>
+              )}
             </div>
           ) : (
             <button

@@ -12,7 +12,8 @@ export interface ProgressSummary {
 }
 
 export const MIN_PARTY_LEVEL = 1;
-export const MAX_PARTY_LEVEL = 21;
+/** Matches TacticianLevelRange (recommended levels span 1..22). */
+export const MAX_PARTY_LEVEL = 22;
 
 /**
  * Level filter semantics: with a party level set, show every step whose recommended
@@ -155,8 +156,4 @@ export function countBuildsByRole(builds: readonly TacticianBuild[]): Record<Bui
 export function sortCompsForProfile(comps: readonly PartyComposition[], loneWolf: boolean): PartyComposition[] {
   if (!loneWolf) return [...comps];
   return [...comps.filter((comp) => comp.loneWolf), ...comps.filter((comp) => !comp.loneWolf)];
-}
-
-export function doesCompMatchProfile(comp: PartyComposition, loneWolf: boolean): boolean {
-  return comp.loneWolf === loneWolf;
 }

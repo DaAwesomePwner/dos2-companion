@@ -145,8 +145,10 @@ export function WalkthroughView({
         <>
           <div className="tactician-toolbar" role="group" aria-label={`${actName} step filters and actions`}>
             <div className="tactician-toolbar__filters">
-              <label className="tactician-field" htmlFor={levelSelectId}>
-                <span className="tactician-field__label">Party level</span>
+              <div className="tactician-field">
+                <label className="tactician-field__label" htmlFor={levelSelectId}>
+                  Party level
+                </label>
                 <select
                   id={levelSelectId}
                   className="tactician-select"
@@ -164,7 +166,7 @@ export function WalkthroughView({
                 <span className="sr-only" id={`${levelSelectId}-help`}>
                   Shows steps recommended up to your party level plus one.
                 </span>
-              </label>
+              </div>
               <label className="tactician-toggle" htmlFor={hideCompletedId}>
                 <input
                   id={hideCompletedId}
