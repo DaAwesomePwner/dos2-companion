@@ -194,8 +194,8 @@ export const ACT1_TACTICIAN_GUIDE: TacticianActGuide = {
       summary:
         'A pack of armoured turtles guarding the northern shore. A good first “real” Tactician fight that drops a strong early wand.',
       combatTips: [
-        'Turtles have thick Physical Armour — fire and air magic break through far faster than weapons at this level (skip poison; they are attuned to it).',
-        'Do not cluster your party: dying turtles can leave harmful clouds and surfaces where they fall.',
+        'Turtles have thick Physical Armour and resist water and earth — fire is your best damage type here, with air as a backup.',
+        'Do not cluster your party: turtles bleed oil and can explode when they die, so keep characters out of oil puddles before anyone casts fire.',
         'Open from the higher rocks and let them walk to you; their slow approach gives your ranged characters free turns.',
         'Kill the largest turtle last only if the small ones are already in your face — otherwise focus it while its friends are still crawling over.',
       ],
@@ -283,7 +283,7 @@ export const ACT1_TACTICIAN_GUIDE: TacticianActGuide = {
       act: 'act1',
       order: 11,
       kind: 'route',
-      title: 'Elf Cavern Conversations & Hidden Chamber',
+      title: 'Elf Cavern Conversations',
       area: 'Fort Joy — Elf Cavern',
       region: 'fort-joy-beach',
       level: { min: 2, max: 3 },
@@ -458,9 +458,6 @@ export const ACT1_TACTICIAN_GUIDE: TacticianActGuide = {
       earlyGame: true,
     },
 
-    // =====================================================================
-    // FORT JOY — DUNGEON
-    // =====================================================================
     {
       id: 'ts-a1-arena',
       act: 'act1',
@@ -489,6 +486,9 @@ export const ACT1_TACTICIAN_GUIDE: TacticianActGuide = {
       relatedEntryIds: ['q-a1-the-arena-of-fort-joy', 'ach-a1-gladiator', 'sec-a1-fort-joy-magic-mirror', 'q-a1-the-collar'],
       earlyGame: true,
     },
+    // =====================================================================
+    // FORT JOY — DUNGEON
+    // =====================================================================
     {
       id: 'ts-a1-ancient-passage-soul-jar',
       act: 'act1',
@@ -532,7 +532,7 @@ export const ACT1_TACTICIAN_GUIDE: TacticianActGuide = {
       danger: 'moderate',
       priority: 'optional',
       summary:
-        'With Pet Pal, you can calm the dungeon hounds instead of fighting them, which also makes the next fight much easier.',
+        'With Pet Pal, you can calm the dungeon hounds instead of fighting them, saving a separate fight in their locked room.',
       combatTips: [
         'Without Pet Pal this is a separate fight in a locked room: open the door with everyone pre-positioned and knock down or slow the hounds first, as they close distance very quickly.',
       ],
@@ -557,7 +557,7 @@ export const ACT1_TACTICIAN_GUIDE: TacticianActGuide = {
         'Open with your strongest burst on the Houndmaster himself; his guards fall apart once he is down.',
         'Bring a single-target heal you can cast on others (Restoration, First Aid, or a healing scroll) and be ready to use it on the wounded NPC on turn one.',
         'Doorways and the narrow corridor are your friends — make the guards come to you one at a time.',
-        'Magister archers and casters behind the guard line will focus whoever steps into the room first — send a tanky character in front.',
+        'His swordsman and Magister rangers will focus whoever steps into the room first — send a tanky character in front and pull the rangers down or out of line of sight.',
       ],
       hint: 'There is a wounded Magister on the floor. Keeping him alive pays off much later in the game.',
       spoilerDetails: [
@@ -602,7 +602,7 @@ export const ACT1_TACTICIAN_GUIDE: TacticianActGuide = {
       summary:
         'A deranged Magister torturer and his stitched-together creations guard a sewer exit out of the fort. Fight him for XP and unique loot, or find a way to make him step aside.',
       combatTips: [
-        'His caged creations stay neutral until he turns hostile — kill or disable the one nearest the entrance from range before committing the rest of the party.',
+        'His caged creations stay neutral until combat starts, but attacking any of them turns Kniles and the whole room hostile. Pre-position the whole party first, then open by killing the creation nearest the entrance from range.',
         'Strip his Physical Armour fast and knock him down — a disabled Kniles cannot use his nasty skills.',
         'Start the fight with everyone already in position; he is far less dangerous when he wastes his first turn walking.',
       ],
@@ -1104,7 +1104,7 @@ export const ACT1_TACTICIAN_GUIDE: TacticianActGuide = {
       summary:
         'The Act I climax: storm the Magister harbour and defeat Bishop Alexandar and his elite guard. Arrive at Level 8 or higher with your best gear.',
       combatTips: [
-        'Wrap up your Act I to-do list before this fight. Winning opens the way to the ship; the true point of no return is telling the ship’s captain to set sail.',
+        'Wrap up your Act I to-do list before this fight. Winning opens the way to the Lady Vengeance, and boarding her from the harbour leaves Reaper’s Eye behind for good.',
         'Sneak your ranged characters onto the flanking high ground before anyone triggers combat.',
         'Alexandar is a strong caster; prioritise his Magic Armour (or burst through Physical) and lock him down before his guard reaches you.',
         'Expect the fight to escalate mid-battle — keep one character’s AP flexible to react rather than going all-in on turn one.',

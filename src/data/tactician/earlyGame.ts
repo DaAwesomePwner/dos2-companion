@@ -56,7 +56,7 @@ export const ACT1_EARLY_GAME_SECTIONS: TacticianTipSection[] = [
     tips: [
       'Save some gold before dinging Level 4 so you can buy key books the moment stock refreshes.',
       'Novice books cost noticeably more than Starter books, so prioritise one or two per character rather than buying every school.',
-      'Physical parties: look for Novice mobility and control such as Phoenix Dive (Warfare 2 leap), alongside Starter staples you may still be missing like Battering Ram (Warfare).',
+      'Physical parties: check the Warfare, Huntsman and Scoundrel books for new Novice options, and pick up any Starter staples you are still missing, such as Battering Ram (Warfare). Some favourites, like Phoenix Dive, are only sold from later levels, so do not hold gold waiting for them.',
       'Magic parties: grab the next elemental damage and control spells for your schools, and make sure someone can restore Magic Armour.',
       'Teleportation (Aerotheurge) is worth a book even if you already own the gloves — two copies means two repositioning plays per round.',
       'Combine two skillbooks into crafted hybrid skills when you have spare books; several crafted skills are excellent early utility.',
