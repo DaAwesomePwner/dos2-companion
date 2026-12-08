@@ -32,7 +32,7 @@ export const PARTY_COMPOSITIONS: PartyComposition[] = [
       'Lead with Battering Ram and Battle Stomp to knock down groups once their Physical Armour is low.',
       'Give the Ranger high ground and the Knight a choke point; the Assassin hunts casters.',
       'Spend Source on Onslaught or Arrow Storm only when it guarantees kills.',
-      'Teleportation (one point of Aerotheurge on anyone) pulls ranged enemies into melee.',
+      'Teleportation (Aerotheurge 2 on anyone) pulls ranged enemies into melee.',
     ],
   },
   {
@@ -64,7 +64,7 @@ export const PARTY_COMPOSITIONS: PartyComposition[] = [
       'Coordinate surfaces: water + air for stun, poison + fire for explosions.',
       'Use the Incarnate and Elemental Totems to absorb enemy attention.',
       'Save Source for big AoE spells once Magic Armour is low across the group.',
-      'Keep Teleportation and Netherswap ready to separate enemies.',
+      'Keep Teleportation and Nether Swap ready to separate enemies.',
     ],
   },
   {
@@ -107,9 +107,9 @@ export const PARTY_COMPOSITIONS: PartyComposition[] = [
     loneWolf: true,
     buildIds: ['build-two-handed-knight', 'build-scoundrel-assassin'],
     summary:
-      'Two Lone Wolf characters focusing on Physical Armour. Lone Wolf doubles attribute and combat ability points (up to caps), giving huge damage and durability.',
+      'Two characters who both take the Lone Wolf talent, focusing Physical Armour. In DE, Lone Wolf doubles invested attribute points (up to 40) and combat ability points (up to 10) and adds AP, Vitality and armour — but only while the party has two or fewer members.',
     strengths: [
-      'Lone Wolf bonuses give extra AP and doubled stats.',
+      'Lone Wolf bonuses give extra AP and effectively doubled stats, so Warfare hits 10 far earlier.',
       'Both characters strip Physical Armour quickly.',
       'Simple, high-damage approach that scales well with gear.',
     ],
@@ -119,11 +119,12 @@ export const PARTY_COMPOSITIONS: PartyComposition[] = [
       'No dedicated healer; relies on potions and burst.',
     ],
     tips: [
+      'Both characters must take the Lone Wolf talent; it stops working if a third companion joins.',
       'Focus fire one target at a time; Lone Wolf burst can delete it in one round.',
       'Knight opens with Battering Ram/Battle Stomp, Assassin cleans up.',
-      'Use Adrenaline and Executioner for explosive turns.',
+      'Use Adrenaline and Executioner (+2 AP after a kill) for explosive turns.',
       'Spend Source aggressively; you have fewer characters to share it.',
-      'Keep Teleportation for pulling key enemies into melee.',
+      'Put two points in Aerotheurge on the Knight for Teleportation to pull key enemies into melee.',
     ],
   },
   {
@@ -134,7 +135,7 @@ export const PARTY_COMPOSITIONS: PartyComposition[] = [
     loneWolf: true,
     buildIds: ['build-pyro-geo-conjurer', 'build-hydro-aero-stormcaller'],
     summary:
-      'Two Lone Wolf casters focusing on Magic Armour, using surfaces for chain CC and massive AoE damage.',
+      'Two casters who both take the Lone Wolf talent, focusing Magic Armour and using surfaces for chain CC and AoE damage. Lone Wolf doubles invested attribute points (up to 40) and combat ability points (up to 10) while the party has two or fewer members.',
     strengths: [
       'Huge AoE damage from doubled Intelligence and ability points.',
       'Magic CC lands fast once Magic Armour is gone.',
@@ -146,8 +147,9 @@ export const PARTY_COMPOSITIONS: PartyComposition[] = [
       'Surface conflicts can waste turns.',
     ],
     tips: [
+      'Both casters must take Lone Wolf and drop Glass Cannon from their talent list — the two are mutually exclusive.',
       'Focus Magic Armour on the most dangerous enemy before spreading damage.',
-      'Use Teleportation to keep enemies at range.',
+      'Use Teleportation (Aerotheurge 2) to keep enemies at range.',
       'Set up water + electricity for stuns, poison + fire for explosions.',
       'Spend Source on area spells when they hit multiple stripped enemies.',
       'Keep armour restore spells ready (Armour of Frost, Fortify).',

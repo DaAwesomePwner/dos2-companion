@@ -4,6 +4,7 @@ import type {
   BuildRole,
   CivilAbility,
   CombatAbility,
+  DamageType,
   PartyCompKind,
   PrimaryAttribute,
 } from '../../types/tacticianBuilds';
@@ -58,6 +59,27 @@ const ORIGINS: Record<OriginCharacter, true> = {
   ifan: true,
   beast: true,
   custom: true,
+};
+
+const DAMAGE_TYPES: Record<DamageType, true> = {
+  Physical: true,
+  Fire: true,
+  Water: true,
+  Air: true,
+  Earth: true,
+  Poison: true,
+};
+
+// Talent pairs the DE character sheet refuses to combine.
+const EXCLUSIVE_TALENTS: readonly (readonly [string, string])[] = [
+  ['Executioner', 'The Pawn'],
+  ['Lone Wolf', 'Glass Cannon'],
+];
+
+// Talents gated behind a combat ability point.
+const TALENT_REQUIREMENTS: Readonly<Record<string, CombatAbility>> = {
+  'The Pawn': 'Scoundrel',
+  'Elemental Ranger': 'Huntsman',
 };
 
 const BUILD_ROLES: Record<BuildRole, true> = {
@@ -133,17 +155,49 @@ describe('Tactician builds', () => {
       expect(build.attributeNotes.trim()).not.toBe('');
       expect(build.originNotes.trim()).not.toBe('');
       expect(nonBlank(build.damageTypes)).toBe(true);
+      expect(hasDuplicates(build.damageTypes)).toBe(false);
+      for (const damageType of build.damageTypes) {
+        expect(DAMAGE_TYPES[damageType], damageType).toBe(true);
+      }
       expect(nonBlank(build.keyTalents)).toBe(true);
       expect(hasDuplicates(build.keyTalents)).toBe(false);
       expect(nonBlank(build.combatLoop)).toBe(true);
       expect(nonBlank(build.synergies)).toBe(true);
       expect(build.earlyGame.levelRange.trim()).not.toBe('');
       expect(nonBlank(build.earlyGame.skillbooks)).toBe(true);
+      expect(hasDuplicates(build.earlyGame.skillbooks)).toBe(false);
       expect(nonBlank(build.earlyGame.gear)).toBe(true);
       expect(nonBlank(build.earlyGame.notes)).toBe(true);
       expect(nonBlank(build.coreSkills.midGame)).toBe(true);
       expect(nonBlank(build.coreSkills.lateGame)).toBe(true);
+      expect(
+        hasDuplicates([...build.coreSkills.midGame, ...build.coreSkills.lateGame]),
+        'mid/late skills overlap or repeat',
+      ).toBe(false);
       expect(['easy', 'moderate', 'advanced']).toContain(build.difficulty);
+    },
+  );
+
+  it.each(TACTICIAN_BUILDS.map((build) => [build.id, build] as const))(
+    '%s does not pair mutually exclusive talents',
+    (_id, build) => {
+      for (const [a, b] of EXCLUSIVE_TALENTS) {
+        const both = build.keyTalents.includes(a) && build.keyTalents.includes(b);
+        expect(both, `${a} + ${b}`).toBe(false);
+      }
+    },
+  );
+
+  it.each(TACTICIAN_BUILDS.map((build) => [build.id, build] as const))(
+    '%s invests in the abilities its talents require',
+    (_id, build) => {
+      const abilities = build.combatAbilities.map((entry) => entry.ability);
+      for (const talent of build.keyTalents) {
+        const required = TALENT_REQUIREMENTS[talent];
+        if (required) {
+          expect(abilities, `${talent} needs ${required}`).toContain(required);
+        }
+      }
     },
   );
 
@@ -203,10 +257,21 @@ describe('Party compositions', () => {
     }
   });
 
-  it('keeps all-magic comps free of physical builds', () => {
+  it('keeps all-magic comps free of physical builds and Physical-only damage', () => {
     for (const comp of PARTY_COMPOSITIONS.filter((c) => c.kind === 'all-magic')) {
-      const roles = comp.buildIds.map((id) => BUILDS_BY_ID.get(id)?.role);
-      expect(roles, comp.id).not.toContain('physical');
+      for (const id of comp.buildIds) {
+        const build = BUILDS_BY_ID.get(id);
+        expect(build?.role, `${comp.id}: ${id}`).not.toBe('physical');
+        const physicalOnly = build?.damageTypes.every((damageType) => damageType === 'Physical');
+        expect(physicalOnly, `${comp.id}: ${id} deals only Physical damage`).toBe(false);
+      }
+    }
+  });
+
+  it('tells Lone Wolf comps to take the Lone Wolf talent', () => {
+    for (const comp of PARTY_COMPOSITIONS.filter((c) => c.loneWolf)) {
+      const text = [comp.summary, ...comp.tips].join(' ');
+      expect(text, comp.id).toMatch(/Lone Wolf talent/);
     }
   });
 

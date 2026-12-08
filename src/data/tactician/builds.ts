@@ -7,6 +7,7 @@ export type {
   CivilAbility,
   CombatAbility,
   CoreSkillPlan,
+  DamageType,
   EarlyGamePlan,
   PrimaryAttribute,
   TacticianBuild,
@@ -24,15 +25,15 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
       'Pour Strength every level; a few points of Wits for crit and initiative once Strength is comfortably ahead. Memory only to 3–4 extra slots for Warfare utility. Constitution from gear, not levels.',
     combatAbilities: [
       { ability: 'Warfare', note: 'Main damage multiplier for every physical skill and auto-attack; max it.' },
-      { ability: 'Two-Handed', note: 'Extra crit multiplier and accuracy; 2–3 points mid-game.' },
+      { ability: 'Two-Handed', note: 'Damage and critical multiplier with two-handed weapons; 2–3 points mid-game.' },
       { ability: 'Polymorph', note: 'One point for Chicken Claw and Tentacle Lash, later more for free attribute points.' },
-      { ability: 'Aerotheurge', note: 'One point for Teleportation to drag ranged enemies into melee.' },
+      { ability: 'Aerotheurge', note: 'Two points for Teleportation (Aerotheurge 2) to drag ranged enemies into melee.' },
     ],
     civilAbilities: ['Persuasion', 'Telekinesis'],
-    keyTalents: ['Executioner', 'Opportunist', 'Picture of Health', 'Hothead', 'The Pawn'],
+    keyTalents: ['Executioner', 'Opportunist', 'Picture of Health', 'Hothead', 'Comeback Kid'],
     earlyGame: {
       levelRange: 'Fort Joy, Levels 1–4',
-      skillbooks: ['Battering Ram', 'Battle Stomp', 'Bouncing Shield', 'Chicken Claw', 'Teleportation'],
+      skillbooks: ['Battering Ram', 'Battle Stomp', 'Crippling Blow', 'Chicken Claw', 'Teleportation'],
       gear: [
         'Best two-handed axe, sword or mace you can loot or buy — weapon damage drives every Warfare skill',
         'Strength-focused plate pieces to stack Physical Armour',
@@ -40,8 +41,8 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
       ],
       notes: [
         'Start with Battering Ram and Battle Stomp: knockdown on a single Physical Armour pool is the whole game plan at Level 1.',
-        'Pick Executioner for the extra AP after kills; chain Battering Ram through two enemies to set it up.',
-        'Do not split points into magic schools before Level 4 — Warfare and Strength first.',
+        'Pick Executioner (+2 AP after a kill, once per turn); chain Battering Ram through two enemies to set it up.',
+        'Teleportation needs Aerotheurge 2; buy the book in Fort Joy but delay the points until Warfare is comfortable.',
       ],
     },
     coreSkills: {
@@ -75,10 +76,10 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
     attributeNotes:
       'Finesse every level. Wits to ~20 by mid-game for crit and initiative. Memory just enough to slot Huntsman utility and Teleportation.',
     combatAbilities: [
-      { ability: 'Huntsman', note: 'Extra damage from high ground; core of the build.' },
-      { ability: 'Warfare', note: 'Increases all physical damage; split with Huntsman (or favour Warfare late).' },
-      { ability: 'Ranged', note: 'Crit chance and range; a couple of points mid-game.' },
-      { ability: 'Aerotheurge', note: 'One point for Teleportation and Netherswap.' },
+      { ability: 'Warfare', note: 'Increases all physical damage, every shot included; the main damage ability.' },
+      { ability: 'Huntsman', note: 'Unlocks the bow skills and adds high-ground damage; keep a few points behind Warfare.' },
+      { ability: 'Ranged', note: 'Damage and critical chance with bows and crossbows; a couple of points mid-game.' },
+      { ability: 'Aerotheurge', note: 'Two points for Teleportation and Nether Swap (both need Aerotheurge 2).' },
     ],
     civilAbilities: ['Lucky Charm', 'Sneaking'],
     keyTalents: ['Elemental Ranger', 'Far Out Man', 'Arrow Recovery', 'Executioner', 'Hothead'],
@@ -86,7 +87,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
       levelRange: 'Fort Joy, Levels 1–4',
       skillbooks: ['Ricochet', 'Elemental Arrowheads', 'First Aid', 'Pin Down', 'Tactical Retreat'],
       gear: [
-        'Best bow or crossbow available — bows for more attacks, crossbows for bigger hits',
+        'Best bow or crossbow available — both cost 2 AP per shot, so take whichever has the higher damage',
         'Finesse leather armour with Wits or Ranged bonuses',
         'Stockpile special arrows (knockdown, freezing, stun) from loot and crafting',
       ],
@@ -97,24 +98,24 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
       ],
     },
     coreSkills: {
-      midGame: ['Ricochet', 'Ballistic Shot', 'Marksman’s Fang', 'Sky Shot', 'Pin Down', 'Reactive Shot', 'Glitter Dust', 'Tactical Retreat'],
-      lateGame: ['Arrow Spray', 'Barrage', 'Arrow Storm', 'Teleportation', 'Netherswap'],
+      midGame: ['Ricochet', 'Ballistic Shot', 'Marksman’s Fang', 'Sky Shot', 'Pin Down', 'Reactive Shot', 'Glitter Dust', 'Tactical Retreat', 'Barrage'],
+      lateGame: ['Arrow Spray', 'Arrow Storm', 'Teleportation', 'Nether Swap'],
     },
     combatLoop: [
       'Pre-position on high ground with a clear line of sight before triggering dialogue or combat.',
       'Open with Elemental Arrowheads on a surface, then Ricochet or Marksman’s Fang on the target the melee is stripping.',
-      'Fire special arrows (knockdown, freezing) at targets with zero Physical Armour.',
+      'Fire Knockdown Arrows once Physical Armour is gone and Freezing Arrows (Water) once Magic Armour is gone.',
       'Tactical Retreat away when melee closes in; Reactive Shot to cover the frontline.',
-      'Use Arrow Storm or Barrage only once a single enemy is low enough to die in one turn.',
+      'Spend Source on Arrow Storm only when it finishes several stripped enemies; Barrage is the non-Source single-target finisher.',
     ],
     synergies: [
       'Ideal finisher behind a Warfare Knight; both chew through Physical Armour.',
       'Elemental Arrowheads turn a Pyro or Hydro ally’s surfaces into bonus damage.',
-      'Netherswap and Teleportation can rescue an ally or pull a caster into melee range.',
+      'Nether Swap and Teleportation can rescue an ally or pull a caster into melee range.',
     ],
     originFits: ['ifan', 'sebille', 'lohse'],
     originNotes:
-      'Ifan starts as a Wayfarer with bow skills and the Summon Wolf origin skill. Sebille’s Elf Flesh Sacrifice gives cheap bonus damage and AP. Lohse works if you prefer her story with a physical role.',
+      'Ifan starts as a Wayfarer with bow skills and the Summon Ifan’s Soul Wolf origin skill. Sebille’s Elf Flesh Sacrifice gives cheap bonus damage and AP. Lohse works if you prefer her story with a physical role.',
     difficulty: 'easy',
   },
   {
@@ -129,7 +130,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
     combatAbilities: [
       { ability: 'Scoundrel', note: 'Raises critical damage multiplier and movement speed.' },
       { ability: 'Warfare', note: 'Raises all physical damage; take it to 10 by late game.' },
-      { ability: 'Dual Wielding', note: 'Two daggers for higher dodge and damage; a few points.' },
+      { ability: 'Dual Wielding', note: 'Damage and Dodging while wielding two daggers; a few points.' },
       { ability: 'Polymorph', note: 'Chicken Claw and Spread Your Wings for mobility and CC.' },
     ],
     civilAbilities: ['Thievery', 'Sneaking', 'Lucky Charm'],
@@ -150,14 +151,14 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
     },
     coreSkills: {
       midGame: ['Backlash', 'Cloak and Dagger', 'Adrenaline', 'Sawtooth Knife', 'Gag Order', 'Daggers Drawn', 'Chicken Claw'],
-      lateGame: ['Coup de Grace', 'Fan of Knives', 'Spread Your Wings', 'Onslaught', 'Enrage'],
+      lateGame: ['Mortal Blow', 'Fan of Knives', 'Spread Your Wings', 'Onslaught', 'Enrage'],
     },
     combatLoop: [
       'Start the fight from Sneaking behind a priority target (healer or archer).',
       'Adrenaline, then backstab with Daggers Drawn or Sawtooth Knife to delete the target in one turn.',
       'Kill triggers Executioner for an extra AP; use it on Cloak and Dagger to escape.',
-      'Gag Order a caster you can’t kill this turn once its armour is down, so it loses its next spell.',
-      'Coup de Grace low-vitality enemies late game for an execute.',
+      'Gag Order a caster you can’t kill this turn once its Magic Armour is down, so it loses its next spell.',
+      'Mortal Blow finishes targets: it kills outright below 20% Vitality and hits twice as hard from Sneaking or Invisible.',
     ],
     synergies: [
       'Benefits from Leadership aura and Peace of Mind for crit and accuracy buffs.',
@@ -166,7 +167,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
     ],
     originFits: ['sebille', 'red-prince', 'fane'],
     originNotes:
-      'Sebille starts with Scoundrel skills and Breaking the Shackles; Elf Flesh Sacrifice adds burst. Fane’s undead immunity to poison helps in poisonous areas, and the Red Prince is viable as a Lizard rogue.',
+      'Sebille starts with Scoundrel skills and Break the Shackles; Elf Flesh Sacrifice adds burst. Fane’s undead immunity to poison helps in poisonous areas, and the Red Prince is viable as a Lizard rogue.',
     difficulty: 'moderate',
   },
   {
@@ -206,13 +207,13 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
     },
     combatLoop: [
       'Spread Your Wings early to bypass terrain and reach backline targets.',
-      'Bull Horns or Battering Ram into enemies to knock them down once armour is low.',
+      'Battering Ram into enemies to knock them down once Physical Armour is low; Bull Rush from Bull Horns to reach the backline.',
       'Tentacle Lash or Chicken Claw an armourless enemy.',
       'Skin Graft late game to reset your skill cooldowns for a second burst turn.',
       'Medusa Head petrifies a group of enemies with depleted Magic Armour.',
     ],
     synergies: [
-      'Excellent with other physical builds since all CC targets Physical Armour.',
+      'Fits physical parties: knockdown, disarm and Chicken Claw all check Physical Armour (Medusa Head is the exception).',
       'Medusa Head pairs with magic allies who strip Magic Armour.',
       'Flay Skin lowers enemy resistances for elemental damage dealers.',
     ],
@@ -240,14 +241,14 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
     keyTalents: ['Executioner', 'Opportunist', 'Picture of Health', 'Leech', 'Comeback Kid'],
     earlyGame: {
       levelRange: 'Fort Joy, Levels 1–4',
-      skillbooks: ['Battering Ram', 'Battle Stomp', 'Mosquito Swarm', 'Blood Sucker', 'Raining Blood'],
+      skillbooks: ['Battering Ram', 'Battle Stomp', 'Mosquito Swarm', 'Blood Sucker', 'Decaying Touch'],
       gear: [
         'Two-handed weapon with Strength scaling',
         'Strength plate armour',
         '+Necromancer or +Warfare accessories',
       ],
       notes: [
-        'Raining Blood creates blood surfaces for Blood Sucker heals and Leech sustain.',
+        'Bleeding enemies leave blood on the ground — stand in it for Leech healing and use Blood Sucker on it.',
         'Mosquito Swarm is a ranged Physical damage + Bleeding opener for turns when melee isn’t possible.',
         'Keep Warfare ahead of Necromancer; healing comes from damage dealt.',
       ],
@@ -278,7 +279,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
     name: 'Pyro/Geo Fire-Poison Caster',
     role: 'magical',
     tagline: 'Intelligence caster that blasts Magic Armour with fire and poison combos.',
-    damageTypes: ['Fire', 'Poison'],
+    damageTypes: ['Fire', 'Poison', 'Earth'],
     primaryAttributes: ['Intelligence', 'Wits', 'Memory', 'Constitution'],
     attributeNotes:
       'Intelligence every level; Wits for crit and initiative. Memory for core spells, Constitution from gear.',
@@ -299,7 +300,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
         '+Pyrokinetic or +Geomancer accessories',
       ],
       notes: [
-        'Fossil Strike and Searing Daggers make strong early burst against Magic Armour.',
+        'Fossil Strike (Earth) and Searing Daggers (Fire) make strong early burst against Magic Armour.',
         'Ignition triggers fire surfaces and can detonate poison clouds.',
         'Fortify is valuable for keeping Physical Armour up on frontline allies.',
       ],
@@ -309,7 +310,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
       lateGame: ['Epidemic of Fire', 'Meteor Shower', 'Earthquake', 'Supernova', 'Pyroclastic Eruption'],
     },
     combatLoop: [
-      'Create poison surfaces with Poison Dart or Fossil Strike, then ignite with Searing Daggers or Ignition.',
+      'Lay poison with Poison Dart or oil with Fossil Strike, then ignite it with Searing Daggers or Ignition for explosions and burning.',
       'Use Laser Ray or Fireball to strip Magic Armour across multiple enemies.',
       'Keep a Geomancer armour skill ready for allies.',
       'Save Supernova or Meteor Shower for clustered enemies after their Magic Armour is low.',
@@ -341,7 +342,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
       { ability: 'Leadership', note: 'Optional aura for party buffs.' },
     ],
     civilAbilities: ['Loremaster', 'Persuasion'],
-    keyTalents: ['Savage Sortilege', 'Elemental Affinity', 'Torturer', 'Glass Cannon', 'Far Out Man'],
+    keyTalents: ['Savage Sortilege', 'Elemental Affinity', 'Hothead', 'Glass Cannon', 'Far Out Man'],
     earlyGame: {
       levelRange: 'Fort Joy, Levels 1–4',
       skillbooks: ['Hail Strike', 'Electric Discharge', 'Blinding Radiance', 'Rain', 'Armour of Frost'],
@@ -370,7 +371,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
     synergies: [
       'Pairs with Pyro/Geo for armour pressure; avoid mixing fire with water surfaces.',
       'Enables physical allies by locking down casters.',
-      'Teleportation and Netherswap provide positioning tools.',
+      'Teleportation and Nether Swap provide positioning tools.',
     ],
     originFits: ['lohse', 'fane', 'ifan'],
     originNotes:
@@ -388,12 +389,12 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
       'Summoning scales from the ability itself, so invest in Constitution and Wits for survivability and initiative. Memory to keep infusions on hand.',
     combatAbilities: [
       { ability: 'Summoning', note: 'Primary scaling for summons and totems.' },
-      { ability: 'Aerotheurge', note: 'Teleportation and mobility.' },
+      { ability: 'Aerotheurge', note: 'Two points for Teleportation; also unlocks the crafted Electric Infusion.' },
+      { ability: 'Pyrokinetic', note: 'One point for the crafted Fire Infusion, plus Haste and Peace of Mind.' },
       { ability: 'Hydrosophist', note: 'Optional healing or armour restore.' },
-      { ability: 'Leadership', note: 'Optional aura for summons and party.' },
     ],
     civilAbilities: ['Persuasion', 'Loremaster'],
-    keyTalents: ['Far Out Man', 'The Pawn', 'Comeback Kid', 'Mnemonic'],
+    keyTalents: ['Far Out Man', 'Savage Sortilege', 'Comeback Kid', 'Mnemonic'],
     earlyGame: {
       levelRange: 'Fort Joy, Levels 1–4',
       skillbooks: ['Conjure Incarnate', 'Elemental Totem', 'Dimensional Bolt', 'Fire Infusion'],
@@ -410,7 +411,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
     },
     coreSkills: {
       midGame: ['Conjure Incarnate', 'Elemental Totem', 'Farsight Infusion', 'Power Infusion', 'Planar Gateway', 'Dimensional Bolt'],
-      lateGame: ['Dominate Mind', 'Cannibalize', 'Shadow Infusion', 'Poison Infusion', 'Electric Infusion'],
+      lateGame: ['Dominate Mind', 'Cannibalise', 'Shadow Infusion', 'Electric Infusion'],
     },
     combatLoop: [
       'Summon Incarnate on a surface that matches your desired element.',
@@ -426,7 +427,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
     ],
     originFits: ['ifan', 'lohse', 'fane'],
     originNotes:
-      'Ifan starts with Summon Wolf and fits summoning themes. Lohse and Fane can easily pivot into Summoning.',
+      'Ifan’s origin skill Summon Ifan’s Soul Wolf scales with Summoning (it can’t be out alongside his Incarnate). Lohse and Fane can easily pivot into Summoning.',
     difficulty: 'easy',
   },
   {
@@ -439,10 +440,10 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
     attributeNotes:
       'Necromancer spells scale with Intelligence but deal Physical damage, so they hit Physical Armour. Wits for initiative, Memory for a deep spell bar.',
     combatAbilities: [
-      { ability: 'Necromancer', note: 'Primary damage and lifesteal.' },
-      { ability: 'Warfare', note: 'Boosts Physical damage from Necromancer spells.' },
+      { ability: 'Necromancer', note: 'Unlocks the spell list and heals you for part of the Vitality damage you deal; it does not scale spell damage.' },
+      { ability: 'Warfare', note: 'Scales all Physical damage, including Necromancer spells — the real damage ability.' },
       { ability: 'Aerotheurge', note: 'Teleportation for positioning.' },
-      { ability: 'Summoning', note: 'Optional Elemental Totem.' },
+      { ability: 'Hydrosophist', note: 'One or two points to use the crafted Necromancer + Hydrosophist books Raining Blood and Blood Storm.' },
     ],
     civilAbilities: ['Loremaster', 'Persuasion'],
     keyTalents: ['Savage Sortilege', 'Torturer', 'Leech', 'Comeback Kid', 'Executioner'],
@@ -455,7 +456,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
         '+Necromancer accessories',
       ],
       notes: [
-        'Raining Blood sets up blood surfaces for Blood Sucker heals.',
+        'Raining Blood is a crafted book: combine any Necromancer skillbook with any Hydrosophist skillbook. It sets up blood surfaces for Blood Sucker heals.',
         'Mosquito Swarm is a strong opener that also bleeds.',
         'Raise Bloated Corpse adds a summon to absorb hits.',
       ],
@@ -467,7 +468,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
     combatLoop: [
       'Raining Blood to create blood surfaces; Blood Sucker to heal.',
       'Mosquito Swarm and Decaying Touch to apply bleed and decay.',
-      'Shackles of Pain on an enemy before allies focus it.',
+      'Shackles of Pain on a dangerous enemy: damage you take is mirrored onto it, so let it hit you.',
       'Grasp of the Starved or Blood Storm for big Physical damage.',
       'Living on the Edge to survive burst turns.',
     ],
@@ -489,7 +490,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
     damageTypes: ['Water'],
     primaryAttributes: ['Intelligence', 'Wits', 'Memory', 'Constitution'],
     attributeNotes:
-      'Intelligence for damage and healing; Wits for initiative so you act before enemies. Memory for heals and armour skills.',
+      'Healing and armour restoration scale with level and Hydrosophist, not Intelligence — Intelligence only raises Water damage. Wits for initiative so you act before enemies; Memory for heals and armour skills.',
     combatAbilities: [
       { ability: 'Hydrosophist', note: 'Healing and Magic Armour restoration.' },
       { ability: 'Geomancer', note: 'Physical Armour restoration with Fortify and Mend Metal.' },
@@ -497,7 +498,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
       { ability: 'Leadership', note: 'Party buffs.' },
     ],
     civilAbilities: ['Persuasion', 'Loremaster'],
-    keyTalents: ['Elemental Affinity', 'Comeback Kid', 'Mnemonic', 'Far Out Man', 'The Pawn'],
+    keyTalents: ['Elemental Affinity', 'Comeback Kid', 'Mnemonic', 'Far Out Man'],
     earlyGame: {
       levelRange: 'Fort Joy, Levels 1–4',
       skillbooks: ['Restoration', 'Armour of Frost', 'Fortify', 'Rain', 'Hail Strike'],
@@ -513,15 +514,15 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
       ],
     },
     coreSkills: {
-      midGame: ['Healing Ritual', 'Mass Cleanse Wounds', 'Mend Metal', 'Global Cooling', 'Soothing Cold', 'Teleportation'],
-      lateGame: ['Hail Storm', 'Healing Tears', 'Bless', 'Ice Fan'],
+      midGame: ['Healing Ritual', 'Mend Metal', 'Soothing Cold', 'Ice Fan', 'Winter Blast', 'Teleportation'],
+      lateGame: ['Hail Storm', 'Global Cooling', 'Bless'],
     },
     combatLoop: [
       'Restore armour to whoever is targeted most.',
       'Use Rain to set up stun combos for allies.',
       'Heal allies or restore armour before they drop.',
-      'Hail Strike or Global Cooling to add Magic Armour pressure.',
-      'Bless to buff accuracy and saving throws, and to cleanse cursed surfaces.',
+      'Hail Strike or Winter Blast to add Magic Armour pressure.',
+      'Bless an ally for the Blessed buff, or bless Cursed surfaces to neutralise them.',
     ],
     synergies: [
       'Pairs with any comp; armour restore is always useful.',
@@ -545,12 +546,12 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
       'Wits for initiative, Intelligence for Air damage, Memory for utility spells.',
     combatAbilities: [
       { ability: 'Leadership', note: 'Aura that buffs nearby allies’ Dodging and resistances.' },
-      { ability: 'Aerotheurge', note: 'Teleportation, Netherswap, Uncanny Evasion.' },
+      { ability: 'Aerotheurge', note: 'Teleportation, Nether Swap, Uncanny Evasion.' },
       { ability: 'Pyrokinetic', note: 'Haste and Peace of Mind.' },
       { ability: 'Hydrosophist', note: 'Optional healing.' },
     ],
     civilAbilities: ['Persuasion', 'Bartering'],
-    keyTalents: ['Far Out Man', 'The Pawn', 'Mnemonic', 'Elemental Affinity', 'Comeback Kid'],
+    keyTalents: ['Far Out Man', 'Mnemonic', 'Elemental Affinity', 'Comeback Kid'],
     earlyGame: {
       levelRange: 'Fort Joy, Levels 1–4',
       skillbooks: ['Teleportation', 'Uncanny Evasion', 'Blinding Radiance', 'Haste', 'Peace of Mind'],
@@ -566,13 +567,13 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
       ],
     },
     coreSkills: {
-      midGame: ['Netherswap', 'Favourable Wind', 'Shocking Touch', 'Chain Lightning', 'Teleportation', 'Haste'],
+      midGame: ['Nether Swap', 'Favourable Wind', 'Shocking Touch', 'Chain Lightning', 'Teleportation', 'Haste'],
       lateGame: ['Thunderstorm', 'Tornado', 'Pressure Spike', 'Closed Circuit', 'Bless'],
     },
     combatLoop: [
       'Haste or Peace of Mind on the main damage dealer.',
       'Teleportation to pull enemies into melee range.',
-      'Netherswap to rescue allies or move enemies.',
+      'Nether Swap to rescue allies or move enemies.',
       'Blinding Radiance to reduce accuracy.',
       'Use Thunderstorm late game for area pressure.',
     ],
@@ -594,33 +595,33 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
     damageTypes: ['Physical'],
     primaryAttributes: ['Constitution', 'Strength', 'Wits', 'Memory'],
     attributeNotes:
-      'Constitution for Vitality, Strength for shield skills, Wits for initiative.',
+      'Constitution for Vitality and Strength to wear heavy plate; shield skills like Bouncing Shield scale with the shield’s armour, not an attribute. Wits for initiative.',
     combatAbilities: [
       { ability: 'Retribution', note: 'Reflects a portion of received damage back to attackers.' },
       { ability: 'Perseverance', note: 'Restores armour after recovering from CC.' },
       { ability: 'Warfare', note: 'Physical damage scaling.' },
-      { ability: 'Single-Handed', note: 'Accuracy and armour with a one-handed weapon and shield.' },
+      { ability: 'Single-Handed', note: 'Damage and accuracy with a one-handed weapon (shield allowed).' },
       { ability: 'Geomancer', note: 'One or two points for Fortify, Mend Metal and Reactive Armour.' },
     ],
     civilAbilities: ['Persuasion', 'Telekinesis'],
     keyTalents: ['Picture of Health', 'Living Armour', 'Comeback Kid', 'Opportunist'],
     earlyGame: {
       levelRange: 'Fort Joy, Levels 1–4',
-      skillbooks: ['Bouncing Shield', 'Fortify', 'Battering Ram', 'Battle Stomp', 'Shields Up'],
+      skillbooks: ['Bouncing Shield', 'Fortify', 'Battering Ram', 'Battle Stomp', 'Crippling Blow'],
       gear: [
         'Shield with high Physical Armour',
         'One-handed weapon',
         'Strength/Constitution plate armour',
       ],
       notes: [
-        'Shields Up restores armour and makes you harder to kill.',
+        'Shields Up needs no skillbook — it is granted automatically while a shield is equipped; use it on turns you can’t attack.',
         'Bouncing Shield adds damage while staying defensive.',
         'Fortify helps keep Physical Armour high.',
       ],
     },
     coreSkills: {
       midGame: ['Deflective Barrier', 'Mend Metal', 'Reactive Armour', 'Battering Ram', 'Battle Stomp'],
-      lateGame: ['Onslaught', 'Thick of the Fight', 'Shields Up', 'Bouncing Shield', 'Whirlwind'],
+      lateGame: ['Onslaught', 'Thick of the Fight', 'Whirlwind', 'Overpower'],
     },
     combatLoop: [
       'Position at a chokepoint or in front of squishy allies.',

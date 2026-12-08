@@ -40,6 +40,9 @@ export type CivilAbility =
   | 'Sneaking'
   | 'Thievery';
 
+/** Damage types in DOS2:DE. Physical hits Physical Armour; the rest hit Magic Armour. */
+export type DamageType = 'Physical' | 'Fire' | 'Water' | 'Air' | 'Earth' | 'Poison';
+
 export type BuildDifficulty = 'easy' | 'moderate' | 'advanced';
 
 /** One entry in a build's combat-ability plan; array order is priority order. */
@@ -68,7 +71,7 @@ export interface TacticianBuild {
   role: BuildRole;
   tagline: string;
   /** Damage types dealt, e.g. ['Physical'] or ['Fire', 'Poison']. */
-  damageTypes: string[];
+  damageTypes: DamageType[];
   /** Ordered by investment priority. */
   primaryAttributes: PrimaryAttribute[];
   attributeNotes: string;
