@@ -1,5 +1,15 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, Compass, Lock, RotateCcw } from 'lucide-react';
+import {
+  Component,
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
+import { AlertTriangle, BookOpen, BookOpenCheck, Compass, Lock, RotateCcw } from 'lucide-react';
 import type { ActId, EntryCategory, GrimoireEntry, SaveProfile, SpoilerLevel } from './types/grimoire';
 import {
   ACT_METADATA,
@@ -10,6 +20,12 @@ import {
   REGIONS_BY_ACT,
 } from './data';
 import { useGrimoireStore } from './state/profileStore';
+import {
+  getPageScrollAction,
+  getRouteDocumentTitle,
+  GRIMOIRE_ROUTE,
+  useHashRoute,
+} from './state/hashRoute';
 import {
   computeProgressStats,
   DEFAULT_FILTERS,
@@ -29,6 +45,11 @@ import { EntryCard } from './components/EntryCard';
 import { PonrView } from './components/PonrView';
 import { RelicsView } from './components/RelicsView';
 import { ProfileModal } from './components/ProfileModal';
+// Type-only: erased at build time, so the guide's code and data stay out of the main chunk.
+import type { TacticianSection } from './components/tactician/TacticianView';
+
+// The Tactician Guide (components + data) ships in its own lazily loaded chunks.
+const TacticianView = lazy(() => import('./components/tactician/TacticianView'));
 
 function clearConflictingFilters(
   filters: EntryFilterState,
@@ -71,9 +92,53 @@ const ACT_ROMAN_LABEL: Record<ActId, string> = {
   act4: 'Act IV',
 };
 
+const getEntryTitle = (entryId: string) => ENTRIES_BY_ID.get(entryId)?.title;
+
+function GuideLoading() {
+  return (
+    <div className="empty-state" role="status" aria-live="polite">
+      <BookOpenCheck size={32} className="text-gold" aria-hidden="true" />
+      <h3>Unrolling the Tactician Guide…</h3>
+      <p>Fetching walkthrough pages, builds, and party compositions.</p>
+    </div>
+  );
+}
+
+/** Catches a failed guide chunk load (offline, or a stale tab after a redeploy). */
+class GuideLoadBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <div className="empty-state" role="alert">
+        <AlertTriangle size={32} className="text-crimson" aria-hidden="true" />
+        <h3>The Tactician Guide Failed to Load</h3>
+        <p>
+          Something went wrong loading or displaying the guide. Reload to try again — your saved
+          progress is safe in this browser.
+        </p>
+        <button
+          type="button"
+          className="btn btn--gold-outline"
+          onClick={() => window.location.reload()}
+        >
+          <RotateCcw size={14} aria-hidden="true" />
+          Reload Page
+        </button>
+      </div>
+    );
+  }
+}
+
 export default function App() {
   const store = useGrimoireStore(ALL_ENTRIES);
   const { state, activeProfile } = store;
+  const [route, navigate] = useHashRoute();
 
   const [selectedAct, setSelectedAct] = useState<ActId>('act1');
   const [activeTab, setActiveTab] = useState<GrimoireViewTab>('quest-book');
@@ -81,6 +146,9 @@ export default function App() {
   const [profileModalOpen, setProfileModalOpen] = useState(false);
   const [highlightedEntryId, setHighlightedEntryId] = useState<string | null>(null);
   const highlightTimerRef = useRef<number | null>(null);
+  // Pending scroll-into-view for a jumped-to entry; consumed once the Grimoire has rendered it.
+  const [scrollRequest, setScrollRequest] = useState<{ entryId: string } | null>(null);
+  const lastPageRef = useRef(route.page);
 
   const actEntries = useMemo(
     () => ALL_ENTRIES.filter((entry) => entry.act === selectedAct),
@@ -176,16 +244,45 @@ export default function App() {
         setHighlightedEntryId(null);
       }, 2800);
 
-      window.requestAnimationFrame(() => {
-        window.requestAnimationFrame(() => {
-          const el = document.getElementById(`entry-${entryId}`);
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
-        });
-      });
+      setScrollRequest({ entryId });
     },
     [activeProfile, state.globalSpoilerMode],
+  );
+
+  // Runs after the commit that rendered the jump's act/tab/filters — and, for jumps from the
+  // guide, only once the route is back on the Grimoire — so the target card exists in the DOM.
+  useEffect(() => {
+    const action = getPageScrollAction(lastPageRef.current, route.page, scrollRequest !== null);
+    lastPageRef.current = route.page;
+    if (action === 'entry' && scrollRequest) {
+      const frame = window.requestAnimationFrame(() => {
+        const el = document.getElementById(`entry-${scrollRequest.entryId}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        else window.scrollTo(0, 0);
+        setScrollRequest(null);
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
+    if (action === 'discard-jump') setScrollRequest(null);
+    if (action === 'top' || action === 'discard-jump') window.scrollTo(0, 0);
+    return undefined;
+  }, [route.page, scrollRequest]);
+
+  useEffect(() => {
+    document.title = getRouteDocumentTitle(route);
+  }, [route]);
+
+  const handleJumpFromGuide = useCallback(
+    (entryId: string) => {
+      handleJumpToEntry(entryId);
+      navigate(GRIMOIRE_ROUTE);
+    },
+    [handleJumpToEntry, navigate],
+  );
+
+  const handleGuideSectionChange = useCallback(
+    (section: TacticianSection) => navigate({ page: 'tactician', section }),
+    [navigate],
   );
 
   const handleQuickFilterCategory = useCallback((category: EntryCategory) => {
@@ -206,6 +303,7 @@ export default function App() {
     <div className="grimoire-shell">
       <div className="grimoire-container">
         <HeaderBar
+          route={route}
           activeProfile={activeProfile}
           profileCount={state.profiles.length}
           globalSpoilerMode={state.globalSpoilerMode}
@@ -214,14 +312,34 @@ export default function App() {
           onAcknowledgeScriptExtender={handleAcknowledgeScriptExtender}
         />
 
-        <ActRibbon
-          acts={ACT_METADATA}
-          selectedAct={selectedAct}
-          actProgressById={actProgressById}
-          onSelectAct={handleSelectAct}
-        />
+        {route.page === 'grimoire' && (
+          <ActRibbon
+            acts={ACT_METADATA}
+            selectedAct={selectedAct}
+            actProgressById={actProgressById}
+            onSelectAct={handleSelectAct}
+          />
+        )}
 
-        {selectedActMeta.status === 'coming_soon' ? (
+        {route.page === 'tactician' ? (
+          <main>
+            <GuideLoadBoundary>
+              <Suspense fallback={<GuideLoading />}>
+                <TacticianView
+                  profile={activeProfile}
+                  spoilerMode={state.globalSpoilerMode}
+                  section={route.section}
+                  onSectionChange={handleGuideSectionChange}
+                  onToggleStep={store.toggleTacticianStep}
+                  onSetSteps={store.setTacticianSteps}
+                  onResetProgress={store.resetTacticianProgress}
+                  onJumpToEntry={handleJumpFromGuide}
+                  getEntryTitle={getEntryTitle}
+                />
+              </Suspense>
+            </GuideLoadBoundary>
+          </main>
+        ) : selectedActMeta.status === 'coming_soon' ? (
           <main className="coming-soon-panel">
             <div className="coming-soon-panel__crest" aria-hidden="true">
               <Lock size={30} />

@@ -12,8 +12,11 @@ import {
 import type { SaveProfile, SpoilerLevel } from '../types/grimoire';
 import { DIFFICULTY_LABELS } from '../data/meta';
 import { getOriginName, shouldShowGiftBagWarning } from '../state/selectors';
+import type { HashRoute } from '../state/hashRoute';
+import { PageNav } from './PageNav';
 
 interface HeaderBarProps {
+  route: HashRoute;
   activeProfile: SaveProfile;
   profileCount: number;
   globalSpoilerMode: SpoilerLevel;
@@ -49,6 +52,7 @@ const SPOILER_OPTIONS: {
 ];
 
 export function HeaderBar({
+  route,
   activeProfile,
   profileCount,
   globalSpoilerMode,
@@ -129,6 +133,8 @@ export function HeaderBar({
           </button>
         </div>
       </div>
+
+      <PageNav route={route} />
 
       {showGiftBagBanner && (
         <div className="giftbag-banner" role="alert">
