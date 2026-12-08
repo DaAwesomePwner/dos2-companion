@@ -148,6 +148,22 @@ describe('Tactician walkthrough data integrity', () => {
     }
   });
 
+  it('fills Acts II–IV with at least the minimum number of steps', () => {
+    const minimums: Partial<Record<ActId, number>> = { act2: 30, act3: 15, act4: 20 };
+    for (const [act, minimum] of Object.entries(minimums)) {
+      const guide = TACTICIAN_ACT_GUIDES.find((candidate) => candidate.act === act);
+      expect(guide, act).toBeDefined();
+      expect(guide?.steps.length ?? 0, act).toBeGreaterThanOrEqual(minimum ?? 0);
+    }
+  });
+
+  it('gives every filled act at least one boss step', () => {
+    for (const guide of TACTICIAN_ACT_GUIDES) {
+      if (guide.steps.length === 0) continue;
+      expect(guide.steps.some((step) => step.kind === 'boss'), guide.act).toBe(true);
+    }
+  });
+
   it('only flags Act I steps as early-game', () => {
     for (const step of TACTICIAN_STEPS) {
       if (step.act !== 'act1') {
