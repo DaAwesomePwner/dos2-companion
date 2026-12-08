@@ -77,6 +77,43 @@ export function getPageNavItems(route: HashRoute): PageNavItem[] {
   ];
 }
 
+export type HashNavigation =
+  | { kind: 'none' }
+  | { kind: 'replace'; hash: string }
+  | { kind: 'push'; hash: string };
+
+/**
+ * How to move from `currentHash` to `next`: push a history entry only when the route actually
+ * changes; a non-canonical hash for the same route (e.g. '#/tactician/') is normalized in place.
+ */
+export function planHashNavigation(currentHash: string, next: HashRoute): HashNavigation {
+  const hash = formatHashRoute(next);
+  if (currentHash === hash) return { kind: 'none' };
+  if (formatHashRoute(parseHashRoute(currentHash)) === hash) return { kind: 'replace', hash };
+  return { kind: 'push', hash };
+}
+
+/**
+ * Scroll behaviour after a render, given the page last rendered, the current page, and whether
+ * an entry jump is waiting to scroll:
+ * - 'entry'        — on the Grimoire with a pending jump: scroll to the entry.
+ * - 'discard-jump' — left the Grimoire before the jump scrolled: drop it and scroll to top,
+ *                    so a later visit to #/ doesn't jump to a stale entry.
+ * - 'top'          — plain page switch: scroll to top.
+ * - 'none'         — same page, nothing pending (a jump made from the guide waits here).
+ */
+export type PageScrollAction = 'none' | 'top' | 'entry' | 'discard-jump';
+
+export function getPageScrollAction(
+  previousPage: AppPage,
+  page: AppPage,
+  hasPendingJump: boolean,
+): PageScrollAction {
+  if (page === 'grimoire' && hasPendingJump) return 'entry';
+  if (previousPage === page) return 'none';
+  return hasPendingJump ? 'discard-jump' : 'top';
+}
+
 function subscribeToHash(onChange: () => void): () => void {
   window.addEventListener('hashchange', onChange);
   return () => window.removeEventListener('hashchange', onChange);
@@ -99,8 +136,13 @@ export function useHashRoute(): [HashRoute, (route: HashRoute) => void] {
 
   const navigate = useCallback((next: HashRoute) => {
     if (typeof window === 'undefined') return;
-    const target = formatHashRoute(next);
-    if (window.location.hash !== target) window.location.hash = target;
+    const plan = planHashNavigation(window.location.hash, next);
+    if (plan.kind === 'push') {
+      window.location.hash = plan.hash;
+    } else if (plan.kind === 'replace') {
+      // Same route: no hashchange is needed, and none fires for replaceState.
+      window.history.replaceState(window.history.state, '', plan.hash);
+    }
   }, []);
 
   return [route, navigate];

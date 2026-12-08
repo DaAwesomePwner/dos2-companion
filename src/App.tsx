@@ -20,7 +20,12 @@ import {
   REGIONS_BY_ACT,
 } from './data';
 import { useGrimoireStore } from './state/profileStore';
-import { getRouteDocumentTitle, GRIMOIRE_ROUTE, useHashRoute } from './state/hashRoute';
+import {
+  getPageScrollAction,
+  getRouteDocumentTitle,
+  GRIMOIRE_ROUTE,
+  useHashRoute,
+} from './state/hashRoute';
 import {
   computeProgressStats,
   DEFAULT_FILTERS,
@@ -112,8 +117,11 @@ class GuideLoadBoundary extends Component<{ children: ReactNode }, { failed: boo
     return (
       <div className="empty-state" role="alert">
         <AlertTriangle size={32} className="text-crimson" aria-hidden="true" />
-        <h3>The Tactician Guide Could Not Be Loaded</h3>
-        <p>Check your connection, then reload. Your saved progress is safe in this browser.</p>
+        <h3>The Tactician Guide Failed to Load</h3>
+        <p>
+          Something went wrong loading or displaying the guide. Reload to try again — your saved
+          progress is safe in this browser.
+        </p>
         <button
           type="button"
           className="btn btn--gold-outline"
@@ -244,18 +252,19 @@ export default function App() {
   // Runs after the commit that rendered the jump's act/tab/filters — and, for jumps from the
   // guide, only once the route is back on the Grimoire — so the target card exists in the DOM.
   useEffect(() => {
-    const pageChanged = lastPageRef.current !== route.page;
+    const action = getPageScrollAction(lastPageRef.current, route.page, scrollRequest !== null);
     lastPageRef.current = route.page;
-    if (route.page === 'grimoire' && scrollRequest) {
+    if (action === 'entry' && scrollRequest) {
       const frame = window.requestAnimationFrame(() => {
-        document
-          .getElementById(`entry-${scrollRequest.entryId}`)
-          ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const el = document.getElementById(`entry-${scrollRequest.entryId}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        else window.scrollTo(0, 0);
         setScrollRequest(null);
       });
       return () => window.cancelAnimationFrame(frame);
     }
-    if (pageChanged) window.scrollTo(0, 0);
+    if (action === 'discard-jump') setScrollRequest(null);
+    if (action === 'top' || action === 'discard-jump') window.scrollTo(0, 0);
     return undefined;
   }, [route.page, scrollRequest]);
 
