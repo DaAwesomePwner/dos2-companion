@@ -82,7 +82,7 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
         'Position before talking: put ranged characters on the higher ground around the scaffold and keep melee out of the opening AoE.',
         'Focus casters first — their Magic Armour drops quickly to a magic party, and their crowd control is the main danger.',
         'Burst one Magister at a time; spreading damage across the group drags the fight out and gets the prisoner killed.',
-        'The executioner has an aura that makes her very hard to hit. Use spells that do not roll to hit, or blind or knock her down, rather than wasting weapon attacks.',
+        'The executioner has an aura that makes her very hard to hit. Use spells that do not roll to hit, or strip her armour and lock her down with Knockdown, Stun or Freeze, rather than wasting weapon attacks.',
       ],
       hint: 'Head east from Driftwood Square toward the gallows. Talking the executioner into leaving avoids the fight, but she takes her unique axe with her.',
       relatedEntryIds: ['q-a2-powerful-awakening', 'ach-a2-the-meistr', 'u-a2-executor-ninyans-axe'],
@@ -398,7 +398,7 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
       danger: 'low',
       priority: 'essential',
       summary:
-        'As soon as a second Source Master has taught you, return to Driftwood and repeat the ritual to unlock Source Vampirism — your main way to refill Source in combat.',
+        'As soon as your first Act II Source Master has raised your pool to 2 Source Points, return to Driftwood and repeat the ritual to unlock Source Vampirism — your main way to refill Source in combat.',
       combatTips: [
         'Source Vampirism costs 1 AP and no Source: drain corpses or Magic-Armour-stripped enemies mid-fight to refill a Source Point.',
         'Your Source pool does not refill on its own — get into the habit of draining corpses after every fight.',
@@ -486,7 +486,7 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
       summary:
         'Undead fights in the crypts and around the graveyard, plus a healer’s cottage with a dangerous basement. A good source of XP to push to Level 13.',
       combatTips: [
-        'Undead are healed by Poison and hurt by healing magic. Swap Poison skills for Fire or physical damage; healing spells damage them once their Physical Armour is gone.',
+        'Undead are healed by Poison and hurt by healing magic. Swap Poison skills for Fire or physical damage; healing spells deal Physical damage to them, hitting Physical Armour first.',
         'Watch for corpses: enemy necromancers can raise or explode them, so clear corpses or keep your party spread.',
       ],
       hint: 'The Surrey family crypt, tied to one of your crew, lies inside Stonegarden, and a healer just northeast of the graveyard needs help with a patient.',
@@ -775,7 +775,7 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
       summary:
         'A ghost on the Sawmill grounds asks you to track down the undead mercenary who killed him. A tough fight worth the XP.',
       combatTips: [
-        'She is undead: healing spells damage her once her Physical Armour is gone, and Fire works against her Magic Armour. Never use Poison.',
+        'She is undead: healing spells deal Physical damage to her (Physical Armour first), and Fire works against her Magic Armour. Never use Poison.',
         'Kill her escort quickly so they cannot surround your casters.',
       ],
       hint: 'Spirit Vision on the Sawmill grounds starts this quest.',

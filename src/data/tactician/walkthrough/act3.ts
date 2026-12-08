@@ -10,7 +10,7 @@ export const ACT3_TACTICIAN_GUIDE: TacticianActGuide = {
     'Hit Level 16 and shop immediately: Tier 3 Source skills appear at vendors and change how every fight plays.',
     'Most island fights involve several factions. Read who is fighting whom before you commit, and let rivals soften each other up when you can.',
     'Entering the Academy locks several outer-island faction quests, and entering the Arena of the One is the hard point of no return. Clear the outer island first.',
-    'Source Points do not refill on their own, not even by resting. Use Source Vampirism, Source fountains, Source puddles and Source Orbs so you start every big fight with a full pool.',
+    'Source Points do not refill on their own, not even by resting. Use Source Vampirism, Source fountains and Source puddles so you start every big fight with a full pool.',
     'Expect fights with lots of elevation and narrow paths. Teleport, Tactical Retreat and Phoenix Dive are more valuable than ever.',
     'Save before praying at shrines and before every faction decision. Several choices here lock out quests or companion endings.',
   ],
@@ -519,7 +519,7 @@ export const ACT3_TACTICIAN_GUIDE: TacticianActGuide = {
         'Entering the Arena of the One ends Act III. Finish companion conversations, relic pieces, lessons and ship business first.',
       combatTips: [
         'Go in with full Source, fresh armour and a hotbar of resurrection scrolls — the Arena is a long, hard fight.',
-        'Respec at the Magic Mirror now if needed; you cannot fix a build mid-Arena.',
+        'Any Magic Mirror respec should already be done before your Academy lessons; you cannot fix a build mid-Arena.',
       ],
       hint: 'Check the Grimoire’s Act III missables, and look at the ship vendor scaling tip before you go.',
       spoilerDetails: [
