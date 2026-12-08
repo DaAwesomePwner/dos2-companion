@@ -73,52 +73,25 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
       relatedEntryIds: ['q-a4-the-hammer-falls', 'u-a4-voor-d-lamas'],
     },
     {
-      id: 'ts-a4-misty-camp',
+      id: 'ts-a4-harbour-kraken',
       act: 'act4',
       order: 3,
       kind: 'boss',
-      title: 'The Misty Outskirts Camp',
-      area: 'Arx Outskirts — Ruined Encampment',
-      region: 'arx-outskirts',
-      level: { min: 18, max: 19 },
-      danger: 'deadly',
-      priority: 'optional',
-      summary:
-        'A ruined camp shrouded in grey mist hides a dangerous fight and good loot. Approach carefully.',
-      combatTips: [
-        'Grey mist in this area can be Deathfog, which kills living characters instantly. Scout with an Undead character or clear the air before walking in.',
-        'Keep Bless and water skills ready for burning and cursed surfaces, and focus the boss before the Voidwoken surround you.',
-      ],
-      hint: 'Send an Undead scout ahead, or find a way to clear the air first.',
-      spoilerDetails: [
-        'This is Loic the Immaculate and his Voidwoken. He drops the Necrofire wand Loic’s Discipline.',
-      ],
-      relatedEntryIds: [
-        'q-a4-loic-the-immaculate',
-        'sec-a4-arx-outskirts-hermit-loic',
-        'u-a4-loics-discipline',
-      ],
-    },
-    {
-      id: 'ts-a4-harbour-kraken',
-      act: 'act4',
-      order: 4,
-      kind: 'boss',
       title: 'Arx Harbour: The Kraken',
-      area: 'Arx Harbour — Ruined Western Docks',
+      area: 'Arx Harbour — Eastern Docks',
       region: 'arx-outskirts',
-      level: { min: 18, max: 19 },
+      level: { min: 18, max: 18 },
       danger: 'deadly',
       priority: 'optional',
       summary:
-        'A sea monster lurks off the shattered piers, with shipwreck loot nearby. One of the toughest Outskirts fights. It is fine to come back later.',
+        'A sea monster lurks off the shattered piers, with shipwreck loot nearby. You do not have to kill it — only drive it off.',
       combatTips: [
         'Keep the party mobile and spread across the piers; its big attacks punish anyone standing in a group.',
-        'Kill the smaller Voidwoken first so your casters have room to work, then focus the big target.',
-        'If the first round goes badly, leave and return a level higher rather than burning consumables.',
+        'Destroy the tentacles that rise from the water — killing them forces the creature to retreat. Do not waste turns on the much higher-level body offshore.',
+        'Once it retreats, board the wrecked flagship and check the southern harbour ruins for loot.',
       ],
-      hint: 'Watch the water when you explore the western docks.',
-      relatedEntryIds: ['q-a4-the-kraken', 'sec-a4-arx-harbour-shipwreck-kraken', 'u-a4-falone-girt'],
+      hint: 'Watch the water when you explore the eastern waterfront docks outside the city.',
+      relatedEntryIds: ['q-a4-the-kraken', 'sec-a4-arx-harbour-shipwreck-kraken', 'u-a4-falone-girt', 'u-a4-boots-of-the-faithful'],
     },
 
     // =====================================================================
@@ -127,7 +100,7 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
     {
       id: 'ts-a4-arx-city-arrival',
       act: 'act4',
-      order: 5,
+      order: 4,
       kind: 'prep',
       title: 'Arx Square: Vendors, Gold & Endgame Consumables',
       area: 'City of Arx — Square & Market Streets',
@@ -150,15 +123,12 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
         'sk-a4-skin-graft-scrolls',
         'sk-a4-apotheosis-scrolls',
         'u-a4-nazad-hunola',
-        'q-a4-lady-kemms-tea',
-        'col-a4-lady-kemms-tea',
-        'ach-a4-lair-of-the-white-worm',
       ],
     },
     {
       id: 'ts-a4-magister-barracks',
       act: 'act4',
-      order: 6,
+      order: 5,
       kind: 'fight',
       title: 'The Occupied Magister Barracks',
       area: 'City of Arx — Magister Barracks',
@@ -179,12 +149,13 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
         'u-a4-ednet-voor',
         'u-a4-confiscated-ancient-empire-air-staff',
         'u-a4-dritta-eyvet',
+        'ach-a4-lair-of-the-white-worm',
       ],
     },
     {
       id: 'ts-a4-barracks-prison',
       act: 'act4',
-      order: 7,
+      order: 6,
       kind: 'route',
       title: 'The Prison Beneath the Barracks',
       area: 'City of Arx — Barracks Prison',
@@ -203,7 +174,7 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
     {
       id: 'ts-a4-blood-dowry',
       act: 'act4',
-      order: 8,
+      order: 7,
       kind: 'route',
       title: 'The Wedding Reception',
       area: 'City of Arx — Micheil Ros’s House',
@@ -222,7 +193,7 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
     {
       id: 'ts-a4-toymaker',
       act: 'act4',
-      order: 9,
+      order: 8,
       kind: 'fight',
       title: 'The Toymaker’s Attic',
       area: 'City of Arx — Toy Shop',
@@ -238,7 +209,8 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
       ],
       hint: 'Check the toymaker’s desk carefully — a password unlocks something important.',
       spoilerDetails: [
-        'The Source Amulet lets you charge up to 5 Source Points. The Scroll of Atonement found here is one way through the Cathedral’s trial.',
+        'The Source Amulet stores up to 5 Source — more than your own 3-point pool. Charge it with Source Vampirism, Source puddles or a Source fountain.',
+        'The charged amulet plus the Scroll of Atonement from the toymaker’s desk open a bypass at the Cathedral’s trial.',
       ],
       relatedEntryIds: [
         'q-a4-a-craftsman-of-dreams-and-nightmares',
@@ -250,7 +222,7 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
     {
       id: 'ts-a4-silence-broken',
       act: 'act4',
-      order: 10,
+      order: 9,
       kind: 'boss',
       title: 'The Silent Girl’s Visitor',
       area: 'Arx Outskirts & Harbour Approach',
@@ -275,7 +247,7 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
     {
       id: 'ts-a4-sewers-thieves-guild',
       act: 'act4',
-      order: 11,
+      order: 10,
       kind: 'route',
       title: 'Into the Sewers: The Thieves’ Guild',
       area: 'Arx Sewers — Thieves’ Guild',
@@ -298,7 +270,7 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
     {
       id: 'ts-a4-sewers-boss',
       act: 'act4',
-      order: 12,
+      order: 11,
       kind: 'boss',
       title: 'Arx Sewers Boss',
       area: 'Arx Sewers — Hidden Dwarven Sanctum',
@@ -310,6 +282,7 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
         'Deep in the sewers, the dwarves’ conspiracy comes to a head. The outcome affects the whole city and Beast’s story.',
       combatTips: [
         'Deathfog traps line the approach. Disarm them or jump past, and never fight next to an open Deathfog source.',
+        'Walking straight up to the boss can drop your party into a sunken pit surrounded by enemies on high ground. Keep a ranged character back on the stairs, and save Jump and Teleport skills to retake high ground on turn one.',
         'The boss has a strong escort. CC the escort first, then focus the boss.',
         'Save before the final conversation — the choices here are irreversible.',
       ],
@@ -330,7 +303,7 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
     {
       id: 'ts-a4-burning-consulate',
       act: 'act4',
-      order: 13,
+      order: 12,
       kind: 'fight',
       title: 'The Burning Consulate',
       area: 'City of Arx — Lizard Consulate',
@@ -357,12 +330,13 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
         'ach-a4-all-father-life-shaper',
         'ach-a4-a-dream-undone',
         'u-a4-devourers-heart',
+        'u-a4-voor-d-aravel',
       ],
     },
     {
       id: 'ts-a4-spore-laboratory',
       act: 'act4',
-      order: 14,
+      order: 13,
       kind: 'boss',
       title: 'The Hidden Spore Laboratory',
       area: 'City of Arx — Underground Laboratory',
@@ -373,14 +347,38 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
       summary:
         'The final chapter of the Contamination Armour relic: an overgrown underground lab near the municipal district.',
       combatTips: [
-        'Expect Poison everywhere. Poison immunity or resistance makes this much easier.',
-        'Save before the final conversation — there is a peaceful solution for a persuasive party.',
+        'Expect Poison surfaces everywhere. Poison immunity or resistance makes this much easier.',
+        'The lab ends in a boss fight you cannot talk your way out of. Spore enemies heal from Poison and plant minions reflect damage, so bring Fire or physical burst.',
+        'Afterwards, have your most persuasive character equip the final relic piece — a Persuasion check follows.',
       ],
       hint: 'Look for a hidden hatch near the Schoolhouse.',
       spoilerDetails: [
-        'Wearing the Helm of Contamination and passing a Persuasion check banishes the spore entity and upgrades the full set to Level 19.',
+        'Paladin Keele and the Contaminated Horror must be defeated. Equipping the Helm of Contamination afterwards and passing a Persuasion check (about 5) banishes the spore entity and upgrades the full set to Level 19.',
       ],
       relatedEntryIds: ['q-a4-seed-of-power', 'u-a4-helm-of-contamination'],
+    },
+    {
+      id: 'ts-a4-estate-tea-salon',
+      act: 'act4',
+      order: 14,
+      kind: 'prep',
+      title: 'The Estate Tea Salon',
+      area: 'Northwestern Arx — Mansion Parlour',
+      region: 'kemms-mansion-vault',
+      level: { min: 19, max: 19 },
+      danger: 'low',
+      priority: 'essential',
+      summary:
+        'The lady of the northwestern estate sells rare tea leaves. Brewed green tea is the strongest consumable in the game — stock up before anything else happens at the estate.',
+      combatTips: [
+        'Green tea costs 0 AP to drink and cuts the AP cost of all skills and attacks by 2 (minimum 1) for 3 turns. Save a few cups for every remaining boss.',
+        'Buy all her green tea leaves on every visit; her stock refreshes over time and when you level up.',
+      ],
+      hint: 'Be polite — refined manners or a Noble tag open her shop. Brew the leaves with her teapot.',
+      spoilerDetails: [
+        'Later events at the estate can end her merchant service, so buy everything you want before the vault’s final fight.',
+      ],
+      relatedEntryIds: ['q-a4-lady-kemms-tea', 'col-a4-lady-kemms-tea', 'sk-a4-flaming-crescendo-tea-combo'],
     },
     {
       id: 'ts-a4-estate-vault',
@@ -466,7 +464,7 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
       spoilerDetails: [
         'This is Karon, the Mistake. His minion Kajun Frozenheart drops the frost crossbow Vord Emver.',
       ],
-      relatedEntryIds: ['q-a4-past-mistakes', 'sec-a4-sewers-karon-vault', 'u-a4-vord-emver', 'u-a4-voor-d-aravel'],
+      relatedEntryIds: ['q-a4-past-mistakes', 'sec-a4-sewers-karon-vault', 'u-a4-vord-emver'],
     },
     {
       id: 'ts-a4-street-ambushes',
@@ -521,9 +519,37 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
       ],
     },
     {
-      id: 'ts-a4-candle-realm',
+      id: 'ts-a4-misty-camp',
       act: 'act4',
       order: 20,
+      kind: 'boss',
+      title: 'The Misty Outskirts Camp',
+      area: 'Arx Outskirts — Ruined Encampment',
+      region: 'arx-outskirts',
+      level: { min: 20, max: 20 },
+      danger: 'deadly',
+      priority: 'optional',
+      summary:
+        'A ruined camp on the Outskirts cliffs, shrouded in grey mist, hides a Level 20 fight and good loot. Note it on arrival and come back once the city has levelled you up.',
+      combatTips: [
+        'Grey mist in this area can be Deathfog, which kills living characters instantly. Scout with an Undead character or clear the air before walking in.',
+        'The boss can teleport living characters into the Deathfog. Fight from high ground away from the mist, and keep characters spread so one teleport cannot chain into a wipe.',
+        'Keep Bless and water skills ready for burning and cursed surfaces, and focus the boss before the Voidwoken surround you.',
+      ],
+      hint: 'Send an Undead scout ahead, or bring a skill that blows clouds away. Leave fragile allies on the ship.',
+      spoilerDetails: [
+        'This is Loic the Immaculate and his Voidwoken. He drops the Necrofire wand Loic’s Discipline.',
+      ],
+      relatedEntryIds: [
+        'q-a4-loic-the-immaculate',
+        'sec-a4-arx-outskirts-hermit-loic',
+        'u-a4-loics-discipline',
+      ],
+    },
+    {
+      id: 'ts-a4-candle-realm',
+      act: 'act4',
+      order: 21,
       kind: 'route',
       title: 'An Otherworldly Detour',
       area: 'Eastern Arx — Outside the Black House',
@@ -545,7 +571,7 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
     {
       id: 'ts-a4-black-house-boss',
       act: 'act4',
-      order: 21,
+      order: 22,
       kind: 'boss',
       title: 'Black House Boss',
       area: 'Eastern Arx — The Black House',
@@ -586,7 +612,7 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
     {
       id: 'ts-a4-path-of-blood',
       act: 'act4',
-      order: 22,
+      order: 23,
       kind: 'route',
       title: 'The Cathedral Trial',
       area: 'City of Arx — Cathedral of the Divine',
@@ -614,7 +640,7 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
     {
       id: 'ts-a4-tomb-puzzles',
       act: 'act4',
-      order: 23,
+      order: 24,
       kind: 'fight',
       title: 'Crypt Puzzles & Respawning Constructs',
       area: 'Lucian’s Tomb — Pipe Room & Lever Halls',
@@ -639,7 +665,7 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
     {
       id: 'ts-a4-final-prep',
       act: 'act4',
-      order: 24,
+      order: 25,
       kind: 'prep',
       title: 'Before the Final Battle',
       area: 'Lucian’s Tomb — Last Door',
@@ -670,7 +696,7 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
     {
       id: 'ts-a4-final-boss',
       act: 'act4',
-      order: 25,
+      order: 26,
       kind: 'boss',
       title: 'Final Boss Fight',
       area: 'Lucian’s Tomb — Inner Sanctum',
@@ -688,7 +714,9 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
       ],
       hint: 'Some old enemies are here. Remember what you learned about them.',
       spoilerDetails: [
-        'Dallis and Braccus Rex make their final stand here.',
+        'Dallis, Vredeman (secretly Braccus Rex) and a living Lucian the Divine wait in the tomb.',
+        'Surrendering your Source skips the first phase: Lucian and Dallis then fight beside you against Braccus Rex and the Kraken (this leads to the Source-purge ending).',
+        'In the second phase, focus Braccus Rex — the moment he dies, the Kraken and everything it summoned vanish.',
         'After the battle you choose the fate of Divinity; endings and achievements branch from that decision.',
       ],
       relatedEntryIds: [
@@ -710,7 +738,7 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
     {
       id: 'ts-a4-epilogue',
       act: 'act4',
-      order: 26,
+      order: 27,
       kind: 'route',
       title: 'Epilogue Aboard the Ship',
       area: 'Lady Vengeance — Epilogue',

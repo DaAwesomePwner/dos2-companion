@@ -5,12 +5,12 @@ export const ACT3_TACTICIAN_GUIDE: TacticianActGuide = {
   title: 'Act III — The Nameless Isle',
   levelRange: { min: 16, max: 18 },
   overview:
-    'The Nameless Isle is compact but dense. Almost every fight is at Level 16–17, and several factions are already at war when you land. Buy Tier 3 Source skills as soon as you hit Level 16, then work through the temples of the Seven, the camps of the rival factions and the island’s hidden places before you open the way into the Academy. The Academy and the Arena that follows are one-way doors, so this act is mostly about finishing everything outside first.',
+    'The Nameless Isle is compact but dense. Almost every fight is at Level 16–17, and several factions are already at war when you land. Buy Tier 3 Source skills as soon as you hit Level 16, then work through the temples of the Seven, the camps of the rival factions and the island’s hidden places before you open the way into the Academy. Entering the Academy settles the island’s faction war and closes several outer-island quests, and entering the Arena of the One ends the act for good, so this act is mostly about finishing everything outside first.',
   keyPrinciples: [
     'Hit Level 16 and shop immediately: Tier 3 Source skills appear at vendors and change how every fight plays.',
     'Most island fights involve several factions. Read who is fighting whom before you commit, and let rivals soften each other up when you can.',
-    'Entering the Academy and then the Arena are both points of no return. Clear the outer island first.',
-    'Source Points refill slowly. Combine Source Vampirism, Source Orbs and resting so you start every big fight with a full pool.',
+    'Entering the Academy locks several outer-island faction quests, and entering the Arena of the One is the hard point of no return. Clear the outer island first.',
+    'Source Points do not refill on their own, not even by resting. Use Source Vampirism, Source fountains, Source puddles and Source Orbs so you start every big fight with a full pool.',
     'Expect fights with lots of elevation and narrow paths. Teleport, Tactical Retreat and Phoenix Dive are more valuable than ever.',
     'Save before praying at shrines and before every faction decision. Several choices here lock out quests or companion endings.',
   ],
@@ -23,7 +23,7 @@ export const ACT3_TACTICIAN_GUIDE: TacticianActGuide = {
       act: 'act3',
       order: 1,
       kind: 'fight',
-      title: 'Landing: Skirmish on the Ruins Road',
+      title: 'Temple of Rhalic: Faction Skirmish',
       area: 'Nameless Isle — Landing Beach & Road to the Temple of Rhalic',
       region: 'nameless-isle-coast',
       level: { min: 16, max: 16 },
@@ -194,7 +194,6 @@ export const ACT3_TACTICIAN_GUIDE: TacticianActGuide = {
         'sec-a3-temple-of-amadia-floating',
         'u-a3-engraved-jewel',
         'u-a3-knight-of-amadias-gloves',
-        'u-a3-divine-reckoning',
       ],
     },
     {
@@ -241,10 +240,11 @@ export const ACT3_TACTICIAN_GUIDE: TacticianActGuide = {
         'A gem stolen by two hounds opens a timed puzzle realm. Good loot if you keep a cool head.',
       combatTips: [
         'Deal with the hounds guarding the gem before you study it.',
-        'Inside the realm, moving carefully is more important than speed. Save before each valve.',
+        'Inside the realm, read every valve label before touching it. One of them wipes the party instantly.',
       ],
       hint: 'Spirit Vision by the ruined Imp shrine explains what happened. A Scholar is needed to inspect the gem.',
       spoilerDetails: [
+        'Turn the Hyperdrive Protocol valve to replace the slowing effect with Haste. NEVER pull the Emergency Flush Protocol valve — it floods the realm with Deathfog and lava for an instant game over.',
         'Decline if the altar inside asks you to renounce your god.',
       ],
       relatedEntryIds: [
@@ -299,9 +299,10 @@ export const ACT3_TACTICIAN_GUIDE: TacticianActGuide = {
         'The cavern is full of hostiles if talks fail. Save before every major conversation and keep the exit in mind.',
         'The route there passes a troll. Check its level before deciding whether to fight or go around.',
       ],
-      hint: 'An item in one of the island’s temples lets you see through illusions. Black Mirrors in the cult camps let him speak to you first.',
+      hint: 'An item carried by the bishop at the Elven Temple lets you see through illusions. If Lohse is in your party, leave her outside until you are ready for a fight — the cavern’s master reacts to her on sight.',
       spoilerDetails: [
-        'The Cowl of True Sight reveals the hidden entrance to the Sallow Man’s cavern.',
+        'The Cowl of True Sight (from Bishop Alexandar) reveals the hidden entrance to the Sallow Man’s cavern. Krug the Troll guards the way.',
+        'The Sallow Man recognises Lohse’s passenger and attacks at once if she is with you.',
         'The Sallow Man’s war room holds the Haft of the Swornbreaker.',
       ],
       relatedEntryIds: [
@@ -348,6 +349,7 @@ export const ACT3_TACTICIAN_GUIDE: TacticianActGuide = {
         'u-a3-sallow-mans-hand',
         'u-a3-and-stay-down',
         'sk-a3-annihilate',
+        'u-a3-divine-reckoning',
       ],
     },
     {
@@ -394,7 +396,7 @@ export const ACT3_TACTICIAN_GUIDE: TacticianActGuide = {
       summary:
         'Before heading for the Academy, sweep the coast and lava fields for hidden caches, Act I callbacks and the island’s perimeter secrets.',
       combatTips: [
-        'Lava fields deal fire damage over time. Keep Fire resistance up and plan routes that avoid ending turns on hot ground.',
+        'Lava kills on contact unless a character has 100% Fire resistance. Cross with jump or teleport skills, and move items with Telekinesis.',
       ],
       hint: 'A familiar crab from Fort Joy may turn up on the shore if you helped him in Act I.',
       relatedEntryIds: [
@@ -423,7 +425,7 @@ export const ACT3_TACTICIAN_GUIDE: TacticianActGuide = {
       summary:
         'Open the Academy using what you learned at the temples — or find the hidden way in. Entering resolves the island’s faction war, so finish the outer island first.',
       combatTips: [
-        'Treat this as a point of no return for the outer island: finish faction quests, temples and relic pieces before stepping inside.',
+        'Entering settles the faction war and closes several outer-island quests. Finish faction quests, temples and relic pieces before stepping inside.',
       ],
       hint: 'The temples’ symbols solve the gate puzzle. A volcanic cliffside path offers another way in.',
       spoilerDetails: [
@@ -451,10 +453,10 @@ export const ACT3_TACTICIAN_GUIDE: TacticianActGuide = {
       danger: 'low',
       priority: 'essential',
       summary:
-        'Spirits of the Academy’s teachers offer permanent attribute lessons, and the Library hides puzzles and lore. Claim every lesson before moving on.',
+        'Spirits of the Academy’s teachers offer permanent attribute lessons, and the Library hides puzzles and lore. Each lesson permanently trades +5 in one attribute for −5 in another, so only take the ones that fit your builds.',
       combatTips: [
         'Each lesson can only be taken once per playthrough. Give attribute lessons to the characters who scale with them.',
-        'Use the safe time in the Academy to respec at the ship if the lessons change your build plans.',
+        'Finish any Magic Mirror respecs BEFORE taking a lesson — respeccing afterwards can strip the lesson’s bonus or leave its penalty behind.',
       ],
       hint: 'Spirit Vision everywhere in the Academy — the teachers and several quests only show up for the spirit-sighted.',
       relatedEntryIds: [
@@ -550,11 +552,13 @@ export const ACT3_TACTICIAN_GUIDE: TacticianActGuide = {
         'The arena has several layers of high ground. Win positioning on turn one with teleports and jumps.',
         'Spread out: rivals carry heavy AoE and will punish a bunched-up party.',
         'Keep an armour-restore Source skill for the turn after their burst.',
+        'The fight has a second stage and an escape. Keep mobility skills off cooldown and do not burn every resource on the first stage.',
       ],
       hint: 'You may recognise some of the people you are fighting.',
       spoilerDetails: [
         'You fight the other Godwoken (the Origin characters you did not recruit, and any companions who turned against you).',
-        'After the fight the act ends with a dramatic intervention and you sail for Arx.',
+        'Before touching the Well, loot the Eternal Artefact in the table on the left side facing it — it is missable.',
+        'Activating the Well brings Dallis, rising lava, a hostile version of your patron god with copies of your party, and a Source Titan. Stay on high ground and move everyone to Malady’s beacon to escape to the Lady Vengeance.',
       ],
       relatedEntryIds: [
         'q-a3-the-arena-of-the-one',

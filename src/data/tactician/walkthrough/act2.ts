@@ -82,9 +82,10 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
         'Position before talking: put ranged characters on the higher ground around the scaffold and keep melee out of the opening AoE.',
         'Focus casters first — their Magic Armour drops quickly to a magic party, and their crowd control is the main danger.',
         'Burst one Magister at a time; spreading damage across the group drags the fight out and gets the prisoner killed.',
+        'The executioner has an aura that makes her very hard to hit. Use spells that do not roll to hit, or blind or knock her down, rather than wasting weapon attacks.',
       ],
-      hint: 'Head east from Driftwood Square toward the gallows. Siva’s house in town is your next stop once she is free.',
-      relatedEntryIds: ['q-a2-powerful-awakening', 'ach-a2-the-meistr'],
+      hint: 'Head east from Driftwood Square toward the gallows. Talking the executioner into leaving avoids the fight, but she takes her unique axe with her.',
+      relatedEntryIds: ['q-a2-powerful-awakening', 'ach-a2-the-meistr', 'u-a2-executor-ninyans-axe'],
     },
     {
       id: 'ts-a2-spirit-vision-ritual',
@@ -162,13 +163,13 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
       danger: 'low',
       priority: 'recommended',
       summary:
-        'Driftwood’s traders sell the first big round of Act II skills, and Source Orbs let you craft strong hybrid Source skills. Gear up before leaving town.',
+        'Driftwood’s traders sell the first big round of Act II skills, and combining two skillbooks (at least one of them a Source skillbook) crafts strong hybrid Source skills. Gear up before leaving town.',
       combatTips: [
         'Craft one party-wide defensive Source skill (such as an armour-restore or heal-and-cleanse) — on Tactician it is worth more than another damage spell.',
         'Buy the utility books your party is missing (a second heal, a teleport or a movement skill) before more damage spells.',
         'Hold back spare gold for the Level 11 and Level 13 vendor refreshes.',
       ],
-      hint: 'Combining two skillbooks with a Source Orb creates a hybrid Source skill; check the recipes in the Grimoire skill entries.',
+      hint: 'Combine two skillbooks from different schools, at least one being a Source skillbook, to craft a hybrid Source skill. Check the recipes in the Grimoire skill entries.',
       relatedEntryIds: [
         'sk-a2-mass-oily-carapace',
         'sk-a2-mass-cleanse-wounds',
@@ -179,7 +180,6 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
         'sk-a2-mass-corpse-explosion',
         'sk-a2-blood-storm',
         'ach-a2-curse-thine-enemies',
-        'col-a2-glowing-idol-of-rebirth',
       ],
     },
     {
@@ -187,20 +187,20 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
       act: 'act2',
       order: 7,
       kind: 'route',
-      title: 'The Undertavern: Smugglers, Spiders & a Dwarven Smith',
+      title: 'The Undertavern: Driftwood’s Criminal Underworld',
       area: 'Driftwood — Undertavern',
       region: 'driftwood-town',
       level: { min: 9, max: 10 },
       danger: 'low',
       priority: 'essential',
       summary:
-        'The criminal hub beneath Driftwood: start the quest that leads to Wreckers’ Cave, meet Lohar the blacksmith, and hear an unusual offer for a permanent stat boost.',
+        'The criminal hub beneath Driftwood: start the quest that leads to Wreckers’ Cave, meet Lohar, the dwarf who runs the smugglers down here, and hear some unusual offers.',
       combatTips: [
         'Nothing here needs a fight. Stealing from the stashes can turn the whole room hostile, so save first and sneak.',
       ],
       hint: 'Beast has business with a dwarven contact down here. Bring him along if he is in your party.',
       spoilerDetails: [
-        'The spider merchant’s kiss offers a permanent choice of attribute bonus, but it comes with a cost — read the options carefully.',
+        'Each character can accept Dorotya’s kiss once, for −2 Constitution that the Magic Mirror cannot undo. The visions offer +2 Strength, Intelligence or Wits, gold, or a Glowing Idol of Rebirth (an automatic 0 AP resurrection).',
         'Lohar starts “Shadow Over Driftwood” and rewards a two-handed Source hammer that scales to your level when you finish it. Keeping him alive matters for Beast later in the game.',
       ],
       relatedEntryIds: [
@@ -211,6 +211,7 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
         'ach-a2-kiss-of-the-spider-woman',
         'u-a2-lohars-two-handed-source-hammer',
         'sec-a2-undertavern-secret-stashes',
+        'col-a2-glowing-idol-of-rebirth',
       ],
     },
     {
@@ -267,7 +268,6 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
         'sec-a2-peeper-magicockerel',
         'sec-a2-bessie-geraldine-cows',
         'sec-a2-driftwood-beach-shark',
-        'u-a2-executor-ninyans-axe',
       ],
     },
     {
@@ -334,6 +334,7 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
       summary:
         'A long coastal cave packed with Voidwoken and traps, ending in a boss chamber. Arrive at Level 11 with full consumables.',
       combatTips: [
+        'An ambush near the entrance splits your party into separate chambers. Pre-buff before you go in and give every character a way to survive alone for a few turns.',
         'Clear the cave in small pulls; if a fight starts at a chokepoint, hold the chokepoint rather than pushing forward.',
         'Bring Poison and Fire resistance potions — Voidwoken surfaces stack quickly in tight tunnels.',
         'Rest and restock between the outer caverns and the inner chamber; you cannot back out once the final fight begins.',
@@ -364,13 +365,14 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
         'The figure behind the troubles in the cave waits in the deepest chamber with an escort of Voidwoken. One of the hardest early Act II fights.',
       combatTips: [
         'Buff and position before you trigger the conversation; combat starts the moment dialogue ends.',
-        'Reinforcements keep arriving. Kill the boss quickly rather than clearing the adds, and keep one character on add control.',
+        'Keep every character alive near the boss: a fallen body nearby makes this fight much more dangerous. Knock him down or Stun him early, and kill him fast.',
         'Source skills shine here: save your Source Points for the boss turn rather than spending them on the outer cave.',
       ],
       hint: 'Pick up the Undertavern investigation and search the missing dwarf’s house in Driftwood first; both give this fight its context.',
       spoilerDetails: [
         'The boss is Mordus, one of the Source Masters and the man behind the Voidwoken troubles around Driftwood.',
-        'Defeat or spare him, then bring Mordus’s Amulet to Lohar to finish “Shadow Over Driftwood”.',
+        'If a party member dies near Mordus, he drains Source from the body and transforms into Mordus’Akaim — a far deadlier form.',
+        'Defeat or spare him, then bring Mordus’s Amulet to Lohar to finish “Shadow Over Driftwood”. Use the amulet on the hatch in Mordus’s Driftwood cellar before handing it over.',
       ],
       relatedEntryIds: [
         'q-a2-shadow-over-driftwood',
@@ -385,9 +387,32 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
     // STONEGARDEN & CLOISTERWOOD (LEVELS 11–13)
     // =====================================================================
     {
-      id: 'ts-a2-stonegarden-arrival',
+      id: 'ts-a2-second-ritual',
       act: 'act2',
       order: 14,
+      kind: 'route',
+      title: 'Second Ritual: Source Vampirism',
+      area: 'Driftwood — Meistr Siva’s House',
+      region: 'driftwood-fields-west',
+      level: { min: 11, max: 12 },
+      danger: 'low',
+      priority: 'essential',
+      summary:
+        'As soon as a second Source Master has taught you, return to Driftwood and repeat the ritual to unlock Source Vampirism — your main way to refill Source in combat.',
+      combatTips: [
+        'Source Vampirism costs 1 AP and no Source: drain corpses or Magic-Armour-stripped enemies mid-fight to refill a Source Point.',
+        'Your Source pool does not refill on its own — get into the habit of draining corpses after every fight.',
+      ],
+      hint: 'Blackroot grows along the roads north and west of Driftwood if you need more.',
+      spoilerDetails: [
+        'Draining a spirit destroys its soul permanently and can lock unfinished spirit quests. Stick to corpses unless you are sure.',
+      ],
+      relatedEntryIds: ['q-a2-powerful-awakening', 'sk-a2-source-vampirism', 'col-a2-source-mastery'],
+    },
+    {
+      id: 'ts-a2-stonegarden-arrival',
+      act: 'act2',
+      order: 15,
       kind: 'route',
       title: 'Stonegarden Graveyard: Quests & Relics',
       area: 'Stonegarden — Graveyard Gates & Waypoint',
@@ -423,7 +448,7 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
     {
       id: 'ts-a2-stonegarden-mansion-visit',
       act: 'act2',
-      order: 15,
+      order: 16,
       kind: 'route',
       title: 'The Mansion Above Stonegarden',
       area: 'Stonegarden — Ryker’s Mansion',
@@ -434,7 +459,7 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
       summary:
         'Meet the Source Master in the mansion. He offers a lesson in exchange for an artefact from the Blackpits. Accept, explore the mansion, and leave the hard choice for later.',
       combatTips: [
-        'Do not start trouble in the mansion at this level. Its inhabitants are much stronger than the graveyard and the turn-in fight comes later.',
+        'Do not start trouble in the mansion at this level. Its inhabitants are much stronger than anything in the graveyard.',
       ],
       hint: 'Read the books on the mansion shelves — one of them helps with a graveyard philosopher.',
       spoilerDetails: [
@@ -450,7 +475,7 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
     {
       id: 'ts-a2-stonegarden-graveyard-fights',
       act: 'act2',
-      order: 16,
+      order: 17,
       kind: 'fight',
       title: 'Stonegarden Crypts & Graveyard Fights',
       area: 'Stonegarden — Family Crypt, Pet Cemetery & Outskirts',
@@ -461,10 +486,10 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
       summary:
         'Undead fights in the crypts and around the graveyard, plus a healer’s cottage with a dangerous basement. A good source of XP to push to Level 13.',
       combatTips: [
-        'Undead are healed by Poison and hurt by healing magic. Swap Poison skills for Fire or physical damage, and consider healing spells on them once their armour is down.',
+        'Undead are healed by Poison and hurt by healing magic. Swap Poison skills for Fire or physical damage; healing spells damage them once their Physical Armour is gone.',
         'Watch for corpses: enemy necromancers can raise or explode them, so clear corpses or keep your party spread.',
       ],
-      hint: 'A crew member’s family crypt is behind the Stonegarden gate, and a healer just northeast of the graveyard needs help with a patient.',
+      hint: 'The Surrey family crypt, tied to one of your crew, lies inside Stonegarden, and a healer just northeast of the graveyard needs help with a patient.',
       relatedEntryIds: [
         'q-a2-all-in-the-family',
         'q-a2-a-danger-to-herself-and-others',
@@ -474,12 +499,13 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
         'col-a2-tarquin-anathema-parts',
         'u-a2-unusual-artefact',
         'sec-a2-stonegarden-hidden-chests',
+        'u-a2-danna-dumora',
       ],
     },
     {
       id: 'ts-a2-cloisterwood-camps',
       act: 'act2',
-      order: 17,
+      order: 18,
       kind: 'route',
       title: 'Cloisterwood: Elven Camp, Traders & Hunters',
       area: 'Cloisterwood — Elven Camp, Southern Woods & Northern Hills',
@@ -501,13 +527,34 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
         'q-a2-origin-lohse',
         'q-a2-seed-of-power',
         'u-a2-an-mey-falin',
-        'ach-a2-over-to-the-farther-coast',
       ],
+    },
+    {
+      id: 'ts-a2-demon-hunter-cabin',
+      act: 'act2',
+      order: 19,
+      kind: 'route',
+      title: 'The Demon Hunter’s Cabin',
+      area: 'Cloisterwood — Cabin in the Northern Hills',
+      region: 'cloisterwood',
+      level: { min: 12, max: 13 },
+      danger: 'low',
+      priority: 'recommended',
+      summary:
+        'A demon hunter camped in the northern hills offers a Source lesson and a place on your crew in exchange for a contract across the water. Accept now, finish it at the end of the act.',
+      combatTips: [
+        'The contract target is a Level 15 fight — accept it now but do not chase it until the end of the act.',
+      ],
+      hint: 'If you already have three Source Points when you return, he pays you differently.',
+      spoilerDetails: [
+        'Jahan wants you to kill the Advocate on Bloodmoon Island. Turning the contract in at 3 Source Points rewards the Summon Inner Demon skillbook instead of a Source Point, and Jahan joins your crew for Act IV.',
+      ],
+      relatedEntryIds: ['q-a2-a-hunter-of-wicked-things', 'q-a2-origin-lohse', 'sk-a2-summon-inner-demon'],
     },
     {
       id: 'ts-a2-cloisterwood-ruins-hannag',
       act: 'act2',
-      order: 18,
+      order: 20,
       kind: 'route',
       title: 'Cloisterwood Ruins: The Fugitive Sourcerer',
       area: 'Cloisterwood — Ruins',
@@ -536,7 +583,7 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
     {
       id: 'ts-a2-three-altars',
       act: 'act2',
-      order: 19,
+      order: 21,
       kind: 'fight',
       title: 'The Three Roadside Altars',
       area: 'Cloisterwood — Northwestern Woods, River Crossing & Bridgehead',
@@ -556,7 +603,7 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
     {
       id: 'ts-a2-heroes-rest',
       act: 'act2',
-      order: 20,
+      order: 22,
       kind: 'fight',
       title: 'Heroes’ Rest Sarcophagi',
       area: 'Stonegarden — Four Hero Sarcophagi',
@@ -584,7 +631,7 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
     {
       id: 'ts-a2-contamination-fight',
       act: 'act2',
-      order: 21,
+      order: 23,
       kind: 'boss',
       title: 'Spore Trail Fight (Relics of Rivellon)',
       area: 'Cloisterwood — North of Driftwood toward the Elven Camp',
@@ -612,7 +659,7 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
     {
       id: 'ts-a2-paladin-bridgehead',
       act: 'act2',
-      order: 22,
+      order: 24,
       kind: 'route',
       title: 'Paladin Bridgehead & Blackpits Gates',
       area: 'Blackpits — Paladin Bridgehead & Docks',
@@ -627,12 +674,35 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
         'Do not fight in oil with a Fire-heavy party — your own spells will burn you as much as the enemy.',
       ],
       hint: 'Speak with the Paladin commander east of Cloisterwood.',
-      relatedEntryIds: ['q-a2-dark-dealings-in-the-blackpits', 'q-a2-origin-red-prince', 'u-a2-magisters-cloak'],
+      relatedEntryIds: ['q-a2-dark-dealings-in-the-blackpits', 'q-a2-origin-red-prince'],
+    },
+    {
+      id: 'ts-a2-blackpits-burning-house',
+      act: 'act2',
+      order: 25,
+      kind: 'fight',
+      title: 'Blackpits Village: The Burning House',
+      area: 'Blackpits — Village',
+      region: 'blackpits',
+      level: { min: 13, max: 14 },
+      danger: 'high',
+      priority: 'optional',
+      summary:
+        'Magisters are firebombing a house in the Blackpits village to smoke out whoever is hiding in its cellar. Decide who to side with.',
+      combatTips: [
+        'The village burns and sits on oil — douse fires with water skills or Bless any cursed flames before moving through them.',
+        'Fight from outside the burning area and pull enemies to you rather than charging into the flames.',
+      ],
+      hint: 'The person in the cellar can be talked down by the right kind of character.',
+      spoilerDetails: [
+        'Owin Anchoret hides in the cellar. Scholar or Barbarian dialogue can persuade him to give up the Black Ring Blade; otherwise it drops when he is defeated.',
+      ],
+      relatedEntryIds: ['u-a2-black-ring-blade'],
     },
     {
       id: 'ts-a2-blackpits-tower',
       act: 'act2',
-      order: 23,
+      order: 26,
       kind: 'boss',
       title: 'Blackpits Tower Rescue',
       area: 'Blackpits — Oil Fields & Wooden Tower',
@@ -646,7 +716,7 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
         'The whole area can catch Necrofire within a few turns. Bless turns cursed fire into normal fire, and water or freezing skills put it out — have both ready.',
         'Your objective is to keep him alive. Shield him with armour buffs and crowd control rather than killing every slime.',
         'Teleporting or moving the person you are rescuing to a safer platform early is often easier than defending his starting spot.',
-        'Fire and Poison resistance potions on every character turn this from impossible to manageable.',
+        'Fire and Earth resistance potions on every character, plus a way to deal with oil, turn this from impossible to manageable.',
       ],
       hint: 'Talk to the fugitive in the Cloisterwood ruins first so you know who you are rescuing and why.',
       spoilerDetails: [
@@ -657,7 +727,7 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
     {
       id: 'ts-a2-sawmill',
       act: 'act2',
-      order: 24,
+      order: 27,
       kind: 'fight',
       title: 'The Lone Wolf Sawmill',
       area: 'Sawmill — Lone Wolf Compound',
@@ -670,7 +740,8 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
       combatTips: [
         'Use the peaceful entry to scout: place characters on catwalks and high ground before you trigger the fight.',
         'The mercenaries include strong ranged attackers. Fight indoors or behind cover to block line of sight, and kill archers first.',
-        'Free the prisoners before the fight if you can — they are easier to save when nobody is hostile yet.',
+        'Talk to the captives while the camp is peaceful, but clear the courtyard mercenaries before escorting anyone out — escorts walk straight into fights.',
+        'Cast Spirit Vision around the grounds before any fighting starts; several spirit quests here are lost once the camp leader dies.',
       ],
       hint: 'Ifan or a good Persuasion check gets you through the gate quietly. Sebille and Ifan both have unfinished business here.',
       spoilerDetails: [
@@ -686,13 +757,14 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
         'ach-a2-a-sheep-in-wolfs-clothing',
         'u-a2-deadeyes-signature-crossbow',
         'u-a2-livewood-shield',
-        'u-a2-elven-axe',
+        'u-a2-spear-of-foes',
+        'u-a2-firewaters-staff',
       ],
     },
     {
       id: 'ts-a2-sawmill-undead-bounty',
       act: 'act2',
-      order: 25,
+      order: 28,
       kind: 'fight',
       title: 'Sawmill Undead Bounty',
       area: 'Sawmill — Grounds',
@@ -703,16 +775,16 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
       summary:
         'A ghost on the Sawmill grounds asks you to track down the undead mercenary who killed him. A tough fight worth the XP.',
       combatTips: [
-        'She is undead: strip Physical Armour, then hit her with healing magic or Fire. Never use Poison.',
+        'She is undead: healing spells damage her once her Physical Armour is gone, and Fire works against her Magic Armour. Never use Poison.',
         'Kill her escort quickly so they cannot surround your casters.',
       ],
       hint: 'Spirit Vision on the Sawmill grounds starts this quest.',
-      relatedEntryIds: ['q-a2-finders-fee', 'u-a2-spear-of-foes'],
+      relatedEntryIds: ['q-a2-finders-fee', 'u-a2-elven-axe'],
     },
     {
       id: 'ts-a2-seasonal-trial',
       act: 'act2',
-      order: 26,
+      order: 29,
       kind: 'boss',
       title: 'Seasonal Shrine Trial',
       area: 'Driftwood Fields — Seasonal Statues East of the Waypoint',
@@ -733,7 +805,7 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
     {
       id: 'ts-a2-blackpits-ancient-temple',
       act: 'act2',
-      order: 27,
+      order: 30,
       kind: 'boss',
       title: 'Blackpits Ancient Temple Boss',
       area: 'Blackpits — Ancient Mines & Temple',
@@ -762,24 +834,25 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
         'col-a2-armour-of-the-eternals-components',
         'u-a2-armour-of-the-eternals',
         'sec-a2-blackpits-hidden-vault',
-        'u-a2-black-ring-blade',
+        'u-a2-magisters-cloak',
       ],
     },
     {
       id: 'ts-a2-stonegarden-mansion-showdown',
       act: 'act2',
-      order: 28,
+      order: 31,
       kind: 'boss',
-      title: 'Stonegarden Mansion Showdown',
-      area: 'Stonegarden — Ryker’s Mansion',
+      title: 'Stonegarden Mansion Return',
+      area: 'Stonegarden — Mansion Above the Graveyard',
       region: 'stonegarden',
       level: { min: 14, max: 15 },
       danger: 'high',
       priority: 'recommended',
       summary:
-        'Return to the mansion with the artefact to complete the Source lesson. Be ready for things to escalate.',
+        'Return to the mansion with the artefact from the Blackpits to finish the Source Master’s lesson. Arrive at full strength.',
       combatTips: [
-        'Pre-buff and position before handing anything over. Indoor rooms make chokepoints easy to hold.',
+        'Treat this visit like a boss fight: rest, pre-buff and refill Source before you go in.',
+        'Indoor rooms make chokepoints easy to hold if fighting breaks out.',
         'Use doorways so only one or two enemies reach your casters each turn.',
         'Keep a Source Point free for the boss turn.',
       ],
@@ -792,7 +865,6 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
         'q-a2-a-generous-offer',
         'col-a2-almira-swornbreaker-tablet',
         'sec-a2-ryker-siva-spirits',
-        'u-a2-danna-dumora',
       ],
     },
 
@@ -802,7 +874,7 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
     {
       id: 'ts-a2-paradise-downs',
       act: 'act2',
-      order: 29,
+      order: 32,
       kind: 'fight',
       title: 'Paradise Downs: Corrupted Farmland',
       area: 'Paradise Downs — Ruined Farmhouses',
@@ -830,13 +902,12 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
         'ach-a2-iniquity-forgiven',
         'u-a2-antique-armour',
         'u-a2-jonathans-gloves',
-        'u-a2-firewaters-staff',
       ],
     },
     {
       id: 'ts-a2-paradise-downs-boss',
       act: 'act2',
-      order: 30,
+      order: 33,
       kind: 'boss',
       title: 'Paradise Downs Boss',
       area: 'Paradise Downs — Northeastern Corner',
@@ -856,9 +927,32 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
       relatedEntryIds: ['q-a2-unlikely-lovers'],
     },
     {
+      id: 'ts-a2-river-bridge-troll',
+      act: 'act2',
+      order: 34,
+      kind: 'fight',
+      title: 'River Bridge Troll',
+      area: 'Driftwood Fields — Southern River Bridge',
+      region: 'cloisterwood',
+      level: { min: 15, max: 15 },
+      danger: 'high',
+      priority: 'optional',
+      summary:
+        'Two rival toll-collecting trolls guard river crossings north of Driftwood. The southern one is a Level 15 fight; the northern one is far above the rest of Act II.',
+      combatTips: [
+        'Trolls regenerate a large chunk of health every turn unless you keep them suffering their elemental weakness — find out what it is before attacking.',
+        'Leave the higher-level northern troll alone unless you are confident; it is several levels above anything else on Reaper’s Coast.',
+      ],
+      hint: 'A book called “T is for Trolls” explains how to stop their regeneration.',
+      spoilerDetails: [
+        'Marg (Level 15) is countered by Poison; Grog (Level 18) is countered by Fire and heals from Poison. Taking Marg’s quest first and killing Grog gives the most XP.',
+      ],
+      relatedEntryIds: ['q-a2-business-rivals', 'sec-a2-troll-bridges-grog-marg'],
+    },
+    {
       id: 'ts-a2-cloisterwood-cliff-witch',
       act: 'act2',
-      order: 31,
+      order: 35,
       kind: 'boss',
       title: 'Cloisterwood Cliff Fight',
       area: 'Cloisterwood — Northwestern Cliffs',
@@ -876,14 +970,14 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
       hint: 'A powerful ally camps not far from here. Fights that drift toward him may go differently.',
       spoilerDetails: [
         'This is Alice Alisceon, the witch behind the bewitched cows. Jahan can join if you lure her toward his camp.',
-        'Her drops include the item that cures the second cow in “Treated Like Cattle”.',
+        'She carries a cellar key. The Witch’s Eye needed to cure the second cow in “Treated Like Cattle” is upstairs in the Witch’s House.',
       ],
       relatedEntryIds: ['q-a2-treated-like-cattle', 'sec-a2-alice-alisceon-jahan-cheese'],
     },
     {
       id: 'ts-a2-bloodmoon-crossing',
       act: 'act2',
-      order: 32,
+      order: 36,
       kind: 'route',
       title: 'Crossing to Bloodmoon Island',
       area: 'Bloodmoon Island — Shore',
@@ -895,22 +989,24 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
         'The last region of Reaper’s Coast. The way across and the island itself are hazardous, so restock, rest and level up before setting foot there.',
       combatTips: [
         'Expect cursed and hazardous surfaces on the island. Keep Bless and surface-clearing skills ready, and never let a living character touch Deathfog.',
-        'Activate the island’s Teleporter Pyramid or waypoint early so you can leave to restock.',
+        'Activate the island’s waypoint as soon as you arrive so you can leave to restock.',
       ],
       hint: 'There is more than one way across; one of them is far safer for a living party.',
       spoilerDetails: [
-        'The broken bridge can be crossed with jump or teleport skills (Tactical Retreat, Phoenix Dive, Cloak and Dagger or a Teleporter Pyramid).',
+        'At the broken bridge, Spirit Vision reveals spectral platforms you can cross.',
+        'The ferry crosses Deathfog that kills living characters; only an Undead character can ride it (for the “Over to the Farther Coast” achievement).',
       ],
       relatedEntryIds: [
         'q-a2-the-secrets-of-bloodmoon-island',
         'col-a2-green-teleporter-pyramid',
         'q-a2-a-hunter-of-wicked-things',
+        'ach-a2-over-to-the-farther-coast',
       ],
     },
     {
       id: 'ts-a2-bloodmoon-ancestor-tree',
       act: 'act2',
-      order: 33,
+      order: 37,
       kind: 'fight',
       title: 'Bloodmoon Island: Ancestor Tree Cultists',
       area: 'Bloodmoon Island — Ancestor Tree',
@@ -926,7 +1022,8 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
       ],
       hint: 'Spirit Vision near the tree and the island’s Archive help you learn its true name.',
       spoilerDetails: [
-        'Completing the Advocate’s task first gives a free Source Point and the arch-demon’s name, which matters for Jahan and Lohse.',
+        'The Advocate grants a free Source Point as soon as you agree to his task.',
+        'Asking him for his master’s name afterwards triggers an immediate hostile Voidwoken ambush — be buffed and positioned before you ask. The name matters for Lohse.',
       ],
       relatedEntryIds: [
         'q-a2-the-advocate',
@@ -934,12 +1031,13 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
         'sec-a2-bloodmoon-ancestor-tree-spirits',
         'ach-a2-whats-in-a-name',
         'u-a2-emrach',
+        'u-a2-the-destroyers-gloves',
       ],
     },
     {
       id: 'ts-a2-bloodmoon-vaults',
       act: 'act2',
-      order: 34,
+      order: 38,
       kind: 'fight',
       title: 'Bloodmoon Island Sealed Vaults',
       area: 'Bloodmoon Island — Three Underground Vaults',
@@ -961,14 +1059,13 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
         'q-a2-delusions-of-grandeur',
         'sec-a2-bloodmoon-statue-hymn-vaults',
         'u-a2-unusual-blade',
-        'u-a2-the-destroyers-gloves',
         'u-a2-reavers-axe',
       ],
     },
     {
       id: 'ts-a2-bloodmoon-island-boss',
       act: 'act2',
-      order: 35,
+      order: 39,
       kind: 'boss',
       title: 'Bloodmoon Island Boss',
       area: 'Bloodmoon Island — Western Shore',
@@ -985,7 +1082,7 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
       ],
       hint: 'Complete what you were asked to do on the island before you draw steel; there is a reward for patience.',
       spoilerDetails: [
-        'This is the fight against the Advocate and his demonic entourage. Killing him after his task is done completes Jahan’s contract while keeping the free Source Point.',
+        'This is the fight against the Advocate and his demonic entourage. Killing him after taking his Source Point and learning his master’s name completes Jahan’s contract.',
       ],
       relatedEntryIds: [
         'q-a2-the-advocate',
@@ -998,7 +1095,7 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
     {
       id: 'ts-a2-source-mastery',
       act: 'act2',
-      order: 36,
+      order: 40,
       kind: 'route',
       title: 'Final Ritual: Three Source Points',
       area: 'Driftwood — Meistr Siva’s House',
@@ -1009,7 +1106,7 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
       summary:
         'Once you have three Source Points, return to Driftwood for the last ritual. It reveals where the story goes next.',
       combatTips: [
-        'Source Vampirism refills your Source from certain enemies — use it in every Act II fight from here on.',
+        'With three Source Points, plan one big Source skill per fight and refill with Source Vampirism afterwards.',
       ],
       hint: 'You can still do the ritual even if events in Driftwood have changed since your last visit.',
       spoilerDetails: [
@@ -1018,7 +1115,6 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
       relatedEntryIds: [
         'q-a2-powerful-awakening',
         'q-a2-the-nameless-isle',
-        'sk-a2-source-vampirism',
         'col-a2-source-mastery',
         'ach-a2-expert',
         'ach-a2-master',
@@ -1028,7 +1124,7 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
     {
       id: 'ts-a2-leave-reapers-coast',
       act: 'act2',
-      order: 37,
+      order: 41,
       kind: 'prep',
       title: 'Before You Sail: Act II Checklist',
       area: 'Lady Vengeance — Main Deck',
