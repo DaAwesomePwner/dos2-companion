@@ -10,7 +10,8 @@ import {
 } from '../tactician';
 
 const EXPECTED_ACTS: ActId[] = ['act1', 'act2', 'act3', 'act4'];
-const STEP_ID_PATTERN = /^ts-a([1-4])-[a-z0-9-]+$/;
+const STEP_ID_PATTERN = /^ts-a([1-4])-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const EARLY_GAME_MAX_LEVEL = 5;
 const KINDS: TacticianStepKind[] = ['route', 'fight', 'boss', 'prep'];
 const DANGERS: TacticianDanger[] = ['low', 'moderate', 'high', 'deadly'];
 const PRIORITIES: TacticianPriority[] = ['essential', 'recommended', 'optional'];
@@ -33,10 +34,20 @@ describe('Tactician walkthrough data integrity', () => {
       expect(guide.levelRange.min, guide.act).toBeLessThanOrEqual(guide.levelRange.max);
       expect(guide.levelRange.min, guide.act).toBeGreaterThanOrEqual(previousMin);
       previousMin = guide.levelRange.min;
+      if (guide.steps.length > 0) {
+        expect(guide.keyPrinciples.length, guide.act).toBeGreaterThan(0);
+      }
       for (const principle of guide.keyPrinciples) {
         expect(principle.trim(), guide.act).not.toBe('');
       }
     }
+  });
+
+  it('rejects malformed step ids', () => {
+    for (const bad of ['ts-a1--double', 'ts-a1-trailing-', 'ts-a1-', 'ts-a5-x', 'ts-a1-Upper', 'ts-a1-a_b']) {
+      expect(STEP_ID_PATTERN.test(bad), bad).toBe(false);
+    }
+    expect(STEP_ID_PATTERN.test('ts-a1-fort-joy-gate')).toBe(true);
   });
 
   it('uses globally unique, well-formed step ids whose act digit matches the step act', () => {
@@ -62,6 +73,7 @@ describe('Tactician walkthrough data integrity', () => {
     for (const guide of TACTICIAN_ACT_GUIDES) {
       guide.steps.forEach((step, index) => {
         expect(step.act, step.id).toBe(guide.act);
+        expect(Number.isInteger(step.order), step.id).toBe(true);
         if (index === 0) {
           expect(step.order, step.id).toBe(1);
         } else {
@@ -94,11 +106,17 @@ describe('Tactician walkthrough data integrity', () => {
       expect(step.title.trim(), step.id).not.toBe('');
       expect(step.area.trim(), step.id).not.toBe('');
       expect(step.summary.trim(), step.id).not.toBe('');
+      if (step.kind === 'fight' || step.kind === 'boss') {
+        expect(step.combatTips.length, step.id).toBeGreaterThan(0);
+      }
       for (const tip of step.combatTips) {
         expect(tip.trim(), step.id).not.toBe('');
       }
       if (step.hint !== undefined) {
         expect(step.hint.trim(), step.id).not.toBe('');
+      }
+      if (step.spoilerDetails !== undefined) {
+        expect(step.spoilerDetails.length, step.id).toBeGreaterThan(0);
       }
       for (const detail of step.spoilerDetails ?? []) {
         expect(detail.trim(), step.id).not.toBe('');
@@ -119,14 +137,22 @@ describe('Tactician walkthrough data integrity', () => {
     }
   });
 
-  it('gives Act I at least 30 steps and at least 15 early-game steps capped at Level 6', () => {
+  it('gives Act I at least 30 steps and at least 15 early-game steps capped at Level 5', () => {
     const act1 = TACTICIAN_ACT_GUIDES.find((guide) => guide.act === 'act1');
     expect(act1).toBeDefined();
     expect(act1?.steps.length ?? 0).toBeGreaterThanOrEqual(30);
     const earlySteps = act1?.steps.filter((step) => step.earlyGame) ?? [];
     expect(earlySteps.length).toBeGreaterThanOrEqual(15);
     for (const step of earlySteps) {
-      expect(step.level.max, step.id).toBeLessThanOrEqual(6);
+      expect(step.level.max, step.id).toBeLessThanOrEqual(EARLY_GAME_MAX_LEVEL);
+    }
+  });
+
+  it('only flags Act I steps as early-game', () => {
+    for (const step of TACTICIAN_STEPS) {
+      if (step.act !== 'act1') {
+        expect(step.earlyGame, step.id).not.toBe(true);
+      }
     }
   });
 

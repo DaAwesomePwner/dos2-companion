@@ -41,7 +41,7 @@ export interface TacticianStep {
   spoilerDetails?: string[];
   /** Valid existing GrimoireEntry ids (may be empty). */
   relatedEntryIds: string[];
-  /** True for Act I Levels 1–5 deep-dive steps. */
+  /** True only for Act I Levels 1–5 deep-dive steps (level.max must be <= 5). */
   earlyGame?: boolean;
 }
 

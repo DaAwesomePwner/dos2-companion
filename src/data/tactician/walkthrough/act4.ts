@@ -4,7 +4,7 @@ import type { TacticianActGuide } from '../../../types/tactician';
 export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
   act: 'act4',
   title: 'Act IV — Arx & Epilogue',
-  levelRange: { min: 18, max: 22 },
+  levelRange: { min: 18, max: 21 },
   overview:
     'The city of Arx, its outskirts and the final trials. Detailed Tactician routing is coming soon.',
   keyPrinciples: [],

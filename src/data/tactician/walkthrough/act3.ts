@@ -4,7 +4,7 @@ import type { TacticianActGuide } from '../../../types/tactician';
 export const ACT3_TACTICIAN_GUIDE: TacticianActGuide = {
   act: 'act3',
   title: 'Act III — The Nameless Isle',
-  levelRange: { min: 16, max: 19 },
+  levelRange: { min: 16, max: 18 },
   overview:
     'The Nameless Isle and its temples, camps and trials. Detailed Tactician routing is coming soon.',
   keyPrinciples: [],
