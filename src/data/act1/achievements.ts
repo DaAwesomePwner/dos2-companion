@@ -340,7 +340,7 @@ export const ACT1_ACHIEVEMENTS: GrimoireEntry[] = [
     hint: 'Open the Crafting tab and combine an empty container or grenade canister with a fuse and volatile reagent.',
     walkthrough: [
       'Open your Inventory and switch to the Crafting tab (hotkey G).',
-      'Combine any valid grenade recipe — the easiest in Fort Joy is Empty Bottle + Oil Barrel (or Ooze Barrel) → Bottle Filled with Oil + Fuse = Firestorm Grenade, or Empty Canister + Nails = Nailbomb Grenade.',
+      'Combine any valid grenade recipe — the easiest in Fort Joy is Empty Bottle + Oil Barrel → Bottle Filled with Oil + Fuse = Firestorm Grenade (an Ooze Barrel fills bottles with Poison, not Oil), or Empty Grenade + Nails = Nailbomb Grenade.',
       'Click Combine to craft the grenade and unlock Grenadier immediately.',
     ],
     deNotes: GIFT_BAG_ACHIEVEMENT_NOTE,
@@ -362,7 +362,7 @@ export const ACT1_ACHIEVEMENTS: GrimoireEntry[] = [
     hint: 'Combine a Sheet of Paper with an elemental or life Essence and a matching reagent in the Crafting menu.',
     walkthrough: [
       'Gather a Sheet of Paper (abundant in Fort Joy desks/shelves), an Essence (looted or bought from Fort Joy merchants such as Mona, Gawin, or Nebora), and a reagent.',
-      'Easy Act I recipes: Sheet of Paper + Water Essence + Penny Bun Mushroom = Restoration Scroll; Sheet of Paper + Air Essence + Feather = Teleportation Scroll; Sheet of Paper + Fire Essence + Sharp Claw = Haste Scroll.',
+      'Easy Act I recipes: Sheet of Paper + Water Essence + Penny Bun Mushroom = Restoration Scroll; Sheet of Paper + Air Essence + Feather = Teleportation Scroll; Sheet of Paper + Fire Essence + Claw (or Antler) = Haste Scroll.',
       'Combine all three items in the Crafting tab to unlock Arcane Author.',
     ],
     deNotes: GIFT_BAG_ACHIEVEMENT_NOTE,

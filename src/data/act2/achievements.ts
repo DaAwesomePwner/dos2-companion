@@ -180,15 +180,15 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-reapers-coast',
     missableWarning:
-      'Must be completed before leaving Reaper’s Coast and before attacking the Undertavern’s mysterious resident. Accepting her bargain applies a permanent stat trade-off (though you can also choose a unique item).',
+      'Must be completed before leaving Reaper’s Coast and before attacking the Undertavern’s mysterious resident. Accepting her bargain ALWAYS applies a permanent stat trade-off to that character, whichever of her rewards you choose (including the item and gold options).',
     requirements: [],
     coordinates: 'X:243, Y:152 (Undertavern)',
     statsOrReward:
-      'Official Steam Description: "Receive Dorotya\'s kiss" (Hidden • Missable). Grants Spider’s Kiss talent (-2 Constitution for +2 Strength / +2 Intelligence / +2 Wits, or a Glowing Idol of Rebirth).',
+      'Official Steam Description: "Receive Dorotya\'s kiss" (Hidden • Missable). Grants the Spider’s Kiss talent — every one of the 5 rewards permanently costs -2 Constitution: +2 Strength, +2 Intelligence, +2 Wits, a Glowing Idol of Rebirth, or 2,000 gold.',
     hint: 'Speak with the enigmatic woman in the far corner of the Driftwood Undertavern and accept her private invitation behind the nearby alcove.',
     walkthrough: [
       'Descend into the Driftwood Undertavern beneath the Black Bull Tavern and locate Dorotya the Decadent One.',
-      'Speak with Dorotya and choose what your heart desires most (Power/Oak = +2 STR / -2 CON; Knowledge/Quill = +2 INT / -2 CON; Wit/Dragon = +2 WITS / -2 CON; Survival/Chrysalis = Glowing Idol of Rebirth; Wealth/Gold = 2,000 gold).',
+      'Speak with Dorotya and choose what your heart desires most (Power/Oak = +2 STR / -2 CON; Knowledge/Quill = +2 INT / -2 CON; Wit/Dragon = +2 WITS / -2 CON; Survival/Chrysalis = Glowing Idol of Rebirth / -2 CON; Wealth/Gold = 2,000 gold / -2 CON). ALL five choices apply the permanent -2 Constitution penalty, which cannot be removed at the Magic Mirror.',
       'Agree to meet her privately in the secluded nook behind the Undertavern crates with that single character.',
       'Let her transform and accept her kiss — Kiss of the Spider Woman unlocks immediately.',
     ],
@@ -285,7 +285,7 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
     hint: 'Seek out one of the powerful Sourcerers across Reaper’s Coast (such as Mordus, Hannag, Ryker, Almira, Saheila, Jahan, or The Advocate) and complete their task for training.',
     walkthrough: [
       'After meeting Meistr Siva and learning Spirit Vision in her cellar, seek out any of the seven Source Masters scattered across Reaper’s Coast.',
-      'Easiest early Source Point upgrades: defeat Mordus in Wrecker’s Cave and accept his Source lesson (before killing him), rescue Gwydian Rince for Hannag in Cloisterwood (warning: accepting Hannag’s lesson removes Pet Pal unless you respec), help Almira in Paradise Downs, or complete Jahan’s / Ryker’s / Saheila’s / The Advocate’s requests.',
+      'Easiest early Source Point upgrades: defeat Mordus in Wrecker’s Cave and accept his Source lesson (before killing him), rescue Gwydian Rince for Hannag in Cloisterwood (warning: accepting Hannag’s lesson while holding Pet Pal PERMANENTLY deletes both the talent and its talent point — it cannot be restored at the Magic Mirror, so respec Pet Pal OFF that character BEFORE accepting, or have a non-Pet-Pal character accept), help Almira in Paradise Downs, or complete Jahan’s / Ryker’s / Saheila’s / The Advocate’s requests.',
       'Upon accepting your first Source Master’s lesson, your maximum Source Point pool expands from 1 to 2 and Expert unlocks immediately.',
     ],
     deNotes: `Returning to Meistr Siva’s cellar after reaching 2 Source Points unlocks the second Hall of Echoes vision, granting Source Vampirism. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
@@ -772,14 +772,14 @@ export const ACT2_ACHIEVEMENTS: GrimoireEntry[] = [
     missableWarning:
       'Mutually exclusive with two other Act II main-story milestones! Make a hard save before resolving the central Bloodmoon Island faction encounter or completing your third Source Point ritual.',
     requirements: ['combat'],
-    coordinates: 'X:308, Y:381 (Bloodmoon Island Center)',
+    coordinates: 'X:225–260, Y:435 (Bloodmoon Island southwestern shore)',
     statsOrReward:
       'Official Steam Description: "Learn of the Council of Seven\'s location from The Advocate" (Hidden • Missable • Mutually exclusive with Isle of the Gods and The Isle of Last Resort).',
-    hint: 'Cross to Bloodmoon Island before finishing Meistr Siva’s final Source ritual, accept the polite demon’s task at the Ancestor Tree, and claim your promised information.',
+    hint: 'Cross to Bloodmoon Island before finishing Meistr Siva’s final Source ritual, accept the impeccably polite stranger’s task on the island’s southwestern shore, and claim your promised information.',
     walkthrough: [
       'Make a hard save BEFORE completing Meistr Siva’s final 3-Source-Point ritual (Isle of the Gods) and cross over to Bloodmoon Island (recommended Level 15).',
-      'Approach The Advocate near the central Ancestor Tree peacefully and agree to clear out the Black Ring forces surrounding the northern Ancestor Tree / island perimeter for him.',
-      'Defeat the Black Ring troops at the northern site and return to report back to The Advocate.',
+      'Approach The Advocate peacefully on the southern/western shore of Bloodmoon Island (approx. X:225–260, near the western waypoint) and agree to clear out the Black Ring forces surrounding the central Ancestor Tree for him.',
+      'Defeat the Black Ring troops around the central Ancestor Tree and return to The Advocate on the shore to report back.',
       'Ask The Advocate for the location of the Council of Seven (the Nameless Isle); he marks it on your map and unlocks Lawyer Up immediately.',
       'Note: Asking him the name of the Demon afterward spawns a Voidwoken ambush, and you can still kill The Advocate for Jahan’s quest after earning Lawyer Up (or reload your hard save to pursue Isle of the Gods).',
     ],

@@ -80,7 +80,7 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
     ],
     statsOrReward: 'Major Act II completion XP and transition to Act III (The Nameless Isle).',
     deNotes:
-      'If you recruited Fletcher Corbin Day to the Lady Vengeance, sell him any Act I–II unique weapons or armor you want scaled up right BEFORE telling Malady to sail to Act III — his inventory automatically upgrades to Act III/IV item levels on transition.',
+      'If you recruited Fletcher Corbin Day to the Lady Vengeance, do NOT sell him your favorite Act I–II uniques before telling Malady to sail to Act III — items sold to him before the Act II→III transition are reset DOWN to roughly Level 8. Keep them, and sell them to Corbin Day only right before leaving the Nameless Isle for Act IV, when they scale UP to Level 18 for buyback in Arx.',
     relatedIds: [
       'q-a2-powerful-awakening',
       'q-a2-the-secrets-of-bloodmoon-island',
@@ -427,7 +427,7 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-reapers-coast',
     missableWarning:
-      'Turn in the recovered supplies to Garvan BEFORE concluding the follow-up vengeance quest at the ambush site if you want XP and rewards from both quests.',
+      'Return the recovered supplies to Garvan promptly — resolving a related follow-up quest first can cost you his XP and rewards.',
     requirements: ['combat', 'wits'],
     coordinates: 'X:360, Y:120',
     hint: 'Speak with the irritable merchant Garvan dining on the ground floor of Driftwood’s Black Bull Tavern about his lost trade shipment west and north of town.',
@@ -685,13 +685,13 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
     walkthrough: [
       'In the meadows north of Driftwood (approx. X:340, Y:205), use Pet Pal to talk to Mabel and Geraldine — two women polymorphed into cows by the witch Alice Alisceon.',
       'Travel northeast to the Witch’s House (approx. X:365, Y:227 — also holds the "Dwarven Customs and Traditions" excerpt for "Keep Calm and Carrion"!).',
-      'Inside the Witch’s House basement (hatch hidden beneath the floorboards/trapdoor — watch for poison/traps and the frog guardian), loot the Witch’s Potion (cures ONE cow) and the recipe/note to brew a second Witch’s Potion (requires Boletus, Augean/Augmentor herb, and the Witch’s Eye looted from Alice Alisceon’s nearby cliff fight — or steal/brew carefully).',
+      'Inside the Witch’s House, pick up the Witch’s Eye from the main room. The cellar hatch is locked — its key is carried by Alice Alisceon, or you can bypass the lock with Thievery 4. In the basement (watch for poison/traps and the frog guardian), loot the Witch’s Potion (cures ONE cow) and the recipe/note to brew a second Witch’s Potion (Witch’s Eye + Boletus + Augmentor).',
       'Tip for Alice Alisceon (Level 15 fire boss on the northwestern Cloisterwood cliff): she opens with a devastating Pain Aura/fire burst; use Bless on her to strip Pain Aura, teleport her down toward Jahan so Jahan one-shots her, or pre-buff Fire Resistance!',
       'Bring two Witch’s Potions back to Mabel and Geraldine to cure BOTH cows back into humans (curing only one leaves the other heartbroken) for full XP and access to their hidden stash.',
     ],
     statsOrReward: 'High quest XP, rescued villagers’ hidden stash, and access to the Witch’s House basement (including the Vulture Armor lore excerpt).',
     deNotes:
-      'You can loot the Witch’s House basement and cure the first cow at Level 10–11 without fighting Level 15 Alice Alisceon yet; return once you defeat Alice for the Witch’s Eye to cure the second cow.',
+      'You can cure both cows at Level 10–11 without fighting Level 15 Alice Alisceon: the Witch’s Eye sits in the Witch’s House main room, and Thievery 4 opens the cellar hatch whose key Alice otherwise drops.',
     relatedIds: [
       'q-a2-keep-calm-and-carrion',
       'q-a2-a-hunter-of-wicked-things',
@@ -1136,7 +1136,7 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Carry at least one piece of the Devourer armor into the Blackpits Mines/Cavern to trigger the next Voice of the Flame visitation, updating the quest cleanly for Act III (The Devourer’s Eminence on the Nameless Isle) and Act IV (Arx).',
     ],
     statsOrReward:
-      'The Devourer’s Steps (unique Level 12 heavy boots with Rune Slot; piece 2 of 5 of the Level 20 Armour of the Devourer) and quest progression.',
+      'The Devourer’s Steps (unique Level 12 heavy boots with 0 rune slots — they only gain 1 Rune Slot when upgraded to Level 20 in Act IV; piece 2 of 5 of the Level 20 Armour of the Devourer) and quest progression.',
     deNotes:
       'Definitive Edition "Four Relics of Rivellon" quest (built-in, does NOT disable Steam achievements). Hold onto both Devourer’s Claws (Act I) and Devourer’s Steps (Act II) — assembling all 5 pieces in Act IV scales the entire set to Level 20!',
     relatedIds: [
@@ -1269,7 +1269,7 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-reapers-coast',
     missableWarning:
-      'Be polite during your first conversation with this hooded merchant — antagonizing her or defending the Black Ring turns her immediately hostile.',
+      'Be polite during your first conversation with this hooded merchant — antagonizing her or defending the Black Ring turns her immediately hostile. Buy everything you want from her stock (notably the An Mey Falin belt) BEFORE completing her request, because finishing it permanently closes her shop.',
     requirements: ['crafting', 'persuasion'],
     coordinates: 'X:220, Y:210',
     hint: 'Speak carefully with the lone undead trader camped in southern Cloisterwood and craft the hybrid Necromancer-Pyrokinetic skillbook she requests.',
@@ -1277,9 +1277,10 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Locate the undead merchant Eithne camped along the Cloisterwood road (approx. X:220, Y:210). Speak politely and avoid antagonizing her or siding with the Black Ring.',
       'Eithne asks you to bring her a Corpse Explosion skillbook.',
       'Craft Corpse Explosion by combining ANY non-Source Pyrokinetic skillbook + ANY non-Source Necromancer skillbook in the crafting menu.',
-      'Deliver the Corpse Explosion skillbook to Eithne to complete the quest for XP and rewards; afterward she relocates to a grave/crypt in Stonegarden Graveyard where she remains available as a trader.',
+      'BEFORE delivering the book, open her trade window and buy anything you want — especially the An Mey Falin belt — because handing over Corpse Explosion permanently closes her shop.',
+      'Deliver the Corpse Explosion skillbook to Eithne to complete the quest for XP. She then leaves Cloisterwood and is later found dead inside a Stonegarden crypt — she is NOT available as a trader again, so any stock you did not buy (including An Mey Falin) is locked out unless you loot it from her remains.',
     ],
-    statsOrReward: 'Quest XP, unique/rare gear reward from Eithne, and continued vendor access in Stonegarden.',
+    statsOrReward: 'Quest XP. Her shop closes permanently once the book is delivered (she is later found dead in a Stonegarden crypt), so buy An Mey Falin beforehand.',
     relatedIds: ['q-a2-a-generous-offer', 'q-a2-the-three-altars', 'u-a2-an-mey-falin'],
   },
   {
@@ -1377,7 +1378,7 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-reapers-coast',
     missableWarning:
-      'Collect ALL FOUR Act II Contamination pieces across both the Blackpits Gates and the northern Elven Camp road before sailing off Reaper’s Coast. Watch out for heavy Retribution damage on summoned plants!',
+      'Collect ALL FOUR Act II Contamination pieces across both the Blackpits Gates and the northern Elven Camp road before sailing off Reaper’s Coast. Bring a well-prepared party when you follow the spores to their source.',
     requirements: ['combat', 'persuasion', 'elf'],
     coordinates: 'X:437, Y:319',
     hint: 'Investigate Magister contamination reports at the Blackpits Gates, then follow the trail of spores north of Driftwood toward the Elven Camp.',
@@ -1413,7 +1414,7 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'bloodmoon-advocate-choice',
     missableWarning:
-      'Bring Lohse to speak with the demon hunter in Cloisterwood BEFORE resolving Bloodmoon Island, and do NOT kill the island’s demon host before learning the critical name.',
+      'Bring Lohse to speak with the demon hunter in Cloisterwood BEFORE resolving Bloodmoon Island, and keep Lohse in the party there — do NOT kill anyone on the island before she has asked every possible source about the voice inside her.',
     requirements: ['origin-only', 'mystic', 'jester', 'combat'],
     originLock: ['lohse'],
     coordinates: 'X:310, Y:345',
@@ -1644,11 +1645,11 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
     missableWarning:
       'Your advice to Gareth during this personal crisis permanently shapes his mindset and survival in Act III — choose compassion or vengeance deliberately.',
     requirements: ['persuasion', 'spirit-vision', 'combat'],
-    coordinates: 'X:565, Y:315',
-    hint: 'Search the western farmhouse in Paradise Downs to find Gareth digging graves beside a burned homestead — or confront him chasing a White Magister.',
+    coordinates: 'X:695, Y:276',
+    hint: 'Search the farm in Paradise Downs to find Gareth digging graves beside his family homestead — or find him confronting a White Magister at a shack north of Driftwood Fields.',
     walkthrough: [
-      'Travel to the farmhouse in western Paradise Downs (approx. X:565, Y:315). Depending on whether you already fought Magister Jonathan at the Blackpits/house earlier, you will find Gareth either confronting Jonathan in a farmhouse or mourning his murdered parents beside fresh graves.',
-      'Cast Spirit Vision around the farmhouse to speak with the spirits of Gareth’s murdered parents for emotional context and guidance.',
+      'Gareth’s story plays out at two SEPARATE locations — do not confuse them: Magister Jonathan’s shack north of Driftwood Fields (approx. X:386, Y:276), where Gareth may be found confronting Jonathan, and Gareth’s parents’ farm in Paradise Downs (approx. X:695, Y:276), where he mourns his murdered parents beside fresh graves. Which scene you see first depends on whether you already dealt with Magister Jonathan at the Blackpits.',
+      'Cast Spirit Vision around his parents’ farm in Paradise Downs to speak with the spirits of Gareth’s murdered parents for emotional context and guidance.',
       'If Gareth is confronting Jonathan (or swearing bloody vengeance over his parents’ graves): pass a Persuasion check to talk Gareth out of consuming himself with vengeance (recommended — keeps Gareth focused and makes persuading him in Act III against Alexandar much easier!), OR encourage him to execute Jonathan / seek revenge.',
       'Help Gareth bury his parents and loot Jonathan’s Ring (if Jonathan died) to conclude the quest; Gareth then returns to the Lady Vengeance.',
     ],
@@ -1732,12 +1733,12 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Inside Cullwood’s Sawmill (approx. X:518, Y:428), speak with Fletcher Corbin Day, a skilled craftsman press-ganged into working for the Lone Wolves.',
       'Clear out the Lone Wolf mercenaries occupying the Sawmill (including Roost Anlon upstairs) while keeping Corbin Day alive.',
       'Speak with Corbin Day once the mercenaries are dead and invite him to join your crew aboard the Lady Vengeance.',
-      'LEGENDARY DE TIP (Corbin Day Item Scaling): Any unique weapon or armor you sell to Corbin Day aboard the Lady Vengeance BEFORE transitioning from Act II -> Act III (or Act III -> Act IV) automatically upgrades to high Act III/IV item level (Level 18 in Act IV!), letting you buy back beloved early uniques scaled for endgame!',
+      'LEGENDARY DE TIP (Corbin Day Item Scaling): ONLY the Act III -> Act IV transition upgrades gear: any unique weapon or armor you sell to Corbin Day aboard the Lady Vengeance right before sailing from the Nameless Isle to Arx is rescaled UP to Level 18, letting you buy back beloved early uniques scaled for endgame. WARNING: Do NOT sell uniques to him before the Act II -> Act III transition — those items are reset DOWN to roughly Level 8.',
     ],
     statsOrReward:
-      'Quest XP and Fletcher Corbin Day joins the Lady Vengeance permanently (sells high-tier finesse gear/arrows AND scales sold uniques across Acts!).',
+      'Quest XP and Fletcher Corbin Day joins the Lady Vengeance permanently (sells high-tier finesse gear/arrows AND rescales uniques sold to him before the Act III→IV transition up to Level 18).',
     deNotes:
-      'Corbin Day’s Act-transition item scaling works natively in Definitive Edition without needing the Sourcerous Sundries Gift Bag (preserving Steam achievements!).',
+      'Corbin Day’s Act III→IV item scaling works natively in Definitive Edition without needing the Sourcerous Sundries Gift Bag (preserving Steam achievements!). Selling to him before Act II→III downgrades items instead (to roughly Level 8).',
     relatedIds: ['q-a2-the-elven-seer', 'q-a2-the-nameless-isle'],
   },
   {
@@ -1767,7 +1768,7 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
   {
     id: 'q-a2-the-barks-bite',
     title: 'The Bark’s Bite',
-    subtitle: 'Side Quest • Livewood Log Spirit (Sawmill)',
+    subtitle: 'Side Quest • Cullwood’s Sawmill Spirit',
     act: 'act2',
     region: 'paradise-downs-sawmill',
     category: 'quest',
@@ -1874,7 +1875,7 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
     coordinates: 'X:530, Y:445',
     hint: 'Have Ifan check in with his former mercenary brotherhood upstairs in Driftwood’s tavern, confront their leader at the Sawmill, and question the lizard Sourcerer in Cloisterwood.',
     walkthrough: [
-      'Step 1 (Black Bull Tavern, Driftwood): Bring Ifan upstairs inside the Black Bull Tavern to speak with Baran Levere, a fellow Lone Wolf who confirms Roost Anlon is running operations at Cullwood’s Sawmill (and explains why Ifan was set up).',
+      'Step 1 (Black Bull Tavern, Driftwood): Bring Ifan upstairs inside the Black Bull Tavern to speak with the Lone Wolf contact posing as Baran Levere — he is actually the imposter Callo (the real Baran is dead; cast Spirit Vision upstairs to uncover the truth). His story still points Ifan toward Roost Anlon running operations at Cullwood’s Sawmill.',
       'Step 2 (Cloisterwood — Hannag): Bring Ifan to Hannag in the Cloisterwood ruins ("On the Ropes"). When Ifan questions her, Hannag admits she created the Deathfog weapon Lucian unleashed upon the elves — a pivotal emotional beat for Ifan.',
       'Step 3 (Cullwood’s Sawmill, X:530, Y:445): Bring Ifan into the Sawmill (his Lone Wolf reputation lets your party walk in peacefully so you can finish spirit quests first!). Climb upstairs to confront Roost Anlon.',
       'Confront Roost Anlon about the contract on Bishop Alexandar (note: if Sebille is also in your party, let Sebille speak to Roost first since he aggros immediately — Ifan can still uncover the truth from Roost’s orders/spirit afterward!), then defeat Roost Anlon and his wolves.',
@@ -1996,7 +1997,7 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Complete before departing Reaper’s Coast. Accessing Bloodmoon Island’s sealed vaults requires a Scholar-tagged character and thorough exploration of the island first.',
     requirements: ['scholar', 'crafting', 'spirit-vision', 'combat'],
     coordinates: 'X:278, Y:402',
-    hint: 'Find the Ornate Hymnal inside Bloodmoon Island’s Archive, bring a Scholar to chant at the Blazing Sculptures, and use the island’s Ancient Forge to repair broken vault levers.',
+    hint: 'Bloodmoon Island’s burning statues are hiding something beneath them. Search the island’s archives for a way to quench their flames, bring a learned (Scholar) character, and watch for a forge and spare silver nearby.',
     walkthrough: [
       'First visit the Bloodmoon Island Archive (X:367, Y:461, during "The Secrets of Bloodmoon Island") or search near the Ancestor Tree to collect the Ornate Hymnal ("The Taming of the Holy Fire").',
       'Have a Scholar-tagged character read the hymnal, then approach the three Blazing Sculptures scattered across Bloodmoon Island and chant the hymn to extinguish each statue’s fire seal, exposing hidden trapdoors into three underground vaults.',
@@ -2029,7 +2030,7 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Exercise restraint during the vault encounter — defeating the restrained occupant outright can cut short the better outcome.',
     requirements: ['scholar', 'crafting', 'spirit-vision', 'combat'],
     coordinates: 'X:278, Y:402',
-    hint: 'Unseal the Blazing Sculpture vault on southern Bloodmoon Island, repair its broken lever with forged silver, and speak to the guardian spirit inside.',
+    hint: 'One of the burning statues on southern Bloodmoon Island seals a vault. Come ready to repair a broken mechanism with forged silver, and keep Spirit Vision handy once inside.',
     walkthrough: [
       'Chant "The Taming of the Holy Fire" (Scholar tag) at the Blazing Sculpture near X:278, Y:402 to reveal the vault hatch, then insert a crafted Silver Lever Shaft (forged at X:314, Y:475) to repair the broken lever.',
       'Cast Spirit Vision inside to speak with the guardian spirit Brother Kalvin — pass the Memory/Persuasion dialogue check (or use Source Vampirism) to get past the inner seal.',
@@ -2092,7 +2093,7 @@ export const ACT2_QUESTS: GrimoireEntry[] = [
       'Spread your party out before opening the inner chamber of this Level 15 vault — the occupant opens immediately with a devastating area-of-effect volley.',
     requirements: ['scholar', 'crafting', 'spirit-vision', 'combat'],
     coordinates: 'X:307, Y:390',
-    hint: 'Unseal the eastern Blazing Sculpture vault on Bloodmoon Island, repair its broken lever with forged silver, and speak with the spirit guarding the inner seal.',
+    hint: 'The eastern burning statue on Bloodmoon Island seals a vault. Come ready to repair a broken mechanism with forged silver, keep Spirit Vision handy once inside, and prepare your party for a dangerous fight.',
     walkthrough: [
       'Chant "The Taming of the Holy Fire" (Scholar tag) at the eastern Blazing Sculpture on Bloodmoon Island (X:307, Y:390) to reveal the vault hatch, then insert a crafted Silver Lever Shaft (forged from a Silver Bar at X:314, Y:475) to repair the broken lever.',
       'Cast Spirit Vision inside to speak with the guardian spirit Brother Robert, who warns you about the possessed Godwoken sealed beyond the door.',
