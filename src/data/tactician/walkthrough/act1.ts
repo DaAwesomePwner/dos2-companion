@@ -34,7 +34,7 @@ export const ACT1_TACTICIAN_GUIDE: TacticianActGuide = {
         'Speak with every prisoner and crew member below deck, loot everything not nailed down, and decide which Origins you want to recruit once you land.',
       combatTips: [
         'Grab a Bedroll and put it on your hotbar immediately — it is your free full-heal between every Act I fight.',
-        'Plan your four-character party now: one front-liner, one ranged physical damage dealer and two flexible casters is a forgiving Tactician setup.',
+        'Plan your four-character party now: four characters sharing one damage type (all-Physical is the most forgiving) is the easiest Tactician setup; a 2/2 Physical/Magic split also works cleanly as long as each pair focus-fires the target whose matching armour bar it is stripping.',
         'Pick up spare weapons and armour even if they are weak — selling them funds your first skillbooks in Fort Joy.',
       ],
       hint: 'Check the side cabins and sleeping areas for a Bedroll and early lockpicks, and talk to every named prisoner — several conversations give tutorial XP.',
@@ -94,7 +94,7 @@ export const ACT1_TACTICIAN_GUIDE: TacticianActGuide = {
       ],
       hint: 'Going back down for the other prisoners costs a few minutes and pays out extra XP plus friendlier reunions on the beach.',
       spoilerDetails: [
-        'Once you board the lifeboat a massive sea creature wrecks the ship; you wake up washed ashore on Reaper’s Eye with whoever you saved.',
+        'Once you board the lifeboat a massive sea creature wrecks the ship; you wake up washed ashore on Reaper’s Eye. Every Origin washes ashore regardless of whether you rescued them — helping them on deck only earns extra XP and rapport.',
       ],
       relatedEntryIds: ['q-a1-troubled-waters', 'ach-a1-thunders-of-the-upper-deep'],
       earlyGame: true,
@@ -194,10 +194,15 @@ export const ACT1_TACTICIAN_GUIDE: TacticianActGuide = {
       summary:
         'A pack of armoured turtles guarding the northern shore. A good first “real” Tactician fight that drops a strong early wand.',
       combatTips: [
-        'Turtles have thick Physical Armour and resist water and earth — fire is your best damage type here, with air as a backup.',
-        'Do not cluster your party: turtles bleed oil and can explode when they die, so keep characters out of oil puddles before anyone casts fire.',
+        'Turtles have 0 Magic Armour and only modest Physical Armour — Stun, Freeze, Charm and other magic CC land immediately, so open with ranged or magic crowd control instead of racing their armour.',
+        'Fire is no shortcut here (the big turtle has no Fire weakness), and igniting their oil sets off death explosions that can kill melee characters outright — fight from range and keep melee out of the blast radius.',
+        'Do not cluster your party: turtles bleed oil and explode when they die, so keep everyone out of oil puddles and away from a turtle about to fall.',
         'Open from the higher rocks and let them walk to you; their slow approach gives your ranged characters free turns.',
         'Kill the largest turtle last only if the small ones are already in your face — otherwise focus it while its friends are still crawling over.',
+      ],
+      hint: 'Keep following the shoreline past the turtles: a freshly stranded shipwreck has Magisters cornering someone who could use your help.',
+      spoilerDetails: [
+        'The cornered elf is Daeyena, the start of the Seed of Power relic quest. Kill the three Magisters and keep her alive to continue the Contamination set in Act II; an Elf can eat the Contaminated Magister’s Foot for Trigger Spores.',
       ],
       relatedEntryIds: ['u-a1-turtles-claw', 'q-a1-seed-of-power'],
       earlyGame: true,
@@ -218,12 +223,12 @@ export const ACT1_TACTICIAN_GUIDE: TacticianActGuide = {
       combatTips: [
         'Do not start a fight at the gate on arrival — everything standing here is far beyond a Level 2 party.',
       ],
-      hint: 'There is a ladder to the right of the gate. Climbing it instead of walking through delays the gate scene, which matters for one hidden achievement.',
+      hint: 'There is a ladder to the right of the gate. Climbing it instead of walking through delays the gate scene, which matters for one hidden achievement. Also check the road outside the gate for a tiny knight on an unusual steed — he can follow you as a non-combat companion (Pet Pal helps), so keep him away from dangerous surfaces.',
       spoilerDetails: [
         'Walking through the gate triggers a public execution of a Magister accused of helping Sourcerers; her remains can be looted afterwards.',
         'Climbing the right-hand ladder first keeps the two commanders standing at the gate so you can return around Level 4–5 and try for the “Hammered” achievement (see the later optional step).',
       ],
-      relatedEntryIds: ['q-a1-signs-of-resistance', 'ach-a1-hammered', 'col-a1-atusas-leg'],
+      relatedEntryIds: ['q-a1-signs-of-resistance', 'ach-a1-hammered', 'col-a1-atusas-leg', 'col-a1-sir-lora-quercus'],
       earlyGame: true,
     },
     {
@@ -243,7 +248,7 @@ export const ACT1_TACTICIAN_GUIDE: TacticianActGuide = {
         'If it comes to blows, fight right at the gate so the brawl stays away from the camp kitchen and nearby guards.',
         'Two enemies, four party members: open with your strongest single-target damage on one thug and finish him before the second acts twice.',
       ],
-      hint: 'Persuasion checks get easier with the right tags and higher Wits/Strength — swap your lead speaker to whoever has the best roll before talking.',
+      hint: 'In the Definitive Edition, Persuasion checks are driven primarily by the Persuasion civil ability, with matching tags and the relevant attribute (Strength, Wits or Intelligence) adding on top — swap your lead speaker to your highest-Persuasion character before talking.',
       spoilerDetails: [
         'The elf you protect thanks you later in the Elf Cavern with a reward choice and a gruesome gift an Elf can eat to learn First Aid.',
       ],
@@ -370,8 +375,9 @@ export const ACT1_TACTICIAN_GUIDE: TacticianActGuide = {
         'A notorious early Tactician wall: a trio of crocodiles on the western beach. The reward — the Act I teleport gloves — reshapes every fight after it.',
       combatTips: [
         'Do not start this at Level 2. Reach Level 3 through the ghetto turn-ins first; Level 4 makes it comfortable.',
-        'One crocodile can reposition across the battlefield — keep casters behind melee and never leave a lone character isolated.',
-        'Their bites can knock down once Physical Armour is gone. Keep Physical Armour topped up (Fortify, armour potions) — normal heals and potions do not remove Knocked Down, but First Aid does.',
+        'One crocodile can Scale-Portation (teleport) across the battlefield — keep casters behind melee and never leave a lone character isolated.',
+        'Fossil Strike deals Earth damage, leaves Oil underfoot and Slows its targets — step out of the oil, never ignite it under your own party, and keep Physical Armour topped up (Fortify, armour potions).',
+        'The crocodiles have Opportunist, so do not walk past one to reach a better tile; reposition with teleports, jumps or from out of reach instead.',
         'Pull from the edge of their detection and fight from the rocks above the sand so they must walk to you.',
         'Focus fire one croc to death per round; a half-dead croc deals the same damage as a healthy one.',
       ],
@@ -603,6 +609,7 @@ export const ACT1_TACTICIAN_GUIDE: TacticianActGuide = {
         'A deranged Magister torturer and his stitched-together creations guard a sewer exit out of the fort. Fight him for XP and unique loot, or find a way to make him step aside.',
       combatTips: [
         'His caged creations stay neutral until combat starts, but attacking any of them turns Kniles and the whole room hostile. Pre-position the whole party first, then open by killing the creation nearest the entrance from range.',
+        'His Meat Golems have 0 Physical and 0 Magic Armour — any knockdown, stun or freeze lands instantly, so lock them down on turn one and spend your damage on Kniles.',
         'Strip his Physical Armour fast and knock him down — a disabled Kniles cannot use his nasty skills.',
         'Start the fight with everyone already in position; he is far less dangerous when he wastes his first turn walking.',
       ],
@@ -715,7 +722,7 @@ export const ACT1_TACTICIAN_GUIDE: TacticianActGuide = {
         'Clear the harbour guards in one clean engagement; stragglers who flee can pull more Magisters into the fight.',
       ],
       hint: 'A drawbridge lever on the harbour wall is one of the easiest escape routes once the area is clear.',
-      spoilerDetails: ['Rescuing Paladin Cork here earns extra XP and he can be met again later in the game.'],
+      spoilerDetails: ['Rescuing Paladin Cork here earns extra XP; he only makes a brief flavour appearance later at the Paladin Bridgehead in Act II, with no further questline.'],
       relatedEntryIds: ['q-a1-the-escape', 'u-a1-magisters-mantle'],
     },
     {
@@ -725,6 +732,7 @@ export const ACT1_TACTICIAN_GUIDE: TacticianActGuide = {
       kind: 'route',
       title: 'Escape Fort Joy',
       area: 'Fort Joy — Walls & Exits',
+      region: 'fort-joy-castle',
       level: { min: 5, max: 6 },
       danger: 'low',
       priority: 'essential',
@@ -873,6 +881,7 @@ export const ACT1_TACTICIAN_GUIDE: TacticianActGuide = {
       spoilerDetails: [
         'The treasury shrine unlocks Bless for your party, and the room holds the Heart of the Tyrant, a Purging Wand and several Soul Jars.',
         'Smash Trompdoy’s jar; keep Gratiana’s and Captain Sech Zapor’s jars intact; the three Necromancers’ jars tie into Braccus Rex’s Tower.',
+        'Captain Sech Zapor’s Soul Jar is leverage for Threads of a Curse (the Captain’s armour set): Bless the stone ring around the cursed crate on the coast near the Gargoyle’s Maze, then trade the jar and pass a Persuasion check to claim the coat without fighting his undead crew.',
       ],
       relatedEntryIds: [
         'q-a1-the-vault-of-braccus-rex',
@@ -1166,6 +1175,7 @@ export const ACT1_TACTICIAN_GUIDE: TacticianActGuide = {
       spoilerDetails: [
         'Dallis’s forces board the ship; protect Malady while she channels the escape spell.',
         'Killing every minion before the escape unlocks “Swashbuckler”; the alternate “Seascape” outcome is mutually exclusive.',
+        'Careful: forcing Dallis to retreat ends the battle immediately — if any of her minions are still alive at that moment, Swashbuckler is lost. Kill the minions first, then pressure Dallis.',
         'After the battle you pass through the Hall of Echoes into Act II.',
       ],
       relatedEntryIds: [
