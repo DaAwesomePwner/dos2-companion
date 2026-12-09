@@ -5,13 +5,13 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
   title: 'Act IV — Arx & Epilogue',
   levelRange: { min: 18, max: 21 },
   overview:
-    'Arx is the endgame. You arrive at Level 18 outside the capital, and almost every fight inside the city is Level 19–20 with bosses that hit as hard as anything in the game. Clear the Outskirts first, then work through the city by threat level: barracks and shops, the sewers and the burning consulate, the noble estate and its vault, and finally the house on the eastern edge of town. The Cathedral leads to the final dungeon and is a one-way trip, so finish every Origin finale and relic first and go in at Level 20–21.',
+    'Arx is the endgame. You arrive at Level 18 outside the capital, and almost every fight inside the city is Level 19–20 with bosses that hit as hard as anything in the game. Clear the Outskirts first, then work through the city by threat level: barracks and shops, the sewers and the burning consulate, the noble estate and its vault, and finally the house on the eastern edge of town. The Cathedral leads to the final dungeon, and the hatch at the end of its crypt puzzles is a one-way trip, so finish every Origin finale and relic first and go in at Level 20–21.',
   keyPrinciples: [
     'Do Arx in order of difficulty, not in order of discovery. Many Arx quests point you straight at Level 20 bosses while you are still Level 18.',
     'Buy back your favourite uniques and buy endgame consumables early. Several Arx vendors can die or vanish because of quest outcomes.',
     'Tactician endgame bosses can kill a character from full in one turn. Pre-buff, spread out and keep a resurrection plan for every fight.',
     'Use consumables freely now: crafted scrolls and special teas make hard fights much easier, and there is nothing left to save them for after the final battle.',
-    'Read every Origin and relic finale before the Cathedral. Descending into the final dungeon locks the city permanently.',
+    'Read every Origin and relic finale before the Cathedral. Dropping through the final hatch after the crypt puzzles locks the city permanently.',
     'Make a hard manual save before the final decision if you want to see more than one ending.',
   ],
   steps: [
@@ -69,7 +69,7 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
         'Voidwoken leave corrupted surfaces. Keep Bless and surface-clearing skills ready.',
         'Buff before you approach — the fight starts as soon as you get close.',
       ],
-      hint: 'Follow the road northeast from the Outskirts ruins.',
+      hint: 'The city bridge lies west/northwest of the Outskirts camp — follow the road that way.',
       relatedEntryIds: ['q-a4-the-hammer-falls', 'u-a4-voor-d-lamas'],
     },
     {
@@ -87,7 +87,8 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
         'A sea monster lurks off the shattered piers, with shipwreck loot nearby. You do not have to kill it — only drive it off.',
       combatTips: [
         'Keep the party mobile and spread across the piers; its big attacks punish anyone standing in a group.',
-        'Destroy the tentacles that rise from the water — killing them forces the creature to retreat. Do not waste turns on the much higher-level body offshore.',
+        'Destroy the tentacles that rise from the water — killing them forces the creature to retreat. The body offshore is also Level 18, just enormously tanky with high resistances; pushing it past its health threshold forces a retreat too.',
+        'Driving it off is the payoff: the retreat is worth roughly 116,000 XP, and bursting the body all the way to 0 HP forfeits that retreat XP.',
         'Once it retreats, board the wrecked flagship and check the southern harbour ruins for loot.',
       ],
       hint: 'Watch the water when you explore the eastern waterfront docks outside the city.',
@@ -315,7 +316,9 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
         'Unholy flames keep reviving the consulate’s fallen guardians. Find a way to stop them, then search the inner garden for a strange doorway.',
       combatTips: [
         'Killing the guardians is pointless while the flames burn — deal with the fires first.',
-        'Necrofire cannot be put out with normal water. Bless it first, then extinguish it.',
+        'Tornado is the cleanest answer: it erases the Necrofire outright so nothing can revive. No Aerotheurge? The Confiscated Air Staff from the Magister Barracks vault grants the skill.',
+        'Otherwise, Necrofire cannot be put out with normal water — Bless it first, then extinguish it, and smash the Cursed Mirrors around the hall as well.',
+        'You do not have to clear the hall at all: sneaking, jumping or teleporting along the perimeter straight to the garden is a valid skip.',
         'Bring Fire resistance potions for everyone.',
       ],
       hint: 'The Red Prince has a personal stake here and a door to open.',
@@ -430,9 +433,11 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
       combatTips: [
         'Pre-buff everyone before you free anyone or open the final cell — the fight starts without warning.',
         'The boss arrives with zealots. Spread out to avoid AoE and CC the escort on turn one.',
+        'The boss raises a Deflective Barrier that reflects projectiles back at the shooter — switch archers and projectile casters to other targets while it is up.',
+        'The prisoner you came to free has very low HP. Shield him, keep AoE away from him and be ready to heal or resurrect.',
         'Save Source and your best consumables for this fight; it is a common Tactician wall.',
       ],
-      hint: 'Search Lord Arhu’s quarters upstairs in the mansion for clues before going down.',
+      hint: 'Search Lord Arhu’s quarters upstairs in the mansion for clues before going down. To free him, cast Spirit Vision in his prison and consume the three Black Ring spirits holding his barrier with Source Vampirism.',
       spoilerDetails: [
         'Lord Linder Kemm arrives to stop you as soon as Arhu is freed, revealing his true allegiance. Kemm drops Kemm’s Deflector.',
       ],
@@ -463,6 +468,7 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
       hint: 'Spirit Vision near the braziers lets the fallen guardians explain what is in the cage.',
       spoilerDetails: [
         'This is Karon, the Mistake. His minion Kajun Frozenheart drops the frost crossbow Vord Emver.',
+        'Leaving him caged is not a safe skip in the Definitive Edition: he later breaks out and ambushes you in Arx, so fight him on your terms here if you can.',
       ],
       relatedEntryIds: ['q-a4-past-mistakes', 'sec-a4-sewers-karon-vault', 'u-a4-vord-emver'],
     },
@@ -510,6 +516,7 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
       hint: 'You need all five pieces, from Acts I through IV. Remove your runes from the set first.',
       spoilerDetails: [
         'Completing the realm upgrades all five pieces to Level 20 — but any runes still socketed in the set are destroyed.',
+        'The Devourer is healed by Poison — leave Poison out of the damage plan entirely. A peaceful bargain is also on the table if you would rather talk than fight.',
       ],
       relatedEntryIds: [
         'q-a4-a-hunger-from-beyond',
@@ -533,7 +540,8 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
         'A ruined camp on the Outskirts cliffs, shrouded in grey mist, hides a Level 20 fight and good loot. Note it on arrival and come back once the city has levelled you up.',
       combatTips: [
         'Grey mist in this area can be Deathfog, which kills living characters instantly. Scout with an Undead character or clear the air before walking in.',
-        'The boss can teleport living characters into the Deathfog. Fight from high ground away from the mist, and keep characters spread so one teleport cannot chain into a wipe.',
+        'The boss can teleport living characters into the Deathfog. Fortify blocks that teleport, so keep it on your most exposed characters; fight from high ground away from the mist and keep characters spread so one teleport cannot chain into a wipe.',
+        'Tornado clears Deathfog clouds — bring it to open safe ground before the fight.',
         'Keep Bless and water skills ready for burning and cursed surfaces, and focus the boss before the Voidwoken surround you.',
       ],
       hint: 'Send an Undead scout ahead, or bring a skill that blows clouds away. Leave fragile allies on the ship.',
@@ -585,10 +593,14 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
         'Go in at Level 20 with full consumables and Source.',
         'The boss is far stronger than anything else in the city. Use every weakening option you found beforehand.',
         'Spread out and keep Magic Armour high; massive magic damage and crowd control are the main threats.',
+        'His Nurses heal him — kill or lock them down before pouring damage into the boss.',
+        'At full strength he has 50% Fire and 50% Water resistance (with 20% Poison, dropping to -30% Poison when weakened); lean on Physical, Air, Earth, or weakened-fight Poison damage.',
       ],
       hint: 'Do not sign contracts you have not read. A side entrance exists for those who kept a strange scroll from Reaper’s Coast.',
       spoilerDetails: [
         'The Doctor is Adramahlihk, the demon tied to Lohse. Defeating him unlocks “Doctor: Heal Thyself” and Lohse’s finale; making a deal instead leads to other outcomes.',
+        'If the soul candles were not snuffed in the Realm of Candles, the fight runs on a 3-turn clock: after 3 turns Adramahlihk permanently possesses Lohse. Weaken him beforehand or burst him down fast.',
+        'Mid-fight he transforms into his Demon form while his Nurses keep healing him.',
         'Jahan’s story concludes in the cells beneath the house.',
       ],
       relatedEntryIds: [
@@ -623,7 +635,7 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
       summary:
         'The Cathedral’s trial judges the path you walked. There is more than one way through, and each leads down into the crypts.',
       combatTips: [
-        'This is the start of the final dungeon. Treat everything after it as one continuous push with no return to the city.',
+        'This is the start of the final dungeon. Waypoints stop working inside the crypt puzzle rooms, but you can still walk back out or use a Teleporter Pyramid — the true point of no return (with a confirmation prompt) is the final hatch after the crypt puzzles.',
       ],
       hint: 'An item from the toy shop, or a secret route known to a rescued counsellor, offers alternatives to the trial.',
       spoilerDetails: [
@@ -643,7 +655,7 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
       order: 24,
       kind: 'fight',
       title: 'Crypt Puzzles & Respawning Constructs',
-      area: 'Lucian’s Tomb — Pipe Room & Lever Halls',
+      area: 'Lucian’s Tomb — Elemental Pipe Room, then Puppet & Lever Room',
       region: 'path-of-blood-tomb',
       level: { min: 20, max: 21 },
       danger: 'high',
@@ -655,7 +667,12 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
         'Deathfog traps are part of the puzzle. Never let a living character stand in the fog.',
         'Explore side rooms before opening the last door — there is top-tier armour nearby.',
       ],
-      hint: 'Line up the conduits by element, then read the letters on the levers.',
+      hint: 'The elemental pipe room comes first: line up the conduits by element and check the floor grate. The puppet and lever room comes second: deal with the constructs, then read the letters on the levers.',
+      spoilerDetails: [
+        'Room 1 — Elemental Pipe Puzzle: rotate the pipes to connect Fire, Water and Blood to their receptacles, pool Blood on the iron grate and Bless it into Blessed Blood, then start the flow to open the sarcophagus.',
+        'Room 2 — Puppet & Lever (“Death”) Room: drain the reviving Source Puppets with Source Vampirism, loot Dora Rav from the trap room, then pull the lettered levers in the order P-O-W-E-R.',
+        'The final hatch beyond these rooms is the hard point of no return.',
+      ],
       relatedEntryIds: [
         'sec-a4-lucians-tomb-pipe-puzzle',
         'sec-a4-lucians-tomb-puppet-levers',
@@ -680,7 +697,7 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
         'Single-use or brittle legendary weapons are made for this fight.',
         'Make a separate manual save here if you want to try more than one ending.',
       ],
-      hint: 'Check that every companion finale is done and every relic is assembled — the city is already behind you.',
+      hint: 'Check that every companion finale is done and every relic is assembled — once you drop through the final hatch there is no way back to the city.',
       relatedEntryIds: [
         'q-a4-end-times',
         'u-a4-anathema',
@@ -716,7 +733,9 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
       spoilerDetails: [
         'Dallis, Vredeman (secretly Braccus Rex) and a living Lucian the Divine wait in the tomb.',
         'Surrendering your Source skips the first phase: Lucian and Dallis then fight beside you against Braccus Rex and the Kraken (this leads to the Source-purge ending).',
-        'In the second phase, focus Braccus Rex — the moment he dies, the Kraken and everything it summoned vanish.',
+        'In the second phase, focus Braccus Rex — the moment he dies, the Kraken and everything it summoned vanish. Bursting him hard enough in the first phase can skip the second phase entirely.',
+        'If you refused to surrender your Source, any surviving Lucian, Dallis or Gheists stay hostile even after Braccus falls — finish them too.',
+        'Accept the blessing offered just before the battle: it makes Source skills cost 0 Source Points for the fight.',
         'After the battle you choose the fate of Divinity; endings and achievements branch from that decision.',
       ],
       relatedEntryIds: [
