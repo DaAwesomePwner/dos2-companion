@@ -123,7 +123,7 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
   {
     id: 'u-a3-swornbreaker',
     title: 'Swornbreaker (Forged)',
-    subtitle: 'Unique Two-Handed Axe • Scales to Crafter Level (Swornbreaker)',
+    subtitle: 'Unique Two-Handed Scythe • Scales to Crafter Level (Swornbreaker)',
     act: 'act3',
     region: 'the-academy',
     category: 'unique-item',
@@ -134,7 +134,7 @@ export const ACT3_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Requires assembling all three parts (Act II Tablet + Act III Haft + Act III Blade). Unrepairable with single use—plan who receives or uses it!',
     requirements: ['crafting', 'source'],
     statsOrReward:
-      'Scales to Crafter Level (Two-Handed Axe; Requires [Sworn] tag to equip) • +3 Strength, +3 Intelligence, +2 Necromancer, +20% Accuracy • Unrepairable • Grants Skill: Swornbreaker (1 use — casting it once drops durability from 20/20 to 0/20 after severing a God King Covenant, yet the depleted 0/20 blade is STILL accepted for Almira, Sadha, or Windego turn-ins!).',
+      'Scales to Crafter Level (Two-Handed Scythe; Requires [Sworn] tag to equip) • +3 Strength, +3 Intelligence, +2 Necromancer, +20% Accuracy • Unrepairable • Grants Skill: Swornbreaker (1 use — casting it once drops durability from 20/20 to 0/20 after severing a God King Covenant, yet the depleted 0/20 blade is STILL accepted for Almira, Sadha, or Windego turn-ins!).',
     hint: 'Once you possess the ancient schematic tablet, the haft from the northern cavern, and the blade from the Academy trial, unite all three on the crafting bench.',
     walkthrough: [
       'Gather all three components: Ancient Stone Tablet (Act II Blackpits Ancient Temple), Haft of the Swornbreaker (Act III Sallow Man’s War Room), and Blade of the Swornbreaker (Act III Academy Proving Ground).',

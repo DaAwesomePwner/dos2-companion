@@ -23,7 +23,7 @@ export const ACT4_QUESTS: GrimoireEntry[] = [
       'Begins automatically upon arriving in Act IV after escaping the Nameless Isle. Speak with the gravely weakened Malady at the crash site (she expended her life force saving the party and hints at a hidden debt she will settle later; the nearby Hall of Echoes beacon lets you visit the Lady Vengeance deck anytime).',
       'Advance northeast from the Outskirts ruins to the Arx City Bridge (approx. X:235, Y:190), where Paladins are locked in a desperate Level 18 siege against Voidwoken. Lord Linder Kemm leaps in to assist — help clear the Voidwoken and cross into the City of Arx.',
       'Investigate the trail leading to Dallis and Lucian’s Tomb through Arx’s main investigative threads: uncover "The Vault of Linder Kemm", rescue the missing guide in "Finding Lord Arhu", and assist Toymaker Sanders in "A Craftsman of Dreams and Nightmares".',
-      'Enter the Cathedral of the Divine in northern Arx to complete "The Path of Blood" (either via a genuinely pure character or via Sanders’s Charged Source Amulet and Scroll of Atonement), solve the crypt’s puppet lever room and pipe puzzle, and descend into Lucian’s Tomb.',
+      'Enter the Cathedral of the Divine in northern Arx to complete "The Path of Blood" (either via a genuinely pure character or via Sanders’s Charged Source Amulet and Scroll of Atonement), solve the crypt’s Elemental Pipe Puzzle first and then the Puppet & Lever ("Death") Room, and descend into Lucian’s Tomb.',
       'Descending into Lucian’s Tomb closes the open-world Arx chapter of "The Hammer Falls" and transitions directly into the final battle quest, "End Times".',
     ],
     statsOrReward:
@@ -49,7 +49,7 @@ export const ACT4_QUESTS: GrimoireEntry[] = [
   {
     id: 'q-a4-the-kraken',
     title: 'The Kraken (Arx Harbour)',
-    subtitle: 'Side Encounter • Ruined Western Docks',
+    subtitle: 'Side Encounter • Eastern Docks',
     act: 'act4',
     region: 'arx-outskirts',
     category: 'quest',
@@ -60,9 +60,9 @@ export const ACT4_QUESTS: GrimoireEntry[] = [
       'Spread your party out before stepping onto the ruined harbour piers — the waterborne ambush opens with massive area attacks and multiple tentacles.',
     requirements: ['combat', 'teleport'],
     coordinates: 'X:135, Y:225',
-    hint: 'Explore the shattered western docks along the Arx Harbour coastline northwest of the Outskirts ruins — keep your party mobile and watch the water.',
+    hint: 'Explore the shattered eastern docks along the Arx Harbour waterfront outside the city — keep your party mobile and watch the water.',
     walkthrough: [
-      'Travel northwest from the Arx Outskirts ruins down to the shattered piers of Arx Harbour (approx. X:135, Y:225; Recommended Level 18).',
+      'Travel to the shattered piers of the Eastern Docks in Arx Harbour, on the waterfront outside the city (approx. X:135, Y:225; Recommended Level 18).',
       'Stepping onto the docks triggers a dramatic ambush as the Voidwoken Kraken erupts from the bay and spawns multiple Voidwoken Tentacles across the piers.',
       'Tactical Key: Do NOT waste turns trying to kill the Kraken’s main body in the water (it sits far offshore with immense resistances). Focus your attacks on destroying its spawned Voidwoken Tentacles (typically four tentacles in total).',
       'Keep your party spread out to avoid the Kraken’s massive freezing/cursed breath attacks, and use high-ground piers or Jump skills to pick off tentacles safely.',
@@ -98,13 +98,13 @@ export const ACT4_QUESTS: GrimoireEntry[] = [
     coordinates: 'X:172, Y:145',
     hint: 'Just north of the Arx crash site and south of the Harbour, inspect a ruined encampment shrouded in ominous grey mist — send an Undead scout or clear the air first.',
     walkthrough: [
-      'Head north/northwest from the Arx crash site toward the ruined Outskirts encampment (approx. X:172, Y:145; Recommended Level 18).',
+      'Head north/northwest from the Arx crash site toward the ruined Outskirts encampment (approx. X:172, Y:145; Recommended Level 20 — note it on arrival and return once Arx has levelled you up).',
       'HAZARD WARNING: Thick clouds of Deathfog choke the ruins and instantly kill any living character who touches them. Send an Undead character (such as Fane), use Tornado to clear the Deathfog safely, or teleport onto high stone ledges clear of the mist.',
       'Approaching the camp triggers an ambush by Loic the Immaculate (a notorious callback to Divinity: Original Sin 1!) alongside Voidwoken and cursed hazards.',
       'Keep Loic crowd-controlled once his armor breaks and watch for Deathfog barrels in the arena — never detonate a Deathfog barrel near living party members!',
-      'Defeat Loic and his Voidwoken to claim solid Level 18 combat XP and his unique/high-tier combat loot.',
+      'Defeat Loic and his Voidwoken to claim solid Level 20 combat XP and his unique/high-tier combat loot.',
     ],
-    statsOrReward: 'Level 18 boss/combat XP and Loic’s combat loot.',
+    statsOrReward: 'Level 20 boss/combat XP and Loic’s combat loot.',
     deNotes:
       'Unmarked Act IV Outskirts encounter (no separate journal tab) and an Easter egg callback to Loic the Immaculate from the original Divinity: Original Sin.',
     relatedIds: [
@@ -240,7 +240,7 @@ export const ACT4_QUESTS: GrimoireEntry[] = [
       'Prerequisite: Available only if Fane or a Custom Undead Avatar accepted the God King’s Covenant in Act III ("The Promise"), gaining the Sworn status (+2 Attribute Points, +2 Combat Ability Points, +2 Talent Points, and the Curse skill).',
       'In Act IV, the God King commands his Sworn champion to advance his return in Arx — most notably ordering you to unleash the Deathfog device beneath Arx during "The Secrets of the Dwarves" (warning: obeying slaughters almost every living NPC in Arx City!).',
       'Breaking the Covenant (Recommended if you want a normal ending while keeping the stat bonuses!): Obtain a Swornbreaker (forged in Act III or looted intact inside Lord Kemm’s inner vault during "The Vault of Linder Kemm") and use its Swornbreaker skill on yourself BEFORE the final Divinity choice in "End Times". You permanently KEEP the +2 Attributes, +2 Combat Abilities, and +2 Talents while regaining full free will!',
-      'Fulfilling the Covenant: If you remain Sworn through the end of "End Times", the God King enforces your oath (or you willingly choose him), unlocking the dedicated Sworn ending ("God King" Steam achievement!).',
+      'Fulfilling the Covenant: If you remain Sworn through the end of "End Times", the God King enforces your oath (or you willingly choose him), unlocking the dedicated Sworn ending ("Return of the King" Steam achievement!).',
     ],
     statsOrReward:
       'Access to the unique Sworn God King ending (or keeping permanent +2 Attribute / +2 Combat Ability / +2 Talent bonuses after shattering the oath with a Swornbreaker).',
@@ -483,18 +483,18 @@ export const ACT4_QUESTS: GrimoireEntry[] = [
     missableWarning:
       'Speak politely with the elderly toymaker on the ground floor BEFORE looting or breaking into his upper workshop — his trust unlocks key items essential for the Cathedral’s main trial.',
     requirements: ['persuasion', 'thievery', 'combat', 'source'],
-    coordinates: 'X:326, Y:338',
-    hint: 'Visit the quaint toy shop on the northern edge of Arx Square facing the Cathedral and ask the craftsman inside about the strange creations he built for the city’s rulers.',
+    coordinates: 'X:268, Y:307',
+    hint: 'Visit the quaint toy shop in Arx Square and ask the craftsman inside about the strange creations he built for the city’s rulers.',
     walkthrough: [
-      'Enter Toymaker Sanders’s shop on the northern side of Arx Square (approx. X:326, Y:338, just south of the Cathedral steps) and speak respectfully with Toymaker Sanders.',
+      'Enter Toymaker Sanders’s shop in Arx Square (approx. X:268, Y:307) and speak respectfully with Toymaker Sanders.',
       'Ask him about the Path of Blood and the Cathedral’s hidden mechanisms (if you have not yet visited the Cathedral altar, inspect the Cathedral first or persuade Sanders directly; passing Persuasion checks earns his full cooperation).',
       'Sanders explains that he built the Cathedral’s deadly puppet defenses and possesses two vital items to bypass Lucian’s Trial of Purity: Toymaker Sanders’s Source Amulet and the Scroll of Atonement.',
       'Climb to the upper floor/attic of Sanders’s shop (Recommended Level 19): hostile living toy puppets ambush you! Defeat the puppets (watch out for their explosive Source/Fire attacks!).',
       'SCROLL OF ATONEMENT PASSWORD: Interact with the locked desk/mechanism upstairs and enter the password "Giyora" (learned from Sanders’s notes/dialogue) to open the secret compartment holding the Scroll of Atonement!',
-      'CHARGING THE AMULET: Receive Toymaker Sanders’s Source Amulet (or loot/pickpocket it if Sanders turned hostile), EQUIP the Source Amulet on a character, and absorb/spend Source until the amulet reaches 5/5 Source charges (refill easily via Source Vampirism on corpses/spirits or any Source Fountain) so it becomes ready for "The Path of Blood"!',
+      'CHARGING THE AMULET: Receive Toymaker Sanders’s Source Amulet (or loot/pickpocket it if Sanders turned hostile), EQUIP the Source Amulet on a character, fill that character to full 3/3 Source Points, and then keep absorbing EXCESS Source (Source Vampirism on corpses/spirits, Source puddles, or a Source Fountain) until the amulet reaches 5/5 charges. Spending Source never charges it (and casting the amulet’s own skill drains charges), so do not use it before "The Path of Blood"!',
     ],
     statsOrReward:
-      'Toymaker Sanders’s Source Amulet (equip to charge to 5/5 Source charges), Scroll of Atonement (desk password "Giyora"), Level 19 combat/quest XP, and the standard bypass for "The Path of Blood".',
+      'Toymaker Sanders’s Source Amulet (equip at full 3/3 Source Points and absorb excess Source to charge it to 5/5), Scroll of Atonement (desk password "Giyora"), Level 19 combat/quest XP, and the standard bypass for "The Path of Blood".',
     deNotes:
       'In Definitive Edition, even if Toymaker Sanders dies or turns hostile, you can still obtain both the Source Amulet and the Scroll of Atonement (using password "Giyora" upstairs) so the main quest can never soft-lock.',
     relatedIds: [
@@ -654,10 +654,10 @@ export const ACT4_QUESTS: GrimoireEntry[] = [
     missableWarning:
       'Do not accidentally sell the three antiques you recover from the noble vault to ordinary vendors — turn all three in to the appraiser for full rewards and quest XP.',
     requirements: ['thievery', 'wits', 'persuasion'],
-    coordinates: 'X:225, Y:315',
-    hint: 'Speak with the sharp-eyed art appraiser near Kemm’s Mansion in western Arx — she will pay handsomely for three prized historical antiques locked inside the estate’s vault.',
+    coordinates: 'X:62, Y:315',
+    hint: 'Speak with the sharp-eyed art appraiser inside Kemm’s Mansion in western Arx — she will pay handsomely for three prized historical antiques locked inside the estate’s vault.',
     walkthrough: [
-      'Locate Cat the Appraiser outside/near Lord Kemm’s Mansion in western Arx (approx. X:225, Y:315) and ask about her work. She hires you to recover three prized antiques hidden inside Lord Kemm’s Vault.',
+      'Locate Cat the Appraiser INSIDE Lord Kemm’s Mansion, in the left ground-floor room (approx. X:62, Y:315; Trader Adam is the one standing outside the gates), and ask about her work. She hires you to recover three prized antiques hidden inside Lord Kemm’s Vault.',
       'Infiltrate Lord Kemm’s Vault via the drained pool hatch in Kemm’s Gardens ("The Vault of Linder Kemm") and collect all three requested antiques:',
       '1. The Cup of Kings',
       '2. The Scroll of Eternity',
@@ -920,7 +920,7 @@ export const ACT4_QUESTS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'enter-lucians-tomb',
     missableWarning:
-      'Bring The Red Prince through the Consulate’s hidden portal — and carry a Swornbreaker if Sadha made a desperate pact in Act III!',
+      'Bring The Red Prince through the Consulate’s hidden portal before entering Lucian’s Tomb — and do not hand away every Swornbreaker until his finale is resolved.',
     requirements: ['origin-only', 'lizard', 'combat', 'bless'],
     originLock: ['red-prince'],
     coordinates: 'X:145, Y:425',
@@ -968,10 +968,10 @@ export const ACT4_QUESTS: GrimoireEntry[] = [
       'Piece 5 — The Devourer’s Maw (Helm): Inside Lord Kemm’s Vault ("The Vault of Linder Kemm"), solve the 6-button display cabinet puzzle in sequence 2 - 3 - 2 - 1 - 1 - 3 to unlock the case holding The Devourer’s Maw!',
       'Final Confrontation (The Devourer’s Realm): With all 5 pieces in your possession, cast Spirit Vision in the Lizard Consulate / speak with the Dreamer spirit to enter the Devourer’s Pocket Realm (Recommended Level 20!).',
       'Inside the realm, the spirits of the armor’s past victims confront the ancient Devourer Dragon. Choose either to Refuse the Dragon and stand with the spirits (triggers an epic Level 20 Dragon boss battle — WARNING: The Devourer is HEALED BY POISON, so avoid Poison/Geomancer poison attacks!) OR accept the Devourer’s dark bargain (consumes the Dreamer’s spirit to awaken the armor without the Dragon fight).',
-      'Completing the realm scales ALL 5 pieces of the Armour of the Devourer to Level 20 and unlocks its full set bonus: Mark of the Devourer (auto-marks a foe for massive bonus damage) and Hunger of the Devourer (killing the marked target resets all cooldowns and restores armor!).',
+      'Completing the realm scales ALL 5 pieces of the Armour of the Devourer to Level 20 and unlocks its full 5-piece set bonus, "Devourer’s Slumber": a random enemy is marked at combat start for bonus damage, and killing the marked target heals you and resets ALL skill cooldowns!',
     ],
     statsOrReward:
-      'Complete Level 20 Awakened Armour of the Devourer (5 pieces — Claws, Steps, Eminence, Heart, Maw; Warfare/Necromancer/Rune Slots + full cooldown reset on marked kills!) and huge boss XP.',
+      'Complete Level 20 Awakened Armour of the Devourer (5 pieces — Claws, Steps, Eminence, Heart, Maw). Pieces roll Strength, Constitution, Warfare, Two-Handed, Dual Wielding, Perseverance, Critical Chance, Accuracy, Initiative, and extra Rune Slots (no Necromancer bonuses), plus the "Devourer’s Slumber" 5-piece set bonus (mark a foe; killing it heals and resets all cooldowns) and huge boss XP.',
     deNotes:
       'Definitive Edition "Four Relics of Rivellon" quest (built-in, does NOT disable Steam achievements). Remember the Devourer heals from Poison damage — rely on Physical, Fire, Air, or Water burst instead!',
     relatedIds: [
@@ -999,17 +999,17 @@ export const ACT4_QUESTS: GrimoireEntry[] = [
       'Bring your four earlier Contamination pieces from Acts I–II AND a character with high Persuasion (~5) before equipping the final piece — and beware of Poison immunity and Retribution damage inside the hidden laboratory!',
     requirements: ['combat', 'persuasion', 'wits', 'elf'],
     coordinates: 'X:375, Y:229',
-    hint: 'Search near the Arx Schoolhouse / municipal district (approx. X:375, Y:229) for a hidden hatch descending into an underground Magister laboratory overrun by glowing spores.',
+    hint: 'Search the water’s edge behind the Magister Barracks (approx. X:375, Y:229) for a hidden hatch descending into an underground Magister laboratory overrun by glowing spores.',
     walkthrough: [
-      'Prerequisites: Hold your Act I–II Contamination Armor pieces (Greaves, Boots, Cuirass, and Gauntlets). This Act IV finale encounter takes place regardless of Daeyena’s fate in Act II.',
-      'Locate the hidden Spore Laboratory hatch near the Arx Schoolhouse / municipal area (approx. X:375, Y:229; Recommended Level 19) and descend into the overgrown underground Magister lab.',
+      'Prerequisites: Hold your Act I–II Contamination Armor pieces (Greaves, Boots, Cuirass, and Gauntlets). This Act IV finale encounter takes place regardless of Daeyena’s fate in Act II — but if Daeyena SURVIVED Act II, she appears in this Arx lab alongside (and allied with) the Contaminated Horror, so expect an extra foe.',
+      'Locate the hidden Spore Laboratory hatch behind/south of the Magister Barracks, by the sewer water grate (go through the locked eastern side of the Barracks and jump down the southern ledge; approx. X:375, Y:229; Recommended Level 19), and descend into the overgrown underground Magister lab.',
       'Inside the laboratory, confront the corrupted Paladin Keele (wearing the Helm of Contamination!) alongside the massive Contaminated Horror and spore-infected foes.',
       'COMBAT WARNING: Spore enemies are immune to Poison (poison heals them!) and plant minions reflect damage via Retribution. Use Fire/Physical burst, keep attackers protected with Living on the Edge / high Armor, and focus down Paladin Keele and the Contaminated Horror.',
       'Loot the 5th and final piece — The Helm of Contamination — from Paladin Keele.',
-      'BANISHING THE SPORE ENTITY: Equip the Helm of Contamination on a character with strong Persuasion (~5 Persuasion recommended) and pass the Persuasion dialogue check to banish the sentient spore entity cleanly — upgrading all 5 pieces of the Contamination Armor set to Level 19 (permanent Poison Immunity, massive Constitution/Geomancer bonuses, and automatic explosive spore triggers)!',
+      'BANISHING THE SPORE ENTITY: Equip the Helm of Contamination on a character with strong Persuasion (~5 Persuasion recommended) and pass the Persuasion dialogue check to banish the sentient spore entity cleanly — upgrading all 5 pieces of the Contamination Armor set to Level 19 and activating the 5-piece "Rooting Corruption" set bonus: +75% Poison Resistance (stacking with the pieces’ own Poison Resistance to well over 100%, so Poison heals you), Bleeds Poison, and a 90% Poison retaliation projectile fired once per turn when you take physical damage!',
     ],
     statsOrReward:
-      'Helm of Contamination & complete Level 19 5-piece Contamination Armor Set (permanent Poison immunity, Geomancer/Constitution scaling, explosive Spore aura) plus Level 19 boss XP.',
+      'Helm of Contamination & complete Level 19 5-piece Contamination Armor Set ("Rooting Corruption" set bonus: +75% Poison Resistance stacking past 100% with piece bonuses, Bleeds Poison, 90% Poison retaliation projectile once per turn on physical damage) plus Level 19 boss XP.',
     deNotes:
       'Definitive Edition "Four Relics of Rivellon" quest (built-in, does NOT disable Steam achievements). Equip the Helm on your highest-Persuasion character (~5) first so you do not fail the entity banishment check!',
     relatedIds: [
@@ -1095,10 +1095,10 @@ export const ACT4_QUESTS: GrimoireEntry[] = [
       '1. Snuff Out the Candles (Standard / Much Easier Fight): Extinguish the sea of candles (sacrificing the bound souls) to strip Adramahlihk of his godlike empowerment, making him far more manageable inside the Black House. (If Lohse is a companion rather than your Avatar, she requires >=60 Attitude or a Persuasion check to willingly snuff the candles.)',
       '2. Refuse to Snuff the Candles (Self-Imposed Extreme Challenge): Spare the thousands of souls and face FULL-STRENGTH Adramahlihk inside the Black House! Note: "Doctor: Heal Thyself" unlocks simply for defeating Adramahlihk regardless of whether you snuffed the candles or not.',
       'CRITICAL LOHSE MECHANIC DURING THE FIGHT: If Adramahlihk stays alive for 3 full rounds against Lohse, he permanently seizes control of Lohse’s mind and turns her against your party (game over if Lohse is your Avatar!). Burst him down within 2–3 turns using Lady Kemm’s Green Tea, Source skills, and hard CC!',
-      'Slaying Adramahlihk frees Lohse forever (unlocking "Doctor: Heal Thyself", and if Lohse is a companion, banishing her demon also unlocks "An Apple a Day"!). Speak with Lohse afterward (and accept her gift) to witness her iconic musical finale, "Sing for Me", and unlock her triumphant Epilogue.',
+      'Slaying Adramahlihk frees Lohse forever (unlocking "Doctor: Heal Thyself"). Banishing her demon this way — having accepted Malady’s help, killed him before his 3-turn possession completes, and made no deals with the Doctor — also unlocks "An Apple a Day" with Lohse as either Companion or Main Character (Companion is historically the most reliable trigger). Speak with Lohse afterward (and accept her gift) to witness her iconic musical finale, "Sing for Me", and unlock her triumphant Epilogue.',
     ],
     statsOrReward:
-      'Lohse’s permanent freedom, iconic "Sing for Me" musical sequence, massive Origin/boss XP, Adramahlihk’s loot, "Doctor: Heal Thyself", and "An Apple a Day" (as companion).',
+      'Lohse’s permanent freedom, iconic "Sing for Me" musical sequence, massive Origin/boss XP, Adramahlihk’s loot, "Doctor: Heal Thyself", and "An Apple a Day" (Lohse as Companion or Main Character; Companion is the most reliable trigger).',
     deNotes:
       'Widely acclaimed as the standout Origin climax in DOS2:DE. Always make a hard manual save right outside the Black House before speaking to Malady!',
     relatedIds: [
@@ -1237,8 +1237,8 @@ export const ACT4_QUESTS: GrimoireEntry[] = [
       'Step 1 — Opening the Cathedral Floor (Two Paths):',
       '— Path A (True Path of Blood — Pure Soul): Have a character who has NEVER killed anyone (zero killing blows!), NEVER stolen, NEVER used Source Vampirism, and NEVER sworn to the God King step onto the altar and answer truthfully. Lucian’s statue grants permanent Wings ("Pure"), unlocks the "Puritan’s Walk" Steam achievement, and immediately opens the stairwell! (Pro Tip: Hire a brand-new Mercenary from Sergeant Zrilla aboard the Lady Vengeance — they start with a 100% spotless record and pass the trial effortlessly!)',
       '— Path B (Standard Bypass): Complete "A Craftsman of Dreams and Nightmares" and "Finding Lord Arhu" to obtain Toymaker Sanders’s Source Amulet (equipped and charged to 5/5 Source charges) and the Scroll of Atonement (desk password "Giyora"). Insert the Charged Source Amulet into the altar behind Lucian’s statue and read/use the Scroll of Atonement to reveal the hidden stairwell!',
-      'Step 2 — The Puppet & Lever Room: Descend into the crypt. Explosive Source Puppets patrol the room and respawn until you solve the lever code! Cast Spirit Vision to read the ghostly hints, then pull ONLY the five levers spelling out P - O - W - E - R (ignore every decoy lever!) to unlock the heavy door into the Pipe Room.',
-      'Step 3 — The Three-Element Pipe Puzzle: In the next chamber, align the pipe valves and bless the fluids to route ALL THREE blessed elements — Blessed Fire, Blessed Water, and Blessed Blood — into their matching receptacles, activating the final mechanism that opens the descent into Lucian’s Tomb.',
+      'Step 2 — The Elemental Pipe Puzzle (FIRST crypt room): Descend into the crypt and use the altar to rotate the pipe tiles until three unbroken conduits connect the Fire, Water, and Blood sources to their matching receptacles. Blessed Fire and Blessed Water flow on their own from their sources — the only fluid you must create yourself is the blood: pool Blood on the iron floor grate (Blood Rain, Flesh Sacrifice, or an injured character) and cast Bless on that puddle to make Blessed Blood. Activate the flow while all three Blessed conduits are routed to open the way deeper into the crypt.',
+      'Step 3 — The Puppet & Lever ("Death") Room (SECOND crypt room): Source Puppets patrol this chamber and keep reviving unless drained with Source Vampirism. Cast Spirit Vision to read the ghostly hints, then pull ONLY the five lettered levers spelling out P - O - W - E - R (ignore every decoy lever!) to open the final passage toward Lucian’s Tomb.',
       'FINAL CHECKPOINT: Make a permanent hard manual save BEFORE entering the hatch into Lucian’s Tomb — you can never return to Arx once you descend!',
     ],
     statsOrReward:
@@ -1279,7 +1279,7 @@ export const ACT4_QUESTS: GrimoireEntry[] = [
     coordinates: 'X:318, Y:440',
     hint: 'Descend from the Cathedral crypt into the sanctum of Lucian’s Tomb, confront the rivals awaiting you at the throne, and decide the ultimate fate of Divinity and Rivellon.',
     walkthrough: [
-      'Descend from the Cathedral Pipe Room ("The Path of Blood") into the heart of Lucian’s Tomb (Recommended Level 20–21; stock up on Lady Kemm’s Green Tea, Glowing Idols of Rebirth, and Anathema before entering!).',
+      'Descend past the Cathedral crypt’s Puppet & Lever Room ("The Path of Blood") into the heart of Lucian’s Tomb (Recommended Level 20–21; stock up on Lady Kemm’s Green Tea, Glowing Idols of Rebirth, and Anathema before entering!).',
       'MAJOR REVELATION: Waiting inside the Tomb are Dallis, Vredeman (secretly Braccus Rex in disguise!), and Lucian the Divine — alive! Lucian explains his plan to purge all Source from Rivellon to permanently seal the Veil against the Void.',
       'Pre-Battle Choice:',
       '— Refuse to Surrender Your Source (Standard 2-Phase Fight): Fight Lucian, Dallis, Vredeman, and their allies (including Gareth as a Silent Monk if he wasn’t saved in Act III!). When Lucian or Dallis drops low, Braccus Rex shatters his chains and triggers Phase 2 by summoning the Kraken — which in turn summons Linder Kemm, Isbeil, and The Sallow Man!',
