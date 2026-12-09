@@ -1221,18 +1221,18 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-reapers-coast',
     missableWarning:
-      'Used to open a hidden Driftwood basement hatch AND requested by an Undertavern quest giver—use it on the hatch first, or pickpocket it back after turning in the quest!',
+      'Used to open a magically sealed hatch inside Wrecker’s Cave (holding the gem that unlocks a Driftwood cellar secret) AND requested by an Undertavern quest giver—use it in the cave first, or pickpocket it back after turning in the quest!',
     requirements: ['combat', 'thievery'],
     coordinates: 'X:580, Y:545',
     statsOrReward:
-      'Level 11 Amulet • +1 Constitution, +1 Necromancer, +20% Fire Resistance, Reflects 10% Melee Damage as Fire, 1 Empty Rune Slot • Quest Utility: opens the spirit-sealed hatch in Mordus’s Driftwood basement.',
+      'Level 11 Amulet • +1 Constitution, +1 Necromancer, +20% Fire Resistance, Reflects 10% Melee Damage as Fire, 1 Empty Rune Slot • Quest Utility: unlocks the magical secret hatch in Wrecker’s Cave containing the Glowing Eye gem (the gem — not the amulet — opens the Ornate Skull in Mordus’s Driftwood basement).',
     hint: 'Carried by the Source-corrupted dwarf deep inside the Voidwoken caverns of Reaper’s Bluffs.',
     walkthrough: [
       'Travel southwest from Driftwood into Reaper’s Bluffs and enter Wrecker’s Cave (beware the Voidwoken ambush that splits your party upon entering!).',
       'Reunite your party via Teleporter Pyramids or waypoints and push deep into Mordus’s underground Source chamber (around X:580, Y:545).',
       'Defeat Mordus (focus him down quickly before he consumes a corpse to transform into Mordus’Akaim, or keep him knocked down/stunned).',
       'Either kill Mordus and loot Mordus’ Amulet, or spare him in exchange for Source Mastery (he hands over the amulet peacefully, and you can still resolve his fate afterward).',
-      'Tip: Use Mordus’ Amulet to open the locked skull hatch in Mordus’s Driftwood cellar, then turn it in to Lohar for Lohar’s Two-Handed Source Hammer—and pickpocket the amulet right back from Lohar if you want to keep wearing it!',
+      'Tip: While still in Wrecker’s Cave, use Mordus’ Amulet to unlock the magical secret hatch and loot the Glowing Eye gem (which opens the Ornate Skull in Mordus’s Driftwood basement for "A Taste of Freedom"; Thievery 5 also bypasses the skull). Then turn the amulet in to Lohar for Lohar’s Two-Handed Source Hammer—and pickpocket it right back from Lohar if you want to keep wearing it!',
     ],
     relatedIds: [
       'u-a2-lohars-two-handed-source-hammer',
@@ -1379,7 +1379,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-reapers-coast',
     missableWarning:
-      'Requires Teleportation or an Undead/Deathfog-immune approach at the coastal shipwreck—collect before leaving Reaper’s Coast! Do NOT hand it away permanently if you want the only +2 Lucky Charm amulet in DOS2.',
+      'Requires Teleportation or an Undead/Deathfog-immune approach at the coastal shipwreck—collect before leaving Reaper’s Coast!',
     requirements: ['teleport', 'undead'],
     coordinates: 'X:134, Y:110',
     statsOrReward:
@@ -1390,7 +1390,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
       'Travel to the western shoreline of Reaper’s Bluffs near the wreck of the Peacemaker (around X:134, Y:110), which is choked with lethal Deathfog.',
       'Either send an Undead character (such as Fane) straight through the Deathfog, cast Tornado to disperse it, or use Teleportation to pull the locked chest out of the ship’s wreckage onto safe ground.',
       'Open the chest to claim Captain’s Compass Amulet.',
-      'Tip: Keep this amulet on your party’s Lucky Charm character all game—if you hand it to Captain Ablewether for quest XP, you can still pickpocket it back or choose to keep it.',
+      'Tip: There is no turn-in option for the amulet — you always keep it, so equip it on your party’s Lucky Charm character for the rest of the game.',
     ],
     deNotes:
       'The single best Lucky Charm neck piece in the entire game (+2 Lucky Charm + 1 Rune Slot), invaluable from Act II straight through Act IV.',
@@ -1567,7 +1567,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-reapers-coast',
     missableWarning:
-      'Buy or pickpocket BEFORE finishing the undead Cloisterwood trader’s questline, as completing her quest causes her to vanish (unless you kill her to loot it).',
+      'Buy or pickpocket BEFORE finishing the undead Cloisterwood trader’s questline, as completing her quest permanently closes her shop (unless you kill her to loot it).',
     requirements: [],
     coordinates: 'X:346, Y:288',
     statsOrReward:
@@ -1576,7 +1576,7 @@ export const ACT2_UNIQUE_ITEMS: GrimoireEntry[] = [
     walkthrough: [
       'Travel into Cloisterwood north of Stonegarden / Driftwood Fields and locate Eithne the Trader near the ruined archway (around X:346, Y:288).',
       'Open her trade stock IMMEDIATELY—before bringing her the Corpse Explosion skillbook for "Eithne the Trader"—and purchase An Mey Falin.',
-      'Fallback: If you confront and defeat Eithne (or encounter her hostile fate later), An Mey Falin can also be looted from her remains.',
+      'Fallback: If you confront and defeat Eithne — or find her dead in a Stonegarden crypt after delivering Corpse Explosion — An Mey Falin may also be looted from her remains.',
     ],
     deNotes:
       'Widely considered the best physical/Warfare belt in Act II—and a premier candidate to sell to Fletcher Corbin Day before Act IV to scale it to Level 18.',

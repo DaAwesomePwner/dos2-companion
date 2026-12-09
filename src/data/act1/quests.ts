@@ -235,11 +235,11 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
     missableWarning:
       'Encounter the elven traveller on the northern beach before sailing off Reaper’s Eye. Sparing vs. killing her alters how the armor upgrades in Act II.',
     requirements: ['combat', 'elf'],
-    coordinates: 'X:130, Y:255',
+    coordinates: 'X:312–338, Y:359–362',
     hint: 'Explore past the Hidden Alcove along the northern shoreline beyond the aggressive turtles to find a freshly stranded shipwreck.',
     walkthrough: [
       'Head north through the Hidden Alcove (where Fane is recruited) and defeat the Void-Touched Turtles along the northern beach.',
-      'Continue along the shore to the wrecked ship (approx. X:130, Y:255), where three Magisters (Ellwin, Krendt, and Swentin) have cornered the elven Scion, Daeyena.',
+      'Continue along the shore to the wrecked ship on the northern shoreline (approx. X:312–338, Y:359–362), where three Magisters (Ellwin, Krendt, and Swentin) have cornered the elven Scion, Daeyena.',
       'Recommended Path (Keep Daeyena Alive for Full Questline): Intervene and defeat the Magisters while keeping Daeyena alive. She thanks you and departs to reappear in Act II (Reaper’s Coast), allowing you to evolve and collect the entire Contamination set organically.',
       'Important Elf Bonus: After the battle, loot the Contaminated Magister’s Foot from the fallen Magisters on the wreck and have an Elf (or Fane in Elf form) eat it to learn the "Trigger Spores" skill early.',
       'Alternate Path (Early Loot): If Daeyena dies or you kill her here, you immediately loot the Boots of Contamination and Greaves of Contamination from her body (and an Elf can eat her remains for Trigger Spores), though you forfeit her Act II encounter.',
@@ -962,7 +962,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'Inside the cavern, prepare for a tough Level 6 fight against Radeka, her undead minions, and Carrion Beetles. (Tip: Talking to Radeka lets her kiss and Disease your lead character; either start combat from range or remove Disease with First Aid/Bless. Keep Magic Armor up against her Charm spells!)',
       'Loot the Purging Wand (plus Radeka’s Thorn and Rose) from Radeka’s body (or pickpocket the wand with Thievery 2 before fighting).',
       'Return the Purging Wand to Slane at X:575, Y:160. He transforms into his draconic form, rewards you with XP, and promises to aid you — later, when you approach the Shriekers guarding Alexandar’s camp, Slane swoops down and annihilates them automatically!',
-      'Optional Murder-Hobo Note: Killing Slane instead (or attacking him after turning in the wand) drops the unique Level 8 one-handed sword Fang of the Winter Dragon, though killing him forfeits his Shrieker-clearing flyby.',
+      'Optional Murder-Hobo Note: Killing Slane instead (or attacking him after turning in the wand) drops the unique Level 9 one-handed sword Fang of the Winter Dragon, though killing him forfeits his Shrieker-clearing flyby.',
     ],
     statsOrReward:
       'Quest XP, automatic destruction of the Harbour Shriekers; Radeka’s Thorn (unique wand); optional Fang of the Winter Dragon (if Slane is killed).',
@@ -1284,10 +1284,10 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'Complete or bypass "The Gargoyle’s Maze" and enter Braccus Rex’s Tower.',
       'Inside the tower (approx. X:628, Y:630), locate the Steel-Banded Chest radiating a dark curse.',
       'Cast Bless directly on the chest to lift the seal (trying to open it unblessed fails/triggers danger).',
-      'Open the cleansed chest to claim the Devourer’s Claws (unique Strength gloves with a rune slot). Picking them up triggers the haunting "Voice of the Flame" and updates the quest to track the remaining four Devourer pieces across Acts II, III, and IV.',
+      'Open the cleansed chest to claim the Devourer’s Claws (unique Strength gloves; no rune slot at Level 6 or when upgraded to Level 20). Picking them up triggers the haunting "Voice of the Flame" and updates the quest to track the remaining four Devourer pieces across Acts II, III, and IV.',
     ],
     statsOrReward:
-      'Devourer’s Claws (unique gauntlets with Rune Slot; piece 1 of 5 of the Armour of the Devourer) and quest progression through Act IV.',
+      'Devourer’s Claws (unique gauntlets, 0 rune slots; piece 1 of 5 of the Armour of the Devourer) and quest progression through Act IV.',
     deNotes:
       'Added in Definitive Edition ("Four Relics of Rivellon" — built-in, does NOT disable Steam achievements). Never sell the Devourer’s Claws — collecting all 5 pieces in Act IV scales the entire set to Level 20!',
     relatedIds: [
@@ -1521,12 +1521,12 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'Inspect Alexandar (and speak with him/Gareth) to take the Strange Gem from his neck.',
       'Use the Strange Gem on the sealed door to Dallis’s Cabin on the lower deck and speak the password ("Fortitude") to unlock it. Inside, loot the cabin (including a Teleporter Pyramid!) and read the book containing the Lady Vengeance’s name/song.',
       'Return to the bow of the upper deck and speak to the wooden Figurehead to awaken the Lady Vengeance, then tell Malady you are ready to set sail.',
-      'The Naval Ambush: Dallis, Vredeman, and Gheists board the ship! Your primary objective is to protect Malady for 4–5 turns while she channels her escape spell (keep her healed/armored and teleport melee Gheists away from her). Achievement Warning: Earning "Swashbuckler" requires killing EVERY enemy minion on deck before escaping — do NOT force Dallis to retreat (or beat Vredeman) first, as that triggers "Hammered" and ends the battle immediately, preventing "Swashbuckler"!',
+      'The Naval Ambush: Dallis, Vredeman, and Gheists board the ship! Your primary objective is to protect Malady for 4–5 turns while she channels her escape spell (keep her healed/armored and teleport melee Gheists away from her). Achievement Warning: Earning "Swashbuckler" requires killing EVERY enemy minion on deck before escaping — do NOT force Dallis to retreat (or beat Vredeman) first, as that ends the battle immediately and prevents "Swashbuckler"! (Forcing Dallis to retreat here does NOT award "Hammered" — that achievement only unlocks at the Fort Joy front gate.)',
     ],
     statsOrReward:
-      'Lady Vengeance becomes your mobile base for Acts II–IV (with Magic Mirror & storage chest), first Teleporter Pyramid, major XP, and optional "Swashbuckler" or "Hammered" ambush achievements.',
+      'Lady Vengeance becomes your mobile base for Acts II–IV (with Magic Mirror & storage chest), first Teleporter Pyramid, major XP, the optional "Swashbuckler" ambush achievement, and (if Dallis already retreated at the Fort Joy gate) Blazing Justice + Radiant Aegis from forcing her second retreat.',
     deNotes:
-      'Grab the Red Teleporter Pyramid inside Dallis’s Cabin before triggering the battle! Remember: "Swashbuckler" (kill every enemy minion before escaping) and forcing Dallis to retreat ("Hammered", which ends the fight early and drops unique loot) conflict unless you kill all minions BEFORE dropping Dallis’s HP.',
+      'Grab the Red Teleporter Pyramid inside Dallis’s Cabin before triggering the battle! Remember: "Swashbuckler" (kill every enemy minion before escaping) and forcing Dallis to retreat (which ends the fight early and drops Blazing Justice + Radiant Aegis if she already retreated at Fort Joy) conflict unless you kill all minions BEFORE dropping Dallis’s HP. "Hammered" is NOT available here — it only unlocks at the Fort Joy front gate.',
     relatedIds: [
       'q-a1-origin-lohse',
       'q-a1-escape-from-reapers-eye',
@@ -1565,7 +1565,7 @@ export const ACT1_QUESTS: GrimoireEntry[] = [
       'Speak with your companions (including optional romance/bond moments below deck) and approach the Figurehead/Malady when ready to dock at Reaper’s Coast, officially starting Act II!',
     ],
     statsOrReward:
-      'Completes Act I, unlocks the "Sails That Glance in the Sun" Steam achievement, and launches Act II (Reaper’s Coast).',
+      'Completes Act I, unlocks the "Heaven’s Gate" Steam achievement (Enter the Hall of Echoes), and launches Act II (Reaper’s Coast).',
     deNotes:
       'Before disembarking at Reaper’s Coast, check the secret room beneath Dallis’s cabin on the Lady Vengeance’s lower deck (reached via the hidden hatch/pressure plate or by using the Red Teleporter Pyramid) to pick up the second (Blue) Teleporter Pyramid, and speak with Tarquin, Han, and Malady.',
     relatedIds: [

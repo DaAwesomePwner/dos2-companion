@@ -100,7 +100,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     walkthrough: [
       'Equip any charged Purging Wand (found in Braccus Rex’s Vault or looted from Radeka the Witch) or the Corrupted Tyrant’s Helm (found in Braccus Rex’s Armory) to gain the Purge skill on your hotbar.',
       'Use Purge from maximum range (just outside their lethal sightline) to instantly eliminate Shriekers guarding the Abandoned Camp and dock approach.',
-      'Warning on the Corrupted Tyrant’s Helm: using its Purge skill 3 times breaks its seal and spawns a hostile Level 6 demon; defeating the demon permanently cleanses the helm (removing Purge).',
+      'Warning on the Corrupted Tyrant’s Helm: using its Purge skill 3 times breaks its seal and spawns the hostile Level 7 demon Krylr the Kettlegrinder; defeating the demon permanently cleanses the helm (removing Purge).',
       'Depleted Purging Wands can be recharged for free by Gratiana at the Sanctuary of Amadia once you return her Soul Jar.',
     ],
     deNotes:
@@ -704,7 +704,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     walkthrough: [
       'Source 1 — Braccus Rex’s Vault (Dark Cavern): After passing Trompdoy’s illusions into the treasure room, grab the working Purging Wand from the stone altar (ignore the nearby Drained Wand unless you plan to recharge it).',
       'Source 2 — Radeka the Witch’s Cave: Defeat Radeka inside her cave in the eastern Hollow Marshes (near Slane) and loot her Purging Wand; you can hand this wand to Slane to free him.',
-      'Source 3 — Braccus Rex’s Armory (Decrepit Ruins): Bless the cursed lever behind the ruins where Gareth fights Magisters to unlock the Armory and claim the Corrupted Tyrant’s Helm (3 charges of Purge before unleashing a level 6 demon).',
+      'Source 3 — Braccus Rex’s Armory (Decrepit Ruins): Bless the cursed lever behind the ruins where Gareth fights Magisters to unlock the Armory and claim the Corrupted Tyrant’s Helm (3 charges of Purge before unleashing the Level 7 demon Krylr the Kettlegrinder).',
       'Free Refills — Gratiana (Sanctuary of Amadia): After retrieving Gratiana’s Soul Jar from Braccus’s Vault and returning it to her intact, speak with her to recharge any depleted Purging Wand for free.',
     ],
     relatedIds: [
@@ -806,11 +806,12 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'Smashing the wrong Soul Jar can permanently kill a friendly merchant or lock you out of quest rewards—inspect every label carefully.',
     requirements: ['wits'],
     statsOrReward:
-      'Resolves Withermoore’s Soul Jar, The Eternal Worshipper (Gratiana), Trompdoy’s fate, and A Fate Worse Than Death (Gwick, Rask, Tamsyn) for huge Act I XP, epic loot, and free Purging Wand refills.',
-    hint: 'One Soul Jar is hidden inside Fort Joy’s Ancient Passage beneath the square, while five more sit inside Braccus Rex’s Vault in the Hollow Marshes.',
+      'Resolves Withermoore’s Soul Jar, The Eternal Worshipper (Gratiana), Trompdoy’s fate, and A Fate Worse Than Death (Gwick, Rask, Tamsyn), and Threads of a Curse (Captain Sech Zapor) for huge Act I XP, epic loot, and free Purging Wand refills.',
+    hint: 'One Soul Jar is hidden inside Fort Joy’s Ancient Passage beneath the square, while six more sit inside Braccus Rex’s Vault in the Hollow Marshes.',
     walkthrough: [
       'Withermoore’s Soul Jar (Fort Joy Dungeon / Ancient Passage): Enter the Holding Cells / Ancient Passage via the Fort Joy Square statue hatch. Among the glowing jars on the pedestals, ONLY the one labeled "Withermoore" (the plain/intact one identified by inspecting labels) is real—touching fake jars triggers traps or combat. Smash or absorb it to free Withermoore and unlock his secret passage.',
-      'Braccus Rex’s Vault (Dark Cavern — 5 Soul Jars): Inside the Vault’s treasure sanctum, collect all five named Soul Jars from the alcoves: Gratiana, Trompdoy, Gwick, Rask, and Tamsyn.',
+      'Braccus Rex’s Vault (Dark Cavern — 6 Soul Jars in DE): Inside the Vault’s treasure sanctum, collect all six named Soul Jars: Gratiana, Trompdoy, Gwick, Rask, Tamsyn, and (Definitive Edition) Captain Sech Zapor.',
+      'Captain Sech Zapor’s Soul Jar: KEEP it intact for the Four Relics of Rivellon quest "Threads of a Curse".',
       'Gratiana’s Soul Jar: DO NOT smash it if you want her alive—return it intact to Gratiana at the Sanctuary of Amadia to complete The Eternal Worshipper, earn XP/loot, and unlock free Purging Wand refills.',
       'Trompdoy’s Soul Jar: Smash it (or absorb Source from it once your collar is off) to finally grant Trompdoy peace.',
       'Gwick, Rask & Tamsyn’s Soul Jars: Carry them into Braccus Rex’s Tower (past Gargoyle’s Maze). For maximum XP, defeat the three undead necromancers in combat first, then smash their jars afterward so they cannot resurrect.',
@@ -849,13 +850,13 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     multiActSet: 'vulture-set',
     coordinates: 'X:255, Y:125',
     statsOrReward:
-      'Triggers "Keep Calm and Carrion" and unlocks the crafting recipes for Source-Infused Meat and the 4-piece Vulture Armor Set (completed in Act II — Reaper’s Coast).',
+      'Triggers "Keep Calm and Carrion" and unlocks the crafting recipes for Source-Infused Meat and the 5-piece Vulture Armor Set (completed in Act II — Reaper’s Coast).',
     hint: 'Search the wooden desk inside the High Judge’s private office on the upper floor of Fort Joy Keep.',
     walkthrough: [
       'Reach the upper floor of Fort Joy Castle / Keep and enter High Judge Orivand’s private chambers (either by defeating Orivand, sneaking past, or climbing up via the outer ladder/vines).',
       'Locate the book titled "Dwarven Customs and Traditions" resting on Orivand’s desk (X:255, Y:125).',
       'Read the book to start the "Keep Calm and Carrion" questline and learn the recipe for Source-Infused Meat (Raw Mutton + Earth Essence + Source Orb) and the Vulture Armor set pieces.',
-      'Keep the lore in mind for Act II (Reaper’s Coast), where you will summon Duna’s Undertaker at the southwestern altar near Mordus’s excavation site to obtain Vulture Feathers.',
+      'Keep the lore in mind for Act II (Reaper’s Coast), where you will summon Duna’s Undertaker at the Altar of Duna on Reaper’s Bluffs near Wrecker’s Cave / Mordus’s excavation site to obtain Vulture Feathers.',
     ],
     deNotes:
       'Added in Definitive Edition as part of the free "Four Relics of Rivellon" content update. Even if missed in Act I, you can still initiate the Vulture quest in Act II, but reading Orivand’s copy gives you the recipes right away.',
@@ -930,7 +931,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
       'When you later approach the Shrieker-blocked archway leading to Bishop Alexandar at the Abandoned Camp, Slane arrives overhead in dragon form and destroys the Shriekers for you.',
     ],
     deNotes:
-      'Note the trade-off: killing Slane instead drops his unique level 8 sword (Fang of the Winter Dragon), whereas sparing and freeing him grants his Shrieker-clearing aid and avoids a tough fight.',
+      'Note the trade-off: killing Slane instead drops his unique Level 9 sword (Fang of the Winter Dragon), whereas sparing and freeing him grants his Shrieker-clearing aid and avoids a tough fight.',
     relatedIds: [
       'sk-a1-purge',
       'col-a1-purging-wands',
@@ -1136,7 +1137,7 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     hint: 'Look for a distressed animal wandering near the northern Hollow Marshes slopes who survived an ancient affliction—guiding her toward refuge at the Seekers’ camp can lead to an unexpected reward.',
     walkthrough: [
       'Learn Bless inside Braccus Rex’s Vault and have your Source Collar removed so you can cast it.',
-      'Locate the Burning Pigs wandering near the Hollow Marshes ruined tower/bridge and cast Bless on them (blessing the first pig spawns an undead lizard named Scapor—defeat or persuade him).',
+      'Locate the Burning Pigs wandering near the Hollow Marshes ruined tower/bridge and cast Bless on them (blessing the first pig spawns an undead lizard named Scapor—persuade her with a Wits check and she drops dead on the spot so you can loot The Illuminator without combat, or defeat her).',
       'Bless all remaining pigs, then walk down toward the frozen northern beach/slope leading to Slane to find the surviving pig named Feder.',
       'Speak with Feder using Pet Pal and tell her to seek refuge at the Sanctuary of Amadia.',
       'CRITICAL STEP: At the Sanctuary of Amadia, speak to the Goddess Statue with empathetic/respectful dialogue so the pool fills with Blessed healing water (angering the statue turns it into cursed blood, which kills Feder instantly!).',
@@ -1342,13 +1343,13 @@ export const ACT1_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     cutoff: 'leave-reapers-eye',
     requirements: ['wits'],
     statsOrReward:
-      'Unlocks Braccus Rex’s inner Vault containing the Statue of the Seven (Bless), a Purging Wand, 5 named Soul Jars, the Band of Braccus (on Trompdoy), and multiple treasure piles.',
+      'Unlocks Braccus Rex’s inner Vault containing the Statue of the Seven (Bless), a Purging Wand, 6 named Soul Jars (including Captain Sech Zapor’s in DE), the Band of Braccus (on Trompdoy), and multiple treasure piles.',
     hint: 'Find the illusory rock wall in the southeastern Hollow Marshes, watch your minimap for an invisible crossing, and answer the talking statue carefully.',
     walkthrough: [
       'Locate the hidden illusory cave wall in the southeastern Hollow Marshes (near the Voidwoken Salamanders between Sanctuary of Amadia and Gargoyle’s Maze) and walk straight through it into the Dark Cavern.',
       'Watch your minimap to walk safely across the invisible bridge over the chasm and battle past Trompdoy’s illusions (loot the Band of Braccus from the true Trompdoy’s body at the end of the hall).',
       'At the Statue of Illusions, solve its riddle by choosing option 1 for the first question and option 2 for the second question (or read the acrostic clue hidden in the statue’s dialogue) to open the sealed door.',
-      'Inside the Vault sanctum: touch the Statue of the Seven to learn Bless, grab the working Purging Wand from the stone altar, and carefully collect all 5 Soul Jars (Gratiana, Trompdoy, Gwick, Rask, Tamsyn) plus the hidden Wits-revealed chests.',
+      'Inside the Vault sanctum: touch the Statue of the Seven to learn Bless, grab the working Purging Wand from the stone altar, and carefully collect all 6 Soul Jars (Gratiana, Trompdoy, Gwick, Rask, Tamsyn, and Captain Sech Zapor) plus the hidden Wits-revealed chests.',
     ],
     relatedIds: [
       'sk-a1-bless',

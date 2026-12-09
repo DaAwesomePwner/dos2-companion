@@ -187,7 +187,7 @@ export const ACT2_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
   {
     id: 'sk-a2-master-of-sparks',
     title: 'Master of Sparks',
-    subtitle: 'Crafted Source Hybrid • 2 AP, 1 Source • Bouncing Melee Sparks',
+    subtitle: 'Crafted Source Hybrid • 1 AP, 1 Source • Bouncing Melee Sparks',
     act: 'act2',
     region: 'driftwood-town',
     category: 'skill',
@@ -196,7 +196,7 @@ export const ACT2_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     cutoff: 'none',
     requirements: ['crafting', 'source'],
     statsOrReward:
-      '2 AP, 1 Source Point, 2 Memory (Requires Pyrokinetic 2, Warfare 2) • Grants Sparkmaster to the caster and nearby allies for 3 turns: every melee attack launches a fiery spark that jumps up to twice between nearby enemies (scales with Intelligence & Pyrokinetic).',
+      '1 AP, 1 Source Point, 2 Memory (Requires Pyrokinetic 2, Warfare 2) • Grants Sparkmaster to the caster and nearby allies for 3 turns: every melee attack launches a fiery spark that jumps up to twice between nearby enemies (scales with Intelligence & Pyrokinetic).',
     hint: 'Combine two skillbooks from complementary elemental and martial disciplines—at least one being a Source skillbook—purchased from Driftwood Square vendors at Level 9+.',
     walkthrough: [
       'Purchase any Pyrokinetic skillbook (Trader Ovis in Driftwood Square) and any Warfare skillbook (Trader Haran in Driftwood Square), ensuring at least ONE is a Source skillbook.',
@@ -840,7 +840,7 @@ export const ACT2_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     multiActSet: 'swornbreaker',
     statsOrReward:
       'Provides the Swornbreaker crafting schematic to Almira (recruiting her onto the Lady Vengeance for Acts II–IV) while still letting you claim Ryker’s XP and Source Point if turned in to Ryker first.',
-    hint: 'Retrieve the inscribed tablet deep inside the Blackpits Ancient Temple, then carefully plan whether to visit the Stonegarden scholar or the Paradise Downs succubus first.',
+    hint: 'Retrieve the inscribed tablet deep inside the Blackpits Ancient Temple, then carefully plan whether to visit the Stonegarden scholar or the Paradise Downs sorceress first.',
     walkthrough: [
       'Fight past Eternal Aetera inside the Ancient Temple beneath the Blackpits Mines and loot the Ancient Stone Tablet from the stone sarcophagus/altar behind her.',
       'OPTIMAL ORDER (Both Rewards): Bring the Ancient Stone Tablet to Ryker in Stonegarden Mansion FIRST. Hand it over and follow him down into his cellar—Ryker betrays you mid-ritual and turns hostile, allowing you to claim his Source Point/XP, defeat him, and loot the Ancient Stone Tablet right back off his corpse!',
@@ -909,10 +909,10 @@ export const ACT2_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     requirements: ['persuasion'],
     statsOrReward:
       'Persuading Gareth to let go of vengeance keeps him steady and allied aboard the Lady Vengeance through Act III and Arx (avoiding a tragic confrontation with Alexandar/Gareth on the Nameless Isle) and can award the Hero tag.',
-    hint: 'Visit the charred farmhouse along the eastern side of Driftwood Fields / Paradise Downs and speak carefully with Gareth at his family’s graves and at Jonathan’s cabin.',
+    hint: 'Look for Gareth at two separate places — a Magister’s shack north of Driftwood Fields and his family’s farm in Paradise Downs — and speak carefully with him at both.',
     walkthrough: [
-      'First encounter (Optional — Jonathan’s Farmhouse, Paradise Downs): Find Gareth confronting Magister Jonathan inside a farmhouse near Paradise Downs. If you intervene before he kills Jonathan (or let him resolve it and talk him down afterward), you begin steering his temperament.',
-      'Second encounter (Gareth’s Family Farm, northeastern Driftwood Fields): Find Gareth digging graves beside his murdered parents.',
+      'First encounter (Optional — Jonathan’s shack, north of Driftwood Fields, approx. X:386, Y:276): Find Gareth confronting Magister Jonathan inside his shack. If you intervene before he kills Jonathan (or let him resolve it and talk him down afterward), you begin steering his temperament.',
+      'Second encounter (Gareth’s parents’ farm, Paradise Downs, approx. X:695, Y:276 — a different location from Jonathan’s shack): Find Gareth digging graves beside his murdered parents.',
       'Choose compassionate, Persuasion-backed dialogue urging Gareth to forgive, remember who he is, and abandon blind vengeance rather than feeding his rage.',
       'Consequence: A vengeful Gareth spirals into reckless fury in Act III (attempting to assassinate Alexandar and potentially turning hostile or dying), whereas a calmed Gareth remains a loyal Seeker ally and vendor on the Lady Vengeance.',
     ],
@@ -1356,13 +1356,13 @@ export const ACT2_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     cutoff: 'leave-reapers-coast',
     requirements: ['wits', 'thievery', 'spirit-vision'],
     statsOrReward:
-      'Unlocks Mordus’s concealed Driftwood basement containing Source lore, dwarven conspiracy notes, a creepy Lich/corpse puzzle, and the clue connecting Mordus’s Amulet to the secret Skull Relief door inside Wrecker’s Cave.',
+      'Unlocks Mordus’s concealed Driftwood basement containing Source lore, dwarven conspiracy notes, a creepy Lich/corpse puzzle, and the Ornate Skull mechanism that opens with the Glowing Eye gem (looted from the Mordus’s Amulet–sealed hatch inside Wrecker’s Cave) or Thievery 5.',
     hint: 'Investigate the locked house in western Driftwood belonging to Lohar’s missing lieutenant, sweep the floor with high Wits, and cast Spirit Vision downstairs.',
     walkthrough: [
       'Locate Mordus’s house on the western side of Driftwood Town (pick the door lock with Thievery or obtain the key via Lohar’s investigation).',
       'Move/inspect the rug and furniture on the floor with a high-Wits character to spot the hidden trapdoor leading into Mordus’s subterranean cellar.',
       'Descend into the basement, disarm traps, and cast Spirit Vision to speak with the spirits lingering around his gruesome Source workbench.',
-      'Solve the basement’s locked inner chamber (using the corpse/gem clue and lever) to loot Mordus’s notes—remember to bring Mordus’s Amulet from Wrecker’s Cave back to the Skull Relief inside Wrecker’s Cave (and inspect the dwarven letter for Lohar’s quest!).',
+      'Spot the Ornate Skull in the cellar wall with high Wits and insert the Glowing Eye gem — obtained by using Mordus’s Amulet on the magical secret hatch inside Wrecker’s Cave — or bypass the skull directly with Thievery 5 ("Infiltration") to open the inner vault and loot Mordus’s notes (and inspect the dwarven letter for Lohar’s quest!).',
     ],
     relatedIds: [
       'sk-a2-spirit-vision',
@@ -1415,16 +1415,16 @@ export const ACT2_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'leave-reapers-coast',
     missableWarning:
-      'Do not sell or discard Mordus’s Amulet before unlocking the hidden Skull Relief chamber deep inside Wrecker’s Cave!',
+      'Do not sell, discard, or turn in Mordus’s Amulet before using it to unlock the magical secret hatch deep inside Wrecker’s Cave!',
     requirements: ['wits', 'teleport', 'combat'],
     statsOrReward:
-      'Instant party regrouping after the Voidwoken kidnap ambush (via Teleporter Pyramids), a concealed western rear entrance shortcut, and Mordus’s hidden treasure sanctum behind the Skull Relief.',
-    hint: 'Keep Teleporter Pyramids split across your party when entering Wrecker’s Cave—and examine the suspicious skull carving on the cavern wall after defeating Mordus.',
+      'Instant party regrouping after the Voidwoken kidnap ambush (via Teleporter Pyramids), a concealed western rear entrance shortcut, and Mordus’s hidden stash behind the amulet-sealed magical hatch (containing the Glowing Eye gem that opens the Ornate Skull in his Driftwood basement).',
+    hint: 'Keep Teleporter Pyramids split across your party when entering Wrecker’s Cave—and look for a magically sealed hatch near his lair after defeating Mordus.',
     walkthrough: [
       'Ambush Regroup Trick: Shortly inside Wrecker’s Cave, giant Voidwoken kidnap and split your party into four separate sub-chambers. Simply activate a Teleporter Pyramid (or Waypoint out and re-enter) to instantly reunite all four party members without fighting solo!',
       'Secret Rear Shortcut: Along the western cliffs/shoreline outside Wrecker’s Cave, high Wits reveals a concealed rear hatch/passage that drops closer to the deeper shipwreck section of the cave.',
       'Mordus’s Secret Skull Door: After defeating Mordus inside his subterranean lair, loot Mordus’s Amulet from his body (or receive it after sparing him for your Source Point).',
-      'Locate the hidden Skull Relief recess on the cavern wall near Mordus’s ritual area, insert Mordus’s Amulet (or combine the missing gemstone into it first if required), and step inside his secret vault to claim high-level Act II treasure and lore.',
+      'Locate the magical secret hatch near Mordus’s ritual area and use Mordus’s Amulet to unlock it. Loot the Glowing Eye gem inside — it opens the Ornate Skull in Mordus’s Driftwood basement ("A Taste of Freedom"), where Thievery 5 is the only alternative.',
     ],
     relatedIds: [
       'col-a2-yellow-teleporter-pyramid',
@@ -1523,7 +1523,7 @@ export const ACT2_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     requirements: ['teleport', 'bless', 'combat'],
     statsOrReward:
       'Defeats the Level 15 crucified witch Alice Alisceon effortlessly for huge Act II XP, her cellar key (unlocking the Witch’s House cellar in Driftwood Fields), and high-level Epic/Unique loot.',
-    hint: 'A powerful demon hunter lives just down the coastal hill below the burning witch’s Cloisterwood cliff—and remember how Undead enemies react to healing spells.',
+    hint: 'Do not fight the burning witch of Cloisterwood on her own terms — scout the surroundings of her cliff before engaging, and think carefully about where (and beside whom) the battle takes place.',
     walkthrough: [
       'Alice Alisceon floats amidst burning totems on the Cloisterwood cliff above the northern beach. She carries a lethal Pain Aura (permanent Burning/suffering) and opens turn one with a party-wiping fire supernova.',
       'Strategy 1 — The Jahan Cheese (Zero Risk): Keep one character talking to Alice (freezing her in place) or use high-ground range, then chain-Teleport Alice off the northern edge of her cliff down toward the beach right beside Jahan’s cabin. Once she aggros near Jahan, Level 20 Jahan joins combat and obliterates her in 1–2 turns!',
