@@ -1,5 +1,7 @@
 import { useId, useState } from 'react';
-import { ChevronDown, Crosshair, Flame, Gem, PawPrint, Sparkles, Swords, UserCheck, Users } from 'lucide-react';
+import { ChevronDown, Crosshair, EyeOff, Flame, Gem, PawPrint, Sparkles, Swords, UserCheck, Users } from 'lucide-react';
+import type { SpoilerLevel } from '../../types/grimoire';
+import { shouldShowCrossLinkTitles } from '../../state/tacticianSelectors';
 import type { TacticianBuild } from '../../types/tacticianBuilds';
 import { BUILD_DOM_PREFIX, DIFFICULTY_LABELS, ORIGIN_LABELS, ROLE_LABELS } from './labels';
 
@@ -11,6 +13,8 @@ interface BuildCardProps {
   /** Opens a Grimoire entry; without it, BiS gear renders as plain (non-interactive) chips. */
   onJumpToEntry?: (entryId: string) => void;
   getEntryTitle?: (entryId: string) => string | undefined;
+  /** Gear titles can name late-act uniques; in Blind they sit behind an opt-in. Defaults to 'blind'. */
+  spoilerMode?: SpoilerLevel;
 }
 
 function ListBlock({ title, items, ordered = false }: { title: string; items: readonly string[]; ordered?: boolean }) {
@@ -30,14 +34,36 @@ function ListBlock({ title, items, ordered = false }: { title: string; items: re
 
 function KeyGear({
   entryIds,
+  spoilerMode,
   onJumpToEntry,
   getEntryTitle,
 }: {
   entryIds: readonly string[];
+  spoilerMode: SpoilerLevel;
   onJumpToEntry?: (entryId: string) => void;
   getEntryTitle?: (entryId: string) => string | undefined;
 }) {
+  const [optedIn, setOptedIn] = useState(false);
   if (entryIds.length === 0) return null;
+  const count = entryIds.length;
+
+  // Mirrors StepSpoilers: in Blind only the count renders until the player opts in.
+  if (!shouldShowCrossLinkTitles(spoilerMode, optedIn)) {
+    return (
+      <div className="tactician-build__gear">
+        <button
+          type="button"
+          className="btn btn--text tactician-build__gear-toggle"
+          onClick={() => setOptedIn(true)}
+          aria-label={`Show ${count} key gear Grimoire ${count === 1 ? 'entry' : 'entries'} (may spoil)`}
+        >
+          <Gem size={13} aria-hidden="true" />
+          Key gear &amp; items ({count})
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="tactician-build__gear">
       <h5>
@@ -63,6 +89,14 @@ function KeyGear({
             </li>
           );
         })}
+        {optedIn && spoilerMode === 'blind' && (
+          <li>
+            <button type="button" className="btn btn--text" onClick={() => setOptedIn(false)}>
+              <EyeOff size={13} aria-hidden="true" />
+              Hide key gear
+            </button>
+          </li>
+        )}
       </ul>
     </div>
   );
@@ -74,6 +108,7 @@ export function BuildCard({
   loneWolf = false,
   onJumpToEntry,
   getEntryTitle,
+  spoilerMode = 'blind',
 }: BuildCardProps) {
   const [expanded, setExpanded] = useState(false);
   const detailsId = useId();
@@ -164,7 +199,12 @@ export function BuildCard({
         </div>
       )}
 
-      <KeyGear entryIds={build.relatedEntryIds ?? []} onJumpToEntry={onJumpToEntry} getEntryTitle={getEntryTitle} />
+      <KeyGear
+        entryIds={build.relatedEntryIds ?? []}
+        spoilerMode={spoilerMode}
+        onJumpToEntry={onJumpToEntry}
+        getEntryTitle={getEntryTitle}
+      />
 
       <button
         type="button"

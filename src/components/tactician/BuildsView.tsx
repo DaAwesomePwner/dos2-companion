@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Swords, Users } from 'lucide-react';
+import type { SpoilerLevel } from '../../types/grimoire';
 import type { PartyComposition, TacticianBuild } from '../../types/tacticianBuilds';
 import {
   countBuildsByRole,
@@ -18,12 +19,21 @@ export interface BuildsViewProps {
   /** Opens a Grimoire entry (BiS gear cross-links). Optional so the view renders standalone. */
   onJumpToEntry?: (entryId: string) => void;
   getEntryTitle?: (entryId: string) => string | undefined;
+  /** Gates BiS gear titles like step cross-links. Defaults to 'blind' (safest). */
+  spoilerMode?: SpoilerLevel;
 }
 
 const ROLE_FILTERS: BuildRoleFilter[] = ['all', 'physical', 'magical', 'support', 'hybrid'];
 const HIGHLIGHT_MS = 1800;
 
-export function BuildsView({ builds, comps, loneWolf, onJumpToEntry, getEntryTitle }: BuildsViewProps) {
+export function BuildsView({
+  builds,
+  comps,
+  loneWolf,
+  onJumpToEntry,
+  getEntryTitle,
+  spoilerMode = 'blind',
+}: BuildsViewProps) {
   const [role, setRole] = useState<BuildRoleFilter>('all');
   const [pendingJump, setPendingJump] = useState<string | null>(null);
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
@@ -91,6 +101,7 @@ export function BuildsView({ builds, comps, loneWolf, onJumpToEntry, getEntryTit
                 loneWolf={loneWolf}
                 onJumpToEntry={onJumpToEntry}
                 getEntryTitle={getEntryTitle}
+                spoilerMode={spoilerMode}
               />
             ))}
           </div>

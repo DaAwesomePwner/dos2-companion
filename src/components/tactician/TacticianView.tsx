@@ -154,6 +154,7 @@ export function TacticianViewBody(props: TacticianViewProps): JSX.Element {
             loneWolf={profile.loneWolf}
             onJumpToEntry={props.onJumpToEntry}
             getEntryTitle={props.getEntryTitle}
+            spoilerMode={spoilerMode}
           />
         )}
       </div>

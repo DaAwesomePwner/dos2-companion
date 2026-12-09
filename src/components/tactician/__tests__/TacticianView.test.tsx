@@ -188,12 +188,13 @@ describe('WalkthroughView spoiler-safe search', () => {
 describe('BuildsView Lone Wolf notes and BiS Grimoire links', () => {
   const sparks = TACTICIAN_BUILDS.find((build) => build.id === 'build-sparks-battlemage');
 
-  function renderBuilds(loneWolf: boolean, withHandlers = true) {
+  function renderBuilds(loneWolf: boolean, withHandlers = true, spoilerMode: SpoilerLevel = 'hint') {
     return renderToStaticMarkup(
       <BuildsView
         builds={TACTICIAN_BUILDS}
         comps={PARTY_COMPOSITIONS}
         loneWolf={loneWolf}
+        spoilerMode={spoilerMode}
         {...(withHandlers ? { onJumpToEntry: noop, getEntryTitle: (id: string) => `ENTRY-TITLE:${id}` } : {})}
       />,
     );
@@ -229,9 +230,40 @@ describe('BuildsView Lone Wolf notes and BiS Grimoire links', () => {
     expect(html).not.toMatch(new RegExp(`<button[^>]*>${firstId}</button>`));
   });
 
-  it('TacticianView passes the Grimoire handlers through to build cards', () => {
+  it('TacticianView passes the Grimoire handlers through to build cards at Hint+', () => {
+    for (const mode of ['hint', 'walkthrough'] as const) {
+      const html = render(mode, 'builds');
+      for (const build of TACTICIAN_BUILDS) {
+        for (const entryId of build.relatedEntryIds ?? []) {
+          expect(html).toMatch(new RegExp(`<button[^>]*>ENTRY-TITLE:${entryId}</button>`));
+        }
+      }
+    }
+  });
+
+  it('Blind hides every BiS gear title and id behind a per-build opt-in', () => {
     const html = render('blind', 'builds');
-    expect(html).toMatch(new RegExp(`<button[^>]*>ENTRY-TITLE:${sparks!.relatedEntryIds![0]}</button>`));
+    expect(html).not.toContain('ENTRY-TITLE:');
+    expect(html).not.toContain('Key Gear &amp; Items (Grimoire)');
+    for (const build of TACTICIAN_BUILDS) {
+      for (const entryId of build.relatedEntryIds ?? []) expect(html).not.toContain(entryId);
+      if (build.relatedEntryIds?.length) {
+        expect(html).toContain(`Key gear &amp; items (${build.relatedEntryIds.length})`);
+      }
+    }
+  });
+
+  it('BuildsView defaults to Blind gating when no spoiler mode is passed', () => {
+    const html = renderToStaticMarkup(
+      <BuildsView
+        builds={TACTICIAN_BUILDS}
+        comps={PARTY_COMPOSITIONS}
+        loneWolf={false}
+        onJumpToEntry={noop}
+        getEntryTitle={(id) => `ENTRY-TITLE:${id}`}
+      />,
+    );
+    expect(html).not.toContain('ENTRY-TITLE:');
   });
 });
 

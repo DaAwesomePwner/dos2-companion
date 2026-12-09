@@ -987,6 +987,11 @@
   margin-top: 0;
 }
 
+.tactician-build__gear-toggle {
+  align-self: flex-start;
+  color: var(--shield-indigo-soft);
+}
+
 .tactician-gear-chip {
   display: inline-flex;
   align-items: center;
@@ -1267,6 +1272,11 @@
     padding: 2px 6px 6px 2px;
     margin: -2px -6px -6px -2px;
   }
+  /* The rail scrolls; its cards must keep their natural height. Without this,
+     overflow:hidden cards (.tactician-early) get min-height:0 and shrink to fit. */
+  .tactician-walkthrough-rail > * {
+    flex-shrink: 0;
+  }
   .tactician-walkthrough-rail .tactician-overview__progress {
     flex-basis: 100%;
     max-width: none;
@@ -1335,6 +1345,9 @@
     scrollbar-width: thin;
     padding: 2px 6px 6px 2px;
     margin: -2px -6px -6px -2px;
+  }
+  .tactician-builds-rail > * {
+    flex-shrink: 0;
   }
   .tactician-builds-rail .tactician-comp-grid,
   .tactician-builds-rail .tactician-comp__grid {
