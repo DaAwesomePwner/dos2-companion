@@ -84,7 +84,9 @@ export function EntryCard({
   const showRehide = canRehideEntry(globalSpoilerMode, entryRevealed);
   const note = profile.notes[entry.id] ?? '';
   const [notesOpen, setNotesOpen] = useState(false);
-  const [linksOptedIn, setLinksOptedIn] = useState(false);
+  const linksOptInScope = `${profile.id}:${entry.id}:${globalSpoilerMode}`;
+  const [linksOptInKey, setLinksOptInKey] = useState<string | null>(null);
+  const linksOptedIn = linksOptInKey === linksOptInScope;
 
   const lockReason = getOriginLockReason(entry, profile);
   const categoryMeta = CATEGORY_LABELS[entry.category];
@@ -102,7 +104,7 @@ export function EntryCard({
 
   const rehide = () => {
     onSetRevealed(entry.id, 'blind');
-    setLinksOptedIn(false);
+    setLinksOptInKey(null);
   };
   const rehideButton = showRehide ? (
     <button type="button" className="btn btn--text" onClick={rehide}>
@@ -376,7 +378,7 @@ export function EntryCard({
                     <button
                       type="button"
                       className="btn btn--text cross-links__hide"
-                      onClick={() => setLinksOptedIn(false)}
+                      onClick={() => setLinksOptInKey(null)}
                     >
                       <EyeOff size={13} aria-hidden="true" />
                       Hide
@@ -387,7 +389,7 @@ export function EntryCard({
                 <button
                   type="button"
                   className="btn btn--text cross-links__toggle"
-                  onClick={() => setLinksOptedIn(true)}
+                  onClick={() => setLinksOptInKey(linksOptInScope)}
                   aria-label={`Show ${crossLinkCount} related or mutually exclusive ${
                     crossLinkCount === 1 ? 'entry' : 'entries'
                   } (may spoil)`}
