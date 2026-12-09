@@ -46,6 +46,18 @@ export function TacticianViewBody(props: TacticianViewProps): JSX.Element {
   const [selectedAct, setSelectedAct] = useState<ActId>(profile.currentAct);
   const tabRefs = useRef<Partial<Record<TacticianSection, HTMLButtonElement | null>>>({});
   const overall = getOverallTacticianProgress(TACTICIAN_ACT_GUIDES, profile.tacticianProgress);
+  const tabBadges: Record<TacticianSection, { text: string; label: string; tone: string }> = {
+    walkthrough: {
+      text: `${overall.done}/${overall.total}`,
+      label: `${overall.done} of ${overall.total} steps done`,
+      tone: overall.total > 0 && overall.done === overall.total ? 'view-tab__badge--emerald' : '',
+    },
+    builds: {
+      text: String(TACTICIAN_BUILDS.length),
+      label: `${TACTICIAN_BUILDS.length} builds`,
+      tone: '',
+    },
+  };
 
   // Roving tabindex with arrow / Home / End keys (WAI-ARIA tabs pattern, automatic activation).
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -105,6 +117,10 @@ export function TacticianViewBody(props: TacticianViewProps): JSX.Element {
             >
               <Icon size={16} aria-hidden="true" />
               {label}
+              <span className={`view-tab__badge tactician-tab__badge ${tabBadges[id].tone}`}>
+                <span aria-hidden="true">{tabBadges[id].text}</span>
+                <span className="sr-only">, {tabBadges[id].label}</span>
+              </span>
             </button>
           );
         })}
@@ -132,7 +148,14 @@ export function TacticianViewBody(props: TacticianViewProps): JSX.Element {
             getEntryTitle={props.getEntryTitle}
           />
         ) : (
-          <BuildsView builds={TACTICIAN_BUILDS} comps={PARTY_COMPOSITIONS} loneWolf={profile.loneWolf} />
+          <BuildsView
+            builds={TACTICIAN_BUILDS}
+            comps={PARTY_COMPOSITIONS}
+            loneWolf={profile.loneWolf}
+            onJumpToEntry={props.onJumpToEntry}
+            getEntryTitle={props.getEntryTitle}
+            spoilerMode={spoilerMode}
+          />
         )}
       </div>
     </section>

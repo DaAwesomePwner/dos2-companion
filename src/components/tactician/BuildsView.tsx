@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Swords, Users } from 'lucide-react';
+import type { SpoilerLevel } from '../../types/grimoire';
 import type { PartyComposition, TacticianBuild } from '../../types/tacticianBuilds';
 import {
   countBuildsByRole,
@@ -11,16 +12,28 @@ import { BuildCard } from './BuildCard';
 import { PartyCompCard } from './PartyCompCard';
 import { BUILD_DOM_PREFIX, ROLE_LABELS, scrollToElement } from './labels';
 
-interface BuildsViewProps {
+export interface BuildsViewProps {
   builds: readonly TacticianBuild[];
   comps: readonly PartyComposition[];
   loneWolf: boolean;
+  /** Opens a Grimoire entry (BiS gear cross-links). Optional so the view renders standalone. */
+  onJumpToEntry?: (entryId: string) => void;
+  getEntryTitle?: (entryId: string) => string | undefined;
+  /** Gates BiS gear titles like step cross-links. Defaults to 'blind' (safest). */
+  spoilerMode?: SpoilerLevel;
 }
 
 const ROLE_FILTERS: BuildRoleFilter[] = ['all', 'physical', 'magical', 'support', 'hybrid'];
 const HIGHLIGHT_MS = 1800;
 
-export function BuildsView({ builds, comps, loneWolf }: BuildsViewProps) {
+export function BuildsView({
+  builds,
+  comps,
+  loneWolf,
+  onJumpToEntry,
+  getEntryTitle,
+  spoilerMode = 'blind',
+}: BuildsViewProps) {
   const [role, setRole] = useState<BuildRoleFilter>('all');
   const [pendingJump, setPendingJump] = useState<string | null>(null);
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
@@ -51,8 +64,8 @@ export function BuildsView({ builds, comps, loneWolf }: BuildsViewProps) {
   };
 
   return (
-    <div className="tactician-builds">
-      <section aria-labelledby="tactician-builds-title">
+    <div className="tactician-builds tactician-builds-workspace">
+      <section className="tactician-builds-main" aria-labelledby="tactician-builds-title">
         <div className="tactician-subhead">
           <h3 id="tactician-builds-title">
             <Swords size={18} aria-hidden="true" />
@@ -63,12 +76,12 @@ export function BuildsView({ builds, comps, loneWolf }: BuildsViewProps) {
               <button
                 key={filter}
                 type="button"
-                className={`tactician-filter-chip ${role === filter ? 'tactician-filter-chip--active' : ''}`}
+                className={`pill-btn tactician-filter-chip ${role === filter ? 'pill-btn--active tactician-filter-chip--active' : ''}`}
                 aria-pressed={role === filter}
                 onClick={() => setRole(filter)}
               >
                 {filter === 'all' ? 'All' : ROLE_LABELS[filter]}
-                <span className="tactician-filter-chip__count">{counts[filter]}</span>
+                <span className="pill-btn__count tactician-filter-chip__count">{counts[filter]}</span>
               </button>
             ))}
           </div>
@@ -81,13 +94,21 @@ export function BuildsView({ builds, comps, loneWolf }: BuildsViewProps) {
         ) : (
           <div className="tactician-build-grid">
             {visibleBuilds.map((build) => (
-              <BuildCard key={build.id} build={build} highlighted={highlightedId === build.id} />
+              <BuildCard
+                key={build.id}
+                build={build}
+                highlighted={highlightedId === build.id}
+                loneWolf={loneWolf}
+                onJumpToEntry={onJumpToEntry}
+                getEntryTitle={getEntryTitle}
+                spoilerMode={spoilerMode}
+              />
             ))}
           </div>
         )}
       </section>
 
-      <section aria-labelledby="tactician-comps-title">
+      <section className="tactician-builds-rail" aria-labelledby="tactician-comps-title">
         <div className="tactician-subhead">
           <h3 id="tactician-comps-title">
             <Users size={18} aria-hidden="true" />
