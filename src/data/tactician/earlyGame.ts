@@ -24,7 +24,7 @@ export const ACT1_EARLY_GAME_SECTIONS: TacticianTipSection[] = [
     summary:
       'A handful of reusable items do more for a Tactician run than any early weapon. Grab them before Level 4.',
     tips: [
-      'Bedroll: a free out-of-combat full heal for the whole party. Keep it on the hotbar and use it before every fight and important dialogue.',
+      'Bedroll: a free out-of-combat full heal for the whole party that also grants the Rested buff. Keep it on the hotbar and use it right before every fight and important dialogue.',
       'Shovel: lies near the broken bridge by the landing beach. Any character can carry it and dig up mounds your Wits character spots.',
       'Gloves of Teleportation: a western-beach crocodile carries them. They grant the Teleportation skill — move enemies into hazards, pull archers off ledges, and reach chests and shortcuts.',
       'Lockpicks and a Thievery point open locked chests and doors that would otherwise cost a fight.',
@@ -45,6 +45,7 @@ export const ACT1_EARLY_GAME_SECTIONS: TacticianTipSection[] = [
       'Lucky Charm applies party-wide (the highest point total counts), so one character investing a point or two improves loot for everyone.',
       'Thievery alone governs pickpocketing (Finesse does not help): higher Thievery lets you lift more valuable items, and each character can only pickpocket a given NPC once — so rotate characters. Stay out of sight and save first; getting caught has consequences.',
       'Trader stock refreshes on your level-ups (and with time), so check shops again right after every new level.',
+      'Wait until Level 4 before pickpocketing Fort Joy’s skillbook vendors: their stock gains the Novice tier at Level 4, so stealing earlier wastes your one pickpocket per character on Starter books.',
       'Do not overspend on early weapons; armour pieces and skillbooks give more survival per gold at Levels 1–5.',
     ],
   },
@@ -54,6 +55,7 @@ export const ACT1_EARLY_GAME_SECTIONS: TacticianTipSection[] = [
     summary:
       'Level 4 is the first big jump in Act I: traders start offering Novice-tier skillbooks (the tier after the Starter books available from Level 1), and Fort Joy’s dangerous fights become winnable.',
     tips: [
+      'Vendor skillbook tiers unlock at Levels 1, 4, 9, 13 and 16 — plan gold and level-ups around those breakpoints.',
       'Save some gold before dinging Level 4 so you can buy key books the moment stock refreshes.',
       'Novice books cost noticeably more than Starter books, so prioritise one or two per character rather than buying every school.',
       'Physical parties: check the Warfare, Huntsman and Scoundrel books for new Novice options, and pick up any Starter staples you are still missing, such as Battering Ram (Warfare). Some favourites, like Phoenix Dive, are only sold from later levels, so do not hold gold waiting for them.',
@@ -70,12 +72,13 @@ export const ACT1_EARLY_GAME_SECTIONS: TacticianTipSection[] = [
       'Tactician punishes sloppy openings. These habits turn most early fights from coin-flips into controlled wins.',
     tips: [
       'Save before every fight and every risky conversation, and keep several rotating manual saves.',
-      'Initiative decides who acts first — put your highest-Wits character in front to open fights before enemies can.',
+      'DE uses round-robin turn order: the two sides alternate character by character, and the side whose best Initiative is higher goes first. One high-Wits character is enough to win turn 1 — stacking Wits on all four is wasted.',
       'Take the high ground: it adds damage and range for ranged attacks and gives a penalty to enemies firing up at you.',
       'Break the right armour before casting CC — physical CC needs Physical Armour at 0, magical CC needs Magic Armour at 0.',
-      'Control surfaces: water + air stuns, water + ice freezes, oil + fire burns. Make them under enemies, never under your own feet.',
+      'Control surfaces: Wet + Shocked stuns, oil + fire burns. Freezing a water surface makes Ice, which knocks down anyone who slips — through ALL armour — unless they wear boots crafted with Nails (Nails + Boots). Frozen itself needs Wet + Chilled (or Chilled twice) at 0 Magic Armour.',
+      'Make surfaces under enemies, not your party — the exception is Elemental Affinity casters, who stand on their own element (blood for Necromancers) for −1 AP spells.',
       'Unchain the party and sneak characters into flanking positions before starting combat; an ambush often wins the first round outright.',
-      'Focus fire one enemy at a time and keep one character’s AP free for emergency healing or resurrection.',
+      'Focus fire one enemy at a time, and spend AP proactively: CC or kill the enemy that acts next in the turn order instead of holding AP for reactive heals.',
       'Use the Bedroll after every fight, and retreat and come back a level higher if a fight goes badly twice in a row.',
     ],
   },
