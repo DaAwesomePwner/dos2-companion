@@ -594,7 +594,7 @@ export const ACT4_TACTICIAN_GUIDE: TacticianActGuide = {
         'The boss is far stronger than anything else in the city. Use every weakening option you found beforehand.',
         'Spread out and keep Magic Armour high; massive magic damage and crowd control are the main threats.',
         'His Nurses heal him — kill or lock them down before pouring damage into the boss.',
-        'He has high Fire and Poison resistance; bring other damage types.',
+        'At full strength he has 50% Fire and 50% Water resistance (with 20% Poison, dropping to -30% Poison when weakened); lean on Physical, Air, Earth, or weakened-fight Poison damage.',
       ],
       hint: 'Do not sign contracts you have not read. A side entrance exists for those who kept a strange scroll from Reaper’s Coast.',
       spoilerDetails: [

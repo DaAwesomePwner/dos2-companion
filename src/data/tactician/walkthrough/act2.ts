@@ -718,7 +718,7 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
       summary:
         'Reach a trapped Sourcerer in the middle of the oil fields and protect him while waves of oil and fire Voidwoken swarm the tower. Often called the hardest fight of Act II.',
       combatTips: [
-        'The whole area can catch Necrofire within a few turns. Do not waste turns Blessing it — the oil fields re-curse the fire almost immediately. Use Tornado to clear burning surfaces instead.',
+        'The whole area can catch Necrofire within a few turns. Do not waste turns Blessing it — the oil fields re-curse the fire almost immediately. Either craft Tornado scrolls (Paper + High Quality Air Essence + Hair, since the skillbook unlocks at Level 16) or ignore surface clearing and focus on protecting the prisoner.',
         'Your objective is to keep him alive. Cryogenic Stasis or Dome of Protection on him, plus Armour of Frost to refill armour and strip burning, beat trying to kill every slime.',
         'Watch his Source skills: the Voidling waves only spawn when he casts Chain Lightning, so the fight escalates on his turns, not on a timer.',
         'Primordial Oil Voidlings have 150% Earth resistance and Primordial Fire Voidlings have 150% Fire resistance (but -50% Water) — Earth or Fire damage heals the wrong target. Use Water/Ice or physical damage.',
