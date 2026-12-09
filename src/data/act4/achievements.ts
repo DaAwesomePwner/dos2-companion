@@ -56,7 +56,7 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'In Act IV, fast travel to the Lady Vengeance (Hall of Echoes) waypoint and speak with Tarquin on deck (if he has not yet completed the blade, progress your Arx investigation into Dallis and Braccus Rex, such as reading the records in the Magister Barracks/Kemm’s Vault, and return to confront him).',
       'Conclude Tarquin’s dialogue to receive the newly reforged two-handed sword Anathema, immediately unlocking the Anathema achievement.',
     ],
-    deNotes: `Anathema breaks after a single weapon swing (1 durability), though skills that do not consume weapon durability — or saving it for one decisive critical hit in the final battle — make it shine. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
+    deNotes: `Anathema has only 1 durability, so every weapon attack or weapon skill breaks it — it shines with Onslaught (all 5 hits resolve before the durability break check) or one massive single critical strike saved for the final battle. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
     relatedIds: [
       'ach-a4-the-wreck-of-the-titan',
       'ach-a4-lair-of-the-white-worm',
@@ -132,15 +132,14 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
     coordinates: 'X:326, Y:316 (Magister Barracks, Arx)',
     statsOrReward:
       'Official Steam Description: "Discover Reimond\'s Lair" (Hidden • Missable exploration).',
-    hint: 'Search the Magister Barracks in Arx for a hall lined with four engraved plaques reciting the Magister Creed, and press them in the proper ideological order.',
+    hint: 'Search the Magister Barracks in Arx for a hidden way down beneath the kitchen, then learn the Order’s fourfold motto — and watch closely whether every mechanism below expects it in the same order.',
     walkthrough: [
       'Enter the Magister Barracks in eastern/central Arx (accessible after crossing the bridge into the city; clear or bypass the Paladins and lingering Voidwoken/Magisters).',
-      'Locate the southern room inside the barracks with four decorative wall plaques displaying tenets of the Magister Creed.',
-      'Interact with the four plaques in the exact order of the Magister Creed:',
-      '1) Purity of Mind  2) Discipline of Body  3) Order of Society  4) Loyalty to the Divine.',
-      'Activating all four in sequence opens the concealed trapdoor/stairway into Magister Reimond’s hidden lair; descend into the secret basement to unlock Lair of the White Worm.',
+      'Upstairs (kitchen trapdoor): Move the crates in the barracks kitchen to expose the hidden trapdoor, and activate the motto sequence in the Order’s standard order — Mind -> Body -> Society -> Divine — to open the way down into the secret Magister Vault.',
+      'Downstairs (inside the vault): Find the four hidden switches concealed behind the Order’s four paintings and press them in the SWAPPED order — Mind -> Society -> Body -> Divine (Body and Society trade places!).',
+      'The correct painting-switch sequence opens a secret wall into Magister Reimond’s hidden lair; step inside to unlock Lair of the White Worm.',
     ],
-    deNotes: `Clues to the creed sequence appear in Magister documents scattered around the barracks (and on a spirit inside). Clicking a plaque out of order simply resets the sequence. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
+    deNotes: `Clues to the motto appear in Magister documents around the barracks (and from High Cryptographer Marwell’s spirit via Spirit Vision). Remember the order swap: the kitchen trapdoor uses Mind -> Body -> Society -> Divine, but the vault’s painting switches use Mind -> Society -> Body -> Divine. Pressing a switch out of order simply resets the sequence. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
     relatedIds: [
       'ach-a4-the-wreck-of-the-titan',
       'ach-a4-anathema',
@@ -164,13 +163,13 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
     missableWarning:
       'Requires high Persuasion and proper quest sequencing in Arx! Do not steal from or attack the local toymaker before completing the prerequisite rescue and trying diplomacy first.',
     requirements: ['persuasion'],
-    coordinates: 'X:276, Y:360 (Toyseller Sanders’s Shop, Arx)',
+    coordinates: 'X:268, Y:307 (Toyseller Sanders’s Shop, Arx Square)',
     statsOrReward:
       'Official Steam Description: "Persuade Toyseller Sanders to give you his amulet" (Hidden • Missable). Grants the Source Amulet needed for Lucian’s Crypt.',
-    hint: 'Rescue Lord Arhu first so he gives you the right referral, then visit Toyseller Sanders’s shop in northern Arx with your highest-Persuasion character.',
+    hint: 'Rescue Lord Arhu first so he gives you the right referral, then visit Toyseller Sanders’s shop in Arx Square with your highest-Persuasion character.',
     walkthrough: [
       'First rescue Lord Arhu from Lord Kemm’s Vault ("Cat Person") and speak with Arhu so he tells you about Toyseller Sanders and the Source Amulet (do NOT kill, pickpocket, or rob Sanders beforehand).',
-      'Make a hard manual save outside Toyseller Sanders’s workshop in northern Arx (near the Cathedral square) and lead with a character who has high Persuasion (Persuasion 5–6 recommended).',
+      'Make a hard manual save outside Toyseller Sanders’s workshop in Arx Square (approx. X:268, Y:307) and lead with a character who has high Persuasion (Persuasion 5–6 recommended).',
       'Speak with Toyseller Sanders, mention that Lord Arhu sent you (or ask about entering Lucian’s Tomb / the Source Amulet), and choose the Persuasion check to convince him to entrust the amulet to you willingly.',
       'Passing the Persuasion check causes Sanders to hand over the Source Amulet peacefully and unlocks Toy Story immediately (you can still obtain the Scroll of Atonement upstairs afterward).',
     ],
@@ -207,10 +206,11 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
     hint: 'Search the western edge of Lord Kemm’s mansion gardens with high Wits to drain a water feature, navigate the vault’s guardians and painting puzzle, and keep your prisoner ally alive when freed.',
     walkthrough: [
       'Travel to Lord Kemm’s Mansion in northwestern Arx and explore the western garden near the cliff/water pool with a high-Wits character to spot a hidden valve/lever that drains the pool and reveals a hatch into Kemm’s Vault.',
-      'Descend into the vault and handle the patrolling stone automatons (cast Bless on downed automatons so they cannot self-repair, or sneak/teleport past them).',
-      'Solve the God King painting puzzle (place the painting "Responsibility" stolen from Kemm’s upstairs study onto the empty altar frame) to unlock the hidden passage down to Lord Arhu’s prison cell.',
-      'Make a hard save before freeing Arhu! Cast Spirit Vision to reveal the three spectral wardens chaining Lord Arhu, and prepare healing/buff skills plus Teleportation.',
-      'Use Source Vampirism on all three spirits to break Arhu’s chains, immediately triggering an ambush by Lord Kemm and Black Ring reinforcements.',
+      'Descend into the vault and handle the patrolling stone automatons (once an automaton is downed/inactive, drain it with Source Vampirism so it cannot revive, or sneak/teleport past them).',
+      'Painting step 1 — Secret God King Vault: Bring the Unusual Painting ("The Second Passion of Lucian") from Big Tomorrah in the Arx Sewers Thieves’ Guild (or the replica in the Cathedral), cast Spirit Vision in the vault to reveal the empty wall frame, and place the Unusual Painting into it to open the secret God King Vault.',
+      'Painting step 2 — Hatch to Arhu: Loot the "Responsibility" painting from inside that secret God King Vault (it is NOT in Kemm’s upstairs study) and place it on the God King’s altar deeper in the vault to open the hatch down to Lord Arhu’s prison cell.',
+      'Make a hard save before freeing Arhu! Cast Spirit Vision to reveal the three Black Ring spirits holding Lord Arhu’s barrier, and prepare healing/buff skills plus Teleportation.',
+      'Drain all three Black Ring spirits with Source Vampirism to break Arhu’s barrier, immediately triggering an ambush by Lord Kemm and Black Ring reinforcements.',
       'Immediately Teleport Lord Arhu to a safe corner away from Kemm and keep him buffed/healed (Fortify, Armor of Frost, Restoration) while defeating Kemm and his guards. Once combat ends with Arhu alive, speak to him to unlock Cat Person.',
     ],
     deNotes: `Kemm’s Vault also holds a second intact Swornbreaker — loot it while you are down there if you need to sever a God King Covenant (or help Almira/Windego). ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
@@ -455,10 +455,10 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
       'Official Steam Description: "Lohse: Banish your demon" (Hidden • Missable • Mutually exclusive with Demon\'s Embrace).',
     hint: 'Bring Lohse to the Black House in eastern Arx, consider Malady’s preparatory ritual beforehand, and defeat the master inside without letting Lohse fall to possession.',
     walkthrough: [
-      'Ensure Lohse is in your active party (as Main Character or Companion) and make a hard save outside the Black House in eastern Arx (keep this save if you also want to earn Demon’s Embrace before weakening the boss).',
-      'Recommended: Speak with Malady outside the Black House to enter the Nemesis candle dimension and extinguish the candles (weakening Adramahlihk and preventing his instant-possession script — though defeating him at full strength within 3 rounds also works).',
-      'Enter the Black House with Lohse, refuse Adramahlihk’s demands, and defeat him in combat while keeping Lohse unpossessed.',
-      'Once Adramahlihk is slain, Lohse is freed from her demon — unlocking both An Apple a Day and Doctor: Heal Thyself (plus Lohse’s celebratory song!).',
+      'Ensure Lohse is in your active party (as Companion — historically the most reliable trigger — or as Main Character) and make a hard save outside the Black House in eastern Arx (keep this save if you also want to earn Demon’s Embrace before weakening the boss).',
+      'Accept Malady’s help outside the Black House: enter the Realm of Candles and extinguish the candles to weaken Adramahlihk (defeating him at full strength also works, as long as he dies before his 3-turn possession of Lohse completes).',
+      'Enter the Black House with Lohse, refuse every deal Adramahlihk offers (no Doctor pacts), and defeat him in combat within 3 turns so Lohse is never possessed.',
+      'Once Adramahlihk is banished/slain with Lohse unpossessed, she is freed from her demon — unlocking An Apple a Day (works with Lohse as Companion or Main Character; Companion is historically the most reliable trigger) alongside Doctor: Heal Thyself (plus Lohse’s celebratory song!).',
     ],
     deNotes: `If you skip snuffing the candles, you must kill Adramahlihk within 3 rounds before he finishes casting Demonic Possession on Lohse. ${GIFT_BAG_ACHIEVEMENT_NOTE}`,
     relatedIds: [
@@ -557,11 +557,11 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
     coordinates: 'X:276, Y:446 (Cathedral of the Divine, Arx)',
     statsOrReward:
       'Official Steam Description: "Gain entrance to Lucian\'s Crypt without following the Path of Blood" (Hidden • Missable • Mutually exclusive with Puritan\'s Walk).',
-    hint: 'Obtain both the Source Amulet and the Scroll of Atonement from Toyseller Sanders’s shop, charge the amulet with Source in the Cathedral, and search beside Lucian’s statue.',
+    hint: 'Obtain both the Source Amulet and the Scroll of Atonement from Toyseller Sanders’s shop, overflow the amulet with excess Source, and search beside Lucian’s statue.',
     walkthrough: [
       'Make a hard manual save inside the Cathedral before entering the crypt if you also want to reload for Puritan’s Walk.',
       'Obtain the Source Amulet from Toyseller Sanders (persuade him after rescuing Arhu for Toy Story, or loot/pickpocket it) and collect the Scroll of Atonement from the upstairs locked room in Sanders’s workshop.',
-      'Equip the Source Amulet, cast Spirit Vision inside the Cathedral near Lucian’s statue, and use Source Vampirism (or draw Source from nearby spirits/puddles) until the Source Amulet is fully charged (5 charges).',
+      'Equip the Source Amulet and make sure the wearer is already at full 3/3 Source Points — spending Source never charges the amulet (and casting its skill drains charges). Then absorb EXCESS Source (Source Vampirism on spirits/corpses — cast Spirit Vision in the Cathedral to find spirits — Source puddles, or a Source Fountain) until the amulet is fully charged (5/5).',
       'Walk to the small hidden switch/socket on the wall to the left of Lucian’s statue, insert the fully charged Source Amulet, and read the Scroll of Atonement.',
       'The concealed hatch behind/beside the statue opens into Lucian’s Crypt, immediately unlocking The Back Door.',
     ],
@@ -759,7 +759,7 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
     requirements: ['undead', 'combat'],
     statsOrReward:
       'Official Steam Description: "Submit to the God King" (Hidden • Ending • Mutually exclusive with Risen, One For All, Supreme Sacrifice, and Angel and Demon).',
-    hint: 'Play as Fane or a custom Undead Avatar, swear the Covenant in Act III, remain bound without overriding pacts, and yield Divinity to your master at the end.',
+    hint: 'Play as an Undead Avatar, accept an offer in Act III that is only ever made to the dead, keep that bond unbroken all the way to the end, and honour it when the final choice comes.',
     walkthrough: [
       'Prerequisite (Act III): Play with an Undead Main Character (Fane or a custom Undead Avatar) and accept the Voidwoken Emissary’s offer on the Nameless Isle (near the Academy entrance) to become Sworn to the God King.',
       'Do NOT break your Covenant with a Swornbreaker before the ending, and do NOT accept Adramahlihk’s rival pact in Act IV.',
@@ -843,7 +843,7 @@ export const ACT4_ACHIEVEMENTS: GrimoireEntry[] = [
     requirements: ['origin-only', 'undead', 'combat'],
     statsOrReward:
       'Official Steam Description: "Fane: Return the Eternals to Rivellon" (Hidden • Origin Ending • Fane Avatar only • Mutually exclusive with The Adventure Begins...).',
-    hint: 'Reach the final choice inside Lucian’s Tomb playing as Fane (Main Character) without an active God King or Doctor pact, and choose to restore his ancient people.',
+    hint: 'Reach the final choice inside Lucian’s Tomb playing as Fane (Main Character) with no binding promises hanging over him, and pick the option that speaks to his own long-lost past.',
     walkthrough: [
       'Start and finish the campaign with Fane as your Main Character / Avatar (having Fane only as a companion does NOT unlock this achievement).',
       'Ensure Fane is NOT Sworn to the God King (use a Swornbreaker first if you swore the Covenant in Act III) and has not bound himself to Adramahlihk.',

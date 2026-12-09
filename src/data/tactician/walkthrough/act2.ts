@@ -334,12 +334,15 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
       summary:
         'A long coastal cave packed with Voidwoken and traps, ending in a boss chamber. Arrive at Level 11 with full consumables.',
       combatTips: [
-        'An ambush near the entrance splits your party into separate chambers. Pre-buff before you go in and give every character a way to survive alone for a few turns.',
+        'Pre-buff before you go in and make every character self-sufficient: each should carry their own heals, armour restores and an escape tool such as a Teleporter Pyramid.',
         'Clear the cave in small pulls; if a fight starts at a chokepoint, hold the chokepoint rather than pushing forward.',
         'Bring Poison and Fire resistance potions — Voidwoken surfaces stack quickly in tight tunnels.',
         'Rest and restock between the outer caverns and the inner chamber; you cannot back out once the final fight begins.',
       ],
-      hint: 'A secret route lets you regroup before the deepest chamber. Look carefully around the cave walls and floors.',
+      hint: 'A secret route lets you regroup before the deepest chamber. Look carefully around the cave walls and floors. Do not count on your party staying together the whole way in.',
+      spoilerDetails: [
+        'An ambush near the entrance splits your party into separate chambers, so each character may have to survive alone for a few turns before you can regroup.',
+      ],
       relatedEntryIds: [
         'q-a2-shadow-over-driftwood',
         'q-a2-origin-beast',
@@ -451,7 +454,7 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
       order: 16,
       kind: 'route',
       title: 'The Mansion Above Stonegarden',
-      area: 'Stonegarden — Ryker’s Mansion',
+      area: 'Stonegarden — Manor House',
       region: 'stonegarden',
       level: { min: 11, max: 12 },
       danger: 'low',
@@ -566,11 +569,13 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
         'A fugitive Sourcerer hides in the ruins with Magisters closing in. Choose a side: help her and rescue her apprentice in the Blackpits, or help the Magisters.',
       combatTips: [
         'If you side with the Magisters you fight in the ruins now; if you side with the Sourcerer, your next big fight is in the Blackpits.',
-        'Save before accepting any Source lesson here and read what it costs — not every lesson is free.',
+        'Save before accepting any Source lesson here and read what it costs — not every lesson is free, and one can permanently delete a talent along with its talent point.',
+        'If this turns into a fight, the Sourcerer is a lethal caster: burst her down fast, keep the party spread out and get off any ground she transforms immediately.',
       ],
-      hint: 'If your main speaker depends on Pet Pal, think twice before accepting this Source Master’s lesson.',
+      hint: 'If your main speaker depends on Pet Pal, think twice before accepting this Source Master’s lesson — and if you do accept, respec Pet Pal off that character at the Magic Mirror first.',
       spoilerDetails: [
-        'Hannag’s Source lesson strips Pet Pal from the character who accepts it.',
+        'Hannag’s Source lesson permanently deletes Pet Pal from the character who accepts it — and the talent point is lost with it. The Magic Mirror cannot refund it, so respec Pet Pal away beforehand (or have a non-Pet Pal character take the lesson).',
+        'If you fight Hannag, she casts Lava Terrain Transmutation (lava kills almost instantly on Tactician — never end a turn near it) and opens Voidwoken portals that keep adding enemies; kill her before the portals snowball.',
         'Her apprentice is in danger in the Blackpits. Rescuing him is the “On the Ropes” fight.',
       ],
       relatedEntryIds: [
@@ -713,8 +718,10 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
       summary:
         'Reach a trapped Sourcerer in the middle of the oil fields and protect him while waves of oil and fire Voidwoken swarm the tower. Often called the hardest fight of Act II.',
       combatTips: [
-        'The whole area can catch Necrofire within a few turns. Bless turns cursed fire into normal fire, and water or freezing skills put it out — have both ready.',
-        'Your objective is to keep him alive. Shield him with armour buffs and crowd control rather than killing every slime.',
+        'The whole area can catch Necrofire within a few turns. Do not waste turns Blessing it — the oil fields re-curse the fire almost immediately. Either craft Tornado scrolls (Paper + High Quality Air Essence + Hair, since the skillbook unlocks at Level 16) or ignore surface clearing and focus on protecting the prisoner.',
+        'Your objective is to keep him alive. Cryogenic Stasis or Dome of Protection on him, plus Armour of Frost to refill armour and strip burning, beat trying to kill every slime.',
+        'Watch his Source skills: the Voidling waves only spawn when he casts Chain Lightning, so the fight escalates on his turns, not on a timer.',
+        'Primordial Oil Voidlings have 150% Earth resistance and Primordial Fire Voidlings have 150% Fire resistance (but -50% Water) — Earth or Fire damage heals the wrong target. Use Water/Ice or physical damage.',
         'Teleporting or moving the person you are rescuing to a safer platform early is often easier than defending his starting spot.',
         'Fire and Earth resistance potions on every character, plus a way to deal with oil, turn this from impossible to manageable.',
       ],
@@ -816,8 +823,9 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
       summary:
         'Fight through the excavation, solve the temple’s pillar puzzle and recover the artefact you were asked for. The final chamber holds a very old and very dangerous occupant.',
       combatTips: [
-        'Spread out before opening the last chamber: the fight starts with heavy AoE magic.',
-        'Summoned stalkers join the fight. Keep one character on summon control and focus the main enemy with everyone else.',
+        'Spread out and stay off wet ground before opening the last chamber: the occupant has 41 Initiative and almost always acts first, opening with Rain followed by Hail Storm or Chain Lightning.',
+        'The occupant is immune to Poison, so leave poison skills out of the damage plan.',
+        'Summoned Stalkers join the fight. They have low Magic Armour, so Charm, Stun or Petrify them quickly — or ignore them and focus the main enemy, since killing it despawns every summon.',
         'Bring Magic Armour potions and a party-wide armour restore — you need to survive the opening rotation.',
       ],
       hint: 'Fane has a personal reason to be here. Spirit Vision in the mines reveals a clue about the temple barrier.',
@@ -883,12 +891,12 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
       danger: 'high',
       priority: 'essential',
       summary:
-        'Corruption is spreading across the plateau. Find a couple trapped in a ruined farmhouse and an old ally digging graves at a burned homestead, while fighting through Decay-heavy undead.',
+        'Corruption is spreading across the plateau. Search the ruined farmhouses for survivors while fighting through Decay-heavy undead.',
       combatTips: [
         'Many enemies inflict Decaying, which turns healing into damage. Carry cures and avoid casting heals on anyone who is Decaying.',
         'Undead dominate the area: no Poison, lean on physical, Fire or healing damage.',
       ],
-      hint: 'Both farmhouses matter, east and west, and the couple you find will become crew members.',
+      hint: 'Both farmhouses matter, east and west, and the couple you find will become crew members. A burned homestead on the plateau is worth a visit too — someone you know is digging graves there.',
       spoilerDetails: [
         'Almira and Mihaly are the trapped couple. Almira is a Source Master and needs the Ancient Stone Tablet.',
         'Gareth’s fate here carries into Acts III and IV.',
@@ -919,6 +927,8 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
         'The source of the plateau’s corruption, surrounded by Decay-spreading zombies and archers on high ground.',
       combatTips: [
         'Take the high ground or kill the archers first — they rain damage on anyone stuck in the zombie crowd.',
+        'The boss is 100% immune to Fire and Poison and has 51 Initiative, so it acts before your party — bring Water, Air, Earth or physical damage and pre-buff before engaging.',
+        'It stands in a permanent Decay ground aura. Pull or teleport the fight out of that zone so your party is not healed into damage every turn.',
         'Keep Decaying cures handy and do not heal into Decay.',
         'CC the zombies with Knockdown once their Physical Armour drops, and burst the boss while they are on the ground.',
       ],
@@ -963,7 +973,9 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
       summary:
         'The Level 15 fire boss on the Cloisterwood cliffs you avoided earlier. Come back once you have the level.',
       combatTips: [
-        'Pre-buff Fire resistance on every character and spread out — her opening burst is fire AoE.',
+        'Pre-buff Fire resistance on every character and spread out — her Initiative is huge and she opens with a Supernova fire burst before your party can act.',
+        'She is Undead: Poison heals her while healing skills (and Soul Mate links) shred her. Fire is useless too — her Fire resistance is 100% or higher.',
+        'She carries a permanent Pain Aura that damages anyone nearby; Bless removes it, so cast it before committing melee.',
         'Keep Bless or water skills ready to clear burning surfaces between turns.',
         'Stun or Freeze her once her Magic Armour is down to stop her second rotation.',
       ],
@@ -1024,6 +1036,7 @@ export const ACT2_TACTICIAN_GUIDE: TacticianActGuide = {
       spoilerDetails: [
         'The Advocate grants a free Source Point as soon as you agree to his task.',
         'Asking him for his master’s name afterwards triggers an immediate hostile Voidwoken ambush — be buffed and positioned before you ask. The name matters for Lohse.',
+        'If you have not turned on the Advocate yet, his demons fight alongside you during that Voidwoken ambush — another reason to ask before deciding his fate.',
       ],
       relatedEntryIds: [
         'q-a2-the-advocate',

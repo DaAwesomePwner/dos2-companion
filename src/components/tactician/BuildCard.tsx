@@ -1,11 +1,20 @@
 import { useId, useState } from 'react';
-import { ChevronDown, Crosshair, Flame, Sparkles, Swords, Users } from 'lucide-react';
+import { ChevronDown, Crosshair, EyeOff, Flame, Gem, PawPrint, Sparkles, Swords, UserCheck, Users } from 'lucide-react';
+import type { SpoilerLevel } from '../../types/grimoire';
+import { shouldShowCrossLinkTitles } from '../../state/tacticianSelectors';
 import type { TacticianBuild } from '../../types/tacticianBuilds';
 import { BUILD_DOM_PREFIX, DIFFICULTY_LABELS, ORIGIN_LABELS, ROLE_LABELS } from './labels';
 
 interface BuildCardProps {
   build: TacticianBuild;
   highlighted?: boolean;
+  /** Active save is flagged Lone Wolf: the Lone Wolf notes are emphasised. */
+  loneWolf?: boolean;
+  /** Opens a Grimoire entry; without it, BiS gear renders as plain (non-interactive) chips. */
+  onJumpToEntry?: (entryId: string) => void;
+  getEntryTitle?: (entryId: string) => string | undefined;
+  /** Gear titles can name late-act uniques; in Blind they sit behind an opt-in. Defaults to 'blind'. */
+  spoilerMode?: SpoilerLevel;
 }
 
 function ListBlock({ title, items, ordered = false }: { title: string; items: readonly string[]; ordered?: boolean }) {
@@ -23,7 +32,84 @@ function ListBlock({ title, items, ordered = false }: { title: string; items: re
   );
 }
 
-export function BuildCard({ build, highlighted = false }: BuildCardProps) {
+function KeyGear({
+  entryIds,
+  spoilerMode,
+  onJumpToEntry,
+  getEntryTitle,
+}: {
+  entryIds: readonly string[];
+  spoilerMode: SpoilerLevel;
+  onJumpToEntry?: (entryId: string) => void;
+  getEntryTitle?: (entryId: string) => string | undefined;
+}) {
+  const [optedIn, setOptedIn] = useState(false);
+  if (entryIds.length === 0) return null;
+  const count = entryIds.length;
+
+  // Mirrors StepSpoilers: in Blind only the count renders until the player opts in.
+  if (!shouldShowCrossLinkTitles(spoilerMode, optedIn)) {
+    return (
+      <div className="tactician-build__gear">
+        <button
+          type="button"
+          className="btn btn--text tactician-build__gear-toggle"
+          onClick={() => setOptedIn(true)}
+          aria-label={`Show ${count} key gear Grimoire ${count === 1 ? 'entry' : 'entries'} (may spoil)`}
+        >
+          <Gem size={13} aria-hidden="true" />
+          Key gear &amp; items ({count})
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="tactician-build__gear">
+      <h5>
+        <Gem size={12} aria-hidden="true" /> Key Gear &amp; Items (Grimoire)
+      </h5>
+      <ul className="tactician-build__gear-list">
+        {entryIds.map((entryId) => {
+          const label = getEntryTitle?.(entryId) ?? entryId;
+          return (
+            <li key={entryId}>
+              {onJumpToEntry ? (
+                <button
+                  type="button"
+                  className="ref-chip ref-chip--related tactician-ref-chip tactician-gear-chip"
+                  onClick={() => onJumpToEntry(entryId)}
+                  title="Open this item in the Grimoire"
+                >
+                  {label}
+                </button>
+              ) : (
+                <span className="ref-chip ref-chip--related tactician-gear-chip">{label}</span>
+              )}
+            </li>
+          );
+        })}
+        {optedIn && spoilerMode === 'blind' && (
+          <li>
+            <button type="button" className="btn btn--text" onClick={() => setOptedIn(false)}>
+              <EyeOff size={13} aria-hidden="true" />
+              Hide key gear
+            </button>
+          </li>
+        )}
+      </ul>
+    </div>
+  );
+}
+
+export function BuildCard({
+  build,
+  highlighted = false,
+  loneWolf = false,
+  onJumpToEntry,
+  getEntryTitle,
+  spoilerMode = 'blind',
+}: BuildCardProps) {
   const [expanded, setExpanded] = useState(false);
   const detailsId = useId();
   const titleId = `${BUILD_DOM_PREFIX}${build.id}-title`;
@@ -102,6 +188,23 @@ export function BuildCard({ build, highlighted = false }: BuildCardProps) {
           <dd>{build.originFits.map((origin) => ORIGIN_LABELS[origin]).join(', ')}</dd>
         </div>
       </dl>
+
+      {build.loneWolfNotes && (
+        <div className={`tactician-build__lone-wolf ${loneWolf ? 'tactician-build__lone-wolf--active' : ''}`}>
+          <span className="tactician-build__lone-wolf-label">
+            {loneWolf ? <UserCheck size={12} aria-hidden="true" /> : <PawPrint size={12} aria-hidden="true" />}
+            {loneWolf ? 'Lone Wolf — your save' : 'Lone Wolf notes'}
+          </span>
+          <p>{build.loneWolfNotes}</p>
+        </div>
+      )}
+
+      <KeyGear
+        entryIds={build.relatedEntryIds ?? []}
+        spoilerMode={spoilerMode}
+        onJumpToEntry={onJumpToEntry}
+        getEntryTitle={getEntryTitle}
+      />
 
       <button
         type="button"

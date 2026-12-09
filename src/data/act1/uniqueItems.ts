@@ -1261,9 +1261,9 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     walkthrough: [
       'Learn the Bless skill from the Shrine of the Seven inside the Vault of Braccus Rex (Dark Cavern).',
       'Locate the Burning Pigs wandering the central Hollow Marshes around X:425, Y:165.',
-      'Cast Bless on one of the burning pigs to extinguish its cursed flames—this summons Scapor, an undead lizard loyal to Braccus Rex, along with skeletal minions.',
-      'Either persuade Scapor to leave or defeat him in combat (you must kill Scapor to claim his weapon).',
-      'Loot The Illuminator from Scapor’s corpse.',
+      'Cast Bless on one of the burning pigs to extinguish its cursed flames—this summons Scapor, an undead lizard loyal to Braccus Rex, along with her skeletal minions.',
+      'Either pass the Wits-based Persuasion check to convince Scapor that Braccus Rex never loved her — she drops dead on the spot, no combat required — or defeat her and her undead minions in combat.',
+      'Either way, loot The Illuminator from Scapor’s corpse.',
     ],
     deNotes:
       'Fan-favourite crit stat-stick for Pyrokinetic mages and Sparkmaster builds (+10% Crit Chance + +1 Pyrokinetic in a single 1H slot). Upgradeable via Corbin Day or Sourcerous Sundries.',
@@ -1793,16 +1793,16 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'lady-vengeance-battle',
     missableWarning:
-      'EXTREMELY MISSABLE: Only drops on the Lady Vengeance if you ALREADY forced the enemy commander to retreat once at Fort Joy AND force her to retreat a SECOND time during the naval battle!',
+      'EXTREMELY MISSABLE: Only obtainable during the final Act I event aboard the Lady Vengeance, and only if you ALREADY forced the enemy commander to retreat at the Fort Joy front gate. Prepare your party fully before telling the captain you are ready to sail — once Act II begins it is gone.',
     requirements: ['combat', 'teleport'],
     statsOrReward:
       'Level 9 One-Handed Mace (Req: 12 Strength) • Physical Damage • +2 Strength, +2 Intelligence, +2 Memory, +2 Single-Handed, 1 Empty Rune Slot • Grants Skill: Phoenix Dive.',
-    hint: 'Force the pursuing warship commander to flee a second time during the naval ambush between Act I and Act II, then check the deck immediately afterward.',
+    hint: 'If you already beat back the commander at the Fort Joy gate, be ready for unfinished business before Act I ends — hit hard during the final battle aboard the Lady Vengeance, then check the deck immediately afterward.',
     walkthrough: [
       'Prerequisite: You MUST have already forced Dallis to retreat at the Fort Joy front gate earlier in Act I (earning The Reckoning). If you did not, forcing her retreat here drops the Level 9 version of The Reckoning instead.',
       'Before speaking to Malady on deck to set sail, prepare heavy burst damage, Teleportation, and Mass Corpse Explosion / Ballista positioning (you can even respec at the Lady Vengeance Magic Mirror below deck first!).',
       'During the naval battle ("Lady o’ War"), survive while concentrating burst damage onto Dallis (or Vredeman / all minions) to force Dallis below ~30% HP before Malady finishes her ritual.',
-      'Forcing Dallis to retreat drops both Blazing Justice and Radiant Aegis on the deck of the Lady Vengeance—loot them right after the transition cutscene! (This also triggers "Hammered" if you hadn’t already earned it at Fort Joy gate, though earning these two items requires having forced her Fort Joy retreat first.)',
+      'Forcing Dallis to retreat drops both Blazing Justice and Radiant Aegis on the deck of the Lady Vengeance—loot them right after the transition cutscene! (This does NOT award "Hammered" — that achievement only unlocks at the Fort Joy front gate, and these two items require having forced her Fort Joy retreat first.)',
       'Achievement note: "Swashbuckler" specifically requires killing every enemy minion on deck before Malady finishes her spell—bursting Dallis early while minions are still alive ends the fight immediately and forfeits "Swashbuckler".',
     ],
     deNotes:
@@ -1826,11 +1826,11 @@ export const ACT1_UNIQUE_ITEMS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'lady-vengeance-battle',
     missableWarning:
-      'EXTREMELY MISSABLE: Drops alongside Blazing Justice ONLY if you force the enemy commander to retreat a SECOND time during the Lady Vengeance battle!',
+      'EXTREMELY MISSABLE: Drops alongside Blazing Justice ONLY during the final Act I event aboard the Lady Vengeance, and only if you already forced the enemy commander to retreat at the Fort Joy front gate. Prepare fully before setting sail.',
     requirements: ['combat', 'teleport'],
     statsOrReward:
       'Level 9 Shield (Req: 12 Constitution) • 10% Blocking Chance • +2 Intelligence, +3 Constitution, +1 Wits • Grants Skill: Blinding Radiance (replaces Shields Up).',
-    hint: 'Earned alongside Blazing Justice by defeating the flagship ambush commander for a second time on the Lady Vengeance.',
+    hint: 'Earned alongside Blazing Justice during the final Act I battle aboard the Lady Vengeance — only if the Fort Joy gate commander was already forced back once.',
     walkthrough: [
       'Prerequisite: Force Dallis to retreat at the Fort Joy gate earlier in Act I so her second retreat triggers the Blazing Justice + Radiant Aegis loot table.',
       'During the Lady Vengeance sea battle, use Teleportation, high-ground buffs, or corpse explosions to force Dallis to flee before Malady’s timer finishes.',

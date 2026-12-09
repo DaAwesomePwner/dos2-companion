@@ -109,15 +109,15 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     missableWarning:
       'Essential fallback if your party cannot pass the Cathedral’s moral trial cleanly—claim from the toymaker’s upstairs workshop before entering Lucian’s Tomb!',
     requirements: ['thievery', 'persuasion'],
-    coordinates: 'X:221, Y:321',
+    coordinates: 'X:268, Y:307',
     statsOrReward:
       'Unique Quest Scroll (non-combat) • Pair with a fully charged 5-Source Amulet at the Cathedral Path of Blood statue to bypass the Trial of Purity and unlock the underground crypt hatch.',
-    hint: 'Investigate the locked upstairs workshop inside Toymaker Sanders’s shop in central Arx.',
+    hint: 'Investigate the locked upstairs workshop inside Toymaker Sanders’s shop in Arx Square.',
     walkthrough: [
-      'Enter Toymaker Sanders’s shop in Arx City (west of the main square, around X:221, Y:321) and speak with Sanders ("A Craftsman of Dreams and Nightmares").',
+      'Enter Toymaker Sanders’s shop in Arx Square (around X:268, Y:307) and speak with Sanders ("A Craftsman of Dreams and Nightmares").',
       'Head upstairs to Sanders’s workshop—pass Persuasion checks with Sanders (or sneak/pickpocket) and open his locked desk (password: "Giyora", or lockpick/break it open).',
       'Loot the Scroll of Atonement (Parchment of Expiation) from the desk and obtain the Source Amulet from Sanders.',
-      'Charge the Source Amulet with 5 Source Points, then interact with the Path of Blood statue in the Cathedral using both the charged Source Amulet and Scroll of Atonement to reveal the hidden switch into Lucian’s Crypt.',
+      'Charge the Source Amulet to 5/5 (wear it at full 3/3 Source Points and absorb excess Source — spending Source never charges it), then interact with the Path of Blood statue in the Cathedral using both the charged Source Amulet and Scroll of Atonement to reveal the hidden switch into Lucian’s Crypt.',
     ],
     relatedIds: [
       'col-a4-source-amulet',
@@ -263,15 +263,15 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     missable: true,
     cutoff: 'enter-lucians-tomb',
     missableWarning:
-      'Must be acquired from the central Arx toymaker and charged with 5 Source Points if you need the non-pure entry into the Cathedral Crypt.',
+      'Must be acquired from the Arx Square toymaker and charged to 5/5 if you need the non-pure entry into the Cathedral Crypt.',
     requirements: ['source', 'spirit-vision'],
-    coordinates: 'X:221, Y:321',
+    coordinates: 'X:268, Y:307',
     statsOrReward:
-      'Quest Amulet • Absorbs Source Points until fully charged at 5/5 • Pair with the Scroll of Atonement at the Cathedral’s Path of Blood statue to reveal the secret switch into Lucian’s Crypt.',
-    hint: 'Speak with Toymaker Sanders in central Arx about the Cathedral’s trial, then absorb Source while wearing his special amulet.',
+      'Quest Amulet • Charges ONLY from excess Source absorbed while the wearer is already at full 3/3 Source Points, up to 5/5 (spending Source never charges it; casting its skill drains charges) • Pair with the Scroll of Atonement at the Cathedral’s Path of Blood statue to reveal the secret switch into Lucian’s Crypt.',
+    hint: 'Speak with Toymaker Sanders in Arx Square about the Cathedral’s trial, then find a way to overflow his special amulet with Source.',
     walkthrough: [
-      'Visit Toymaker Sanders in his workshop west of Arx Square (X:221, Y:321) and convince him to help you with the Path of Blood ("A Craftsman of Dreams and Nightmares") to receive the empty Source Amulet.',
-      'Equip the Source Amulet on a character and absorb 5 Source Points using Source Vampirism on corpses/spirits, walking over Source puddles, or drinking from a Source Fountain (e.g., in the Lizard Consulate or Kemm’s Vault).',
+      'Visit Toymaker Sanders in his workshop in Arx Square (X:268, Y:307) and convince him to help you with the Path of Blood ("A Craftsman of Dreams and Nightmares") to receive the empty Source Amulet.',
+      'Equip the Source Amulet on a character and first fill that character to full 3/3 Source Points. The amulet ONLY gains charges from EXCESS Source absorbed while the wearer is already full — use Source Vampirism on corpses/spirits, walk over Source puddles, or drink from a Source Fountain (e.g., in the Lizard Consulate or Kemm’s Vault) until it reaches 5/5. Spending Source never charges it, and casting the amulet’s own skill drains its charges.',
       'Once the amulet’s tooltip confirms it is fully charged (5/5), bring both the charged Source Amulet and the Scroll of Atonement (from Sanders’s upstairs desk) to the Path of Blood statue inside the Cathedral.',
     ],
     relatedIds: [
@@ -564,13 +564,13 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     requirements: [],
     coordinates: 'X:296, Y:445',
     statsOrReward:
-      'Passing Lucian’s Path of Blood trial cleanly opens the hidden hatch into Lucian’s Crypt immediately, grants permanent Wings/Floating + Blessed on the pure character, and unlocks the "Pure" Steam achievement!',
+      'Passing Lucian’s Path of Blood trial cleanly opens the hidden hatch into Lucian’s Crypt immediately, grants permanent Wings/Floating + Blessed on the pure character, and unlocks the "Puritan’s Walk" Steam achievement!',
     hint: 'If none of your long-time companions can honestly swear innocence of killing, stealing, or draining souls, remember who aboard the Lady Vengeance can recruit a spotless newcomer.',
     walkthrough: [
       'The Path of Blood statue inside the Arx Cathedral rejects any character who has EVER killed someone, stolen an item, cast Source Vampirism, or sworn to the God King—which disqualifies almost every normal party member.',
       'Clean Workaround (Pure Mercenary Trick): Fast-travel aboard the Lady Vengeance and speak with Sergeant Zrilla to hire a brand-new custom mercenary (temporarily dismiss one companion—they wait safely on the ship).',
       'Because a freshly hired mercenary has ZERO kills, ZERO thefts, ZERO Source Vampirism casts, and NO Covenant, walk them directly down the Path of Blood in the Arx Cathedral and answer truthfully to every question.',
-      'Lucian’s statue declares the mercenary Pure, unlocks the "Pure" achievement, bestows permanent Wings/Blessed on the mercenary, and opens the hatch into Lucian’s Crypt immediately! Dismiss the mercenary afterward and re-recruit your companion before descending.',
+      'Lucian’s statue declares the mercenary Pure, unlocks the "Puritan’s Walk" achievement, bestows permanent Wings/Blessed on the mercenary, and opens the hatch into Lucian’s Crypt immediately! Dismiss the mercenary afterward and re-recruit your companion before descending.',
     ],
     relatedIds: [
       'sk-a4-scroll-of-atonement',
@@ -731,14 +731,15 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     cutoff: 'enter-lucians-tomb',
     missableWarning:
       'Unlocking this sealed chamber unleashes a Level 20 boss and his retinue—save and pre-buff before opening the seal!',
-    requirements: ['wits', 'combat'],
+    requirements: ['spirit-vision', 'source', 'combat'],
     coordinates: 'X:159, Y:747',
     statsOrReward:
       'Completes "Past Mistakes", grants massive Act IV XP, and drops the Level 19 unique frost crossbow Vord Emver from Karon’s minion Kajun Frozenheart.',
     hint: 'Look for a mysteriously barred stone chamber deep in the Arx Sewers where a mocking voice speaks through the grates.',
     walkthrough: [
       'Explore the deeper reaches of the Arx Sewers to find the magically sealed prison chamber tied to "Past Mistakes" (around X:159, Y:747).',
-      'Inspect the pressure plates / floor switches and statues around the room (use Spirit Vision and high Wits to locate every switch) to break the seal trapping Karon the Mistake.',
+      'Karon’s cage sits inside a pentagram of FIVE braziers. Cast Spirit Vision to reveal the five dead Seeker spirits guarding it — they snuff out any brazier you light one at a time.',
+      'Break the seal by lighting all five braziers SIMULTANEOUSLY with an AoE fire spell (e.g. Fireball, or a Firestorm Grenade), OR by draining the Seeker spirits with Source Vampirism (there are no pressure plates or floor switches to find).',
       'Prepare for a tough fight—defeating Karon’s retinue (either immediately in the sewers or during his ambush in the Arx Outskirts) lets you loot Vord Emver from Kajun Frozenheart.',
     ],
     relatedIds: ['u-a4-vord-emver', 'sec-a4-sewers-deathfog-control', 'q-a4-past-mistakes'],
@@ -897,9 +898,9 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     hint: 'Shift the stacked crates inside the ruined Magister Barracks kitchen to expose a trapdoor, then watch the order of switches below.',
     walkthrough: [
       'Enter the ruined Magister Barracks in central Arx and walk into the kitchen.',
-      'Move the crates stacked on the kitchen floor to uncover a concealed wooden trapdoor leading into the lower vault.',
+      'Move the crates stacked on the kitchen floor to uncover a concealed wooden trapdoor, then enter the Order’s motto in its standard order — Mind → Body → Society → Divine — to open the way into the lower vault.',
       'Defeat the patrolling Gheists downstairs and cast Spirit Vision to speak with the spirit of White Magister Hax (loot Dritta Eyvet from the chest beside him!).',
-      'Activate the hidden vault switches in the exact sequence 1 → 3 → 2 → 4 (and check the hidden alcove between the lion statue and painting) to open the secret treasury holding Ednet Voor and the Confiscated Ancient Empire Air Staff.',
+      'Press the four hidden switches behind the Order’s paintings in the exact sequence Mind → Society → Body → Divine (i.e. motto positions 1 → 3 → 2 → 4 — note Body and Society are swapped versus the kitchen trapdoor’s Mind → Body → Society → Divine; also check the hidden alcove between the lion statue and painting) to open the secret treasury holding Ednet Voor and the Confiscated Ancient Empire Air Staff, plus the secret wall into Reimond’s Lair ("Lair of the White Worm").',
       'Tip: Also step out the locked eastern barracks door and jump down the southern ledge toward the water (X:375, Y:229) to find the hidden hatch for the Helm of Contamination!',
     ],
     relatedIds: [
@@ -985,14 +986,14 @@ export const ACT4_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     requirements: ['bless', 'source'],
     coordinates: 'Lucian’s Crypt (Pipe Hall)',
     statsOrReward:
-      'Completing the three-liquid conduit shifts the grand stone sarcophagus aside and opens the hatch into the final chambers of Lucian’s Crypt.',
+      'Completing the three-liquid conduit (the FIRST crypt puzzle) shifts the grand stone sarcophagus aside and opens the way to the Puppet & Lever ("Death") Room, the second and final crypt puzzle.',
     hint: 'Align continuous paths for all three elements from the altar—and check the iron floor grate nearby to see which liquid must be both spilled and purified before triggering the flow.',
     walkthrough: [
       'Descend beneath the Arx Cathedral into Lucian’s Crypt (either via the Pure Mercenary Path of Blood entry or via the charged Source Amulet + Scroll of Atonement).',
       'Interact with the stone altar to rotate the floor pipe tiles until you build THREE continuous unbroken lines connecting the bottom Fire, Water, and Blood reservoirs to their matching upper receptacles (extraneous dead-end branches can be ignored).',
       'Walk over to the iron floor grate / drain beside the altar and cast Blood Rain (or use Flesh Sacrifice / injure a character) to pool Blood directly on the grate.',
       'Cast Bless directly onto the blood pool on the grate to turn it into Blessed Blood (if playing solo, drop a Teleporter Pyramid beside the altar for instant movement!).',
-      'Immediately interact with the altar and activate the liquid flow—once Fire, Water, and Blessed Blood fill all three upper bowls simultaneously, the sarcophagus slides open!',
+      'Immediately interact with the altar and activate the liquid flow—Blessed Fire and Blessed Water flow from their own sources, so the blood puddle on the grate is the only fluid you bless by hand. Once Blessed Fire, Blessed Water, and Blessed Blood fill all three upper bowls simultaneously, the sarcophagus slides open!',
     ],
     relatedIds: [
       'sec-a4-path-of-blood-purity-trial',

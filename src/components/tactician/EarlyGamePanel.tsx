@@ -54,7 +54,7 @@ export function EarlyGamePanel({ sections, earlySteps, visibleStepIds, progress 
 
           {earlySteps.length > 0 && (
             <div className="tactician-early__steps">
-              <span className="tactician-early__steps-label">Early-game steps (highlighted below)</span>
+              <span className="tactician-early__steps-label">Early-game steps (highlighted in the route)</span>
               <ol>
                 {earlySteps.map((step) => {
                   const visible = visibleStepIds.has(step.id);

@@ -344,7 +344,7 @@ export const ACT2_CUTOFFS: CutoffMetadata[] = [
     title: 'Before Delivering the Tablet / Confronting Ryker',
     trigger: 'Handing the Ancient Stone Tablet to Ryker or Almira, or starting Ryker’s Source ritual',
     warning:
-      'Turn-in order matters: turning the Ancient Stone Tablet in to Ryker first triggers his hostility so you can loot it back off his corpse for Almira (or pickpocket it back from Almira if delivered there first). Plan your order before finishing either quest.',
+      'Turn-in order matters: more than one person on Reaper’s Coast wants the Ancient Stone Tablet, and the order in which you deliver it decides whether you can satisfy both requests. Make a hard save and plan your order before finishing either quest.',
   },
   {
     id: 'bloodmoon-advocate-choice',
@@ -465,7 +465,7 @@ export const MULTI_ACT_SETS: MultiActSetMetadata[] = [
     editionNote: 'Definitive Edition — Four Relics of Rivellon (Act I lore clue in Orivand’s chambers; 5-piece set crafted in Act II).',
     totalPieces: 5,
     actsSpanned: ['act1', 'act2'],
-    summary: 'Finesse archer set blessed by Duna. Read "Dwarven Customs and Traditions" in High Judge Orivand’s chambers in Act I, then perform the ritual at Stonegarden in Act II.',
+    summary: 'Finesse archer set blessed by Duna. Read "Dwarven Customs and Traditions" in High Judge Orivand’s chambers in Act I, then perform the ritual at the Altar of Duna on Reaper’s Bluffs (near Wrecker’s Cave) in Act II to summon Duna’s Undertaker.',
     setBonus: 'Grants permanent Wings/Floating (ignores ground surfaces), Farsight (+range), and the Flight skill.',
   },
   {

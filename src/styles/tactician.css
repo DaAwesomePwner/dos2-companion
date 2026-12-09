@@ -1,9 +1,17 @@
-/* Tactician Guide — lazy-loaded view. Uses the :root tokens from grimoire.css; defines none. */
+/* Tactician Guide — lazy-loaded view. Uses the :root tokens from grimoire.css and reuses its
+   chrome classes (.wax-seal, .toggle-chip, .pill-btn, .search-field, .badge, .view-tab__badge);
+   only Tactician-specific layout and accents are defined here. */
 
 .tactician-view {
+  /* Shared card surface — same vertical gradient as Grimoire .entry-card. */
+  --tactician-card-bg: linear-gradient(180deg, rgba(22, 31, 52, 0.96), rgba(16, 23, 38, 0.98));
+  --tactician-gap: 1rem;
+  --tactician-card-pad: 1.05rem 1.15rem;
+  --tactician-sticky-top: 1rem;
+
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--tactician-gap);
   min-width: 0;
 }
 
@@ -54,6 +62,10 @@
   min-height: 42px;
 }
 
+.tactician-tab__badge {
+  font-variant-numeric: tabular-nums;
+}
+
 .tactician-panel:focus-visible,
 .tactician-step article:focus-visible,
 .tactician-build:focus-visible {
@@ -69,104 +81,160 @@
 }
 
 .tactician-walkthrough,
+.tactician-walkthrough-layout,
+.tactician-walkthrough-rail,
+.tactician-walkthrough-main,
 .tactician-builds {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--tactician-gap);
+  min-width: 0;
 }
 
 .tactician-builds {
   gap: 1.75rem;
 }
 
-/* ---------- Act selector ---------- */
+/* ---------- Act selector (mirrors Grimoire .act-pill) ---------- */
 
 .tactician-acts {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.6rem;
+  gap: 0.75rem;
 }
 
 .tactician-act {
+  --act-accent: var(--gold-bright);
+  --act-accent-secondary: var(--gold-primary);
+  --act-accent-bg: rgba(251, 191, 36, 0.12);
+  --act-accent-border: rgba(251, 191, 36, 0.6);
+  --act-accent-glow: rgba(251, 191, 36, 0.22);
+
   position: relative;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 0.2rem 0.7rem;
-  padding: 0.7rem 0.85rem 0.95rem;
-  min-height: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  padding: 0.85rem 0.95rem 0.8rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   background: var(--bg-surface);
   color: var(--text-muted);
   text-align: left;
   overflow: hidden;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.tactician-act::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--act-accent), var(--act-accent-secondary));
+  opacity: 0.35;
+  transition: opacity 0.15s ease;
+}
+
+.tactician-act--act2 {
+  --act-accent: #34d399;
+  --act-accent-secondary: #2dd4bf;
+  --act-accent-bg: rgba(52, 211, 153, 0.12);
+  --act-accent-border: rgba(52, 211, 153, 0.6);
+  --act-accent-glow: rgba(52, 211, 153, 0.2);
+}
+
+.tactician-act--act3 {
+  --act-accent: #c084fc;
+  --act-accent-secondary: #2dd4bf;
+  --act-accent-bg: rgba(192, 132, 252, 0.12);
+  --act-accent-border: rgba(192, 132, 252, 0.6);
+  --act-accent-glow: rgba(192, 132, 252, 0.22);
+}
+
+.tactician-act--act4 {
+  --act-accent: #fb7185;
+  --act-accent-secondary: #fbbf24;
+  --act-accent-bg: rgba(251, 113, 133, 0.12);
+  --act-accent-border: rgba(251, 113, 133, 0.6);
+  --act-accent-glow: rgba(251, 113, 133, 0.22);
 }
 
 .tactician-act:hover {
-  border-color: var(--border-hover);
+  border-color: var(--act-accent-border);
   background: var(--bg-card);
+  transform: translateY(-1px);
+}
+
+.tactician-act:hover::before {
+  opacity: 0.78;
 }
 
 .tactician-act--active {
-  border-color: var(--source-border);
-  background: linear-gradient(180deg, var(--source-bg), var(--bg-card));
-  color: var(--text-parchment);
-  box-shadow: 0 0 0 1px var(--source-border);
+  background:
+    radial-gradient(ellipse 90% 80% at 50% 0%, var(--act-accent-bg), transparent 72%),
+    linear-gradient(180deg, rgba(24, 34, 58, 0.98), rgba(16, 23, 38, 0.99));
+  border-color: var(--act-accent-border);
+  box-shadow:
+    0 0 0 1px var(--act-accent-glow),
+    0 10px 26px rgba(2, 6, 23, 0.52);
+}
+
+.tactician-act--active::before {
+  opacity: 1;
+}
+
+.tactician-act__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 .tactician-act__numeral {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--act-accent);
   font-weight: 700;
-  color: var(--source-teal);
-  min-width: 1.6ch;
-  text-align: center;
 }
 
-.tactician-act__text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
+.tactician-act__levels {
+  color: var(--text-subtle);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .tactician-act__title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   font-weight: 600;
-  font-size: 0.86rem;
   color: var(--text-parchment);
   overflow-wrap: anywhere;
 }
 
-.tactician-act__meta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-size: 0.74rem;
+.tactician-act__status {
+  margin-top: 0.35rem;
+}
+
+.tactician-act__pill {
   font-variant-numeric: tabular-nums;
 }
 
-.tactician-act--complete .tactician-act__meta {
-  color: var(--emerald-bright);
+.tactician-act__pill--complete {
+  border-color: var(--emerald-bright);
 }
 
-.tactician-act__bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
-  background: rgba(148, 163, 184, 0.12);
-}
-
-.tactician-act__bar span {
-  display: block;
-  height: 100%;
-  background: linear-gradient(90deg, var(--emerald-deep), var(--emerald-bright));
-  transition: width 0.25s ease;
-}
-
-/* ---------- Overview ---------- */
+/* ---------- Shared card surfaces (match Grimoire .entry-card) ---------- */
 
 .tactician-overview,
 .tactician-early,
@@ -175,15 +243,42 @@
 .tactician-comp {
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-subtle);
-  background: var(--bg-card);
+  background: var(--tactician-card-bg);
   box-shadow: var(--shadow-card);
+}
+
+.tactician-step article,
+.tactician-build,
+.tactician-comp {
+  transition:
+    border-color 0.18s ease,
+    opacity 0.18s ease,
+    box-shadow 0.22s ease;
+}
+
+/* Hover lifts the neutral borders only — the coloured accent edge (left on steps, top on
+   builds/comps) keeps its colour, as on Grimoire entry cards. */
+.tactician-step article:hover {
+  border-top-color: var(--border-hover);
+}
+
+.tactician-step article:hover,
+.tactician-build:hover,
+.tactician-comp:hover {
+  border-right-color: var(--border-hover);
+  border-bottom-color: var(--border-hover);
+}
+
+.tactician-build:hover,
+.tactician-comp:hover {
+  border-left-color: var(--border-hover);
 }
 
 .tactician-overview {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  padding: 1rem 1.1rem;
+  padding: var(--tactician-card-pad);
 }
 
 .tactician-overview__head {
@@ -193,17 +288,24 @@
   gap: 0.75rem 1.25rem;
 }
 
-.tactician-overview__title {
+.tactician-overview__title,
+.tactician-subhead h3 {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: 0.35rem;
   font-family: var(--font-display);
   font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.3;
   color: var(--text-parchment);
 }
 
-.tactician-overview__title svg {
+.tactician-overview__title {
+  margin-bottom: 0.35rem;
+}
+
+.tactician-overview__title svg,
+.tactician-subhead h3 svg {
   color: var(--source-teal);
   flex-shrink: 0;
 }
@@ -246,7 +348,8 @@
 
 .tactician-principles__label,
 .tactician-step__tips-label,
-.tactician-early__steps-label {
+.tactician-early__steps-label,
+.tactician-build__lone-wolf-label {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -297,7 +400,7 @@
 
 .tactician-early__title {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1rem;
   color: var(--text-parchment);
 }
@@ -343,7 +446,9 @@
 }
 
 .tactician-early__section h4 {
+  font-family: var(--font-display);
   font-size: 0.95rem;
+  font-weight: 600;
   color: var(--emerald-bright);
 }
 
@@ -389,18 +494,39 @@
   cursor: not-allowed;
 }
 
-/* ---------- Toolbar ---------- */
+/* ---------- Toolbar (matches Grimoire .filter-panel) ---------- */
 
 .tactician-toolbar {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.7rem 0.85rem;
-  border-radius: var(--radius-md);
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+}
+
+.tactician-search {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.tactician-search .search-field__input {
+  min-height: 40px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Hide the native WebKit clear button — the Grimoire clear button is rendered instead. */
+.tactician-search .search-field__input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.tactician-search__blind {
+  flex: 0 1 auto;
 }
 
 .tactician-toolbar__filters,
@@ -408,7 +534,12 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem 1rem;
+  gap: 0.6rem 0.85rem;
+  min-width: 0;
+}
+
+.tactician-toolbar__actions {
+  margin-left: auto;
 }
 
 .tactician-toolbar .btn:disabled {
@@ -419,42 +550,37 @@
 .tactician-field {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
+  min-width: 0;
 }
 
 .tactician-field__label {
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+  white-space: nowrap;
 }
 
 .tactician-select {
-  min-height: 36px;
-  padding: 0.3rem 0.6rem;
+  min-height: 38px;
+  max-width: 100%;
+  padding: 0.4rem 0.6rem;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border-hover);
+  border: 1px solid var(--border-subtle);
   background: var(--bg-input);
+  color: var(--text-parchment);
+  font-size: 0.85rem;
+  transition: border-color 0.15s ease;
 }
 
-.tactician-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: 36px;
-  font-size: 0.84rem;
-  color: var(--text-secondary);
-  cursor: pointer;
+.tactician-select:hover {
+  border-color: var(--border-hover);
 }
 
-.tactician-toggle input,
-.tactician-check input {
-  accent-color: var(--emerald);
-  cursor: pointer;
-}
-
-.tactician-toggle input {
-  width: 18px;
-  height: 18px;
+.tactician-toggle-chip {
+  min-height: 38px;
 }
 
 .tactician-filter-note {
@@ -462,36 +588,39 @@
   color: var(--text-muted);
 }
 
+/* Matches Grimoire .empty-state */
 .tactician-empty {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
-  padding: 1.75rem 1rem;
+  gap: 0.7rem;
+  padding: 2.5rem 1.5rem;
   border-radius: var(--radius-lg);
-  border: 1px dashed var(--border-hover);
-  background: rgba(12, 18, 32, 0.6);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
   color: var(--text-muted);
   text-align: center;
-  font-size: 0.88rem;
+  font-size: 0.92rem;
 }
 
 .tactician-empty svg {
-  color: var(--shield-indigo);
+  color: var(--gold-bright);
 }
 
 .tactician-empty__title {
   font-family: var(--font-display);
-  font-size: 1.05rem;
-  color: var(--text-parchment);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--gold-bright);
 }
 
-/* ---------- Step cards ---------- */
+/* ---------- Step cards (match Grimoire .entry-card) ---------- */
 
 .tactician-steps {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.85rem;
   padding: 0;
   list-style: none;
 }
@@ -502,7 +631,7 @@
 
 .tactician-step article {
   border-left: 3px solid var(--border-strong);
-  transition: border-color 0.15s ease, opacity 0.15s ease;
+  scroll-margin-top: 1rem;
 }
 
 .tactician-step--danger-low article { border-left-color: var(--emerald); }
@@ -514,71 +643,79 @@
 }
 
 .tactician-step--early article {
-  background: linear-gradient(90deg, rgba(16, 185, 129, 0.06), var(--bg-card) 40%);
+  background:
+    linear-gradient(90deg, rgba(16, 185, 129, 0.06), transparent 40%),
+    var(--tactician-card-bg);
 }
 
+/* Completed — quiet emerald verification so remaining steps pop above (as .entry-card--done). */
 .tactician-step--done article {
-  border-color: var(--emerald-border);
-  border-left-color: var(--emerald-bright);
+  opacity: 0.78;
+  border-top-color: rgba(52, 211, 153, 0.2);
+  border-right-color: rgba(52, 211, 153, 0.18);
+  border-bottom-color: rgba(52, 211, 153, 0.18);
+  border-left-color: rgba(52, 211, 153, 0.58);
+  background: linear-gradient(180deg, rgba(16, 25, 39, 0.92), rgba(12, 19, 31, 0.96));
+  box-shadow: 0 4px 16px rgba(2, 6, 23, 0.32);
+}
+
+.tactician-step--done article:hover,
+.tactician-step--done article:focus-within {
+  opacity: 0.96;
+  border-top-color: rgba(52, 211, 153, 0.34);
+  border-right-color: rgba(52, 211, 153, 0.3);
+  border-bottom-color: rgba(52, 211, 153, 0.3);
 }
 
 .tactician-step--done .tactician-step__title {
   color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-color: rgba(52, 211, 153, 0.5);
 }
 
 .tactician-step__main {
   display: flex;
-  gap: 0.85rem;
-  padding: 0.9rem 1rem;
+  align-items: flex-start;
+  gap: 0.95rem;
+  padding: var(--tactician-card-pad);
 }
 
 .tactician-step__check-col {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.4rem;
   flex-shrink: 0;
 }
 
 .tactician-step__order {
+  min-width: 1.9rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(148, 163, 184, 0.08);
   font-family: var(--font-display);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
   color: var(--text-subtle);
   font-variant-numeric: tabular-nums;
-}
-
-.tactician-check {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-}
-
-.tactician-check:hover {
-  background: var(--emerald-bg);
-}
-
-.tactician-check input {
-  width: 22px;
-  height: 22px;
-  margin: 0;
 }
 
 .tactician-step__body {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.58rem;
   flex: 1;
   min-width: 0;
 }
 
 .tactician-step__title {
-  font-size: 1rem;
-  font-weight: 650;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.25;
   color: var(--text-parchment);
   overflow-wrap: anywhere;
 }
@@ -605,9 +742,9 @@
 .tactician-danger--high { background: var(--crimson-bg); color: var(--crimson-bright); border: 1px solid var(--crimson-border); }
 .tactician-danger--deadly { background: var(--crimson-deep); color: var(--crimson-soft); border: 1px solid var(--crimson-bright); }
 
-.tactician-priority--essential { color: var(--gold-bright); border: 1px solid var(--border-gold-strong); }
-.tactician-priority--recommended { color: var(--text-secondary); border: 1px solid var(--border-strong); }
-.tactician-priority--optional { color: var(--text-subtle); border: 1px dashed var(--border-hover); }
+.tactician-priority--essential { background: var(--gold-bg); color: var(--gold-bright); border: 1px solid var(--border-gold-strong); }
+.tactician-priority--recommended { background: rgba(148, 163, 184, 0.1); color: var(--text-secondary); border: 1px solid var(--border-strong); }
+.tactician-priority--optional { background: rgba(148, 163, 184, 0.05); color: var(--text-subtle); border: 1px dashed var(--border-hover); }
 
 .tactician-early-badge {
   background: var(--emerald-bg);
@@ -668,19 +805,6 @@
   margin-bottom: 0.85rem;
 }
 
-.tactician-subhead h3 {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-display);
-  font-size: 1.12rem;
-  color: var(--text-parchment);
-}
-
-.tactician-subhead h3 svg {
-  color: var(--source-teal);
-}
-
 .tactician-subhead__note {
   font-size: 0.82rem;
   color: var(--text-muted);
@@ -689,47 +813,18 @@
 .tactician-role-filter {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.45rem;
 }
 
+/* Role filter chips render as Grimoire .pill-btn; only the touch target is tuned here. */
 .tactician-filter-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
   min-height: 36px;
-  padding: 0.3rem 0.8rem;
-  border-radius: 999px;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-  color: var(--text-muted);
-  font-size: 0.82rem;
-  font-weight: 600;
-  transition: border-color 0.15s ease, color 0.15s ease;
-}
-
-.tactician-filter-chip:hover {
-  border-color: var(--border-hover);
-  color: var(--text-parchment);
-}
-
-.tactician-filter-chip--active {
-  border-color: var(--gold-bright);
-  background: var(--gold-bg);
-  color: var(--gold-soft);
-}
-
-.tactician-filter-chip__count {
-  padding: 0 0.4rem;
-  border-radius: 999px;
-  background: rgba(148, 163, 184, 0.16);
-  font-size: 0.72rem;
-  font-variant-numeric: tabular-nums;
 }
 
 .tactician-build-grid,
 .tactician-comp-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
   gap: 0.9rem;
   align-items: start;
 }
@@ -739,10 +834,10 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  padding: 1rem 1.05rem;
+  min-width: 0;
+  padding: var(--tactician-card-pad);
   border-top: 3px solid var(--border-strong);
   scroll-margin-top: 1rem;
-  transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .tactician-build--physical { border-top-color: var(--crimson-bright); }
@@ -750,23 +845,21 @@
 .tactician-build--support { border-top-color: var(--emerald-bright); }
 .tactician-build--hybrid { border-top-color: var(--relic-bright); }
 
-.tactician-build--highlighted {
+.tactician-build.tactician-build--highlighted {
   border-color: var(--gold-bright);
-  box-shadow: 0 0 0 2px var(--border-gold-strong), var(--shadow-elevated);
+  box-shadow:
+    0 0 0 2px rgba(251, 191, 36, 0.55),
+    0 0 32px rgba(245, 158, 11, 0.36);
 }
 
-.tactician-step article {
-  scroll-margin-top: 1rem;
-}
+.tactician-role--physical { background: var(--crimson-bg); color: var(--crimson-bright); border: 1px solid var(--crimson-border); }
+.tactician-role--magical { background: var(--cat-quest-bg); color: var(--cat-quest-bright); border: 1px solid var(--cat-quest-border); }
+.tactician-role--support { background: var(--emerald-bg); color: var(--emerald-bright); border: 1px solid var(--emerald-border); }
+.tactician-role--hybrid { background: var(--relic-bg); color: var(--relic-bright); border: 1px solid var(--relic-border); }
 
-.tactician-role--physical { background: var(--crimson-bg); color: var(--crimson-bright); }
-.tactician-role--magical { background: var(--cat-quest-bg); color: var(--cat-quest-bright); }
-.tactician-role--support { background: var(--emerald-bg); color: var(--emerald-bright); }
-.tactician-role--hybrid { background: var(--relic-bg); color: var(--relic-bright); }
-
-.tactician-difficulty--easy { color: var(--emerald-bright); border: 1px solid var(--emerald-border); }
-.tactician-difficulty--moderate { color: var(--amber-bright); border: 1px solid var(--cat-unique-border); }
-.tactician-difficulty--advanced { color: var(--crimson-bright); border: 1px solid var(--crimson-border); }
+.tactician-difficulty--easy { background: var(--emerald-bg); color: var(--emerald-bright); border: 1px solid var(--emerald-border); }
+.tactician-difficulty--moderate { background: var(--amber-bg); color: var(--amber-bright); border: 1px solid var(--cat-unique-border); }
+.tactician-difficulty--advanced { background: var(--crimson-bg); color: var(--crimson-bright); border: 1px solid var(--crimson-border); }
 
 .tactician-build__header,
 .tactician-comp__header {
@@ -778,7 +871,9 @@
 .tactician-build__name,
 .tactician-comp__name {
   font-family: var(--font-display);
-  font-size: 1.08rem;
+  font-size: 1.09rem;
+  font-weight: 600;
+  line-height: 1.25;
   color: var(--text-parchment);
 }
 
@@ -797,7 +892,7 @@
 
 .tactician-build__facts > div {
   display: grid;
-  grid-template-columns: 8.5rem 1fr;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
   gap: 0.6rem;
   align-items: baseline;
 }
@@ -821,7 +916,8 @@
 .tactician-build__abilities {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 0.9rem;
+  /* Column gap must clear the outside "N." marker of the next item. */
+  gap: 0.25rem 1.75rem;
   padding-left: 1.1rem;
 }
 
@@ -851,6 +947,59 @@
 .tactician-dmg--earth { color: var(--gold-soft); border-color: var(--border-gold); }
 .tactician-dmg--poison { color: var(--cat-collectable-bright); border-color: var(--cat-collectable-border); }
 
+/* Lone Wolf callout — subtle by default, highlighted when the save is flagged Lone Wolf. */
+.tactician-build__lone-wolf {
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--shield-indigo-border);
+  background: rgba(129, 140, 248, 0.06);
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+.tactician-build__lone-wolf-label {
+  margin-bottom: 0.25rem;
+  color: var(--shield-indigo-soft);
+}
+
+.tactician-build__lone-wolf--active {
+  border-color: var(--shield-indigo-border);
+  border-left-color: var(--shield-indigo);
+  background: var(--shield-indigo-bg);
+  color: var(--text-secondary);
+}
+
+/* Best-in-slot Grimoire cross-links */
+.tactician-build__gear h5 {
+  color: var(--gold-soft);
+}
+
+.tactician-build__gear-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tactician-build__gear-list li + li {
+  margin-top: 0;
+}
+
+.tactician-build__gear-toggle {
+  align-self: flex-start;
+  color: var(--shield-indigo-soft);
+}
+
+.tactician-gear-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
 .tactician-build__expand {
   display: flex;
   align-items: center;
@@ -864,6 +1013,7 @@
   color: var(--source-teal);
   font-size: 0.83rem;
   font-weight: 600;
+  transition: border-color 0.15s ease;
 }
 
 .tactician-build__expand:hover {
@@ -892,6 +1042,7 @@
 
 .tactician-build__block h5,
 .tactician-build__phase > h5,
+.tactician-build__gear h5,
 .tactician-comp__list h5,
 .tactician-comp__members h5 {
   display: flex;
@@ -902,6 +1053,11 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.tactician-build__block h5,
+.tactician-build__phase > h5,
+.tactician-comp__members h5 {
   color: var(--text-subtle);
 }
 
@@ -985,10 +1141,12 @@
   color: var(--text-parchment);
   font-size: 0.85rem;
   text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease;
 }
 
 .tactician-comp__member:hover:not(:disabled) {
   border-color: var(--border-gold);
+  background: var(--bg-elevated);
 }
 
 .tactician-comp__member:disabled {
@@ -1016,7 +1174,7 @@
 .tactician-comp__list--weaknesses h5 { color: var(--crimson-bright); }
 .tactician-comp__list--tips h5 { color: var(--gold-soft); }
 
-/* ---------- Responsive ---------- */
+/* ---------- Responsive: narrow ---------- */
 
 @media (max-width: 960px) {
   .tactician-acts {
@@ -1049,11 +1207,17 @@
     flex-direction: column;
     align-items: stretch;
   }
+  .tactician-toolbar__actions {
+    margin-left: 0;
+  }
+  .tactician-search {
+    flex-basis: auto;
+  }
   .tactician-field {
     justify-content: space-between;
   }
   .tactician-select,
-  .tactician-toggle,
+  .tactician-toggle-chip,
   .tactician-filter-chip,
   .tactician-early__jump,
   .tactician-ref-chip,
@@ -1072,6 +1236,293 @@
   }
 }
 
+/* ---------- Responsive: large monitors & ultra-wide ---------- */
+
+/* >=1440px: denser deep-dive grid (5 sections as 3+2, no orphan row) and a one-line toolbar. */
+@media (min-width: 1440px) {
+  .tactician-early__sections {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  /* Still wraps (never overflows), but with tighter chrome so it usually fits one row. */
+  .tactician-toolbar {
+    gap: 0.6rem 0.85rem;
+    padding: 0.7rem 0.95rem;
+  }
+  .tactician-search {
+    flex-basis: 220px;
+  }
+}
+
+/* >=1680px: sticky left rail (overview, early game, filters) beside the step stream. */
+@media (min-width: 1680px) {
+  .tactician-walkthrough-layout {
+    display: grid;
+    grid-template-columns: clamp(360px, 23vw, 400px) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.25rem;
+  }
+  .tactician-walkthrough-rail {
+    position: sticky;
+    top: var(--tactician-sticky-top);
+    max-height: calc(100vh - 2 * var(--tactician-sticky-top));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    /* Room for card shadows and focus rings inside the scroll box. */
+    padding: 2px 6px 6px 2px;
+    margin: -2px -6px -6px -2px;
+  }
+  /* The rail scrolls; its cards must keep their natural height. Without this,
+     overflow:hidden cards (.tactician-early) get min-height:0 and shrink to fit. */
+  .tactician-walkthrough-rail > * {
+    flex-shrink: 0;
+  }
+  .tactician-walkthrough-rail .tactician-overview__progress {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .tactician-walkthrough-rail .tactician-toolbar {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    padding: 0.85rem 0.95rem;
+  }
+  .tactician-walkthrough-rail .tactician-search {
+    flex: 0 0 auto;
+  }
+  .tactician-walkthrough-rail .tactician-toolbar__filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  .tactician-walkthrough-rail .tactician-field {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+  }
+  .tactician-walkthrough-rail .tactician-select,
+  .tactician-walkthrough-rail .tactician-toggle-chip {
+    width: 100%;
+  }
+  .tactician-walkthrough-rail .tactician-toggle-chip {
+    align-self: end;
+    justify-content: center;
+  }
+  .tactician-walkthrough-rail .tactician-toolbar__actions {
+    flex-wrap: wrap;
+    margin-left: 0;
+  }
+  .tactician-walkthrough-rail .tactician-toolbar__actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .tactician-walkthrough-rail .tactician-early__toggle {
+    min-height: 48px;
+    padding: 0.65rem 0.9rem;
+  }
+  .tactician-walkthrough-rail .tactician-early__body {
+    padding: 0.25rem 0.9rem 0.9rem;
+  }
+  .tactician-walkthrough-rail .tactician-early__sections {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* >=1920px: Party Compositions move into a sticky side rail beside the build grid. */
+@media (min-width: 1920px) {
+  .tactician-builds-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(400px, 22vw, 440px);
+    align-items: start;
+    gap: 1.5rem;
+  }
+  .tactician-builds-rail {
+    position: sticky;
+    top: var(--tactician-sticky-top);
+    max-height: calc(100vh - 2 * var(--tactician-sticky-top));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding: 2px 6px 6px 2px;
+    margin: -2px -6px -6px -2px;
+  }
+  .tactician-builds-rail > * {
+    flex-shrink: 0;
+  }
+  .tactician-builds-rail .tactician-comp-grid,
+  .tactician-builds-rail .tactician-comp__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* >=2160px: two-column step stream with prominent order badges. */
+@media (min-width: 2160px) {
+  .tactician-walkthrough-main .tactician-steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .tactician-walkthrough-main .tactician-step__order {
+    min-width: 2.4rem;
+    padding: 0.1rem 0.5rem;
+    font-size: 0.95rem;
+    color: var(--text-parchment);
+    border-color: var(--border-gold);
+    background: var(--gold-bg);
+  }
+}
+
+/* ---------- Compact density (set by the shell) ---------- */
+
+.grimoire-shell[data-density='compact'] .tactician-view {
+  --tactician-gap: 0.65rem;
+  --tactician-card-pad: 0.7rem 0.85rem;
+  --tactician-sticky-top: 0.65rem;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-builds {
+  gap: 1.15rem;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-acts {
+  gap: 0.5rem;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-act {
+  gap: 0.15rem;
+  padding: 0.6rem 0.75rem 0.55rem;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-act__status {
+  margin-top: 0.15rem;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-tab {
+  min-height: 36px;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-overview {
+  gap: 0.5rem;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-overview__text,
+.grimoire-shell[data-density='compact'] .tactician-step__summary {
+  font-size: 0.85rem;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-principles,
+.grimoire-shell[data-density='compact'] .tactician-step__tips,
+.grimoire-shell[data-density='compact'] .tactician-build__phase,
+.grimoire-shell[data-density='compact'] .tactician-build__lone-wolf {
+  padding: 0.45rem 0.65rem;
+  font-size: 0.8rem;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-toolbar {
+  gap: 0.5rem 0.75rem;
+  padding: 0.55rem 0.75rem;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-select,
+.grimoire-shell[data-density='compact'] .tactician-toggle-chip,
+.grimoire-shell[data-density='compact'] .tactician-search .search-field__input {
+  min-height: 34px;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-search .search-field__input {
+  padding-top: 0.42rem;
+  padding-bottom: 0.42rem;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-early__toggle {
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-early__body {
+  gap: 0.65rem;
+  padding: 0.2rem 0.85rem 0.85rem;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-early__sections {
+  gap: 0.5rem;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-early__section {
+  padding: 0.55rem 0.7rem;
+  font-size: 0.8rem;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-steps {
+  gap: 0.5rem;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-step__main {
+  gap: 0.7rem;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-step__body {
+  gap: 0.4rem;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-step__title {
+  font-size: 0.98rem;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-seal {
+  width: 32px;
+  height: 32px;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-view .badge {
+  padding: 0.1rem 0.45rem;
+  font-size: 0.7rem;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-spoilers {
+  gap: 0.4rem;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-spoilers .spoiler-bar {
+  padding: 0.35rem 0.6rem;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-spoilers .spoiler-panel {
+  padding: 0.5rem 0.7rem;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-subhead {
+  margin-bottom: 0.55rem;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-build-grid,
+.grimoire-shell[data-density='compact'] .tactician-comp-grid {
+  gap: 0.6rem;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-build,
+.grimoire-shell[data-density='compact'] .tactician-comp {
+  gap: 0.5rem;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-build__facts {
+  gap: 0.3rem;
+  font-size: 0.8rem;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-build__expand,
+.grimoire-shell[data-density='compact'] .tactician-comp__member {
+  min-height: 34px;
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
+}
+
+.grimoire-shell[data-density='compact'] .tactician-empty {
+  padding: 1.5rem 1rem;
+}
+
+/* ---------- Reduced motion ---------- */
+
 @media (prefers-reduced-motion: reduce) {
   .tactician-view *,
   .tactician-view *::before,
@@ -1079,6 +1530,8 @@
     transition: none !important;
     animation: none !important;
   }
+  .tactician-act:hover,
+  .tactician-view .wax-seal:hover,
   .ref-chip.tactician-ref-chip:hover {
     transform: none;
   }

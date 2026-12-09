@@ -90,6 +90,13 @@ export interface TacticianBuild {
   originFits: OriginCharacter[];
   originNotes: string;
   difficulty: BuildDifficulty;
+  /**
+   * Lone Wolf investment advice (DE: invested points doubled up to 40 per attribute and
+   * 10 per combat ability; Polymorph is not doubled, so 1 point = 2 only for other dips).
+   */
+  loneWolfNotes?: string;
+  /** Grimoire entry ids (best-in-slot uniques / collectables); each must exist in ENTRIES_BY_ID. */
+  relatedEntryIds?: string[];
 }
 
 export type PartyCompKind = 'all-physical' | 'all-magic' | 'split' | 'lone-wolf';

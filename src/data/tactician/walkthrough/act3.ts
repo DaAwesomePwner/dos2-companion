@@ -242,7 +242,7 @@ export const ACT3_TACTICIAN_GUIDE: TacticianActGuide = {
         'Deal with the hounds guarding the gem before you study it.',
         'Inside the realm, read every valve label before touching it. One of them wipes the party instantly.',
       ],
-      hint: 'Spirit Vision by the ruined Imp shrine explains what happened. A Scholar is needed to inspect the gem.',
+      hint: 'Spirit Vision by the ruined Imp shrine explains what happened. Entry is not locked to one background: a [Mystic], [Scholar], [Noble] or [Outlaw] tag works, and so does simply grasping the ruby firmly.',
       spoilerDetails: [
         'Turn the Hyperdrive Protocol valve to replace the slowing effect with Haste. NEVER pull the Emergency Flush Protocol valve — it floods the realm with Deathfog and lava for an instant game over.',
         'Decline if the altar inside asks you to renounce your god.',
@@ -299,9 +299,10 @@ export const ACT3_TACTICIAN_GUIDE: TacticianActGuide = {
         'The cavern is full of hostiles if talks fail. Save before every major conversation and keep the exit in mind.',
         'The route there passes a troll. Check its level before deciding whether to fight or go around.',
       ],
-      hint: 'An item carried by the bishop at the Elven Temple lets you see through illusions. If Lohse is in your party, leave her outside until you are ready for a fight — the cavern’s master reacts to her on sight.',
+      hint: 'An item carried by the bishop at the Elven Temple lets you see through illusions — it needs 13 Intelligence to wear, so plan who will put it on. If Lohse is in your party, leave her outside until you are ready for a fight — the cavern’s master reacts to her on sight.',
       spoilerDetails: [
-        'The Cowl of True Sight (from Bishop Alexandar) reveals the hidden entrance to the Sallow Man’s cavern. Krug the Troll guards the way.',
+        'The Cowl of True Sight (from Bishop Alexandar) reveals the hidden entrance to the Sallow Man’s cavern, but requires 13 Intelligence to equip. Krug the Troll guards the way.',
+        'No one with 13 Intelligence? Bishop Alexandar’s Head (dropped if he dies at the Temple of Tir-Cendelius) placed on the Decrepit Altar inside the cave entrance also dissolves the illusion.',
         'The Sallow Man recognises Lohse’s passenger and attacks at once if she is with you.',
         'The Sallow Man’s war room holds the Haft of the Swornbreaker.',
       ],
@@ -398,7 +399,7 @@ export const ACT3_TACTICIAN_GUIDE: TacticianActGuide = {
       combatTips: [
         'Lava kills on contact unless a character has 100% Fire resistance. Cross with jump or teleport skills, and move items with Telekinesis.',
       ],
-      hint: 'A familiar crab from Fort Joy may turn up on the shore if you helped him in Act I.',
+      hint: 'A talking crab named Empyreo waits on the shore — a different crab from any you met in Fort Joy. He rewards you with Septa’s Shield if you killed Septa the Ineffable in Act I.',
       relatedEntryIds: [
         'sec-a3-empyreo-crab-and-lava-reliquary',
         'u-a3-septas-shield',
@@ -457,6 +458,7 @@ export const ACT3_TACTICIAN_GUIDE: TacticianActGuide = {
       combatTips: [
         'Each lesson can only be taken once per playthrough. Give attribute lessons to the characters who scale with them.',
         'Finish any Magic Mirror respecs BEFORE taking a lesson — respeccing afterwards can strip the lesson’s bonus or leave its penalty behind.',
+        'Do not trust the penalty quoted in the dialogue: a known Definitive Edition text bug lists the wrong stat for some lessons (the Finesse Master says −5 Wits, but the lesson actually applies −5 Memory). Check the Grimoire entry before accepting.',
       ],
       hint: 'Spirit Vision everywhere in the Academy — the teachers and several quests only show up for the spirit-sighted.',
       relatedEntryIds: [
@@ -552,11 +554,12 @@ export const ACT3_TACTICIAN_GUIDE: TacticianActGuide = {
         'The arena has several layers of high ground. Win positioning on turn one with teleports and jumps.',
         'Spread out: rivals carry heavy AoE and will punish a bunched-up party.',
         'Keep an armour-restore Source skill for the turn after their burst.',
-        'The fight has a second stage and an escape. Keep mobility skills off cooldown and do not burn every resource on the first stage.',
+        'Bring resilience and mobility: keep teleport and jump skills, armour restores and a few consumables in reserve rather than spending everything in the opening rounds.',
       ],
       hint: 'You may recognise some of the people you are fighting.',
       spoilerDetails: [
         'You fight the other Godwoken (the Origin characters you did not recruit, and any companions who turned against you).',
+        'The fight has a second stage and an escape. Keep mobility skills off cooldown and do not burn every resource on the first stage.',
         'Before touching the Well, loot the Eternal Artefact in the table on the left side facing it — it is missable.',
         'Activating the Well brings Dallis, rising lava, a hostile version of your patron god with copies of your party, and a Source Titan. Stay on high ground and move everyone to Malady’s beacon to escape to the Lady Vengeance.',
       ],
