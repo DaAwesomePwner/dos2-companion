@@ -60,17 +60,17 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
       'Turn 1: Battering Ram into the densest cluster, then Battle Stomp the line once their Physical Armour is low.',
       'Teleportation drops a ranged enemy next to you; Phoenix Dive reaches high ground or escapes.',
       'Kill a stripped target to trigger Executioner and spend the bonus AP on Whirlwind or auto-attacks.',
-      'Enrage (2 AP) grants guaranteed crits but mutes non-weapon skills for 2 turns — no Adrenaline, Chameleon Cloak, Teleportation or Chicken Claw after it. Enrage + Onslaught (4 AP plus Source) is 6 AP, more than a normal turn: bank AP or fund it with Adrenaline, Flesh Sacrifice, Haste or an Executioner kill first.',
+      'Enrage (2 AP) grants guaranteed crits but mutes non-weapon skills for 2 turns — no Adrenaline, Chameleon Cloak, Teleportation or Chicken Claw after it. Enrage + Onslaught (Warfare 3, 4 AP, 2 SP) is 6 AP, more than a normal turn: bank AP or fund it with Adrenaline, Flesh Sacrifice, Haste or an Executioner kill first.',
       'Chicken Claw an armourless enemy that would otherwise act next; Skin Graft resets cooldowns for a second burst turn.',
     ],
     synergies: [
       'Pairs with any physical damage dealer so enemy Physical Armour drops once and stays down.',
       'Loves a Huntsman on high ground to finish targets the Knight knocked down.',
-      'Haste or Peace of Mind from a support makes Enrage + Onslaught turns affordable.',
+      'Haste from a support makes Enrage + Onslaught turns affordable — never Peace of Mind: it grants 0 AP and its Clear-Minded status cancels Enraged (and vice versa).',
     ],
     originFits: ['fane', 'red-prince', 'beast'],
     originNotes:
-      'Fane is S-tier on any build: Time Warp (an extra full turn), Ingenious and Play Dead work equally well on melee and casters. The Red Prince’s Dragon’s Blaze is a cheap fire opener and Beast’s Dwarf Petrifying Touch adds a second physical CC.',
+      'Fane is S-tier on any build: Time Warp (an extra full turn), Ingenious and Play Dead work equally well on melee and casters. The Red Prince’s Dragon’s Blaze is a cheap fire opener. Beast’s Dwarf Sturdy adds Vitality and Dodging; his Petrifying Touch is Earth damage that checks Magic Armour, so it only lands once a magic ally has stripped the target.',
     difficulty: 'easy',
     loneWolfNotes:
       'Invested points are doubled up to 40 per attribute and 10 per combat ability: 5 invested Warfare = Warfare 10, and 1 point reaches Aerotheurge 2 for Teleportation. Polymorph is not doubled, so pay full price for Chicken Claw/Skin Graft and skip Apotheosis unless you have spare points.',
@@ -244,9 +244,9 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
     },
     combatLoop: [
       'Spread Your Wings or Phoenix Dive early to bypass terrain and reach backline targets.',
-      'Battering Ram or Bull Rush into enemies to knock them down once Physical Armour is low.',
+      'Battering Ram knocks enemies down once Physical Armour is low; Bull Rush (from Bull Horns) reaches the backline and applies Bleeding, not knockdown.',
       'Tentacle Lash or Chicken Claw an armourless enemy before it acts.',
-      'Skin Graft to reset your cooldowns for a second burst turn; Apotheosis late makes Polymorph skills free of cooldowns for its duration.',
+      'Skin Graft resets your cooldowns for a second burst turn. Apotheosis (Polymorph 5, 2 AP, 3 SP) late cuts the Source cost of every skill by 3 (to 0) and boosts attributes — it does not touch cooldowns, so chain Source skills like Onslaught under it.',
       'Medusa Head petrifies a group with depleted Magic Armour — only worth slotting if a magic ally strips it.',
     ],
     synergies: [
@@ -256,7 +256,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
     ],
     originFits: ['fane', 'beast', 'red-prince'],
     originNotes:
-      'Fane’s Time Warp, Ingenious and Play Dead suit any build, a shapeshifter included. Beast and the Red Prince bring strong melee racials (Petrifying Touch, Dragon’s Blaze).',
+      'Fane’s Time Warp, Ingenious and Play Dead suit any build, a shapeshifter included. Beast (Dwarf Sturdy; Petrifying Touch checks Magic Armour) and the Red Prince (Dragon’s Blaze) bring strong melee racials.',
     difficulty: 'moderate',
     loneWolfNotes:
       'Polymorph is NOT doubled by Lone Wolf, so its free attribute point is a poor investment — buy only the Polymorph levels a skill needs. Put the doubled points into Warfare (5 invested = 10) and Scoundrel (1 invested = 2).',
@@ -287,7 +287,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
     keyTalents: ['Executioner', 'Living Armour', 'Five-Star Diner', 'Ambidextrous'],
     earlyGame: {
       levelRange: 'Fort Joy, Levels 1–4',
-      skillbooks: ['Battering Ram', 'Battle Stomp', 'Adrenaline', 'Blood Sucker', 'Bone Cage', 'Living on the Edge'],
+      skillbooks: ['Battering Ram', 'Battle Stomp', 'Crippling Blow', 'Adrenaline', 'Blood Sucker'],
       gear: [
         'Two-handed weapon with Strength scaling',
         'Strength plate armour',
@@ -295,12 +295,12 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
       ],
       notes: [
         'Living Armour converts part of every heal into Magic Armour — and Necromancer lifesteal counts as healing, so this build actually feeds it.',
-        'Bone Cage (Physical Armour per nearby corpse) and Living on the Edge (cannot drop below 1 Vitality for 2 turns) are Novice books — buy them as soon as Fort Joy vendors offer them at Level 4.',
+        'Bone Cage (Physical Armour per nearby corpse) and Living on the Edge (cannot drop below 1 Vitality for 2 turns) are Level 9 Adept books — they arrive in Act II, so Fort Joy is plain Warfare plus Blood Sucker.',
         'Stay a Strength warrior: Intelligence-scaling Necromancer damage spells like Grasp of the Starved and Mosquito Swarm do little for this build.',
       ],
     },
     coreSkills: {
-      midGame: ['Whirlwind', 'Crippling Blow', 'Death Wish', 'Shackles of Pain', 'Decaying Touch', 'Phoenix Dive', 'Thick of the Fight'],
+      midGame: ['Whirlwind', 'Bone Cage', 'Living on the Edge', 'Death Wish', 'Shackles of Pain', 'Decaying Touch', 'Phoenix Dive', 'Thick of the Fight'],
       lateGame: ['Onslaught', 'Overpower', 'Challenge'],
     },
     combatLoop: [
@@ -410,7 +410,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
     keyTalents: ['Savage Sortilege', 'Elemental Affinity', 'Hothead', 'Glass Cannon', 'Far Out Man'],
     earlyGame: {
       levelRange: 'Fort Joy, Levels 1–4',
-      skillbooks: ['Hail Strike', 'Electric Discharge', 'Rain', 'Armour of Frost', 'Pressure Spike', 'Blinding Radiance'],
+      skillbooks: ['Hail Strike', 'Electric Discharge', 'Rain', 'Armour of Frost', 'Blinding Radiance'],
       gear: [
         'Wand or staff with water/air damage',
         'Intelligence robes',
@@ -423,12 +423,12 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
       ],
     },
     coreSkills: {
-      midGame: ['Ice Fan', 'Winter Blast', 'Global Cooling', 'Chain Lightning', 'Superconductor', 'Shocking Touch', 'Teleportation', 'Nether Swap', 'Chameleon Cloak'],
+      midGame: ['Ice Fan', 'Winter Blast', 'Pressure Spike', 'Global Cooling', 'Chain Lightning', 'Superconductor', 'Shocking Touch', 'Teleportation', 'Nether Swap', 'Chameleon Cloak'],
       lateGame: ['Hail Storm', 'Thunderstorm', 'Closed Circuit', 'Tornado', 'Deep Freeze'],
     },
     combatLoop: [
       'Use Rain or Winter Blast to create water/ice surfaces under enemies.',
-      'Strip Magic Armour with Hail Strike, Ice Fan and Pressure Spike.',
+      'Strip Magic Armour with Hail Strike and Ice Fan (Pressure Spike joins from Level 9).',
       'Follow with Electric Discharge or Chain Lightning to Stun.',
       'Freeze or Stun the priority target before it acts.',
       'Use Armour of Frost or Restoration to protect allies.',
@@ -447,7 +447,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
     relatedEntryIds: [
       'u-a1-radekas-thorn',
       'u-a1-amulet-of-the-deep',
-      'u-a2-stormforger',
+      'u-a3-divine-reckoning',
       'u-a4-shattergrasp',
       'u-a4-confiscated-ancient-empire-air-staff',
     ],
@@ -490,7 +490,8 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
     combatLoop: [
       'Summon the Incarnate before or on turn 1 on the surface that sets its element (blood for Physical).',
       'Infuse it immediately — Power/Farsight early, Cursed Electric, Necrofire or Warp Infusion late.',
-      'Supercharger and Rallying Cry on the Incarnate before it attacks; Soul Mate shares healing with an ally.',
+      'Rallying Cry restores your summons’ Vitality and Magic Armour (it adds no damage) — use it to keep the Incarnate standing; Soul Mate shares healing with an ally.',
+      'Supercharger destroys the buffed summon at the end of its next turn: use it only on a disposable summon (Bone Widow, Bloated Corpse, Elemental Totem), an Incarnate about to expire, or to finish a fight — never on a fresh Source-infused Incarnate Champion while Conjure Incarnate is on cooldown.',
       'Drop Elemental Totems at chokepoints to soak attacks and add damage.',
       'Dominate Mind a stripped enemy to turn it against its allies.',
     ],
@@ -547,7 +548,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
       ],
     },
     coreSkills: {
-      midGame: ['Infect', 'Shackles of Pain', 'Mass Corpse Explosion', 'Death Wish', 'Bone Cage', 'Living on the Edge', 'Totems of the Necromancer', 'Last Rites', 'Skin Graft'],
+      midGame: ['Infect', 'Shackles of Pain', 'Mass Corpse Explosion', 'Death Wish', 'Bone Cage', 'Living on the Edge', 'Last Rites', 'Skin Graft'],
       lateGame: ['Grasp of the Starved', 'Blood Storm', 'Apotheosis'],
     },
     combatLoop: [
@@ -555,7 +556,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
       'Mosquito Swarm and Bouncing Shield strip Physical Armour on the party’s focus target.',
       'Corpse Explosion / Mass Corpse Explosion on the first corpses for AoE Physical damage.',
       'Shackles of Pain on a dangerous enemy mirrors damage you take onto it; the Tactician AI recognises the link and avoids hitting you — use it to deter focus fire, or to mirror your own self-damage (Flesh Sacrifice) onto the target.',
-      'Grasp of the Starved or Blood Storm late; Skin Graft and Apotheosis for a second full rotation.',
+      'Grasp of the Starved or Blood Storm late: Apotheosis drops their Source cost by 3 (to 0), and Skin Graft resets cooldowns for a second rotation.',
     ],
     synergies: [
       'Fits all-physical parties as a ranged Physical damage dealer with zero gear overlap (Intelligence gear).',
@@ -585,17 +586,17 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
     attributeNotes:
       'Armour restoration scales with Hydrosophist (Magic) and Geomancer (Physical); neither uses Intelligence, which only raises Water damage. Wits first so you act before enemies and armour up the target they will hit; Memory for a full support bar.',
     combatAbilities: [
-      { ability: 'Hydrosophist', note: 'Armour of Frost, Cryogenic Stasis, Magic Armour restoration and healing.' },
+      { ability: 'Hydrosophist', note: 'Armour of Frost, Cryogenic Stasis, Magic Armour restoration and healing; 3 for Arcane Stitch (a Hydrosophist 3 Source skillbook).' },
       { ability: 'Geomancer', note: 'Fortify and Mend Metal restore Physical Armour for melee allies.' },
       { ability: 'Huntsman', note: 'One point for First Aid — a cheap CC cleanse.' },
-      { ability: 'Summoning', note: 'One point for Soul Mate and the crafted Arcane Stitch.' },
-      { ability: 'Necromancer', note: 'One point for Living on the Edge.' },
+      { ability: 'Summoning', note: 'Two points for Soul Mate (Summoning 2).' },
+      { ability: 'Necromancer', note: 'Two points for Living on the Edge (Necromancer 2).' },
     ],
     civilAbilities: ['Persuasion', 'Loremaster'],
     keyTalents: ['Mnemonic', 'Far Out Man', 'Five-Star Diner', 'Elemental Affinity'],
     earlyGame: {
       levelRange: 'Fort Joy, Levels 1–4',
-      skillbooks: ['Armour of Frost', 'Fortify', 'First Aid', 'Cleanse Wounds', 'Rain', 'Restoration'],
+      skillbooks: ['Armour of Frost', 'Fortify', 'First Aid', 'Rain', 'Restoration'],
       gear: [
         'Wand or staff with water damage',
         'Wits accessories for initiative',
@@ -603,7 +604,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
       ],
       notes: [
         'Tactician enemies kill with CC, not damage: Armour of Frost and Fortify on the ally they are about to hit beats any heal afterwards.',
-        'First Aid and Cleanse Wounds strip CC and bleeds from allies — keep them on the hotbar from Level 1.',
+        'First Aid strips common CC and bleeds from allies — keep it on the hotbar from Level 1. (Cleanse Wounds is crafted from Hydrosophist 1 + Warfare 1 books and needs a Warfare point, so this build skips it.)',
         'Restoration heals over time; undead allies (Fane) are damaged by it — heal them with poison instead.',
       ],
     },
@@ -613,7 +614,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
     },
     combatLoop: [
       'Before enemies act, Armour of Frost or Fortify whoever the Tactician AI will target next (usually the lowest-armour ally in reach).',
-      'Cleanse CC immediately with First Aid or Cleanse Wounds so the ally keeps its turn.',
+      'Cleanse CC immediately with First Aid so the ally keeps its turn.',
       'Cryogenic Stasis or Living on the Edge on an ally who would otherwise die.',
       'Soul Mate a frontliner so heals and Arcane Stitch go further.',
       'Spare AP goes into Winter Blast or Rain to set up Freezes for the party.',
@@ -625,10 +626,10 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
     ],
     originFits: ['lohse', 'beast', 'custom'],
     originNotes:
-      'Lohse fits the support role; Beast’s Dwarf Petrifying Touch adds CC. A Custom character brings Dome of Protection, a ground-zone armour restore that is ideal for this build.',
+      'Lohse fits the support role; Beast’s Dwarf Petrifying Touch adds Magic-Armour CC (Earth damage). A Custom character brings Dome of Protection, a ground-zone armour restore that is ideal for this build.',
     difficulty: 'easy',
     loneWolfNotes:
-      'Each 1-point dip (Huntsman, Summoning, Necromancer) costs nothing extra under Lone Wolf, and doubled Hydro/Geo restore armour twice as hard. In a duo, armour the partner proactively — they are the AI’s only other target.',
+      'One invested point covers Summoning 2 (Soul Mate), Necromancer 2 (Living on the Edge) or Huntsman 2 under Lone Wolf, and doubled Hydro/Geo restore armour far harder. In a duo, armour the partner proactively — they are the AI’s only other target.',
     relatedEntryIds: [
       'u-a1-migos-ring',
       'u-a1-commander-of-the-tides',
@@ -689,7 +690,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
       'Lohse and Ifan are Humans, so Encourage stacks with your buffs. Fane’s Time Warp grants a whole extra buff turn. A Custom character adds Dome of Protection for armour restoration in an area.',
     difficulty: 'moderate',
     loneWolfNotes:
-      'One invested point = Aerotheurge 2 or Huntsman 2 under Lone Wolf, so Teleportation, Nether Swap and Evasive Aura come online at Level 2–3. Leadership is far weaker with only one ally to buff.',
+      'One invested point = Aerotheurge 2 or Huntsman 2 under Lone Wolf, so the Level 1–4 books (Teleportation, Uncanny Evasion, Haste, Peace of Mind) are all usable in Fort Joy. Nether Swap (a Level 9 book) and Evasive Aura (crafted with a Source book) still wait until Level 9+ vendors unlock. Leadership is far weaker with only one ally to buff.',
     relatedEntryIds: [
       'u-a1-gloves-of-teleportation',
       'u-a1-gawins-robe',
@@ -748,7 +749,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
     ],
     originFits: ['beast', 'red-prince'],
     originNotes:
-      'Beast’s Dwarf Petrifying Touch adds CC and the Red Prince’s Lizard Dragon’s Blaze adds a fire opener.',
+      'Beast’s Dwarf Sturdy adds Vitality and Dodging (his Petrifying Touch is Magic-Armour CC), and the Red Prince’s Lizard Dragon’s Blaze adds a fire opener.',
     difficulty: 'moderate',
     loneWolfNotes:
       'This is where Retribution shines: Lone Wolf’s doubled points and +armour/Vitality make two Retribution characters impossible for the AI to avoid. Invest 5 for Warfare 10, 5 for Retribution 10 by mid-game.',
@@ -771,7 +772,7 @@ export const TACTICIAN_BUILDS: TacticianBuild[] = [
       'A Fire staff’s attacks scale with Intelligence, so Warfare weapon skills with it deal Fire damage — Strength is not needed. Wits for crit (Savage Sortilege) and initiative; Memory for both skill schools.',
     combatAbilities: [
       { ability: 'Pyrokinetic', note: 'Main damage multiplier for the staff, the sparks and every Fire spell.' },
-      { ability: 'Warfare', note: '2 points: Sparking Swings (Pyro 1 + War 1) and Master of Sparks (Pyro 2 + War 2), plus Whirlwind, Blitz Attack and Onslaught. More Warfare does not raise Fire damage.' },
+      { ability: 'Warfare', note: '2 points early for Sparking Swings (Pyro 1 + War 1), Master of Sparks (Pyro 2 + War 2), Whirlwind and Blitz Attack; 3 late for Onslaught (Warfare 3, 4 AP, 2 SP). More Warfare does not raise Fire damage.' },
       { ability: 'Scoundrel', note: 'One point for Adrenaline.' },
       { ability: 'Polymorph', note: 'One point for Bull Horns and Chameleon Cloak.' },
       { ability: 'Two-Handed', note: 'Crit multiplier for the staff after Pyrokinetic is high.' },
