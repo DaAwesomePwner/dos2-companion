@@ -399,7 +399,7 @@ export const ACT3_COLLECTABLES_AND_SECRETS: GrimoireEntry[] = [
     multiActSet: 'swornbreaker',
     statsOrReward:
       'God King’s Covenant (Permanent Undead Power Spike): +2 Attribute Points, +2 Combat Ability Points, +2 Talent Points, replaces Bless with Curse, and grants up to 2 automatic God King revives • Loophole: Severing the Covenant later with a Swornbreaker removes all obligations while PERMANENTLY keeping the +2 Attributes, +2 Combat Abilities, and +2 Talents!',
-    hint: 'As Fane or a Custom Undead avatar, step through the entrance of The Academy of the Seven and listen closely to the Voidwoken Delegate waiting right inside—and remember what a forged Swornbreaker can undo.',
+    hint: 'As Fane or a Custom Undead avatar, pay close attention to anyone who greets you as you step into The Academy of the Seven—some offers are only ever made to the dead, and some bonds may not be as permanent as they seem.',
     walkthrough: [
       'Requirement: Your Main Character / Avatar must be Undead (Fane or a Custom Undead). Living characters are never offered the Covenant.',
       'Enter The Academy of the Seven: immediately inside the entrance, the Voidwoken Delegate intercepts your Undead avatar and offers the God King’s Covenant.',

@@ -126,7 +126,7 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
     requirements: ['wits', 'thievery'],
     coordinates: 'X:510, Y:1032',
     statsOrReward:
-      'Unique Two-Handed Axe/Scythe (Level 18+) • Physical Damage, +20% Critical Chance, 165% Critical Multiplier • +3 Strength, +3 Intelligence, +2 Necromancer • Grants Skill: Swornbreaker (1 AP, 0 Source; severs a God King Covenant, consuming durability).',
+      'Unique Two-Handed Scythe (Level 18+) • Physical Damage, +20% Critical Chance, 165% Critical Multiplier • +3 Strength, +3 Intelligence, +2 Necromancer • Grants Skill: Swornbreaker (1 AP, 0 Source; severs a God King Covenant, consuming durability).',
     hint: 'Uncover the concealed inner sanctum behind the artwork puzzle inside the noble’s subterranean vault in Arx.',
     walkthrough: [
       'First retrieve the Unusual Painting ("Second Passion of Lucian") guarded by Big Tomorah in the Arx Sewers Thieves’ Guild (a backup replica also exists in the Arx Cathedral).',
@@ -663,7 +663,7 @@ export const ACT4_UNIQUE_ITEMS: GrimoireEntry[] = [
     walkthrough: [
       'Enter the ruined Magister Barracks in central Arx and head into the kitchen area.',
       'Move the crates to expose the hidden trapdoor leading down into the Magister Barracks lower vault.',
-      'Clear the Gheists and pull the vault switches in sequence (1 → 3 → 2 → 4) to unlock the hidden treasury.',
+      'Clear the Gheists and press the four hidden switches behind the paintings in the order Mind → Society → Body → Divine (motto positions 1 → 3 → 2 → 4) to unlock the hidden treasury.',
       'Open the ornate chest inside to claim Ednet Voor—arguably the finest Finesse spear in DOS2:DE.',
     ],
     relatedIds: [
