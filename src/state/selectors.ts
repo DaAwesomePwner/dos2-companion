@@ -268,11 +268,15 @@ export function filterEntries(
     });
 }
 
+/**
+ * Rank shown for any act's completion percent. Titles are asserted by existing tests;
+ * taglines stay act-agnostic so Acts II–IV never show Act I-specific copy.
+ */
 export function getCompletionistRank(percent: number): CompletionistRank {
   if (percent >= 95) {
     return {
       title: 'Ascendant Completionist',
-      tagline: 'Not a relic, secret, or whisper on Reaper’s Eye escaped your gaze.',
+      tagline: 'Not a relic, secret, or whisper in all of Rivellon escaped your gaze.',
       tier: 5,
     };
   }
@@ -286,20 +290,20 @@ export function getCompletionistRank(percent: number): CompletionistRank {
   if (percent >= 40) {
     return {
       title: 'Seeker Champion',
-      tagline: 'Rallying the Seekers and unravelling Braccus Rex’s darkest legacies.',
+      tagline: 'Your seal marks half the Grimoire — Rivellon’s deeper mysteries beckon.',
       tier: 3,
     };
   }
   if (percent >= 15) {
     return {
       title: 'Fort Joy Fugitive',
-      tagline: 'Slipping past Magisters and charting the prison island’s hidden paths.',
+      tagline: 'Charting hidden paths and claiming the first secrets of this chapter.',
       tier: 2,
     };
   }
   return {
     title: 'Collared Sourcerer',
-    tagline: 'Fresh off the Merryweather — the Grimoire’s pages await your seal.',
+    tagline: 'Your journey begins — the Grimoire’s pages await your seal.',
     tier: 1,
   };
 }
