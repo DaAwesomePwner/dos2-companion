@@ -8,6 +8,7 @@ import type {
   PartyCompKind,
   PrimaryAttribute,
 } from '../../types/tacticianBuilds';
+import { ENTRIES_BY_ID } from '../index';
 import { TACTICIAN_BUILDS } from '../tactician/builds';
 import { PARTY_COMPOSITIONS } from '../tactician/parties';
 
@@ -81,6 +82,7 @@ const EXCLUSIVE_TALENTS: readonly (readonly [string, string])[] = [
 const TALENT_REQUIREMENTS: Readonly<Record<string, CombatAbility>> = {
   'The Pawn': 'Scoundrel',
   'Elemental Ranger': 'Huntsman',
+  'Duck Duck Goose': 'Huntsman',
   'Picture of Health': 'Warfare',
   Executioner: 'Warfare',
   Demon: 'Pyrokinetic',
@@ -176,8 +178,12 @@ describe('Tactician builds', () => {
       expect(nonBlank(build.coreSkills.midGame)).toBe(true);
       expect(nonBlank(build.coreSkills.lateGame)).toBe(true);
       expect(
-        hasDuplicates([...build.coreSkills.midGame, ...build.coreSkills.lateGame]),
-        'mid/late skills overlap or repeat',
+        hasDuplicates([
+          ...build.earlyGame.skillbooks,
+          ...build.coreSkills.midGame,
+          ...build.coreSkills.lateGame,
+        ]),
+        'early/mid/late skills overlap or repeat',
       ).toBe(false);
       expect(['easy', 'moderate', 'advanced']).toContain(build.difficulty);
     },
@@ -202,6 +208,26 @@ describe('Tactician builds', () => {
         if (required) {
           expect(abilities, `${talent} needs ${required}`).toContain(required);
         }
+      }
+    },
+  );
+
+  it.each(TACTICIAN_BUILDS.map((build) => [build.id, build] as const))(
+    '%s links only real, unique Grimoire entries',
+    (_id, build) => {
+      const ids = build.relatedEntryIds ?? [];
+      expect(hasDuplicates(ids)).toBe(false);
+      for (const id of ids) {
+        expect(ENTRIES_BY_ID.has(id), id).toBe(true);
+      }
+    },
+  );
+
+  it.each(TACTICIAN_BUILDS.map((build) => [build.id, build] as const))(
+    '%s has non-empty Lone Wolf notes when present',
+    (_id, build) => {
+      if (build.loneWolfNotes !== undefined) {
+        expect(build.loneWolfNotes.trim()).not.toBe('');
       }
     },
   );
