@@ -33,6 +33,7 @@ import {
   getOriginLockReason,
   getOriginName,
   getRegionName,
+  SPOILER_RANK,
 } from '../state/selectors';
 
 interface EntryCardProps {
@@ -83,6 +84,9 @@ export function EntryCard({
   const showRehide = canRehideEntry(globalSpoilerMode, entryRevealed);
   const note = profile.notes[entry.id] ?? '';
   const [notesOpen, setNotesOpen] = useState(false);
+  const linksOptInScope = `${profile.id}:${entry.id}:${globalSpoilerMode}`;
+  const [linksOptInKey, setLinksOptInKey] = useState<string | null>(null);
+  const linksOptedIn = linksOptInKey === linksOptInScope;
 
   const lockReason = getOriginLockReason(entry, profile);
   const categoryMeta = CATEGORY_LABELS[entry.category];
@@ -92,6 +96,22 @@ export function EntryCard({
   const hasRelated = entry.relatedIds.length > 0;
   const isActiveMissable = entry.missable && status === 'todo';
   const relicSetId = entry.multiActSet;
+  const exclusiveIds = entry.exclusiveWith ?? [];
+  const crossLinkCount = exclusiveIds.length + entry.relatedIds.length;
+  // Cross-link titles can name quests or items, so in Blind they stay behind an explicit
+  // opt-in that only reveals the count until pressed (mirrors Tactician's StepSpoilers).
+  const showLinkTitles = linksOptedIn || SPOILER_RANK[effectiveSpoiler] >= SPOILER_RANK.hint;
+
+  const rehide = () => {
+    onSetRevealed(entry.id, 'blind');
+    setLinksOptInKey(null);
+  };
+  const rehideButton = showRehide ? (
+    <button type="button" className="btn btn--text" onClick={rehide}>
+      <EyeOff size={13} aria-hidden="true" />
+      Re-hide
+    </button>
+  ) : null;
 
   const cardClasses = [
     'entry-card',
@@ -260,6 +280,7 @@ export function EntryCard({
                       {entry.coordinates}
                     </span>
                   )}
+                  {effectiveSpoiler === 'hint' && rehideButton}
                 </div>
                 <p className="spoiler-panel__lore">{entry.hint}</p>
 
@@ -273,16 +294,6 @@ export function EntryCard({
                       <BookOpen size={14} aria-hidden="true" />
                       Reveal Full Walkthrough
                     </button>
-                    {showRehide && (
-                      <button
-                        type="button"
-                        className="btn btn--text"
-                        onClick={() => onSetRevealed(entry.id, 'blind')}
-                      >
-                        <EyeOff size={13} aria-hidden="true" />
-                        Re-hide
-                      </button>
-                    )}
                   </div>
                 )}
               </div>
@@ -295,16 +306,7 @@ export function EntryCard({
                     <Scroll size={13} aria-hidden="true" />
                     Definitive Edition Walkthrough
                   </span>
-                  {showRehide && (
-                    <button
-                      type="button"
-                      className="btn btn--text"
-                      onClick={() => onSetRevealed(entry.id, 'blind')}
-                    >
-                      <EyeOff size={13} aria-hidden="true" />
-                      Re-hide
-                    </button>
-                  )}
+                  {rehideButton}
                 </div>
 
                 {entry.statsOrReward && (
@@ -330,50 +332,71 @@ export function EntryCard({
             )}
           </div>
 
-          {(hasExclusive || hasRelated) && (
+          {crossLinkCount > 0 && (
             <div className="cross-links">
-              {entry.exclusiveWith && entry.exclusiveWith.length > 0 && (
-                <div className="cross-links__group">
-                  <span className="cross-links__label">
-                    <GitFork size={12} aria-hidden="true" /> Exclusive with:
-                  </span>
-                  {entry.exclusiveWith.map((targetId) => {
-                    const target = entriesById.get(targetId);
-                    return (
-                      <button
-                        key={targetId}
-                        type="button"
-                        className="ref-chip ref-chip--exclusive"
-                        onClick={() => onJumpToEntry(targetId)}
-                        title="Jump to mutually exclusive entry"
-                      >
-                        {target ? target.title : targetId}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
+              {showLinkTitles ? (
+                <>
+                  {hasExclusive && (
+                    <div className="cross-links__group">
+                      <span className="cross-links__label">
+                        <GitFork size={12} aria-hidden="true" /> Exclusive with:
+                      </span>
+                      {exclusiveIds.map((targetId) => (
+                        <button
+                          key={targetId}
+                          type="button"
+                          className="ref-chip ref-chip--exclusive"
+                          onClick={() => onJumpToEntry(targetId)}
+                          title="Jump to mutually exclusive entry"
+                        >
+                          {entriesById.get(targetId)?.title ?? targetId}
+                        </button>
+                      ))}
+                    </div>
+                  )}
 
-              {hasRelated && (
-                <div className="cross-links__group">
-                  <span className="cross-links__label">
-                    <Link2 size={12} aria-hidden="true" /> Related:
-                  </span>
-                  {entry.relatedIds.map((targetId) => {
-                    const target = entriesById.get(targetId);
-                    return (
-                      <button
-                        key={targetId}
-                        type="button"
-                        className="ref-chip ref-chip--related"
-                        onClick={() => onJumpToEntry(targetId)}
-                        title="Jump to related entry"
-                      >
-                        {target ? target.title : targetId}
-                      </button>
-                    );
-                  })}
-                </div>
+                  {hasRelated && (
+                    <div className="cross-links__group">
+                      <span className="cross-links__label">
+                        <Link2 size={12} aria-hidden="true" /> Related:
+                      </span>
+                      {entry.relatedIds.map((targetId) => (
+                        <button
+                          key={targetId}
+                          type="button"
+                          className="ref-chip ref-chip--related"
+                          onClick={() => onJumpToEntry(targetId)}
+                          title="Jump to related entry"
+                        >
+                          {entriesById.get(targetId)?.title ?? targetId}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  {linksOptedIn && effectiveSpoiler === 'blind' && (
+                    <button
+                      type="button"
+                      className="btn btn--text cross-links__hide"
+                      onClick={() => setLinksOptInKey(null)}
+                    >
+                      <EyeOff size={13} aria-hidden="true" />
+                      Hide
+                    </button>
+                  )}
+                </>
+              ) : (
+                <button
+                  type="button"
+                  className="btn btn--text cross-links__toggle"
+                  onClick={() => setLinksOptInKey(linksOptInScope)}
+                  aria-label={`Show ${crossLinkCount} related or mutually exclusive ${
+                    crossLinkCount === 1 ? 'entry' : 'entries'
+                  } (may spoil)`}
+                >
+                  <Link2 size={13} aria-hidden="true" />
+                  Related / exclusive entries ({crossLinkCount})
+                </button>
               )}
             </div>
           )}

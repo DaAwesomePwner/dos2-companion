@@ -4,6 +4,8 @@ import {
   CheckCircle2,
   Eye,
   EyeOff,
+  Rows2,
+  Rows4,
   ScrollText,
   Settings2,
   Shield,
@@ -13,6 +15,7 @@ import type { SaveProfile, SpoilerLevel } from '../types/grimoire';
 import { DIFFICULTY_LABELS } from '../data/meta';
 import { getOriginName, shouldShowGiftBagWarning } from '../state/selectors';
 import type { HashRoute } from '../state/hashRoute';
+import type { LayoutDensity } from '../state/uiPrefs';
 import { PageNav } from './PageNav';
 
 interface HeaderBarProps {
@@ -21,6 +24,8 @@ interface HeaderBarProps {
   profileCount: number;
   globalSpoilerMode: SpoilerLevel;
   onChangeSpoilerMode: (mode: SpoilerLevel) => void;
+  density: LayoutDensity;
+  onChangeDensity: (density: LayoutDensity) => void;
   onOpenProfileModal: () => void;
   onAcknowledgeScriptExtender: () => void;
 }
@@ -51,12 +56,34 @@ const SPOILER_OPTIONS: {
   },
 ];
 
+const DENSITY_OPTIONS: {
+  id: LayoutDensity;
+  label: string;
+  title: string;
+  icon: typeof Rows2;
+}[] = [
+  {
+    id: 'comfortable',
+    label: 'Comfortable',
+    title: 'Comfortable layout — roomier cards and spacing',
+    icon: Rows2,
+  },
+  {
+    id: 'compact',
+    label: 'Compact',
+    title: 'Compact layout — denser cards so more entries fit on screen',
+    icon: Rows4,
+  },
+];
+
 export function HeaderBar({
   route,
   activeProfile,
   profileCount,
   globalSpoilerMode,
   onChangeSpoilerMode,
+  density,
+  onChangeDensity,
   onOpenProfileModal,
   onAcknowledgeScriptExtender,
 }: HeaderBarProps) {
@@ -71,7 +98,7 @@ export function HeaderBar({
           <div className="grimoire-brand__crest" aria-hidden="true">
             <ScrollText size={26} />
           </div>
-          <div>
+          <div className="grimoire-brand__text">
             <p className="grimoire-brand__eyebrow">Divinity: Original Sin 2 — Definitive Edition</p>
             <h1 className="grimoire-brand__title">Rivellon Completionist Grimoire</h1>
           </div>
@@ -100,6 +127,34 @@ export function HeaderBar({
                   >
                     <Icon size={14} aria-hidden="true" />
                     <span>{opt.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="spoiler-control density-control">
+            <span className="spoiler-control__label">
+              <Rows4 size={13} aria-hidden="true" />
+              Layout
+            </span>
+            <div className="spoiler-segmented density-segmented" role="group" aria-label="Layout density">
+              {DENSITY_OPTIONS.map((opt) => {
+                const Icon = opt.icon;
+                const active = density === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    className={`spoiler-segmented__btn density-segmented__btn ${
+                      active ? 'spoiler-segmented__btn--active' : ''
+                    }`}
+                    aria-pressed={active}
+                    title={opt.title}
+                    onClick={() => onChangeDensity(opt.id)}
+                  >
+                    <Icon size={14} aria-hidden="true" />
+                    <span className="density-segmented__label">{opt.label}</span>
                   </button>
                 );
               })}

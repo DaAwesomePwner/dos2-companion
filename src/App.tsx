@@ -20,6 +20,7 @@ import {
   REGIONS_BY_ACT,
 } from './data';
 import { useGrimoireStore } from './state/profileStore';
+import { useLayoutDensity } from './state/uiPrefs';
 import {
   getPageScrollAction,
   getRouteDocumentTitle,
@@ -139,8 +140,10 @@ export default function App() {
   const store = useGrimoireStore(ALL_ENTRIES);
   const { state, activeProfile } = store;
   const [route, navigate] = useHashRoute();
+  const [density, setDensity] = useLayoutDensity();
+  const onGrimoire = route.page === 'grimoire';
 
-  const [selectedAct, setSelectedAct] = useState<ActId>('act1');
+  const [selectedAct, setSelectedAct] = useState<ActId>(activeProfile.currentAct);
   const [activeTab, setActiveTab] = useState<GrimoireViewTab>('quest-book');
   const [filters, setFilters] = useState<EntryFilterState>(DEFAULT_FILTERS);
   const [profileModalOpen, setProfileModalOpen] = useState(false);
@@ -149,6 +152,19 @@ export default function App() {
   // Pending scroll-into-view for a jumped-to entry; consumed once the Grimoire has rendered it.
   const [scrollRequest, setScrollRequest] = useState<{ entryId: string } | null>(null);
   const lastPageRef = useRef(route.page);
+
+  // Follow the save's act when the profile is switched or its act is edited elsewhere
+  // (Profiles modal, Tactician). Cross-act jumps change only the view, not the save, so a
+  // jump to another act's entry is never overridden here.
+  const profileActKey = `${activeProfile.id}:${activeProfile.currentAct}`;
+  const [syncedProfileActKey, setSyncedProfileActKey] = useState(profileActKey);
+  if (syncedProfileActKey !== profileActKey) {
+    setSyncedProfileActKey(profileActKey);
+    if (selectedAct !== activeProfile.currentAct) {
+      setSelectedAct(activeProfile.currentAct);
+      setFilters((prev) => ({ ...prev, region: 'all' }));
+    }
+  }
 
   const actEntries = useMemo(
     () => ALL_ENTRIES.filter((entry) => entry.act === selectedAct),
@@ -159,8 +175,10 @@ export default function App() {
   const actCutoffs = CUTOFFS_BY_ACT[selectedAct];
   const actLabel = ACT_ROMAN_LABEL[selectedAct];
 
+  // Grimoire-only derived data is skipped while the Tactician Guide is open.
   const actProgressById = useMemo(() => {
     const map: Partial<Record<ActId, { done: number; total: number; percent: number }>> = {};
+    if (!onGrimoire) return map;
     for (const actMeta of ACT_METADATA) {
       const items = ALL_ENTRIES.filter((e) => e.act === actMeta.id);
       const done = items.filter((e) => getEntryStatus(activeProfile, e.id) === 'done').length;
@@ -172,7 +190,7 @@ export default function App() {
       };
     }
     return map;
-  }, [activeProfile]);
+  }, [activeProfile, onGrimoire]);
 
   const campaignAchievements = useMemo(() => {
     const allAch = ALL_ENTRIES.filter((e) => e.category === 'achievement');
@@ -189,13 +207,14 @@ export default function App() {
   );
 
   const filteredEntries = useMemo(
-    () => filterEntries(actEntries, activeProfile, filters, state.globalSpoilerMode),
-    [actEntries, activeProfile, filters, state.globalSpoilerMode],
+    () =>
+      onGrimoire ? filterEntries(actEntries, activeProfile, filters, state.globalSpoilerMode) : [],
+    [onGrimoire, actEntries, activeProfile, filters, state.globalSpoilerMode],
   );
 
   const cutoffGroups = useMemo(
-    () => groupEntriesByCutoff(actEntries, actCutoffs, activeProfile),
-    [actEntries, actCutoffs, activeProfile],
+    () => (onGrimoire ? groupEntriesByCutoff(actEntries, actCutoffs, activeProfile) : []),
+    [onGrimoire, actEntries, actCutoffs, activeProfile],
   );
 
   const ponrRemainingCount = useMemo(
@@ -204,14 +223,21 @@ export default function App() {
   );
 
   const setGroups = useMemo(
-    () => groupEntriesByMultiActSet(ALL_ENTRIES, MULTI_ACT_SETS, activeProfile),
-    [activeProfile],
+    () => (onGrimoire ? groupEntriesByMultiActSet(ALL_ENTRIES, MULTI_ACT_SETS, activeProfile) : []),
+    [onGrimoire, activeProfile],
   );
 
-  const handleSelectAct = useCallback((actId: ActId) => {
-    setSelectedAct(actId);
-    setFilters((prev) => ({ ...prev, region: 'all' }));
-  }, []);
+  const { updateProfile } = store;
+  const { id: activeProfileId, currentAct: savedAct } = activeProfile;
+  const handleSelectAct = useCallback(
+    (actId: ActId) => {
+      setSelectedAct(actId);
+      setFilters((prev) => ({ ...prev, region: 'all' }));
+      // Persist so the Tactician Guide (and a reload) open on the same act.
+      if (actId !== savedAct) updateProfile(activeProfileId, { currentAct: actId });
+    },
+    [updateProfile, activeProfileId, savedAct],
+  );
 
   useEffect(() => {
     return () => {
@@ -300,7 +326,7 @@ export default function App() {
   const selectedActMeta = ACT_METADATA.find((a) => a.id === selectedAct) ?? ACT_METADATA[0];
 
   return (
-    <div className="grimoire-shell">
+    <div className="grimoire-shell" data-density={density}>
       <div className="grimoire-container">
         <HeaderBar
           route={route}
@@ -308,6 +334,8 @@ export default function App() {
           profileCount={state.profiles.length}
           globalSpoilerMode={state.globalSpoilerMode}
           onChangeSpoilerMode={store.setGlobalSpoilerMode}
+          density={density}
+          onChangeDensity={setDensity}
           onOpenProfileModal={() => setProfileModalOpen(true)}
           onAcknowledgeScriptExtender={handleAcknowledgeScriptExtender}
         />
@@ -372,7 +400,7 @@ export default function App() {
             />
 
             {activeTab === 'quest-book' && (
-              <section aria-label={`${actLabel} Quest Book`}>
+              <section className="grimoire-workspace" aria-label={`${actLabel} Quest Book`}>
                 <FilterBar
                   actLabel={actLabel}
                   regions={actRegions}
@@ -385,56 +413,58 @@ export default function App() {
                   onResetFilters={() => setFilters(DEFAULT_FILTERS)}
                 />
 
-                {actEntries.length === 0 ? (
-                  <div className="empty-state">
-                    <BookOpen size={34} className="text-gold" aria-hidden="true" />
-                    <h3>{actLabel} Pages Awaiting Inscription</h3>
-                    <p>
-                      The Rivellon Grimoire framework is active and ready. Once {actLabel} quests,
-                      uniques, skills, achievements, collectables, and secrets are populated, they
-                      will appear here automatically.
-                    </p>
-                  </div>
-                ) : filteredEntries.length === 0 ? (
-                  <div className="empty-state">
-                    <Compass size={32} className="text-gold" aria-hidden="true" />
-                    <h3>No Entries Match Your Current Filters</h3>
-                    <p>
-                      Try clearing your search, switching region or status, or disabling the party /
-                      missable toggles.
-                    </p>
-                    <button
-                      type="button"
-                      className="btn btn--gold-outline"
-                      onClick={() => setFilters(DEFAULT_FILTERS)}
-                    >
-                      <RotateCcw size={14} aria-hidden="true" />
-                      Reset All Filters
-                    </button>
-                  </div>
-                ) : (
-                  <div className="entry-list">
-                    {filteredEntries.map((entry) => (
-                      <EntryCard
-                        key={entry.id}
-                        entry={entry}
-                        profile={activeProfile}
-                        globalSpoilerMode={state.globalSpoilerMode}
-                        accountAchievementUnlocked={
-                          state.accountAchievements[entry.id] === true
-                        }
-                        entriesById={ENTRIES_BY_ID}
-                        highlighted={highlightedEntryId === entry.id}
-                        onToggleDone={store.toggleEntryDone}
-                        onSetStatus={store.setEntryStatus}
-                        onSetRevealed={store.setEntryRevealed}
-                        onSetNote={store.setEntryNote}
-                        onToggleAccountAchievement={store.toggleAccountAchievement}
-                        onJumpToEntry={handleJumpToEntry}
-                      />
-                    ))}
-                  </div>
-                )}
+                <div className="grimoire-workspace__results">
+                  {actEntries.length === 0 ? (
+                    <div className="empty-state">
+                      <BookOpen size={34} className="text-gold" aria-hidden="true" />
+                      <h3>{actLabel} Pages Awaiting Inscription</h3>
+                      <p>
+                        The Rivellon Grimoire framework is active and ready. Once {actLabel} quests,
+                        uniques, skills, achievements, collectables, and secrets are populated, they
+                        will appear here automatically.
+                      </p>
+                    </div>
+                  ) : filteredEntries.length === 0 ? (
+                    <div className="empty-state">
+                      <Compass size={32} className="text-gold" aria-hidden="true" />
+                      <h3>No Entries Match Your Current Filters</h3>
+                      <p>
+                        Try clearing your search, switching region or status, or disabling the party /
+                        missable toggles.
+                      </p>
+                      <button
+                        type="button"
+                        className="btn btn--gold-outline"
+                        onClick={() => setFilters(DEFAULT_FILTERS)}
+                      >
+                        <RotateCcw size={14} aria-hidden="true" />
+                        Reset All Filters
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="entry-list">
+                      {filteredEntries.map((entry) => (
+                        <EntryCard
+                          key={entry.id}
+                          entry={entry}
+                          profile={activeProfile}
+                          globalSpoilerMode={state.globalSpoilerMode}
+                          accountAchievementUnlocked={
+                            state.accountAchievements[entry.id] === true
+                          }
+                          entriesById={ENTRIES_BY_ID}
+                          highlighted={highlightedEntryId === entry.id}
+                          onToggleDone={store.toggleEntryDone}
+                          onSetStatus={store.setEntryStatus}
+                          onSetRevealed={store.setEntryRevealed}
+                          onSetNote={store.setEntryNote}
+                          onToggleAccountAchievement={store.toggleAccountAchievement}
+                          onJumpToEntry={handleJumpToEntry}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </div>
               </section>
             )}
 
