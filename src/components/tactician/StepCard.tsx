@@ -1,4 +1,4 @@
-import { Flame, MapPin, Shield, Sprout, Swords } from 'lucide-react';
+import { Check, Flame, MapPin, Shield, Sprout, Swords } from 'lucide-react';
 import type { SpoilerLevel } from '../../types/grimoire';
 import type { TacticianStep } from '../../types/tactician';
 import {
@@ -20,7 +20,7 @@ interface StepCardProps {
 }
 
 export function StepCard({ step, done, spoilerMode, onToggleStep, onJumpToEntry, getEntryTitle }: StepCardProps) {
-  const checkboxId = `${STEP_DOM_PREFIX}${step.id}-done`;
+  const titleId = `${STEP_DOM_PREFIX}${step.id}-title`;
   const classes = [
     'tactician-step',
     `tactician-step--${step.kind}`,
@@ -33,27 +33,31 @@ export function StepCard({ step, done, spoilerMode, onToggleStep, onJumpToEntry,
 
   return (
     <li className={classes}>
-      <article id={`${STEP_DOM_PREFIX}${step.id}`} tabIndex={-1} aria-labelledby={`${checkboxId}-title`}>
+      <article id={`${STEP_DOM_PREFIX}${step.id}`} tabIndex={-1} aria-labelledby={titleId}>
         <div className="tactician-step__main">
           <div className="tactician-step__check-col">
             <span className="tactician-step__order" aria-hidden="true">
               {step.order}
             </span>
-            <label className="tactician-check" htmlFor={checkboxId}>
-              <input
-                id={checkboxId}
-                type="checkbox"
-                checked={done}
-                onChange={() => onToggleStep(step.id)}
-              />
-              <span className="sr-only">
-                Step {step.order} completed: {step.title}
-              </span>
-            </label>
+            {/* Same wax-seal control as Grimoire entry cards, so "done" feels identical in both views. */}
+            <button
+              type="button"
+              className={`wax-seal tactician-seal ${done ? 'wax-seal--done' : 'wax-seal--todo'}`}
+              aria-pressed={done}
+              aria-label={`Step ${step.order} completed: ${step.title}`}
+              title={done ? 'Completed — click to mark as not done' : 'Click to seal this step as completed'}
+              onClick={() => onToggleStep(step.id)}
+            >
+              {done ? (
+                <Check size={18} strokeWidth={2.75} aria-hidden="true" />
+              ) : (
+                <span className="wax-seal__rune" aria-hidden="true" />
+              )}
+            </button>
           </div>
 
           <div className="tactician-step__body">
-            <h4 className="tactician-step__title" id={`${checkboxId}-title`}>
+            <h4 className="tactician-step__title" id={titleId}>
               {step.title}
             </h4>
             <div className="tactician-step__meta">

@@ -1,8 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { SaveProfile, SpoilerLevel } from '../../../types/grimoire';
-import { ACT1_TACTICIAN_GUIDE, TACTICIAN_ACT_GUIDES } from '../../../data/tactician';
+import { ACT1_EARLY_GAME_SECTIONS, ACT1_TACTICIAN_GUIDE, TACTICIAN_ACT_GUIDES } from '../../../data/tactician';
 import { TACTICIAN_BUILDS } from '../../../data/tactician/builds';
+import { PARTY_COMPOSITIONS } from '../../../data/tactician/parties';
+import { MAX_PARTY_LEVEL } from '../../../state/tacticianSelectors';
+import { BuildsView } from '../BuildsView';
+import { StepCard } from '../StepCard';
+import { getLevelFilterCeiling, stepMatchesQuery, WalkthroughView } from '../WalkthroughView';
 import { createInitialState, getActiveProfile } from '../../../state/profileStore';
 import {
   TacticianView,
@@ -136,5 +141,130 @@ describe('TacticianView per-profile state isolation', () => {
     const act2 = TACTICIAN_ACT_GUIDES.find((guide) => guide.act === 'act2')!;
     const html = render('blind', 'walkthrough', { id: 'profile-c', currentAct: 'act2' });
     expect(html).toContain(escapeHtml(act2.title));
+  });
+});
+
+describe('WalkthroughView level filter banner', () => {
+  it('clamps the level ceiling to the level cap', () => {
+    expect(getLevelFilterCeiling(5)).toBe(6);
+    expect(getLevelFilterCeiling(MAX_PARTY_LEVEL - 1)).toBe(MAX_PARTY_LEVEL);
+    expect(getLevelFilterCeiling(MAX_PARTY_LEVEL)).toBe(MAX_PARTY_LEVEL);
+  });
+
+  it('never says "level 23" with the party at level 22', () => {
+    const lastFilledAct = [...TACTICIAN_ACT_GUIDES].reverse().find((guide) => guide.steps.length > 0)!;
+    const html = renderToStaticMarkup(
+      <WalkthroughView
+        guides={TACTICIAN_ACT_GUIDES}
+        earlyGameSections={ACT1_EARLY_GAME_SECTIONS}
+        selectedAct={lastFilledAct.act}
+        onSelectAct={noop}
+        progress={{}}
+        spoilerMode="blind"
+        onToggleStep={noop}
+        onSetSteps={noop}
+        onResetProgress={noop}
+        onJumpToEntry={noop}
+        getEntryTitle={() => undefined}
+        initialPartyLevel={22}
+      />,
+    );
+    expect(html).toContain('Showing steps recommended up to level 22');
+    expect(html).not.toMatch(/level 23/i);
+  });
+});
+
+describe('WalkthroughView spoiler-safe search', () => {
+  it('only matches hint text once the Spoiler Shield shows hints', () => {
+    const step = stepWithEverything!;
+    expect(stepMatchesQuery(step, step.title, 'blind')).toBe(true);
+    expect(stepMatchesQuery(step, step.hint!, 'blind')).toBe(false);
+    expect(stepMatchesQuery(step, step.hint!, 'hint')).toBe(true);
+    expect(stepMatchesQuery(step, step.spoilerDetails![0], 'hint')).toBe(false);
+    expect(stepMatchesQuery(step, step.spoilerDetails![0], 'walkthrough')).toBe(true);
+  });
+});
+
+describe('BuildsView Lone Wolf notes and BiS Grimoire links', () => {
+  const sparks = TACTICIAN_BUILDS.find((build) => build.id === 'build-sparks-battlemage');
+
+  function renderBuilds(loneWolf: boolean, withHandlers = true) {
+    return renderToStaticMarkup(
+      <BuildsView
+        builds={TACTICIAN_BUILDS}
+        comps={PARTY_COMPOSITIONS}
+        loneWolf={loneWolf}
+        {...(withHandlers ? { onJumpToEntry: noop, getEntryTitle: (id: string) => `ENTRY-TITLE:${id}` } : {})}
+      />,
+    );
+  }
+
+  it('includes the Master of Sparks Battlemage with Lone Wolf notes and gear links', () => {
+    expect(sparks).toBeDefined();
+    expect(sparks!.loneWolfNotes).toBeTruthy();
+    expect(sparks!.relatedEntryIds?.length).toBeGreaterThan(0);
+  });
+
+  it('renders loneWolfNotes, highlighted only for Lone Wolf saves', () => {
+    const loneWolfHtml = renderBuilds(true);
+    expect(loneWolfHtml).toContain(escapeHtml(sparks!.loneWolfNotes!));
+    expect(loneWolfHtml).toContain('tactician-build__lone-wolf--active');
+    const regularHtml = renderBuilds(false);
+    expect(regularHtml).toContain(escapeHtml(sparks!.loneWolfNotes!));
+    expect(regularHtml).not.toContain('tactician-build__lone-wolf--active');
+  });
+
+  it('renders each related entry as a clickable Grimoire button titled via getEntryTitle', () => {
+    const html = renderBuilds(false);
+    expect(html).toContain('Key Gear &amp; Items (Grimoire)');
+    for (const entryId of sparks!.relatedEntryIds!) {
+      expect(html).toMatch(new RegExp(`<button[^>]*>ENTRY-TITLE:${entryId}</button>`));
+    }
+  });
+
+  it('renders standalone without jump handlers (plain chips, raw ids)', () => {
+    const html = renderBuilds(false, false);
+    const firstId = sparks!.relatedEntryIds![0];
+    expect(html).toMatch(new RegExp(`<span[^>]*>${firstId}</span>`));
+    expect(html).not.toMatch(new RegExp(`<button[^>]*>${firstId}</button>`));
+  });
+
+  it('TacticianView passes the Grimoire handlers through to build cards', () => {
+    const html = render('blind', 'builds');
+    expect(html).toMatch(new RegExp(`<button[^>]*>ENTRY-TITLE:${sparks!.relatedEntryIds![0]}</button>`));
+  });
+});
+
+describe('StepCard completion control', () => {
+  const step = ACT1_TACTICIAN_GUIDE.steps[0];
+
+  function renderStep(done: boolean) {
+    return renderToStaticMarkup(
+      <ol>
+        <StepCard
+          step={step}
+          done={done}
+          spoilerMode="blind"
+          onToggleStep={noop}
+          onJumpToEntry={noop}
+          getEntryTitle={() => undefined}
+        />
+      </ol>,
+    );
+  }
+
+  it('renders an accessible wax-seal toggle button instead of a native checkbox', () => {
+    const html = renderStep(false);
+    expect(html).not.toContain('type="checkbox"');
+    expect(html).toMatch(/<button[^>]*class="wax-seal tactician-seal[^"]*"[^>]*aria-pressed="false"/);
+    expect(html).toContain(`aria-label="Step ${step.order} completed: ${escapeHtml(step.title)}"`);
+    expect(html).not.toContain('tactician-step--done');
+  });
+
+  it('marks completed steps with the pressed seal and the dimmed done class', () => {
+    const html = renderStep(true);
+    expect(html).toContain('tactician-step--done');
+    expect(html).toContain('wax-seal--done');
+    expect(html).toContain('aria-pressed="true"');
   });
 });
