@@ -11,7 +11,7 @@ import {
   MAP_MARKERS_BY_STEP_ID,
   getActMap,
 } from '../maps';
-import { ACT2_TACTICIAN_GUIDE, TACTICIAN_ACT_GUIDES, TACTICIAN_STEPS_BY_ID } from '../tactician';
+import { TACTICIAN_ACT_GUIDES, TACTICIAN_STEPS_BY_ID } from '../tactician';
 
 const EXPECTED_ACTS: ActId[] = ['act1', 'act2', 'act3', 'act4'];
 const DANGERS: TacticianDanger[] = ['low', 'moderate', 'high', 'deadly'];
@@ -22,10 +22,11 @@ const MIN_WAYPOINT_SEPARATION = 18;
 
 /** Twist-bearing names that must never appear in always-visible map text. */
 const SPOILER_NAMES =
-  /\b(Mordus|Ryker|Alice|Alisceon|Advocate|Harbinger|Hannag|Jahan|Gwydian|Almira|Mihaly|Saheila|Aetera|Roost|Dallis|Isbeil|Braccus)\b/;
+  /\b(Mordus|Ryker|Alice|Alisceon|Advocate|Harbinger|Hannag|Jahan|Gwydian|Almira|Mihaly|Saheila|Aetera|Roost|Dallis|Isbeil|Braccus|Griff)\b/i;
 
 const actNumber = (act: ActId): string => act.replace('act', '');
 const completeMaps = (): ActMapData[] => ACT_MAPS.filter((map) => map.status === 'complete');
+const EXPECTED_STEP_COUNTS: Record<ActId, number> = { act1: 44, act2: 41, act3: 19, act4: 27 };
 
 function isValidRange(level: TacticianLevelRange, bounds: TacticianLevelRange): boolean {
   return (
@@ -60,9 +61,9 @@ const insideViewBox = (map: ActMapData, x: number, y: number) =>
   x > 0 && x < map.viewBox.width && y > 0 && y < map.viewBox.height;
 
 describe('Act map registry', () => {
-  it('has exactly four acts in order with Act II complete and the rest coming soon', () => {
+  it('has exactly four acts in order, all complete', () => {
     expect(ACT_MAPS.map((map) => map.act)).toEqual(EXPECTED_ACTS);
-    expect(ACT_MAPS.map((map) => map.status)).toEqual(['coming_soon', 'complete', 'coming_soon', 'coming_soon']);
+    expect(ACT_MAPS.map((map) => map.status)).toEqual(['complete', 'complete', 'complete', 'complete']);
     expect(ACT_MAPS_BY_ID.size).toBe(EXPECTED_ACTS.length);
     for (const act of EXPECTED_ACTS) {
       expect(getActMap(act)).toBe(ACT_MAPS_BY_ID.get(act));
@@ -94,14 +95,8 @@ describe('Act map registry', () => {
     }
   });
 
-  it('keeps coming-soon maps empty', () => {
-    for (const map of ACT_MAPS.filter((candidate) => candidate.status === 'coming_soon')) {
-      expect(map.terrain, map.act).toEqual([]);
-      expect(map.insets, map.act).toEqual([]);
-      expect(map.zones, map.act).toEqual([]);
-      expect(map.waypoints, map.act).toEqual([]);
-      expect(map.markers, map.act).toEqual([]);
-    }
+  it('has no coming-soon maps left', () => {
+    expect(ACT_MAPS.filter((map) => map.status === 'coming_soon')).toEqual([]);
   });
 });
 
@@ -256,7 +251,10 @@ describe('Act map Tactician and Grimoire links', () => {
         expect(marker.danger, marker.id).toBe(step.danger);
         expect(marker.priority, marker.id).toBe(step.priority);
         expect(marker.order, marker.id).toBe(step.order);
-        expect(marker.entryIds, marker.id).toEqual(step.relatedEntryIds);
+        // Markers keep same-act entries only; cross-act reminders stay in the walkthrough step.
+        expect(marker.entryIds, marker.id).toEqual(
+          step.relatedEntryIds.filter((id) => ENTRIES_BY_ID.get(id)?.act === map.act),
+        );
         expect(marker.title, marker.id).toBe(step.title);
         expect(marker.summary, marker.id).toBe(step.summary);
       }
@@ -266,21 +264,31 @@ describe('Act map Tactician and Grimoire links', () => {
     }
   });
 
-  it('covers all 41 Act II Tactician steps exactly once', () => {
-    const act2Map = getActMap('act2');
-    const stepIds = act2Map.markers
-      .map((marker) => marker.tacticianStepId)
-      .filter((id): id is string => id !== undefined);
-    const guideIds = ACT2_TACTICIAN_GUIDE.steps.map((step) => step.id);
-    expect(guideIds).toHaveLength(41);
-    expect(new Set(stepIds).size).toBe(stepIds.length);
-    expect([...stepIds].sort()).toEqual([...guideIds].sort());
+  it('covers every Tactician step of each act exactly once (131 in total)', () => {
+    let total = 0;
+    for (const map of ACT_MAPS) {
+      const guide = TACTICIAN_ACT_GUIDES.find((candidate) => candidate.act === map.act);
+      const stepIds = map.markers
+        .map((marker) => marker.tacticianStepId)
+        .filter((id): id is string => id !== undefined);
+      const guideIds = (guide?.steps ?? []).map((step) => step.id);
+      expect(guideIds, map.act).toHaveLength(EXPECTED_STEP_COUNTS[map.act]);
+      expect(new Set(stepIds).size, map.act).toBe(stepIds.length);
+      expect([...stepIds].sort(), map.act).toEqual([...guideIds].sort());
+      total += stepIds.length;
+    }
+    expect(total).toBe(131);
   });
 
-  it('keeps Act II rich but uncluttered (44–50 markers)', () => {
-    const count = getActMap('act2').markers.length;
-    expect(count).toBeGreaterThanOrEqual(44);
-    expect(count).toBeLessThanOrEqual(50);
+  it('keeps every act map rich but uncluttered', () => {
+    for (const map of ACT_MAPS) {
+      const stepCount = EXPECTED_STEP_COUNTS[map.act];
+      expect(map.markers.length, map.act).toBeGreaterThanOrEqual(stepCount);
+      expect(map.markers.length, map.act).toBeLessThanOrEqual(stepCount + 12);
+    }
+    const act2Count = getActMap('act2').markers.length;
+    expect(act2Count).toBeGreaterThanOrEqual(44);
+    expect(act2Count).toBeLessThanOrEqual(50);
   });
 
   it('indexes step markers by step id', () => {

@@ -420,7 +420,7 @@ export default function App() {
               <ActMapView
                 profile={activeProfile}
                 spoilerMode={state.globalSpoilerMode}
-                selectedAct={route.act ?? 'act2'}
+                selectedAct={route.act ?? activeProfile.currentAct}
                 onSelectAct={handleSelectMapAct}
                 onToggleStep={store.toggleTacticianStep}
                 onToggleEntryDone={store.toggleEntryDone}
