@@ -1,0 +1,418 @@
+import { describe, expect, it } from 'vitest';
+import type { ActMapData, MapMarker } from '../../types/actMap';
+import type { ActId } from '../../types/grimoire';
+import type { TacticianDanger, TacticianLevelRange, TacticianPriority } from '../../types/tactician';
+import { ENTRIES_BY_ID, REGIONS_BY_ACT } from '../index';
+import {
+  ACT_MAPS,
+  ACT_MAPS_BY_ID,
+  MAP_LEVEL_TIERS,
+  MAP_MARKER_KINDS,
+  MAP_MARKERS_BY_STEP_ID,
+  getActMap,
+} from '../maps';
+import { ACT2_TACTICIAN_GUIDE, TACTICIAN_ACT_GUIDES, TACTICIAN_STEPS_BY_ID } from '../tactician';
+
+const EXPECTED_ACTS: ActId[] = ['act1', 'act2', 'act3', 'act4'];
+const DANGERS: TacticianDanger[] = ['low', 'moderate', 'high', 'deadly'];
+const PRIORITIES: TacticianPriority[] = ['essential', 'recommended', 'optional'];
+const TERRAIN_KINDS = ['landmass', 'island', 'water-detail', 'river', 'road', 'cliff', 'forest', 'bridge', 'label'];
+const MIN_MARKER_SEPARATION = 18;
+const MIN_WAYPOINT_SEPARATION = 18;
+
+/** Twist-bearing names that must never appear in always-visible map text. */
+const SPOILER_NAMES =
+  /\b(Mordus|Ryker|Alice|Alisceon|Advocate|Harbinger|Hannag|Jahan|Gwydian|Almira|Mihaly|Saheila|Aetera|Roost|Dallis|Isbeil|Braccus)\b/;
+
+const actNumber = (act: ActId): string => act.replace('act', '');
+const completeMaps = (): ActMapData[] => ACT_MAPS.filter((map) => map.status === 'complete');
+
+function isValidRange(level: TacticianLevelRange, bounds: TacticianLevelRange): boolean {
+  return (
+    Number.isInteger(level.min) &&
+    Number.isInteger(level.max) &&
+    level.min <= level.max &&
+    level.min >= bounds.min &&
+    level.max <= bounds.max
+  );
+}
+
+/** Extracts absolute coordinate pairs from an SVG path that only uses absolute M/L/Q/C/Z commands. */
+function pathPoints(d: string): Array<[number, number]> {
+  const numbers = (d.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
+  const points: Array<[number, number]> = [];
+  for (let i = 0; i + 1 < numbers.length; i += 2) {
+    points.push([numbers[i], numbers[i + 1]]);
+  }
+  return points;
+}
+
+function bbox(d: string) {
+  const points = pathPoints(d);
+  const xs = points.map(([x]) => x);
+  const ys = points.map(([, y]) => y);
+  return { minX: Math.min(...xs), maxX: Math.max(...xs), minY: Math.min(...ys), maxY: Math.max(...ys) };
+}
+
+const distance = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);
+
+const insideViewBox = (map: ActMapData, x: number, y: number) =>
+  x > 0 && x < map.viewBox.width && y > 0 && y < map.viewBox.height;
+
+describe('Act map registry', () => {
+  it('has exactly four acts in order with Act II complete and the rest coming soon', () => {
+    expect(ACT_MAPS.map((map) => map.act)).toEqual(EXPECTED_ACTS);
+    expect(ACT_MAPS.map((map) => map.status)).toEqual(['coming_soon', 'complete', 'coming_soon', 'coming_soon']);
+    expect(ACT_MAPS_BY_ID.size).toBe(EXPECTED_ACTS.length);
+    for (const act of EXPECTED_ACTS) {
+      expect(getActMap(act)).toBe(ACT_MAPS_BY_ID.get(act));
+      expect(getActMap(act).act).toBe(act);
+    }
+  });
+
+  it('matches act level ranges to the Tactician guides and uses a positive viewBox', () => {
+    for (const map of ACT_MAPS) {
+      const guide = TACTICIAN_ACT_GUIDES.find((candidate) => candidate.act === map.act);
+      expect(guide, map.act).toBeDefined();
+      expect(map.levelRange, map.act).toEqual(guide?.levelRange);
+      expect(map.title.trim(), map.act).not.toBe('');
+      expect(map.subtitle.trim(), map.act).not.toBe('');
+      expect(map.description.trim(), map.act).not.toBe('');
+      expect(map.viewBox.width, map.act).toBeGreaterThan(0);
+      expect(map.viewBox.height, map.act).toBeGreaterThan(0);
+    }
+    expect(getActMap('act2').viewBox).toEqual({ width: 1000, height: 700 });
+  });
+
+  it('gives every complete map non-empty terrain, zones, waypoints and markers', () => {
+    expect(completeMaps().length).toBeGreaterThan(0);
+    for (const map of completeMaps()) {
+      expect(map.terrain.length, map.act).toBeGreaterThan(0);
+      expect(map.zones.length, map.act).toBeGreaterThan(0);
+      expect(map.waypoints.length, map.act).toBeGreaterThan(0);
+      expect(map.markers.length, map.act).toBeGreaterThan(0);
+    }
+  });
+
+  it('keeps coming-soon maps empty', () => {
+    for (const map of ACT_MAPS.filter((candidate) => candidate.status === 'coming_soon')) {
+      expect(map.terrain, map.act).toEqual([]);
+      expect(map.insets, map.act).toEqual([]);
+      expect(map.zones, map.act).toEqual([]);
+      expect(map.waypoints, map.act).toEqual([]);
+      expect(map.markers, map.act).toEqual([]);
+    }
+  });
+});
+
+describe('Act map structure', () => {
+  it('uses unique, act-prefixed ids for zones, insets, waypoints, markers and terrain', () => {
+    for (const map of ACT_MAPS) {
+      const n = actNumber(map.act);
+      const groups: Array<[string, string[]]> = [
+        ['z', map.zones.map((zone) => zone.id)],
+        ['in', map.insets.map((inset) => inset.id)],
+        ['wp', map.waypoints.map((waypoint) => waypoint.id)],
+        ['mk', map.markers.map((marker) => marker.id)],
+        ['t', map.terrain.map((feature) => feature.id)],
+      ];
+      for (const [prefix, ids] of groups) {
+        expect(new Set(ids).size, `${map.act} ${prefix}`).toBe(ids.length);
+        const pattern = new RegExp(`^${prefix}-a${n}-[a-z0-9]+(?:-[a-z0-9]+)*$`);
+        for (const id of ids) {
+          expect(pattern.test(id), id).toBe(true);
+        }
+      }
+    }
+  });
+
+  it('uses valid regions for each act and existing zone / inset references', () => {
+    for (const map of ACT_MAPS) {
+      const regionIds = new Set(REGIONS_BY_ACT[map.act].map((region) => region.id));
+      const zonesById = new Map(map.zones.map((zone) => [zone.id, zone]));
+      const insetsById = new Map(map.insets.map((inset) => [inset.id, inset]));
+
+      for (const zone of map.zones) {
+        expect(regionIds.has(zone.regionId), `${zone.id} → ${zone.regionId}`).toBe(true);
+      }
+      for (const waypoint of map.waypoints) {
+        expect(zonesById.has(waypoint.zoneId), `${waypoint.id} → ${waypoint.zoneId}`).toBe(true);
+        expect(zonesById.get(waypoint.zoneId)?.inset, waypoint.id).not.toBe(true);
+      }
+      for (const inset of map.insets) {
+        const zone = zonesById.get(inset.zoneId);
+        expect(zone, `${inset.id} → ${inset.zoneId}`).toBeDefined();
+        expect(zone?.inset, inset.id).toBe(true);
+      }
+      for (const zone of map.zones.filter((candidate) => candidate.inset)) {
+        expect(map.insets.filter((inset) => inset.zoneId === zone.id), zone.id).toHaveLength(1);
+      }
+      for (const marker of map.markers) {
+        const zone = zonesById.get(marker.zoneId);
+        expect(zone, `${marker.id} → ${marker.zoneId}`).toBeDefined();
+        if (marker.insetId !== undefined) {
+          const inset = insetsById.get(marker.insetId);
+          expect(inset, `${marker.id} → ${marker.insetId}`).toBeDefined();
+          expect(inset?.zoneId, marker.id).toBe(marker.zoneId);
+        }
+        // Markers in inset zones must say which inset frame they belong to, and vice versa.
+        expect(marker.insetId !== undefined, marker.id).toBe(zone?.inset === true);
+      }
+    }
+  });
+
+  it('uses valid enums, act ids and integer level ranges inside the act range', () => {
+    for (const map of ACT_MAPS) {
+      for (const zone of map.zones) {
+        expect(isValidRange(zone.level, map.levelRange), zone.id).toBe(true);
+        expect(MAP_LEVEL_TIERS, zone.id).toContain(zone.tier);
+      }
+      for (const waypoint of map.waypoints) {
+        expect(Number.isInteger(waypoint.level), waypoint.id).toBe(true);
+        expect(waypoint.level, waypoint.id).toBeGreaterThanOrEqual(map.levelRange.min);
+        expect(waypoint.level, waypoint.id).toBeLessThanOrEqual(map.levelRange.max);
+      }
+      for (const marker of map.markers) {
+        expect(marker.act, marker.id).toBe(map.act);
+        expect(isValidRange(marker.level, map.levelRange), marker.id).toBe(true);
+        expect(MAP_MARKER_KINDS, marker.id).toContain(marker.kind);
+        expect(DANGERS, marker.id).toContain(marker.danger);
+        expect(PRIORITIES, marker.id).toContain(marker.priority);
+      }
+      for (const feature of map.terrain) {
+        expect(TERRAIN_KINDS, feature.id).toContain(feature.kind);
+      }
+    }
+  });
+
+  it('never assigns a lower colour tier to a zone with a higher minimum level', () => {
+    for (const map of completeMaps()) {
+      for (const a of map.zones) {
+        for (const b of map.zones) {
+          if (a.level.min < b.level.min) {
+            expect(MAP_LEVEL_TIERS.indexOf(a.tier), `${a.id} vs ${b.id}`).toBeLessThanOrEqual(
+              MAP_LEVEL_TIERS.indexOf(b.tier),
+            );
+          }
+        }
+      }
+    }
+  });
+
+  it('fills in always-visible text and keeps it free of twist-bearing names', () => {
+    for (const map of ACT_MAPS) {
+      const visible: Array<[string, string | undefined]> = [
+        [`${map.act} title`, map.title],
+        [`${map.act} subtitle`, map.subtitle],
+        [`${map.act} description`, map.description],
+        ...map.zones.flatMap((zone): Array<[string, string | undefined]> => [
+          [`${zone.id} name`, zone.name],
+          [`${zone.id} shortName`, zone.shortName],
+          [`${zone.id} summary`, zone.summary],
+          [`${zone.id} warning`, zone.warning],
+        ]),
+        ...map.insets.flatMap((inset): Array<[string, string | undefined]> => [
+          [`${inset.id} title`, inset.title],
+          [`${inset.id} subtitle`, inset.subtitle],
+        ]),
+        ...map.waypoints.flatMap((waypoint): Array<[string, string | undefined]> => [
+          [`${waypoint.id} name`, waypoint.name],
+          [`${waypoint.id} note`, waypoint.note],
+        ]),
+        ...map.markers.flatMap((marker): Array<[string, string | undefined]> => [
+          [`${marker.id} title`, marker.title],
+          [`${marker.id} subtitle`, marker.subtitle],
+          [`${marker.id} summary`, marker.summary],
+        ]),
+        ...map.terrain.flatMap((feature): Array<[string, string | undefined]> => [
+          [`${feature.id} text`, feature.text],
+          [`${feature.id} subtext`, feature.subtext],
+        ]),
+      ];
+      for (const [label, text] of visible) {
+        if (text === undefined) continue;
+        expect(text.trim(), label).not.toBe('');
+        expect(SPOILER_NAMES.test(text), `${label}: ${text}`).toBe(false);
+      }
+      for (const marker of map.markers) {
+        if (marker.hint !== undefined) {
+          expect(marker.hint.trim(), marker.id).not.toBe('');
+        }
+      }
+    }
+  });
+});
+
+describe('Act map Tactician and Grimoire links', () => {
+  it('links every step marker to a real step with matching act, level, danger, priority, order and entries', () => {
+    for (const map of ACT_MAPS) {
+      for (const marker of map.markers.filter((candidate) => candidate.tacticianStepId !== undefined)) {
+        const step = TACTICIAN_STEPS_BY_ID.get(marker.tacticianStepId as string);
+        expect(step, `${marker.id} → ${marker.tacticianStepId}`).toBeDefined();
+        if (!step) continue;
+        expect(step.act, marker.id).toBe(map.act);
+        expect(marker.level.min, marker.id).toBe(step.level.min);
+        expect(marker.level.max, marker.id).toBe(step.level.max);
+        expect(marker.danger, marker.id).toBe(step.danger);
+        expect(marker.priority, marker.id).toBe(step.priority);
+        expect(marker.order, marker.id).toBe(step.order);
+        expect(marker.entryIds, marker.id).toEqual(step.relatedEntryIds);
+        expect(marker.title, marker.id).toBe(step.title);
+        expect(marker.summary, marker.id).toBe(step.summary);
+      }
+      for (const marker of map.markers.filter((candidate) => candidate.tacticianStepId === undefined)) {
+        expect(marker.order, marker.id).toBeUndefined();
+      }
+    }
+  });
+
+  it('covers all 41 Act II Tactician steps exactly once', () => {
+    const act2Map = getActMap('act2');
+    const stepIds = act2Map.markers
+      .map((marker) => marker.tacticianStepId)
+      .filter((id): id is string => id !== undefined);
+    const guideIds = ACT2_TACTICIAN_GUIDE.steps.map((step) => step.id);
+    expect(guideIds).toHaveLength(41);
+    expect(new Set(stepIds).size).toBe(stepIds.length);
+    expect([...stepIds].sort()).toEqual([...guideIds].sort());
+  });
+
+  it('keeps Act II rich but uncluttered (44–50 markers)', () => {
+    const count = getActMap('act2').markers.length;
+    expect(count).toBeGreaterThanOrEqual(44);
+    expect(count).toBeLessThanOrEqual(50);
+  });
+
+  it('indexes step markers by step id', () => {
+    const stepMarkers = ACT_MAPS.flatMap((map) => map.markers).filter((marker) => marker.tacticianStepId);
+    expect(MAP_MARKERS_BY_STEP_ID.size).toBe(stepMarkers.length);
+    for (const marker of stepMarkers) {
+      expect(MAP_MARKERS_BY_STEP_ID.get(marker.tacticianStepId as string)).toBe(marker);
+    }
+  });
+
+  it('references only existing Grimoire entries from the same act', () => {
+    for (const map of ACT_MAPS) {
+      for (const marker of map.markers) {
+        expect(new Set(marker.entryIds).size, marker.id).toBe(marker.entryIds.length);
+        for (const entryId of marker.entryIds) {
+          const entry = ENTRIES_BY_ID.get(entryId);
+          expect(entry, `${marker.id} → ${entryId}`).toBeDefined();
+          expect(entry?.act, `${marker.id} → ${entryId}`).toBe(map.act);
+        }
+      }
+    }
+  });
+
+  it('gives standalone landmarks at least one Grimoire entry', () => {
+    for (const map of completeMaps()) {
+      for (const marker of map.markers.filter((candidate) => candidate.tacticianStepId === undefined)) {
+        expect(marker.entryIds.length, marker.id).toBeGreaterThan(0);
+      }
+    }
+  });
+});
+
+describe('Act map geometry', () => {
+  it('places every marker, waypoint, label and inset strictly inside the viewBox', () => {
+    for (const map of ACT_MAPS) {
+      for (const point of [...map.markers, ...map.waypoints]) {
+        expect(insideViewBox(map, point.x, point.y), `${point.id} (${point.x}, ${point.y})`).toBe(true);
+      }
+      for (const zone of map.zones) {
+        expect(insideViewBox(map, zone.labelX, zone.labelY), `${zone.id} label`).toBe(true);
+      }
+      for (const inset of map.insets) {
+        expect(inset.width, inset.id).toBeGreaterThan(0);
+        expect(inset.height, inset.id).toBeGreaterThan(0);
+        expect(insideViewBox(map, inset.x, inset.y), inset.id).toBe(true);
+        expect(insideViewBox(map, inset.x + inset.width, inset.y + inset.height), inset.id).toBe(true);
+        if (inset.anchorX !== undefined || inset.anchorY !== undefined) {
+          expect(insideViewBox(map, inset.anchorX ?? -1, inset.anchorY ?? -1), `${inset.id} anchor`).toBe(true);
+        }
+      }
+    }
+  });
+
+  it('draws zones and terrain with absolute path commands inside the viewBox', () => {
+    for (const map of ACT_MAPS) {
+      for (const zone of map.zones) {
+        expect(zone.polygon, zone.id).toMatch(/^M [\d.\- MLQCZ]+$/);
+        const box = bbox(zone.polygon);
+        expect(box.minX > 0 && box.maxX < map.viewBox.width, zone.id).toBe(true);
+        expect(box.minY > 0 && box.maxY < map.viewBox.height, zone.id).toBe(true);
+      }
+      for (const feature of map.terrain) {
+        if (feature.kind === 'label') {
+          expect(feature.text, feature.id).toBeDefined();
+          expect(insideViewBox(map, feature.x ?? -1, feature.y ?? -1), feature.id).toBe(true);
+          continue;
+        }
+        expect(feature.d, feature.id).toMatch(/^M [\d.\- MLQCZ]+$/);
+        const box = bbox(feature.d as string);
+        expect(box.minX >= 0 && box.maxX <= map.viewBox.width, feature.id).toBe(true);
+        expect(box.minY >= 0 && box.maxY <= map.viewBox.height, feature.id).toBe(true);
+      }
+    }
+  });
+
+  it('keeps inset zones and their markers inside the inset frame, and overworld pins inside their zone', () => {
+    for (const map of completeMaps()) {
+      const zonesById = new Map(map.zones.map((zone) => [zone.id, zone]));
+      const insetByZone = new Map(map.insets.map((inset) => [inset.zoneId, inset]));
+      const inFrame = (zoneId: string, x: number, y: number) => {
+        const inset = insetByZone.get(zoneId);
+        return (
+          inset !== undefined &&
+          x > inset.x &&
+          x < inset.x + inset.width &&
+          y > inset.y &&
+          y < inset.y + inset.height
+        );
+      };
+      for (const zone of map.zones.filter((candidate) => candidate.inset)) {
+        const box = bbox(zone.polygon);
+        expect(inFrame(zone.id, box.minX, box.minY) && inFrame(zone.id, box.maxX, box.maxY), zone.id).toBe(true);
+      }
+      const pins: Array<{ id: string; zoneId: string; x: number; y: number }> = [...map.markers, ...map.waypoints];
+      for (const pin of pins) {
+        const zone = zonesById.get(pin.zoneId);
+        if (!zone) continue;
+        if (zone.inset) {
+          expect(inFrame(zone.id, pin.x, pin.y), pin.id).toBe(true);
+        } else {
+          const box = bbox(zone.polygon);
+          const inside = pin.x >= box.minX && pin.x <= box.maxX && pin.y >= box.minY && pin.y <= box.maxY;
+          expect(inside, `${pin.id} (${pin.x}, ${pin.y}) outside ${zone.id}`).toBe(true);
+        }
+      }
+    }
+  });
+
+  it(`keeps every pair of markers at least ${MIN_MARKER_SEPARATION} units apart`, () => {
+    for (const map of ACT_MAPS) {
+      const markers: MapMarker[] = map.markers;
+      for (let i = 0; i < markers.length; i += 1) {
+        for (let j = i + 1; j < markers.length; j += 1) {
+          const gap = distance(markers[i], markers[j]);
+          expect(gap, `${markers[i].id} ↔ ${markers[j].id} (${gap.toFixed(1)})`).toBeGreaterThanOrEqual(
+            MIN_MARKER_SEPARATION,
+          );
+        }
+      }
+    }
+  });
+
+  it(`keeps every pair of waypoints at least ${MIN_WAYPOINT_SEPARATION} units apart`, () => {
+    for (const map of ACT_MAPS) {
+      for (let i = 0; i < map.waypoints.length; i += 1) {
+        for (let j = i + 1; j < map.waypoints.length; j += 1) {
+          const gap = distance(map.waypoints[i], map.waypoints[j]);
+          expect(gap, `${map.waypoints[i].id} ↔ ${map.waypoints[j].id}`).toBeGreaterThanOrEqual(
+            MIN_WAYPOINT_SEPARATION,
+          );
+        }
+      }
+    }
+  });
+});
