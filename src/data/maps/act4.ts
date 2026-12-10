@@ -487,7 +487,7 @@ const STEP_MARKERS: MapMarker[] = [
   stepMarker('ts-a4-estate-vault-boss', { ...ESTATE, x: 188, y: 92, underground: true }),
   stepMarker('ts-a4-sealed-sewer-cage', { ...SEWERS, x: 72, y: 610 }),
   stepMarker('ts-a4-street-ambushes', { ...EASTERN, x: 700, y: 290 }),
-  stepMarker('ts-a4-devourer-realm', { ...SEWERS, x: 318, y: 618, relicSet: 'devourer-set' }),
+  stepMarker('ts-a4-devourer-realm', { ...CONSULATE, x: 264, y: 230, relicSet: 'devourer-set' }),
   stepMarker('ts-a4-misty-camp', { ...OUTSKIRTS, x: 196, y: 446 }),
   stepMarker('ts-a4-candle-realm', { ...EASTERN, x: 736, y: 196 }),
   stepMarker('ts-a4-black-house-boss', { ...EASTERN, x: 800, y: 140 }),
