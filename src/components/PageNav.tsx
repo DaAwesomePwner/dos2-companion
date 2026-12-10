@@ -1,9 +1,10 @@
-import { ScrollText, Swords } from 'lucide-react';
+import { Map as MapIcon, ScrollText, Swords } from 'lucide-react';
 import { getPageNavItems, type AppPage, type HashRoute } from '../state/hashRoute';
 
 const PAGE_ICONS: Record<AppPage, typeof ScrollText> = {
   grimoire: ScrollText,
   tactician: Swords,
+  map: MapIcon,
 };
 
 interface PageNavProps {
