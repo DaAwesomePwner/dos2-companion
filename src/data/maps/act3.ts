@@ -18,8 +18,9 @@ import { ACT3_TACTICIAN_GUIDE } from '../tactician/walkthrough/act3';
  * every zone, waypoint and pin below is traced onto it. The Lady Vengeance moors off the
  * north-northwest coast and the landing beach waypoint is on the mid-west shore. The Temple of
  * Rhalic holds the island's dead centre with Xantezza's ruined shrine just north of it; the
- * flooded Temple of Vrogir sits in the northwest, the hidden cavern in the north-centre cliffs and
- * the elven Temple of Tir-Cendelius in the northeast canopy. Amadia's floating temple is in the
+ * flooded Temple of Vrogir sits in the northwest with a cultist camp on the north coast beside it,
+ * the elven Temple of Tir-Cendelius fills the northeast canopy and the hidden cavern lies east of
+ * Rhalic on the road to the Lunar Gate. Amadia's floating temple is in the
  * southwest, Zorl-Stissa on the far south coast and Duna in the southeast, with the Lunar Gate and
  * the Academy on the far east and the lava fields in the far southeast. The imp pocket realm, the
  * Academy halls and the Arena of the One are stacked as raster insets in the right-hand column.
@@ -211,13 +212,13 @@ const ZONES: MapZone[] = [
     level: { min: 17, max: 17 },
     tier: 'tier-4',
     polygon: closedShape([
-      [112, 198], [160, 182], [226, 180], [276, 196], [290, 240], [286, 296], [280, 330], [228, 336],
-      [160, 334], [106, 340], [96, 290], [100, 238],
+      [112, 198], [170, 178], [236, 160], [270, 130], [310, 120], [340, 140], [342, 182], [312, 206],
+      [290, 240], [286, 296], [280, 330], [228, 336], [160, 334], [106, 340], [96, 290], [100, 238],
     ]),
     labelX: 190,
     labelY: 320,
     summary:
-      'The northwestern corner: a temple of Vrogir half-drowned by cultists, ringed by flooded courtyards and sea cliffs.',
+      'The northwestern corner: a temple of Vrogir half-drowned by cultists, ringed by flooded courtyards and sea cliffs, with their portal camp on the north coast nearby.',
     warning: 'Level 17 cultist casters fight here on electrified water. Do not arrive under Level 17.',
   },
   {
@@ -239,36 +240,36 @@ const ZONES: MapZone[] = [
   },
   {
     id: 'z-a3-sallow-cavern',
-    name: 'Hidden Northern Cavern',
-    shortName: 'Northern Cavern',
+    name: 'Hidden Eastern Cavern',
+    shortName: 'Hidden Cavern',
     regionId: 'sallow-mans-camp',
     level: { min: 17, max: 17 },
     tier: 'tier-5',
     polygon: closedShape([
-      [264, 152], [282, 124], [330, 114], [392, 118], [436, 128], [442, 162], [434, 198], [390, 204],
-      [330, 206], [290, 204], [264, 186],
+      [490, 352], [528, 346], [562, 350], [566, 398], [564, 448], [562, 486], [526, 494], [490, 488],
+      [482, 440], [484, 394],
     ]),
-    labelX: 396,
-    labelY: 136,
+    labelX: 526,
+    labelY: 372,
     summary:
-      'Waterfall cliffs on the north coast, just below where the ship moors. A cultist camp keeps watch, and the way in cannot be seen with the naked eye.',
+      'Rocky ground east of the central temple, on the road to the Lunar Gate. A troll and a cultist encampment watch the approach, and the way in cannot be seen with the naked eye.',
     warning: 'One of the deadliest faction fights on the island can break out here. Save before every conversation.',
   },
   {
     id: 'z-a3-lunar-gate',
-    name: 'Lunar Gate & Eastern Approach',
+    name: 'Lunar Gate & Academy Steps',
     shortName: 'Lunar Gate',
     regionId: 'the-academy',
     level: { min: 17, max: 17 },
     tier: 'tier-5',
     polygon: closedShape([
-      [494, 344], [548, 338], [604, 330], [662, 326], [700, 344], [714, 402], [706, 458], [672, 490],
-      [620, 494], [556, 492], [500, 486], [488, 440], [492, 386],
+      [576, 342], [620, 330], [662, 326], [700, 344], [714, 402], [706, 458], [672, 490], [620, 494],
+      [580, 488], [572, 440], [574, 390],
     ]),
     labelX: 660,
     labelY: 466,
     summary:
-      'The far east of the island: a guarded encampment on the approach road and the sealed Lunar Gate in front of the Academy of the Seven.',
+      'The far east of the island: the sealed Lunar Gate and the steps up to the Academy of the Seven.',
     warning:
       'Entering the Academy — by either way in — settles the island’s faction war and closes several outer-island quests.',
   },
@@ -409,7 +410,7 @@ const ARENA = { zoneId: 'z-a3-arena-of-the-one', insetId: 'in-a3-arena' } as con
 const STEP_MARKERS: MapMarker[] = [
   stepMarker('ts-a3-landing-skirmish', { zoneId: 'z-a3-western-shores', x: 324, y: 398, coordinates: 'X:148, Y:556' }),
   stepMarker('ts-a3-level16-shopping', { zoneId: 'z-a3-elven-temple', x: 472, y: 246 }),
-  stepMarker('ts-a3-familiar-face', { zoneId: 'z-a3-western-shores', x: 418, y: 362, coordinates: 'X:195, Y:585' }),
+  stepMarker('ts-a3-familiar-face', { zoneId: 'z-a3-western-shores', x: 316, y: 332, coordinates: 'X:167, Y:863' }),
   stepMarker('ts-a3-seven-altars', { zoneId: 'z-a3-western-shores', x: 350, y: 256 }),
   stepMarker('ts-a3-elven-temple-standoff', {
     zoneId: 'z-a3-elven-temple',
@@ -430,12 +431,12 @@ const STEP_MARKERS: MapMarker[] = [
   stepMarker('ts-a3-drowned-temple', { zoneId: 'z-a3-drowned-temple', x: 200, y: 267, coordinates: 'X:345, Y:385' }),
   stepMarker('ts-a3-sallow-man-cavern', {
     zoneId: 'z-a3-sallow-cavern',
-    x: 311,
-    y: 174,
+    x: 504,
+    y: 438,
     underground: true,
     coordinates: 'X:268, Y:807',
   }),
-  stepMarker('ts-a3-faction-bounties', { zoneId: 'z-a3-sallow-cavern', x: 386, y: 178 }),
+  stepMarker('ts-a3-faction-bounties', { zoneId: 'z-a3-sallow-cavern', x: 526, y: 470 }),
   stepMarker('ts-a3-mother-tree', { zoneId: 'z-a3-elven-temple', x: 556, y: 188, coordinates: 'X:235, Y:805' }),
   stepMarker('ts-a3-island-secrets', { zoneId: 'z-a3-lava-fields', x: 594, y: 684 }),
   stepMarker('ts-a3-lunar-gate', { zoneId: 'z-a3-lunar-gate', x: 624, y: 408, coordinates: 'X:221, Y:626' }),
@@ -447,7 +448,7 @@ const STEP_MARKERS: MapMarker[] = [
     relicSet: 'swornbreaker',
     coordinates: 'X:620, Y:632',
   }),
-  stepMarker('ts-a3-before-the-arena', { ...ACADEMY, x: 888, y: 546, coordinates: 'X:580, Y:700' }),
+  stepMarker('ts-a3-before-the-arena', { ...ACADEMY, x: 854, y: 418, coordinates: 'X:580, Y:700' }),
   stepMarker('ts-a3-arena-of-the-one', { ...ARENA, x: 880, y: 720 }),
 ];
 
@@ -513,9 +514,9 @@ const LANDMARK_MARKERS: MapMarker[] = [
     zoneId: 'z-a3-sallow-cavern',
     kind: 'quest',
     title: 'Sealed Chamber Deep in the Cavern',
-    subtitle: 'Hidden Northern Cavern — Inner Chamber',
-    x: 352,
-    y: 146,
+    subtitle: 'Hidden Eastern Cavern — Inner Chamber',
+    x: 538,
+    y: 418,
     level: { min: 17, max: 17 },
     danger: 'high',
     priority: 'recommended',
