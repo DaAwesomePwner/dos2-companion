@@ -16,6 +16,18 @@ export interface MapViewBox {
 }
 
 /**
+ * Exact in-game raster base map drawn underneath every SVG overlay, positioned in viewBox units.
+ * `src` is a relative public path (`./maps/<slug>.webp`) so it resolves under Vite's `base: './'`.
+ */
+export interface MapBaseImage {
+  src: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+/**
  * Semantic difficulty tier for colouring zones, relative to the act: `tier-1` is the act's
  * entry level and `tier-7` its hardest area. Tiers never decrease as zone `level.min` rises.
  */
@@ -57,6 +69,11 @@ export interface MapInsetBox {
   anchorY?: number;
   /** The inset zone rendered inside this frame. */
   zoneId: string;
+  /**
+   * Optional raster minimap (`./maps/<slug>.webp`) clipped to the frame's inner map region
+   * (below the title band) and drawn underneath the inset zone and its markers.
+   */
+  image?: string;
 }
 
 export type MapTerrainKind =
@@ -148,6 +165,11 @@ export interface ActMapData {
   description: string;
   levelRange: TacticianLevelRange;
   viewBox: MapViewBox;
+  /**
+   * Optional raster base map. When set, schematic terrain shapes are not drawn (only `label`
+   * features are), so `terrain` may be empty.
+   */
+  baseImage?: MapBaseImage;
   terrain: MapTerrainFeature[];
   insets: MapInsetBox[];
   zones: MapZone[];

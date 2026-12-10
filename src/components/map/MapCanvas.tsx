@@ -117,12 +117,23 @@ export interface MapView {
 }
 
 export const MIN_SCALE = 1;
-export const MAX_SCALE = 4;
+export const MAX_SCALE = 6;
 const ZOOM_STEP = 1.4;
 const DRAG_THRESHOLD_PX = 4;
 const INITIAL_VIEW: MapView = { scale: 1, tx: 0, ty: 0 };
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+
+/** Deep obsidian backdrop that blends into the black vignette edges of in-game minimaps. */
+const RASTER_BACKDROP = '#04070d';
+
+/** Inner map region of an inset frame (below its title band); raster insets are clipped to it. */
+export function insetMapRegion(inset: MapInsetBox) {
+  return { x: inset.x + 4, y: inset.y + 30, width: inset.width - 8, height: inset.height - 34 };
+}
+
+/** Spoiler-safe `<clipPath>` id for a raster inset (built from the inset id only). */
+export const insetClipId = (inset: MapInsetBox) => `map-inset-clip-${inset.id}`;
 
 /** Keeps the zoomed map covering the whole viewport. */
 export function clampView(view: MapView, width: number, height: number): MapView {
@@ -205,6 +216,9 @@ export function MapCanvas(props: MapCanvasProps) {
   const [dragging, setDragging] = useState(false);
   const [hover, setHover] = useState<HoverTarget | null>(null);
 
+  const { baseImage } = actMap;
+  const raster = baseImage !== undefined;
+  const rasterInsets = useMemo(() => actMap.insets.filter((inset) => inset.image), [actMap.insets]);
   const zonesById = useMemo(() => new Map(actMap.zones.map((zone) => [zone.id, zone])), [actMap.zones]);
   const overworldZones = useMemo(() => actMap.zones.filter((zone) => !zone.inset), [actMap.zones]);
   const terrainByKind = useMemo(() => {
@@ -412,6 +426,18 @@ export function MapCanvas(props: MapCanvasProps) {
           height={inset.height - 6}
           rx={4}
         />
+        {inset.image && (
+          <g className="map-inset__raster" pointerEvents="none">
+            <rect className="map-inset__image-backing" {...insetMapRegion(inset)} rx={3} />
+            <image
+              className="map-inset__image"
+              href={inset.image}
+              {...insetMapRegion(inset)}
+              preserveAspectRatio="xMidYMid meet"
+              clipPath={`url(#${insetClipId(inset)})`}
+            />
+          </g>
+        )}
         <text className="map-inset__title" x={inset.x + 9} y={inset.y + 15}>
           {inset.title}
         </text>
@@ -638,7 +664,16 @@ export function MapCanvas(props: MapCanvasProps) {
   const labels = terrainByKind.get('label') ?? [];
 
   return (
-    <div className={`map-canvas ${dragging ? 'map-canvas--dragging' : ''} ${view.scale > 1 ? 'map-canvas--zoomed' : ''}`}>
+    <div
+      className={[
+        'map-canvas',
+        raster ? 'map-canvas--raster' : '',
+        dragging ? 'map-canvas--dragging' : '',
+        view.scale > 1 ? 'map-canvas--zoomed' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
+    >
       <svg
         ref={svgRef}
         className="map-canvas__svg"
@@ -671,30 +706,55 @@ export function MapCanvas(props: MapCanvasProps) {
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
+          {rasterInsets.map((inset) => (
+            <clipPath key={inset.id} id={insetClipId(inset)}>
+              <rect {...insetMapRegion(inset)} rx={3} />
+            </clipPath>
+          ))}
         </defs>
 
         <rect
           className="map-canvas__ocean"
           width={width}
           height={height}
-          fill="url(#act-map-ocean)"
+          fill={raster ? RASTER_BACKDROP : 'url(#act-map-ocean)'}
           onClick={guarded(props.onClearSelection)}
         />
 
         <g className="map-canvas__world" style={{ transform }}>
-          <rect className="map-canvas__grid" width={width} height={height} fill="url(#act-map-grid)" />
-          {TERRAIN_ORDER.map((kind) =>
-            (terrainByKind.get(kind) ?? []).map((feature) =>
-              feature.d ? (
-                <path
-                  key={feature.id}
-                  className={`map-terrain map-terrain--${kind}`}
-                  d={feature.d}
-                  fill={kind === 'landmass' || kind === 'island' ? 'url(#act-map-land)' : undefined}
-                />
-              ) : null,
-            ),
+          {baseImage && (
+            <image
+              className="map-canvas__base-image"
+              href={baseImage.src}
+              x={baseImage.x}
+              y={baseImage.y}
+              width={baseImage.width}
+              height={baseImage.height}
+              preserveAspectRatio="xMidYMid meet"
+              pointerEvents="none"
+            />
           )}
+          <rect
+            className="map-canvas__grid"
+            width={width}
+            height={height}
+            fill="url(#act-map-grid)"
+            pointerEvents="none"
+          />
+          {/* Schematic terrain never covers real in-game terrain; labels still render below. */}
+          {!raster &&
+            TERRAIN_ORDER.map((kind) =>
+              (terrainByKind.get(kind) ?? []).map((feature) =>
+                feature.d ? (
+                  <path
+                    key={feature.id}
+                    className={`map-terrain map-terrain--${kind}`}
+                    d={feature.d}
+                    fill={kind === 'landmass' || kind === 'island' ? 'url(#act-map-land)' : undefined}
+                  />
+                ) : null,
+              ),
+            )}
 
           {props.showZones && <g className="map-canvas__zones">{overworldZones.map(renderZone)}</g>}
 
