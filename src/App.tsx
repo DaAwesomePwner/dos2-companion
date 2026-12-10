@@ -9,7 +9,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { AlertTriangle, BookOpen, BookOpenCheck, Compass, Lock, RotateCcw } from 'lucide-react';
+import { AlertTriangle, BookOpen, BookOpenCheck, Compass, Lock, Map as MapIcon, RotateCcw } from 'lucide-react';
 import type { ActId, EntryCategory, GrimoireEntry, SaveProfile, SpoilerLevel } from './types/grimoire';
 import {
   ACT_METADATA,
@@ -49,8 +49,9 @@ import { ProfileModal } from './components/ProfileModal';
 // Type-only: erased at build time, so the guide's code and data stay out of the main chunk.
 import type { TacticianSection } from './components/tactician/TacticianView';
 
-// The Tactician Guide (components + data) ships in its own lazily loaded chunks.
+// The Tactician Guide and the Act Maps (components + data) ship in their own lazily loaded chunks.
 const TacticianView = lazy(() => import('./components/tactician/TacticianView'));
+const ActMapView = lazy(() => import('./components/map/ActMapView'));
 
 function clearConflictingFilters(
   filters: EntryFilterState,
@@ -95,18 +96,45 @@ const ACT_ROMAN_LABEL: Record<ActId, string> = {
 
 const getEntryTitle = (entryId: string) => ENTRIES_BY_ID.get(entryId)?.title;
 
-function GuideLoading() {
+interface LazyPageCopy {
+  icon: typeof BookOpenCheck;
+  loadingTitle: string;
+  loadingText: string;
+  failedTitle: string;
+  failedText: string;
+}
+
+const GUIDE_PAGE_COPY: LazyPageCopy = {
+  icon: BookOpenCheck,
+  loadingTitle: 'Unrolling the Tactician Guide…',
+  loadingText: 'Fetching walkthrough pages, builds, and party compositions.',
+  failedTitle: 'The Tactician Guide Failed to Load',
+  failedText:
+    'Something went wrong loading or displaying the guide. Reload to try again — your saved progress is safe in this browser.',
+};
+
+const MAP_PAGE_COPY: LazyPageCopy = {
+  icon: MapIcon,
+  loadingTitle: 'Unfurling the Act Maps…',
+  loadingText: 'Fetching coastlines, level zones, waypoints, and pins.',
+  failedTitle: 'The Act Maps Failed to Load',
+  failedText:
+    'Something went wrong loading or displaying the maps. Reload to try again — your saved progress is safe in this browser.',
+};
+
+function LazyPageLoading({ copy }: { copy: LazyPageCopy }) {
+  const Icon = copy.icon;
   return (
     <div className="empty-state" role="status" aria-live="polite">
-      <BookOpenCheck size={32} className="text-gold" aria-hidden="true" />
-      <h3>Unrolling the Tactician Guide…</h3>
-      <p>Fetching walkthrough pages, builds, and party compositions.</p>
+      <Icon size={32} className="text-gold" aria-hidden="true" />
+      <h3>{copy.loadingTitle}</h3>
+      <p>{copy.loadingText}</p>
     </div>
   );
 }
 
-/** Catches a failed guide chunk load (offline, or a stale tab after a redeploy). */
-class GuideLoadBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+/** Catches a failed lazy page chunk load (offline, or a stale tab after a redeploy). */
+class LazyPageBoundary extends Component<{ copy: LazyPageCopy; children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
 
   static getDerivedStateFromError() {
@@ -115,14 +143,12 @@ class GuideLoadBoundary extends Component<{ children: ReactNode }, { failed: boo
 
   render() {
     if (!this.state.failed) return this.props.children;
+    const { copy } = this.props;
     return (
       <div className="empty-state" role="alert">
         <AlertTriangle size={32} className="text-crimson" aria-hidden="true" />
-        <h3>The Tactician Guide Failed to Load</h3>
-        <p>
-          Something went wrong loading or displaying the guide. Reload to try again — your saved
-          progress is safe in this browser.
-        </p>
+        <h3>{copy.failedTitle}</h3>
+        <p>{copy.failedText}</p>
         <button
           type="button"
           className="btn btn--gold-outline"
@@ -134,6 +160,15 @@ class GuideLoadBoundary extends Component<{ children: ReactNode }, { failed: boo
       </div>
     );
   }
+}
+
+/** Lazy page wrapper: error boundary + loading state (key per page so a failure stays on that page). */
+function LazyPage({ copy, children }: { copy: LazyPageCopy; children: ReactNode }) {
+  return (
+    <LazyPageBoundary copy={copy}>
+      <Suspense fallback={<LazyPageLoading copy={copy} />}>{children}</Suspense>
+    </LazyPageBoundary>
+  );
 }
 
 export default function App() {
@@ -311,6 +346,20 @@ export default function App() {
     [navigate],
   );
 
+  const handleSelectMapAct = useCallback(
+    (act: ActId) => navigate({ page: 'map', act }),
+    [navigate],
+  );
+
+  // The Tactician Guide opens on the save's act, so follow the map's act before jumping there.
+  const handleJumpToTactician = useCallback(
+    (act: ActId) => {
+      if (act !== savedAct) updateProfile(activeProfileId, { currentAct: act });
+      navigate({ page: 'tactician', section: 'walkthrough' });
+    },
+    [updateProfile, activeProfileId, savedAct, navigate],
+  );
+
   const handleQuickFilterCategory = useCallback((category: EntryCategory) => {
     setActiveTab('quest-book');
     setFilters((prev) => ({
@@ -351,21 +400,34 @@ export default function App() {
 
         {route.page === 'tactician' ? (
           <main>
-            <GuideLoadBoundary>
-              <Suspense fallback={<GuideLoading />}>
-                <TacticianView
-                  profile={activeProfile}
-                  spoilerMode={state.globalSpoilerMode}
-                  section={route.section}
-                  onSectionChange={handleGuideSectionChange}
-                  onToggleStep={store.toggleTacticianStep}
-                  onSetSteps={store.setTacticianSteps}
-                  onResetProgress={store.resetTacticianProgress}
-                  onJumpToEntry={handleJumpFromGuide}
-                  getEntryTitle={getEntryTitle}
-                />
-              </Suspense>
-            </GuideLoadBoundary>
+            <LazyPage key="tactician" copy={GUIDE_PAGE_COPY}>
+              <TacticianView
+                profile={activeProfile}
+                spoilerMode={state.globalSpoilerMode}
+                section={route.section}
+                onSectionChange={handleGuideSectionChange}
+                onToggleStep={store.toggleTacticianStep}
+                onSetSteps={store.setTacticianSteps}
+                onResetProgress={store.resetTacticianProgress}
+                onJumpToEntry={handleJumpFromGuide}
+                getEntryTitle={getEntryTitle}
+              />
+            </LazyPage>
+          </main>
+        ) : route.page === 'map' ? (
+          <main>
+            <LazyPage key="map" copy={MAP_PAGE_COPY}>
+              <ActMapView
+                profile={activeProfile}
+                spoilerMode={state.globalSpoilerMode}
+                selectedAct={route.act ?? 'act2'}
+                onSelectAct={handleSelectMapAct}
+                onToggleStep={store.toggleTacticianStep}
+                onToggleEntryDone={store.toggleEntryDone}
+                onJumpToEntry={handleJumpFromGuide}
+                onJumpToTactician={handleJumpToTactician}
+              />
+            </LazyPage>
           </main>
         ) : selectedActMeta.status === 'coming_soon' ? (
           <main className="coming-soon-panel">
