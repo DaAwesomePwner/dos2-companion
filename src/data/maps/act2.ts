@@ -12,8 +12,10 @@ import { ACT2_TACTICIAN_GUIDE } from '../tactician/walkthrough/act2';
  * the mid-west above Reaper’s Bluffs (far southwest), Driftwood on the southern bay with its Fields
  * to the north, the Cullwoods and the Sawmill in the north-centre, Paradise Downs in the northeast,
  * Stonegarden east of the river, the Blackpits in the far southeast, and the landing dunes on the
- * south-central peninsula. Pin positions come from the calibrated in-game landmark sheet; the
- * optional `coordinates` strings are the in-game X:Y values recorded on the linked Grimoire entries.
+ * south-central peninsula. Pin positions come from the calibrated in-game landmark sheet. The
+ * optional `coordinates` strings are in-game X:Y values: the linked Grimoire entry's value where it
+ * matches the pin, otherwise derived from the pin with the calibrated fit
+ * X ≈ (svgX + 5.5) / 1.289, Y ≈ (677.5 − svgY) / 1.298.
  */
 
 type Point = readonly [number, number];
@@ -161,7 +163,6 @@ const ZONES: MapZone[] = [
     labelY: 300,
     summary:
       'Farmland and meadows north of Driftwood: Pet Pal quests, a witch’s cottage, roadside trouble, the river bridges and the Paladin checkpoint on the eastern road.',
-    warning: 'The four seasonal statues near the Fields waypoint start a Level 14 fight once solved — leave them for later.',
   },
   {
     id: 'z-a2-reapers-bluffs',
@@ -171,8 +172,8 @@ const ZONES: MapZone[] = [
     level: { min: 11, max: 12 },
     tier: 'tier-4',
     polygon: closedShape([
-      [50, 470], [90, 440], [140, 428], [180, 432], [215, 440], [255, 456],
-      [302, 462], [318, 500], [312, 560], [300, 610], [280, 650], [240, 672],
+      [50, 470], [90, 440], [140, 428], [180, 432], [215, 438], [255, 446],
+      [302, 452], [318, 500], [312, 560], [308, 612], [292, 658], [240, 682],
       [190, 690], [140, 680], [95, 650], [55, 600], [42, 540],
     ]),
     labelX: 196,
@@ -190,7 +191,7 @@ const ZONES: MapZone[] = [
     tier: 'tier-4',
     // East of the river: the mansion on the northwestern hill above the walled graveyard.
     polygon: closedShape([
-      [618, 432], [660, 416], [720, 406], [780, 400], [828, 408], [834, 470],
+      [618, 432], [660, 414], [684, 380], [712, 382], [740, 402], [780, 400], [828, 408], [834, 470],
       [814, 530], [800, 600], [758, 638], [702, 642], [668, 616], [652, 580],
       [614, 556], [602, 500],
     ]),
@@ -208,8 +209,8 @@ const ZONES: MapZone[] = [
     tier: 'tier-5',
     polygon: closedShape([
       [92, 300], [120, 262], [175, 240], [215, 228], [262, 240], [300, 278],
-      [350, 282], [394, 288], [402, 330], [390, 372], [386, 410], [340, 440],
-      [300, 452], [255, 448], [215, 432], [150, 418], [100, 410], [82, 360],
+      [350, 282], [394, 288], [402, 330], [390, 372], [386, 410], [340, 436],
+      [300, 443], [255, 437], [215, 428], [150, 418], [100, 410], [82, 360],
     ]),
     labelX: 300,
     labelY: 400,
@@ -253,6 +254,7 @@ const ZONES: MapZone[] = [
     labelY: 205,
     summary:
       'Wooded northern hills: an elven camp in the southern clearing and a fortified mercenary compound to the north. You can get inside peacefully and pick when the fighting starts.',
+    warning: 'The four seasonal statues in the south-western grove start a Level 14 fight once solved — leave them for later.',
   },
   {
     id: 'z-a2-paradise-downs',
@@ -280,7 +282,7 @@ const ZONES: MapZone[] = [
     tier: 'tier-7',
     polygon: closedShape([
       [232, 100], [255, 58], [300, 32], [380, 26], [452, 38], [484, 80],
-      [482, 150], [458, 196], [420, 220], [368, 230], [328, 220], [288, 200],
+      [482, 150], [458, 196], [420, 222], [368, 236], [326, 228], [288, 200],
       [246, 190], [226, 145],
     ]),
     labelX: 398,
@@ -305,16 +307,7 @@ const WAYPOINTS: MapWaypoint[] = [
     note: 'First waypoint after coming ashore.',
   },
   { id: 'wp-a2-driftwood-square', name: 'Driftwood — Square', zoneId: 'z-a2-driftwood', x: 432, y: 530, level: 9 },
-  { id: 'wp-a2-driftwood-fields', name: 'Driftwood — Fields', zoneId: 'z-a2-driftwood-fields', x: 588, y: 357, level: 10 },
-  {
-    id: 'wp-a2-broken-bridge',
-    name: 'Driftwood Fields — Broken Bridge',
-    zoneId: 'z-a2-driftwood-fields',
-    x: 488,
-    y: 250,
-    level: 11,
-    note: 'On the northern shore, facing the island across the strait.',
-  },
+  { id: 'wp-a2-driftwood-fields', name: 'Driftwood — Fields', zoneId: 'z-a2-driftwood-fields', x: 488, y: 250, level: 10 },
   { id: 'wp-a2-reapers-bluffs', name: 'Reaper’s Bluffs', zoneId: 'z-a2-reapers-bluffs', x: 172, y: 444, level: 11 },
   {
     id: 'wp-a2-wreckers-cave',
@@ -332,8 +325,8 @@ const WAYPOINTS: MapWaypoint[] = [
     id: 'wp-a2-paladin-bridgehead',
     name: 'Paladin Bridgehead',
     zoneId: 'z-a2-driftwood-fields',
-    x: 602,
-    y: 388,
+    x: 588,
+    y: 357,
     level: 13,
     note: 'The Paladin checkpoint on the eastern road out of the Fields.',
   },
@@ -417,16 +410,16 @@ const STEP_MARKERS: MapMarker[] = [
   // Ship (inset): the main deck amidships and the stern quarters.
   stepMarker('ts-a2-lady-vengeance-setup', { ...SHIP, x: 290, y: 846 }),
   // Landing dunes: the convoy on the peninsula road north of the shrine.
-  stepMarker('ts-a2-wrecked-caravan', { zoneId: DUNES, x: 585, y: 664, coordinates: 'X:390, Y:55' }),
+  stepMarker('ts-a2-wrecked-caravan', { zoneId: DUNES, x: 585, y: 664, coordinates: 'X:458, Y:10' }),
   // Driftwood: gallows on the east approach road, Meistr Siva’s house in the north-east of town.
-  stepMarker('ts-a2-siva-gallows', { zoneId: DRIFTWOOD, x: 548, y: 488, coordinates: 'X:429, Y:189' }),
+  stepMarker('ts-a2-siva-gallows', { zoneId: DRIFTWOOD, x: 548, y: 488, coordinates: 'X:429, Y:146' }),
   stepMarker('ts-a2-spirit-vision-ritual', { zoneId: DRIFTWOOD, x: 472, y: 462, coordinates: 'X:382, Y:151' }),
   stepMarker('ts-a2-driftwood-town-quests', {
     zoneId: DRIFTWOOD,
     x: 398,
     y: 486,
     kind: 'hub',
-    coordinates: 'X:371, Y:110',
+    coordinates: 'X:312, Y:149',
   }),
   stepMarker('ts-a2-driftwood-vendors-crafting', { zoneId: DRIFTWOOD, x: 410, y: 540 }),
   // Undertavern (inset): the tavern hall mid-cellar, the arena pit at the top.
@@ -439,12 +432,12 @@ const STEP_MARKERS: MapMarker[] = [
   // Reaper’s Bluffs: altar on the southern heights, cave mouth on the western coast.
   stepMarker('ts-a2-vulture-ritual', {
     zoneId: BLUFFS,
-    x: 210,
-    y: 628,
+    x: 274,
+    y: 641,
     relicSet: 'vulture-set',
     coordinates: 'X:217, Y:28',
   }),
-  stepMarker('ts-a2-wreckers-cave', { zoneId: BLUFFS, x: 90, y: 528, underground: true, coordinates: 'X:95, Y:85' }),
+  stepMarker('ts-a2-wreckers-cave', { zoneId: BLUFFS, x: 90, y: 528, underground: true, coordinates: 'X:74, Y:115' }),
   stepMarker('ts-a2-wreckers-cave-boss', {
     zoneId: BLUFFS,
     x: 96,
@@ -460,29 +453,29 @@ const STEP_MARKERS: MapMarker[] = [
     x: 645,
     y: 458,
     sourceMaster: true,
-    coordinates: 'X:580, Y:225',
+    coordinates: 'X:505, Y:165',
   }),
   stepMarker('ts-a2-stonegarden-graveyard-fights', {
     zoneId: STONEGARDEN,
     x: 736,
     y: 572,
-    coordinates: 'X:575, Y:185',
+    coordinates: 'X:575, Y:81',
   }),
   // Cloisterwood: traders in the southern woods, the cabin by the north shore, the ruins at the centre.
-  stepMarker('ts-a2-cloisterwood-camps', { zoneId: CLOISTERWOOD, x: 205, y: 392, kind: 'hub', coordinates: 'X:220, Y:210' }),
+  stepMarker('ts-a2-cloisterwood-camps', { zoneId: CLOISTERWOOD, x: 205, y: 392, kind: 'hub', coordinates: 'X:163, Y:220' }),
   stepMarker('ts-a2-demon-hunter-cabin', {
     zoneId: CLOISTERWOOD,
     x: 372,
     y: 305,
     sourceMaster: true,
-    coordinates: 'X:310, Y:345',
+    coordinates: 'X:292, Y:287',
   }),
   stepMarker('ts-a2-cloisterwood-ruins-hannag', {
     zoneId: CLOISTERWOOD,
     x: 258,
     y: 322,
     sourceMaster: true,
-    coordinates: 'X:225, Y:285',
+    coordinates: 'X:204, Y:274',
   }),
   stepMarker('ts-a2-three-altars', { zoneId: CLOISTERWOOD, x: 135, y: 330, coordinates: 'X:115, Y:269' }),
   stepMarker('ts-a2-heroes-rest', { zoneId: STONEGARDEN, x: 700, y: 520, coordinates: 'X:535, Y:135' }),
@@ -492,36 +485,37 @@ const STEP_MARKERS: MapMarker[] = [
     x: 540,
     y: 318,
     relicSet: 'contamination-set',
-    coordinates: 'X:437, Y:319',
+    coordinates: 'X:423, Y:277',
   }),
   // Paladin checkpoint on the eastern road (the way on to the Blackpits).
-  stepMarker('ts-a2-paladin-bridgehead', { zoneId: FIELDS, x: 626, y: 396, kind: 'hub', coordinates: 'X:510, Y:260' }),
-  // Blackpits: the burning village by the gates, the oil-field tower on the southern pits.
+  stepMarker('ts-a2-paladin-bridgehead', { zoneId: FIELDS, x: 603, y: 390, kind: 'hub', coordinates: 'X:472, Y:223' }),
+  // Blackpits: the burning village by the gates, the tower prisoner on the eastern oil fields.
   stepMarker('ts-a2-blackpits-burning-house', { zoneId: BLACKPITS, x: 862, y: 470 }),
-  stepMarker('ts-a2-blackpits-tower', { zoneId: BLACKPITS, x: 880, y: 602 }),
+  stepMarker('ts-a2-blackpits-tower', { zoneId: BLACKPITS, x: 936, y: 557, coordinates: 'X:730, Y:93' }),
   // Cullwoods: the walled sawmill to the north.
   stepMarker('ts-a2-sawmill', {
     zoneId: SAWMILL,
-    x: 662,
-    y: 102,
+    x: 684,
+    y: 93,
     sourceMaster: true,
-    coordinates: 'X:580, Y:345',
+    coordinates: 'X:535, Y:450',
   }),
-  stepMarker('ts-a2-sawmill-undead-bounty', { zoneId: SAWMILL, x: 620, y: 152, coordinates: 'X:495, Y:435' }),
-  stepMarker('ts-a2-seasonal-trial', { zoneId: FIELDS, x: 628, y: 352, coordinates: 'X:445, Y:285' }),
+  stepMarker('ts-a2-sawmill-undead-bounty', { zoneId: SAWMILL, x: 620, y: 152, coordinates: 'X:485, Y:405' }),
+  // Seasonal shrine grove east of the Fields waypoint, inside the Cullwoods.
+  stepMarker('ts-a2-seasonal-trial', { zoneId: SAWMILL, x: 568, y: 236, coordinates: 'X:445, Y:340' }),
   stepMarker('ts-a2-blackpits-ancient-temple', {
     zoneId: BLACKPITS,
     x: 940,
     y: 590,
     underground: true,
     relicSet: 'swornbreaker',
-    coordinates: 'X:725, Y:215',
+    coordinates: 'X:749, Y:49',
   }),
   stepMarker('ts-a2-stonegarden-mansion-showdown', {
     zoneId: STONEGARDEN,
     x: 668,
     y: 440,
-    coordinates: 'X:580, Y:225',
+    coordinates: 'X:505, Y:165',
   }),
   // Paradise Downs: ruined farmhouses in the south, the boss in the north-eastern corner.
   stepMarker('ts-a2-paradise-downs', {
@@ -529,29 +523,30 @@ const STEP_MARKERS: MapMarker[] = [
     x: 852,
     y: 300,
     sourceMaster: true,
-    coordinates: 'X:695, Y:276',
+    coordinates: 'X:665, Y:291',
   }),
   stepMarker('ts-a2-paradise-downs-boss', { zoneId: PARADISE, x: 905, y: 92 }),
   // Western river bridge between the Fields and Cloisterwood.
-  stepMarker('ts-a2-river-bridge-troll', { zoneId: FIELDS, x: 418, y: 396, coordinates: 'X:370, Y:325' }),
+  stepMarker('ts-a2-river-bridge-troll', { zoneId: FIELDS, x: 418, y: 396, coordinates: 'X:329, Y:217' }),
   // Flaming cliff on Cloisterwood’s north-west coast.
   stepMarker('ts-a2-cloisterwood-cliff-witch', { zoneId: CLOISTERWOOD, x: 272, y: 268 }),
-  // Bloodmoon Island: ferry landing on the south-west shore, the tree at the centre, the vaults to the east.
+  // Bloodmoon Island: ferry landing on the south-west shore, the tree at the centre, the vaults to the east,
+  // the boss on the southern point.
   stepMarker('ts-a2-bloodmoon-crossing', { zoneId: BLOODMOON, x: 262, y: 176 }),
-  stepMarker('ts-a2-bloodmoon-ancestor-tree', { zoneId: BLOODMOON, x: 352, y: 102, coordinates: 'X:308, Y:381' }),
+  stepMarker('ts-a2-bloodmoon-ancestor-tree', { zoneId: BLOODMOON, x: 352, y: 102, coordinates: 'X:278, Y:443' }),
   stepMarker('ts-a2-bloodmoon-vaults', {
     zoneId: BLOODMOON,
-    x: 420,
-    y: 100,
+    x: 464,
+    y: 84,
     underground: true,
     coordinates: 'X:367, Y:461',
   }),
   stepMarker('ts-a2-bloodmoon-island-boss', {
     zoneId: BLOODMOON,
-    x: 286,
-    y: 148,
+    x: 350,
+    y: 218,
     sourceMaster: true,
-    coordinates: 'X:225, Y:435',
+    coordinates: 'X:276, Y:355',
   }),
   stepMarker('ts-a2-source-mastery', { zoneId: DRIFTWOOD, x: 480, y: 489, coordinates: 'X:382, Y:151' }),
   stepMarker('ts-a2-leave-reapers-coast', { ...SHIP, x: 368, y: 846 }),
@@ -562,19 +557,19 @@ const LANDMARK_MARKERS: MapMarker[] = [
   {
     id: 'mk-a2-shoreline-lamp',
     act: 'act2',
-    zoneId: DUNES,
+    zoneId: BLUFFS,
     kind: 'quest',
     title: 'Something Half-Buried on the Shore',
-    subtitle: 'Driftwood Dunes — Southern Sand',
-    x: 562,
-    y: 736,
+    subtitle: 'Reaper’s Bluffs — Southwestern Sand',
+    x: 243,
+    y: 659,
     level: { min: 9, max: 16 },
     danger: 'moderate',
     priority: 'optional',
     entryIds: ['u-a2-djinns-scimitar', 'u-a2-djinns-gift'],
     coordinates: 'X:193, Y:14',
     summary:
-      'Something glints in the sand not far from where you come ashore. What it leads to scales with your party, so it is worth a look at any level.',
+      'Something glints in the sand of the little beach below the southwestern bluffs. What it leads to scales with your party, so it is worth a look at any level.',
     hint: 'Pick up the old lamp and give it a rub. A clever tongue earns a better bargain than a blade.',
   },
   {
@@ -583,32 +578,33 @@ const LANDMARK_MARKERS: MapMarker[] = [
     zoneId: DUNES,
     kind: 'quest',
     title: 'The Beached Shark',
-    subtitle: 'Driftwood Coast — Southern Shoreline',
-    x: 522,
-    y: 698,
+    subtitle: 'Driftwood Dunes — Southern Cove',
+    x: 582,
+    y: 736,
     level: { min: 9, max: 10 },
     danger: 'low',
     priority: 'optional',
     entryIds: ['sec-a2-driftwood-beach-shark'],
-    summary: 'A stranded sea creature lies dying on the sand below Driftwood. A short, memorable stop for Pet Pal characters.',
-    hint: 'Someone nearby has lost something in the shallows. Check what the shark leaves behind.',
+    coordinates: 'X:456, Y:-45',
+    summary: 'A stranded sea creature lies dying in a cove on the southern dunes. A short, memorable stop for Pet Pal characters.',
+    hint: 'Talk to the shark with Pet Pal before it is gone, then search what it leaves behind.',
   },
   {
     id: 'mk-a2-ambushed-supply-cart',
     act: 'act2',
-    zoneId: FIELDS,
+    zoneId: BLUFFS,
     kind: 'quest',
     title: 'Ambushed Supply Cart',
-    subtitle: 'Driftwood Fields — Western Road',
-    x: 428,
-    y: 418,
+    subtitle: 'Reaper’s Bluffs — Western Road',
+    x: 248,
+    y: 457,
     level: { min: 10, max: 11 },
     danger: 'low',
     priority: 'optional',
     entryIds: ['q-a2-aggressive-takeover', 'q-a2-red-ink-in-the-ledger'],
-    coordinates: 'X:345, Y:290',
+    coordinates: 'X:190, Y:168',
     summary:
-      'A wrecked trader’s cart on the road north of Driftwood, tied to a merchant’s missing delivery in town. Look around before you report back.',
+      'A wrecked trader’s cart on the road west of Driftwood, tied to a merchant’s missing delivery in town. Look around before you report back.',
     hint: 'High Wits, a shovel and Spirit Vision each turn up something at the cart.',
   },
   {
@@ -618,14 +614,14 @@ const LANDMARK_MARKERS: MapMarker[] = [
     kind: 'quest',
     title: 'The Soot-Stained Statue',
     subtitle: 'Reaper’s Bluffs — Clifftop Shrine',
-    x: 165,
-    y: 598,
+    x: 233,
+    y: 619,
     level: { min: 11, max: 12 },
     danger: 'moderate',
     priority: 'optional',
     entryIds: ['q-a2-the-burning-prophet'],
     coordinates: 'X:185, Y:45',
-    summary: 'A blackened statue on the western bluffs, ringed by braziers that refuse to stay lit.',
+    summary: 'A blackened statue on the southern bluffs, ringed by braziers that refuse to stay lit.',
     hint: 'Lighting the braziers one at a time will not work; they all need to burn at once.',
   },
   {
@@ -641,7 +637,7 @@ const LANDMARK_MARKERS: MapMarker[] = [
     danger: 'high',
     priority: 'optional',
     entryIds: ['u-a2-captains-compass-amulet', 'q-a2-drowning-her-sorrows'],
-    coordinates: 'X:134, Y:110',
+    coordinates: 'X:107, Y:177',
     summary: 'A wreck off the western bluffs, choked with lethal fog. Living characters should not wander in unprepared.',
     hint: 'Teleportation, or a party member who does not need to breathe, reaches the wreck safely. A grieving captain in the Driftwood tavern knows this ship.',
   },
@@ -652,8 +648,8 @@ const LANDMARK_MARKERS: MapMarker[] = [
     kind: 'quest',
     title: 'Relic Lead by the Eternal Flames',
     subtitle: 'Stonegarden — Dragon Flame Statues',
-    x: 762,
-    y: 604,
+    x: 756,
+    y: 544,
     level: { min: 12, max: 12 },
     danger: 'low',
     priority: 'recommended',
@@ -670,8 +666,8 @@ const LANDMARK_MARKERS: MapMarker[] = [
     kind: 'quest',
     title: 'Hunter’s Buried Cache',
     subtitle: 'Stonegarden — Outside the Northern Wall',
-    x: 722,
-    y: 428,
+    x: 697,
+    y: 392,
     level: { min: 12, max: 12 },
     danger: 'low',
     priority: 'optional',
