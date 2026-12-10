@@ -97,7 +97,7 @@ function blindForbiddenStrings(map: ActMapData = ACT2_MAP): string[] {
 }
 
 function expectBlindSafe(html: string, map: ActMapData = ACT2_MAP) {
-  for (const name of SPOILER_NAMES) expect(html, name).not.toMatch(new RegExp(`\\b${name}\\b`));
+  for (const name of SPOILER_NAMES) expect(html, name).not.toMatch(new RegExp(`\\b${name}\\b`, 'i'));
   for (const text of blindForbiddenStrings(map)) expect(html, text).not.toContain(text);
   expect(html).not.toMatch(/mk-a[1-4]-/);
   // Some step summaries mention Source Masters in general; the per-pin badge and filter label must not.
@@ -167,6 +167,18 @@ describe.each(ALL_MAPS.map((map) => [map.act, map] as const))('ActMapView — %s
     }
     expect(html).toContain('Act Progression by Level');
     expect(html).toContain(`0/${map.markers.length}`);
+  });
+
+  it('renders the raster base image and raster canvas class, with no coordinates in Blind mode', () => {
+    const html = render('blind', { selectedAct: act });
+    expect(map.baseImage, act).toBeDefined();
+    expect(html).toContain('map-canvas--raster');
+    expect(html).toContain('<image class="map-canvas__base-image"');
+    expect(html).toContain(`href="${map.baseImage!.src}"`);
+    for (const point of [...map.markers, ...map.waypoints]) {
+      if (point.coordinates) expect(html, point.id).not.toContain(escapeHtml(point.coordinates));
+    }
+    expect(html).not.toMatch(/X:-?\d+.*Y:-?\d+/);
   });
 
   it('keeps the Blind Spoiler Shield intact on the overview and every marker inspector', () => {
@@ -344,6 +356,10 @@ describe('MapCanvas — raster base maps and insets', () => {
       width: ACT2_MAP.viewBox.width,
       height: ACT2_MAP.viewBox.height,
     },
+    terrain: [
+      { id: 't-a2-test-landmass', kind: 'landmass', d: 'M 50 50 L 950 50 L 950 700 L 50 700 Z' },
+      { id: 't-a2-test-label', kind: 'label', x: 500, y: 350, text: 'Reaper’s Coast' },
+    ],
     insets: ACT2_MAP.insets.map((inset) => ({ ...inset, image: `./maps/${inset.id}.webp` })),
   };
 
@@ -403,8 +419,12 @@ describe('MapCanvas — raster base maps and insets', () => {
 
   it('skips schematic terrain shapes but keeps labels on raster maps', () => {
     const html = renderCanvas(RASTER_MAP);
+    expect(RASTER_MAP.terrain.some((candidate) => candidate.kind === 'landmass')).toBe(true);
     expect(html).not.toContain('class="map-terrain ');
-    for (const feature of RASTER_MAP.terrain.filter((candidate) => candidate.kind === 'label')) {
+    expect(html).not.toContain('M 50 50 L 950 50');
+    const labels = RASTER_MAP.terrain.filter((candidate) => candidate.kind === 'label');
+    expect(labels.length).toBeGreaterThan(0);
+    for (const feature of labels) {
       expect(html).toContain(escapeHtml(feature.text!));
     }
     expect(html.match(/data-marker-kind="/g)?.length).toBe(RASTER_MAP.markers.length);
