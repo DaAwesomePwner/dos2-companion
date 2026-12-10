@@ -589,7 +589,7 @@ describe('getMapOverviewStats', () => {
   });
 
   it('is all zero for an act with no markers', () => {
-    expect(getMapOverviewStats(ACT1_MAP, profile)).toEqual({
+    expect(getMapOverviewStats({ ...ACT1_MAP, markers: [] }, profile)).toEqual({
       totalMarkers: 0,
       doneMarkers: 0,
       percent: 0,
