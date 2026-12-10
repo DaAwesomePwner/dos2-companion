@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
-import type { ActId, SaveProfile, SpoilerLevel } from '../../../types/grimoire';
-import { ACT2_MAP } from '../../../data/maps';
+import type { ActMapData } from '../../../types/actMap';
+import type { SaveProfile, SpoilerLevel } from '../../../types/grimoire';
+import { ACT1_MAP, ACT2_MAP, ACT3_MAP, ACT4_MAP, ACT_MAPS } from '../../../data/maps';
 import { TACTICIAN_STEPS_BY_ID } from '../../../data/tactician';
 import { ENTRIES_BY_ID } from '../../../data';
 import { createInitialState, getActiveProfile } from '../../../state/profileStore';
@@ -41,10 +42,11 @@ function render(spoilerMode: SpoilerLevel, overrides: Partial<ActMapViewProps> =
   return renderToStaticMarkup(<ActMapView {...makeProps(spoilerMode, overrides, profileOverrides)} />);
 }
 
-const SPOILER_NAMES = ['Mordus', 'Ryker', 'Alice', 'Advocate', 'Hannag'];
+const SPOILER_NAMES = ['Mordus', 'Ryker', 'Alice', 'Advocate', 'Hannag', 'Dallis', 'Braccus', 'Isbeil', 'Harbinger'];
+const ALL_MAPS = [ACT1_MAP, ACT2_MAP, ACT3_MAP, ACT4_MAP];
 const HANNAG_MARKER = ACT2_MAP.markers.find((marker) => marker.id === 'mk-a2-cloisterwood-ruins-hannag')!;
 const stepFor = (markerId: string) => {
-  const marker = ACT2_MAP.markers.find((m) => m.id === markerId)!;
+  const marker = ACT_MAPS.flatMap((map) => map.markers).find((m) => m.id === markerId)!;
   return marker.tacticianStepId ? TACTICIAN_STEPS_BY_ID.get(marker.tacticianStepId) : undefined;
 };
 
@@ -55,15 +57,28 @@ const RICH_MARKER = ACT2_MAP.markers.find((marker) => {
 })!;
 
 /** Always-visible (spoiler-safe) map text; an entry title already inside it is not a leak. */
-const PUBLIC_MAP_TEXT = [
-  ...ACT2_MAP.markers.flatMap((marker) => [marker.title, marker.subtitle, marker.summary]),
-  ...ACT2_MAP.zones.flatMap((zone) => [zone.name, zone.summary, zone.warning ?? '']),
-].join('\n');
+const publicMapText = (map: ActMapData) =>
+  [
+    ...map.markers.flatMap((marker) => [marker.title, marker.subtitle, marker.summary]),
+    // Blind inspectors also show each step's combat tips.
+    ...map.markers.flatMap((marker) => {
+      const step = marker.tacticianStepId ? TACTICIAN_STEPS_BY_ID.get(marker.tacticianStepId) : undefined;
+      return step?.combatTips ?? [];
+    }),
+    ...map.zones.flatMap((zone) => [zone.name, zone.summary, zone.warning ?? '']),
+    ...map.waypoints.flatMap((waypoint) => [waypoint.name, waypoint.note ?? '']),
+    ...map.insets.flatMap((inset) => [inset.title, inset.subtitle ?? '']),
+    ...map.terrain.flatMap((feature) => [feature.text ?? '', feature.subtext ?? '']),
+    map.title,
+    map.subtitle,
+    map.description,
+  ].join('\n');
 
 /** Every string the Blind Spoiler Shield must keep out of the markup. */
-function blindForbiddenStrings(): string[] {
+function blindForbiddenStrings(map: ActMapData = ACT2_MAP): string[] {
   const forbidden = new Set<string>();
-  for (const marker of ACT2_MAP.markers) {
+  const publicText = publicMapText(map);
+  for (const marker of map.markers) {
     forbidden.add(marker.id);
     if (marker.tacticianStepId) forbidden.add(marker.tacticianStepId);
     if (marker.hint) forbidden.add(escapeHtml(marker.hint));
@@ -74,16 +89,16 @@ function blindForbiddenStrings(): string[] {
     for (const entryId of marker.entryIds) {
       forbidden.add(entryId);
       const entry = ENTRIES_BY_ID.get(entryId);
-      if (entry && !PUBLIC_MAP_TEXT.includes(entry.title)) forbidden.add(escapeHtml(entry.title));
+      if (entry && !publicText.includes(entry.title)) forbidden.add(escapeHtml(entry.title));
     }
   }
   return [...forbidden];
 }
 
-function expectBlindSafe(html: string) {
+function expectBlindSafe(html: string, map: ActMapData = ACT2_MAP) {
   for (const name of SPOILER_NAMES) expect(html, name).not.toMatch(new RegExp(`\\b${name}\\b`));
-  for (const text of blindForbiddenStrings()) expect(html, text).not.toContain(text);
-  expect(html).not.toContain('mk-a2-');
+  for (const text of blindForbiddenStrings(map)) expect(html, text).not.toContain(text);
+  expect(html).not.toMatch(/mk-a[1-4]-/);
   // Some step summaries mention Source Masters in general; the per-pin badge and filter label must not.
   expect(html).not.toContain('map-source-master-badge');
   expect(html).not.toContain('Relics &amp; Source Masters');
@@ -120,24 +135,53 @@ describe('ActMapView — Act II map', () => {
     expect(html).toContain('Fights');
   });
 
-  it('renders act tabs with level ranges and Soon pills', () => {
+  it('renders act tabs with level ranges and no Soon pills', () => {
     const html = render('blind');
     for (const label of ['Act I', 'Act II', 'Act III', 'Act IV']) expect(html).toContain(`>${label}</span>`);
-    expect(html.match(/act-map-tab__soon/g)?.length).toBe(3);
+    expect(html).not.toContain('act-map-tab__soon');
+    expect(html).not.toContain('>Soon<');
     expect(html).toContain('aria-selected="true"');
   });
 });
 
-describe('ActMapView — coming-soon acts', () => {
-  for (const act of ['act1', 'act3', 'act4'] as ActId[]) {
-    it(`renders the ${act} placeholder without crashing`, () => {
-      const html = render('blind', { selectedAct: act });
-      expect(html).toContain('The Cartographers Are Still at Work');
-      expect(html).toContain(`Open ${escapeHtml(ACT2_MAP.title)}`);
-      expect(html).not.toContain('<svg class="map-canvas__svg"');
-      expect(html).not.toContain('Party Level');
-    });
-  }
+describe.each(ALL_MAPS.map((map) => [map.act, map] as const))('ActMapView — %s live map', (act, map) => {
+  it('renders the live SVG canvas, zones, waypoints, markers, controls bar and level checklist', () => {
+    const html = render('blind', { selectedAct: act });
+    expect(html).toContain('<svg class="map-canvas__svg"');
+    expect(html).toContain(`viewBox="0 0 ${map.viewBox.width} ${map.viewBox.height}"`);
+    expect(html).toContain(escapeHtml(map.title));
+    expect(html).not.toContain('The Cartographers Are Still at Work');
+    expect(html).not.toContain('act-map-tab__soon');
+    for (const zone of map.zones) {
+      expect(html).toContain(escapeHtml(zone.name));
+      expect(html).toContain(escapeHtml(zone.shortName));
+    }
+    for (const waypoint of map.waypoints) expect(html).toContain(`Waypoint: ${escapeHtml(waypoint.name)}`);
+    expect(html.match(/data-marker-kind="/g)?.length).toBe(map.markers.length);
+    for (const inset of map.insets) expect(html).toContain(escapeHtml(inset.title));
+    expect(html).toContain('Party Level');
+    expect(html).toContain('All Levels');
+    for (let level = map.levelRange.min; level <= map.levelRange.max; level += 1) {
+      expect(html).toContain(`>Lv ${level}</button>`);
+    }
+    expect(html).toContain('Act Progression by Level');
+    expect(html).toContain(`0/${map.markers.length}`);
+  });
+
+  it('keeps the Blind Spoiler Shield intact on the overview and every marker inspector', () => {
+    const overview = render('blind', { selectedAct: act });
+    for (const marker of map.markers) expect(overview).toContain(escapeHtml(marker.title));
+    expectBlindSafe(overview, map);
+    expect(overview).not.toContain('Source Master');
+    for (const marker of map.markers) {
+      const html = render('blind', { selectedAct: act, initialSelectedMarkerId: marker.id });
+      expect(html).toContain(escapeHtml(marker.summary));
+      expectBlindSafe(html, map);
+    }
+    for (const zone of map.zones) {
+      expectBlindSafe(render('blind', { selectedAct: act, initialSelectedZoneId: zone.id }), map);
+    }
+  });
 });
 
 describe('ActMapView — Blind Spoiler Shield', () => {
