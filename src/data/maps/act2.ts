@@ -1,24 +1,19 @@
-import type {
-  ActMapData,
-  MapInsetBox,
-  MapMarker,
-  MapMarkerKind,
-  MapTerrainFeature,
-  MapWaypoint,
-  MapZone,
-} from '../../types/actMap';
+import type { ActMapData, MapInsetBox, MapMarker, MapMarkerKind, MapWaypoint, MapZone } from '../../types/actMap';
 import type { MultiActSetId } from '../../types/grimoire';
 import type { TacticianStepKind } from '../../types/tactician';
 import { ACT2_TACTICIAN_GUIDE } from '../tactician/walkthrough/act2';
 
 /*
- * Act II — Reaper’s Coast cartography (viewBox 1000 × 700, North = top).
+ * Act II — Reaper’s Coast, drawn over the exact in-game minimap (viewBox 1000 × 900, North = top).
  *
- * Layout follows the in-game chart: Bloodmoon Island across the Deathfog strait in the far
- * northwest, Cloisterwood below it, the Sawmill hills to the north-northeast, the Paradise Downs
- * plateau in the east-northeast, Driftwood and its fields in the south-centre, Reaper’s Bluffs
- * on the southwestern peninsula, Stonegarden east of the river and the Blackpits on the
- * southeastern coast. The Lady Vengeance and the Undertavern are drawn as inset frames.
+ * The raster (`act2-reapers-coast.webp`, native 2000 × 1526) fills x 0–1000, y 0–763; the Lady
+ * Vengeance and Undertavern insets sit in the clean strip below it (y 770–892). Zone outlines
+ * trace the in-game regions: Bloodmoon Island in the northwest across the strait, Cloisterwood in
+ * the mid-west above Reaper’s Bluffs (far southwest), Driftwood on the southern bay with its Fields
+ * to the north, the Cullwoods and the Sawmill in the north-centre, Paradise Downs in the northeast,
+ * Stonegarden east of the river, the Blackpits in the far southeast, and the landing dunes on the
+ * south-central peninsula. Pin positions come from the calibrated in-game landmark sheet; the
+ * optional `coordinates` strings are the in-game X:Y values recorded on the linked Grimoire entries.
  */
 
 type Point = readonly [number, number];
@@ -26,16 +21,12 @@ type Point = readonly [number, number];
 const round = (value: number): number => Math.round(value * 10) / 10;
 const fmt = ([x, y]: Point): string => `${round(x)} ${round(y)}`;
 
-/** Catmull-Rom spline through `points`, emitted as absolute cubic Béziers. */
-function smoothPath(points: readonly Point[], closed: boolean): string {
+/** Closed Catmull-Rom spline through `points`, emitted as absolute cubic Béziers. */
+function closedShape(points: readonly Point[]): string {
   const count = points.length;
-  const at = (index: number): Point => {
-    if (closed) return points[(index + count) % count];
-    return points[Math.min(Math.max(index, 0), count - 1)];
-  };
-  const segments = closed ? count : count - 1;
+  const at = (index: number): Point => points[(index + count) % count];
   let d = `M ${fmt(points[0])}`;
-  for (let i = 0; i < segments; i += 1) {
+  for (let i = 0; i < count; i += 1) {
     const p0 = at(i - 1);
     const p1 = at(i);
     const p2 = at(i + 1);
@@ -44,221 +35,39 @@ function smoothPath(points: readonly Point[], closed: boolean): string {
     const c2: Point = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
     d += ` C ${fmt(c1)} ${fmt(c2)} ${fmt(p2)}`;
   }
-  return closed ? `${d} Z` : d;
+  return `${d} Z`;
 }
 
-const closedShape = (points: readonly Point[]): string => smoothPath(points, true);
-const openLine = (points: readonly Point[]): string => smoothPath(points, false);
-
-/** Small conifer glyphs for forest stippling. */
-const trees = (points: readonly Point[]): string =>
-  points.map(([x, y]) => `M ${x - 4} ${y + 3} L ${x} ${y - 6} L ${x + 4} ${y + 3}`).join(' ');
-
-/** Short wave glyphs for open water. */
-const waves = (points: readonly Point[]): string =>
-  points
-    .map(([x, y]) => `M ${x} ${y} Q ${x + 6} ${y - 4} ${x + 12} ${y} Q ${x + 18} ${y + 4} ${x + 24} ${y}`)
-    .join(' ');
-
-/** Tiny closed rock / islet outline. */
-const islet = (cx: number, cy: number, rx: number, ry: number): string =>
-  closedShape([
-    [cx - rx, cy],
-    [cx - rx * 0.4, cy - ry],
-    [cx + rx * 0.5, cy - ry * 0.8],
-    [cx + rx, cy + ry * 0.1],
-    [cx + rx * 0.3, cy + ry],
-    [cx - rx * 0.6, cy + ry * 0.8],
-  ]);
-
 // ---------------------------------------------------------------------------
-// Outlines
-// ---------------------------------------------------------------------------
-
-const MAINLAND: Point[] = [
-  [100, 200], [150, 190], [230, 192], [300, 186], [370, 188], [440, 184],
-  [480, 165], [505, 118], [545, 82], [615, 70], [690, 76], [735, 108],
-  [760, 138], [820, 146], [890, 150], [945, 170], [962, 240], [952, 320],
-  [965, 400], [948, 480], [955, 545], [928, 592], [870, 604], [800, 594],
-  [740, 580], [680, 568], [620, 566], [560, 572], [510, 580], [482, 606],
-  [440, 618], [385, 616], [345, 604], [318, 586], [290, 562], [266, 556],
-  [252, 580], [210, 596], [165, 606], [145, 632], [110, 644], [82, 620],
-  [70, 570], [74, 510], [62, 450], [80, 390], [66, 320], [82, 250],
-];
-
-const BLOODMOON_ISLAND: Point[] = [
-  [152, 98], [192, 48], [270, 30], [355, 34], [412, 64], [425, 112],
-  [398, 156], [322, 166], [240, 164], [172, 145],
-];
-
-const RIVER: Point[] = [
-  [466, 182], [478, 214], [490, 248], [506, 290], [518, 335],
-  [523, 385], [520, 430], [512, 480], [508, 530], [505, 578],
-];
-
-// ---------------------------------------------------------------------------
-// Terrain
-// ---------------------------------------------------------------------------
-
-const TERRAIN: MapTerrainFeature[] = [
-  { id: 't-a2-mainland', kind: 'landmass', d: closedShape(MAINLAND) },
-  { id: 't-a2-bloodmoon-island', kind: 'island', d: closedShape(BLOODMOON_ISLAND) },
-  { id: 't-a2-bluffs-sea-stacks', kind: 'island', d: `${islet(44, 598, 9, 6)} ${islet(58, 652, 6, 4)}` },
-  { id: 't-a2-eastern-skerries', kind: 'island', d: `${islet(980, 470, 7, 5)} ${islet(972, 588, 8, 5)}` },
-  {
-    id: 't-a2-deathfog-strait',
-    kind: 'water-detail',
-    d: openLine([[118, 186], [200, 180], [290, 176], [370, 180], [452, 176]]),
-  },
-  {
-    id: 't-a2-southern-sea-waves',
-    kind: 'water-detail',
-    d: waves([[600, 640], [720, 630], [810, 655], [900, 628], [700, 690], [420, 660], [80, 680]]),
-  },
-  {
-    id: 't-a2-open-sea-waves',
-    kind: 'water-detail',
-    d: waves([[20, 300], [24, 420], [470, 60], [440, 120], [780, 40], [880, 100], [966, 350], [960, 640]]),
-  },
-  { id: 't-a2-river', kind: 'river', d: openLine(RIVER) },
-  {
-    id: 't-a2-road-beach-driftwood',
-    kind: 'road',
-    d: openLine([[415, 598], [415, 560], [418, 530], [425, 500], [432, 470]]),
-  },
-  {
-    id: 't-a2-road-driftwood-north',
-    kind: 'road',
-    d: openLine([[432, 470], [420, 430], [405, 390], [400, 352], [390, 310], [370, 280], [335, 240]]),
-  },
-  {
-    id: 't-a2-road-west-bluffs',
-    kind: 'road',
-    d: openLine([[360, 472], [320, 470], [280, 488], [240, 505], [205, 530], [185, 556]]),
-  },
-  {
-    id: 't-a2-road-east-stonegarden-blackpits',
-    kind: 'road',
-    d: openLine([
-      [470, 465], [495, 440], [521, 420], [548, 430], [590, 442], [650, 432],
-      [700, 412], [740, 398], [790, 410], [835, 420], [880, 432],
-    ]),
-  },
-  {
-    id: 't-a2-road-stonegarden-sawmill',
-    kind: 'road',
-    d: openLine([[600, 380], [605, 330], [615, 280], [620, 230], [625, 180]]),
-  },
-  {
-    id: 't-a2-road-sawmill-paradise',
-    kind: 'road',
-    d: openLine([[660, 190], [715, 205], [765, 225], [800, 250]]),
-  },
-  {
-    id: 't-a2-road-cloisterwood-east',
-    kind: 'road',
-    d: openLine([[335, 240], [380, 240], [430, 236], [480, 220], [530, 205], [575, 190]]),
-  },
-  {
-    id: 't-a2-road-cloisterwood-west',
-    kind: 'road',
-    d: openLine([[335, 240], [280, 252], [230, 262], [180, 240], [150, 216]]),
-  },
-  {
-    id: 't-a2-road-blackpits-mines',
-    kind: 'road',
-    d: openLine([[835, 420], [850, 460], [860, 500], [870, 522]]),
-  },
-  {
-    id: 't-a2-road-to-strait',
-    kind: 'road',
-    d: openLine([[335, 240], [312, 218], [302, 196]]),
-  },
-  { id: 't-a2-bridge-raised-drawbridge', kind: 'bridge', d: 'M 509 417 L 533 423' },
-  { id: 't-a2-bridge-southern-troll', kind: 'bridge', d: 'M 502 320 L 527 315' },
-  { id: 't-a2-bridge-northern-troll', kind: 'bridge', d: 'M 467 223 L 492 216' },
-  { id: 't-a2-bridge-broken', kind: 'bridge', d: 'M 298 166 L 300 175 M 303 182 L 305 192' },
-  {
-    id: 't-a2-cliff-northwest',
-    kind: 'cliff',
-    d: openLine([[106, 248], [116, 224], [134, 206], [162, 198]]),
-  },
-  {
-    id: 't-a2-cliff-bluffs-west',
-    kind: 'cliff',
-    d: openLine([[86, 470], [80, 520], [80, 570], [90, 612]]),
-  },
-  {
-    id: 't-a2-cliff-paradise-escarpment',
-    kind: 'cliff',
-    d: openLine([[724, 176], [716, 230], [716, 290], [730, 345]]),
-  },
-  {
-    id: 't-a2-cliff-blackpits-mine-rim',
-    kind: 'cliff',
-    d: openLine([[852, 524], [872, 536], [898, 530], [912, 512]]),
-  },
-  {
-    id: 't-a2-forest-cloisterwood',
-    kind: 'forest',
-    d: trees([
-      [150, 262], [168, 280], [196, 292], [214, 230], [252, 220], [270, 238],
-      [290, 214], [360, 262], [372, 214], [402, 232], [418, 270], [460, 282],
-      [130, 238], [252, 288], [200, 210],
-    ]),
-  },
-  {
-    id: 't-a2-forest-sawmill-hills',
-    kind: 'forest',
-    d: trees([[548, 120], [566, 168], [600, 112], [680, 128], [690, 176], [656, 218], [548, 220]]),
-  },
-  {
-    id: 't-a2-forest-bloodmoon',
-    kind: 'forest',
-    d: trees([[180, 122], [232, 64], [258, 140], [336, 64], [392, 132], [404, 90]]),
-  },
-  {
-    id: 't-a2-forest-highlands',
-    kind: 'forest',
-    d: trees([[560, 270], [590, 300], [650, 280], [680, 320], [700, 262], [545, 330]]),
-  },
-  { id: 't-a2-label-title', kind: 'label', x: 650, y: 296, text: 'Reaper’s Coast', subtext: 'Mainland of Rivellon' },
-  { id: 't-a2-label-southern-sea', kind: 'label', x: 820, y: 662, text: 'Southern Sea' },
-  { id: 't-a2-label-western-sea', kind: 'label', x: 30, y: 380, text: 'Western Sea', rotation: -90 },
-  { id: 't-a2-label-eastern-sea', kind: 'label', x: 982, y: 300, text: 'Eastern Sea', rotation: 90 },
-  { id: 't-a2-label-strait', kind: 'label', x: 214, y: 182, text: 'Deathfog Strait' },
-  { id: 't-a2-label-river', kind: 'label', x: 536, y: 300, text: 'River', rotation: 74 },
-  { id: 't-a2-label-southern-bay', kind: 'label', x: 300, y: 600, text: 'Southern Bay' },
-];
-
-// ---------------------------------------------------------------------------
-// Insets
+// Insets (clean strip below the raster: y 770–892)
 // ---------------------------------------------------------------------------
 
 const INSETS: MapInsetBox[] = [
   {
     id: 'in-a2-lady-vengeance',
     title: 'Lady Vengeance',
-    subtitle: 'Your ship, moored in the southern bay',
-    x: 172,
-    y: 612,
-    width: 170,
-    height: 76,
-    anchorX: 300,
-    anchorY: 592,
+    subtitle: 'Your ship, moored off the southern bay',
+    x: 160,
+    y: 770,
+    width: 320,
+    height: 122,
+    anchorX: 365,
+    anchorY: 738,
     zoneId: 'z-a2-lady-vengeance',
+    image: './maps/in-lady-vengeance.webp',
   },
   {
     id: 'in-a2-undertavern',
     title: 'The Undertavern',
     subtitle: 'Beneath Driftwood',
-    x: 505,
-    y: 612,
-    width: 165,
-    height: 72,
-    anchorX: 452,
-    anchorY: 508,
+    x: 520,
+    y: 770,
+    width: 320,
+    height: 122,
+    anchorX: 371,
+    anchorY: 469,
     zoneId: 'z-a2-undertavern',
+    image: './maps/in-a2-undertavern.webp',
   },
 ];
 
@@ -274,25 +83,34 @@ const ZONES: MapZone[] = [
     regionId: 'lady-vengeance-act2',
     level: { min: 9, max: 9 },
     tier: 'tier-1',
-    polygon: closedShape([[186, 650], [220, 642], [300, 642], [334, 656], [302, 672], [220, 676], [190, 666]]),
-    labelX: 262,
-    labelY: 684,
+    // Traces the hull on the inset raster (bow to the west).
+    polygon: closedShape([
+      [220, 846], [246, 826], [300, 818], [400, 818], [426, 828],
+      [426, 862], [400, 872], [300, 874], [246, 866],
+    ]),
+    labelX: 444,
+    labelY: 880,
     summary:
       'Your mobile base: Magic Mirror respecs, crew vendors and a safe place to rest and plan between excursions.',
     inset: true,
   },
   {
     id: 'z-a2-landing-beach',
-    name: 'Landing Beach & Wrecked Caravan',
-    shortName: 'Beachhead',
+    name: 'Driftwood Dunes & Landing Beach',
+    shortName: 'Dunes',
     regionId: 'lady-vengeance-act2',
     level: { min: 9, max: 9 },
     tier: 'tier-1',
-    polygon: closedShape([[345, 560], [380, 540], [430, 537], [470, 545], [478, 575], [455, 600], [405, 606], [360, 598]]),
-    labelX: 398,
-    labelY: 598,
+    // The south-central peninsula and the shore strip running north toward Driftwood’s east gate.
+    polygon: closedShape([
+      [522, 536], [555, 532], [590, 530], [600, 565], [645, 598], [662, 630],
+      [692, 652], [706, 700], [690, 745], [640, 757], [560, 756], [510, 732],
+      [496, 690], [506, 642], [522, 605], [516, 570],
+    ]),
+    labelX: 612,
+    labelY: 718,
     summary:
-      'Where you come ashore. A stretch of sand and a road north to Driftwood, with one wrecked convoy on the way.',
+      'Where you come ashore: sandy dunes on the peninsula south-east of Driftwood, a wrecked convoy on the road north and a bridgekeeper’s cottage across the river.',
   },
   {
     id: 'z-a2-driftwood',
@@ -302,13 +120,14 @@ const ZONES: MapZone[] = [
     level: { min: 9, max: 10 },
     tier: 'tier-2',
     polygon: closedShape([
-      [340, 445], [380, 430], [440, 428], [478, 445], [482, 495],
-      [470, 532], [425, 538], [378, 535], [345, 520], [334, 482],
+      [322, 470], [342, 448], [400, 442], [460, 444], [505, 452], [540, 464],
+      [576, 470], [580, 500], [550, 514], [514, 524], [506, 565], [488, 612],
+      [450, 636], [395, 642], [340, 630], [318, 590], [322, 530],
     ]),
-    labelX: 410,
-    labelY: 437,
+    labelX: 352,
+    labelY: 612,
     summary:
-      'The Magister-held port town: tavern, market, barracks, fisheries and docks. The hub for early Act II quests and vendors.',
+      'The Magister-held port town on the southern bay: tavern, market, barracks, fisheries and docks. The hub for early Act II quests and vendors.',
   },
   {
     id: 'z-a2-undertavern',
@@ -317,9 +136,10 @@ const ZONES: MapZone[] = [
     regionId: 'driftwood-town',
     level: { min: 9, max: 11 },
     tier: 'tier-2',
-    polygon: closedShape([[518, 652], [548, 640], [600, 638], [652, 646], [660, 664], [624, 678], [556, 680], [522, 670]]),
-    labelX: 590,
-    labelY: 681,
+    // Follows the tall, narrow cellar map centred in the inset.
+    polygon: closedShape([[664, 812], [690, 810], [699, 832], [698, 876], [672, 880], [661, 850]]),
+    labelX: 762,
+    labelY: 848,
     summary: 'Driftwood’s criminal underworld beneath the town: smugglers, unusual offers and a fighting arena.',
     inset: true,
   },
@@ -330,15 +150,17 @@ const ZONES: MapZone[] = [
     regionId: 'driftwood-fields-west',
     level: { min: 10, max: 11 },
     tier: 'tier-3',
+    // Between the western river and the eastern river, from the broken bridge down to Driftwood.
     polygon: closedShape([
-      [245, 350], [285, 305], [360, 293], [440, 295], [500, 312], [517, 360],
-      [516, 420], [500, 445], [480, 446], [440, 428], [380, 430], [338, 446],
-      [332, 500], [298, 528], [266, 512], [252, 470],
+      [410, 300], [440, 262], [462, 234], [492, 224], [516, 246], [542, 286],
+      [600, 314], [655, 326], [672, 365], [664, 405], [620, 418], [590, 428],
+      [582, 456], [540, 450], [505, 438], [460, 431], [406, 430], [402, 410],
+      [406, 372], [420, 336],
     ]),
-    labelX: 318,
-    labelY: 330,
+    labelX: 470,
+    labelY: 300,
     summary:
-      'Farmland and meadows ringing Driftwood: Pet Pal quests, a witch’s cottage, roadside trouble and the raised drawbridge east of town.',
+      'Farmland and meadows north of Driftwood: Pet Pal quests, a witch’s cottage, roadside trouble, the river bridges and the Paladin checkpoint on the eastern road.',
     warning: 'The four seasonal statues near the Fields waypoint start a Level 14 fight once solved — leave them for later.',
   },
   {
@@ -349,11 +171,12 @@ const ZONES: MapZone[] = [
     level: { min: 11, max: 12 },
     tier: 'tier-4',
     polygon: closedShape([
-      [95, 470], [150, 458], [215, 465], [255, 490], [262, 530], [250, 570],
-      [205, 590], [160, 600], [140, 626], [108, 634], [86, 610], [80, 560], [82, 510],
+      [50, 470], [90, 440], [140, 428], [180, 432], [215, 440], [255, 456],
+      [302, 462], [318, 500], [312, 560], [300, 610], [280, 650], [240, 672],
+      [190, 690], [140, 680], [95, 650], [55, 600], [42, 540],
     ]),
-    labelX: 158,
-    labelY: 476,
+    labelX: 196,
+    labelY: 540,
     summary:
       'Windswept southwestern cliffs above a long sea cave full of Voidwoken, with an ancient altar on the heights and a fog-shrouded wreck offshore.',
     warning: 'Wreckers’ Cave ends in one of the hardest early fights of the act — arrive at Level 11–12 with full consumables.',
@@ -365,12 +188,14 @@ const ZONES: MapZone[] = [
     regionId: 'stonegarden',
     level: { min: 11, max: 13 },
     tier: 'tier-4',
+    // East of the river: the mansion on the northwestern hill above the walled graveyard.
     polygon: closedShape([
-      [530, 380], [590, 362], [660, 365], [718, 385], [725, 440],
-      [712, 500], [660, 524], [590, 522], [540, 505], [526, 450],
+      [618, 432], [660, 416], [720, 406], [780, 400], [828, 408], [834, 470],
+      [814, 530], [800, 600], [758, 638], [702, 642], [668, 616], [652, 580],
+      [614, 556], [602, 500],
     ]),
-    labelX: 628,
-    labelY: 512,
+    labelX: 726,
+    labelY: 516,
     summary: 'A sprawling graveyard of crypts, ghosts and buried treasure, overlooked by a noble’s mansion on the hill.',
     warning: 'The four hero sarcophagi wake Level 13–14 guardians, and the later return to the mansion is a Level 14–15 fight.',
   },
@@ -382,14 +207,14 @@ const ZONES: MapZone[] = [
     level: { min: 12, max: 13 },
     tier: 'tier-5',
     polygon: closedShape([
-      [122, 222], [180, 202], [270, 204], [350, 198], [440, 198], [482, 214],
-      [502, 250], [498, 292], [440, 290], [360, 288], [285, 300], [240, 322],
-      [180, 320], [130, 300], [112, 260],
+      [92, 300], [120, 262], [175, 240], [215, 228], [262, 240], [300, 278],
+      [350, 282], [394, 288], [402, 330], [390, 372], [386, 410], [340, 440],
+      [300, 452], [255, 448], [215, 432], [150, 418], [100, 410], [82, 360],
     ]),
-    labelX: 262,
-    labelY: 312,
+    labelX: 300,
+    labelY: 400,
     summary:
-      'Thick woods north of Driftwood that link every later region: an elven camp, traders, ruins, a demon hunter’s cabin and the troll bridges.',
+      'Thick woods west of the Fields: traders, ruins, a demon hunter’s cabin, roadside altars and the ferry dock facing the strait.',
     warning:
       'A Level 15 fire boss camps on the northwestern cliffs, and the northern troll bridge is far above the rest of Act II.',
   },
@@ -401,26 +226,33 @@ const ZONES: MapZone[] = [
     level: { min: 13, max: 14 },
     tier: 'tier-5',
     polygon: closedShape([
-      [738, 372], [800, 360], [870, 365], [925, 385], [935, 450], [928, 520],
-      [900, 560], [840, 570], [770, 560], [735, 520], [728, 450],
+      [842, 408], [882, 398], [935, 378], [984, 380], [988, 450], [986, 560],
+      [976, 640], [930, 668], [840, 662], [790, 642], [806, 600], [826, 530],
+      [850, 470],
     ]),
-    labelX: 840,
-    labelY: 476,
-    summary: 'Oil-soaked fields, a burning village, Paladin-held docks and an ancient mine on the southeastern coast.',
+    labelX: 912,
+    labelY: 506,
+    summary: 'Oil-soaked fields, a burning village, Magister-held gates and an ancient mine on the southeastern coast.',
     warning:
       'The oil-field tower rescue and the Ancient Temple at the bottom of the mines are among the deadliest fights in Act II (Level 13–15).',
   },
   {
     id: 'z-a2-sawmill',
-    name: 'Lone Wolf Sawmill',
+    name: 'The Cullwoods & Lone Wolf Sawmill',
     shortName: 'Sawmill',
     regionId: 'paradise-downs-sawmill',
     level: { min: 13, max: 14 },
     tier: 'tier-5',
-    polygon: closedShape([[530, 130], [580, 100], [650, 92], [708, 110], [715, 170], [700, 225], [640, 236], [570, 232], [528, 200]]),
-    labelX: 652,
-    labelY: 118,
-    summary: 'A fortified mercenary compound in the northern hills. You can get inside peacefully and pick when the fighting starts.',
+    // North-central hills east of the strait: the elven camp clearing below the walled sawmill.
+    polygon: closedShape([
+      [556, 60], [590, 32], [650, 24], [714, 32], [742, 70], [740, 140],
+      [726, 200], [738, 260], [734, 312], [690, 326], [655, 318], [600, 306],
+      [552, 282], [534, 240], [545, 160], [550, 100],
+    ]),
+    labelX: 610,
+    labelY: 205,
+    summary:
+      'Wooded northern hills: an elven camp in the southern clearing and a fortified mercenary compound to the north. You can get inside peacefully and pick when the fighting starts.',
   },
   {
     id: 'z-a2-paradise-downs',
@@ -430,11 +262,12 @@ const ZONES: MapZone[] = [
     level: { min: 14, max: 15 },
     tier: 'tier-6',
     polygon: closedShape([
-      [725, 180], [790, 162], [870, 166], [925, 185], [932, 260],
-      [920, 330], [860, 352], [780, 350], [728, 320], [718, 250],
+      [764, 40], [850, 30], [930, 44], [970, 100], [975, 200], [965, 290],
+      [930, 352], [860, 364], [790, 354], [756, 320], [752, 260], [742, 200],
+      [754, 140], [762, 80],
     ]),
-    labelX: 830,
-    labelY: 322,
+    labelX: 870,
+    labelY: 210,
     summary: 'A high eastern plateau of corrupted farmland, ruined farmhouses and Decay-heavy undead.',
     warning: 'A Level 15 boss holds the northeastern corner of the plateau.',
   },
@@ -446,34 +279,68 @@ const ZONES: MapZone[] = [
     level: { min: 15, max: 16 },
     tier: 'tier-7',
     polygon: closedShape([
-      [165, 100], [203, 58], [270, 42], [350, 45], [402, 72],
-      [412, 113], [388, 148], [320, 156], [242, 154], [182, 136],
+      [232, 100], [255, 58], [300, 32], [380, 26], [452, 38], [484, 80],
+      [482, 150], [458, 196], [420, 220], [368, 230], [328, 220], [288, 200],
+      [246, 190], [226, 145],
     ]),
-    labelX: 286,
-    labelY: 62,
+    labelX: 398,
+    labelY: 60,
     summary: 'A shadowed island across the Deathfog strait and the last region of Reaper’s Coast.',
     warning: 'Even the crossing is hazardous. Do not set foot here below Level 15.',
   },
 ];
 
 // ---------------------------------------------------------------------------
-// Waypoints
+// Waypoints (positions from the calibrated in-game waypoint shrines)
 // ---------------------------------------------------------------------------
 
 const WAYPOINTS: MapWaypoint[] = [
-  { id: 'wp-a2-beachhead', name: 'Reaper’s Coast — Beachhead', zoneId: 'z-a2-landing-beach', x: 440, y: 556, level: 9, note: 'First waypoint after coming ashore.' },
-  { id: 'wp-a2-driftwood-square', name: 'Driftwood — Square', zoneId: 'z-a2-driftwood', x: 440, y: 455, level: 9 },
-  { id: 'wp-a2-driftwood-fields', name: 'Driftwood — Fields', zoneId: 'z-a2-driftwood-fields', x: 400, y: 350, level: 10 },
-  { id: 'wp-a2-reapers-bluffs', name: 'Reaper’s Bluffs', zoneId: 'z-a2-reapers-bluffs', x: 230, y: 512, level: 11 },
-  { id: 'wp-a2-wreckers-cave', name: 'Wreckers’ Cave', zoneId: 'z-a2-reapers-bluffs', x: 190, y: 576, level: 11, note: 'Inside the cave; unlocks once you reach it.' },
-  { id: 'wp-a2-stonegarden', name: 'Stonegarden', zoneId: 'z-a2-stonegarden', x: 548, y: 440, level: 12 },
-  { id: 'wp-a2-cloisterwood', name: 'Cloisterwood', zoneId: 'z-a2-cloisterwood', x: 290, y: 250, level: 12 },
-  { id: 'wp-a2-elven-camp', name: 'Elven Camp / Sawmill Approach', zoneId: 'z-a2-cloisterwood', x: 455, y: 225, level: 13 },
-  { id: 'wp-a2-paladin-bridgehead', name: 'Paladin Bridgehead', zoneId: 'z-a2-blackpits', x: 742, y: 386, level: 13 },
-  { id: 'wp-a2-blackpits', name: 'Blackpits', zoneId: 'z-a2-blackpits', x: 830, y: 410, level: 13 },
-  { id: 'wp-a2-blackpits-mines', name: 'Blackpits — Mines', zoneId: 'z-a2-blackpits', x: 848, y: 532, level: 14 },
-  { id: 'wp-a2-paradise-downs', name: 'Paradise Downs', zoneId: 'z-a2-paradise-downs', x: 760, y: 230, level: 14 },
-  { id: 'wp-a2-bloodmoon-island', name: 'Bloodmoon Island', zoneId: 'z-a2-bloodmoon-island', x: 250, y: 128, level: 15 },
+  {
+    id: 'wp-a2-beachhead',
+    name: 'Reaper’s Coast — Driftwood Dunes',
+    zoneId: 'z-a2-landing-beach',
+    x: 656,
+    y: 691,
+    level: 9,
+    note: 'First waypoint after coming ashore.',
+  },
+  { id: 'wp-a2-driftwood-square', name: 'Driftwood — Square', zoneId: 'z-a2-driftwood', x: 432, y: 530, level: 9 },
+  { id: 'wp-a2-driftwood-fields', name: 'Driftwood — Fields', zoneId: 'z-a2-driftwood-fields', x: 588, y: 357, level: 10 },
+  {
+    id: 'wp-a2-broken-bridge',
+    name: 'Driftwood Fields — Broken Bridge',
+    zoneId: 'z-a2-driftwood-fields',
+    x: 488,
+    y: 250,
+    level: 11,
+    note: 'On the northern shore, facing the island across the strait.',
+  },
+  { id: 'wp-a2-reapers-bluffs', name: 'Reaper’s Bluffs', zoneId: 'z-a2-reapers-bluffs', x: 172, y: 444, level: 11 },
+  {
+    id: 'wp-a2-wreckers-cave',
+    name: 'Wreckers’ Cave',
+    zoneId: 'z-a2-reapers-bluffs',
+    x: 71,
+    y: 538,
+    level: 11,
+    note: 'At the cave mouth on the western coast; unlocks once you reach it.',
+  },
+  { id: 'wp-a2-stonegarden', name: 'Stonegarden', zoneId: 'z-a2-stonegarden', x: 780, y: 464, level: 12 },
+  { id: 'wp-a2-cloisterwood', name: 'Cloisterwood', zoneId: 'z-a2-cloisterwood', x: 245, y: 343, level: 12 },
+  { id: 'wp-a2-elven-camp', name: 'Elven Camp — Cullwoods', zoneId: 'z-a2-sawmill', x: 650, y: 263, level: 13 },
+  {
+    id: 'wp-a2-paladin-bridgehead',
+    name: 'Paladin Bridgehead',
+    zoneId: 'z-a2-driftwood-fields',
+    x: 602,
+    y: 388,
+    level: 13,
+    note: 'The Paladin checkpoint on the eastern road out of the Fields.',
+  },
+  { id: 'wp-a2-blackpits', name: 'Blackpits', zoneId: 'z-a2-blackpits', x: 966, y: 392, level: 13 },
+  { id: 'wp-a2-blackpits-mines', name: 'Blackpits — Mines', zoneId: 'z-a2-blackpits', x: 960, y: 614, level: 14 },
+  { id: 'wp-a2-paradise-downs', name: 'Paradise Downs', zoneId: 'z-a2-paradise-downs', x: 806, y: 232, level: 14 },
+  { id: 'wp-a2-bloodmoon-island', name: 'Bloodmoon Island', zoneId: 'z-a2-bloodmoon-island', x: 435, y: 149, level: 15 },
 ];
 
 // ---------------------------------------------------------------------------
@@ -494,6 +361,8 @@ interface StepPin {
   x: number;
   y: number;
   kind?: MapMarkerKind;
+  /** In-game X:Y from the linked Grimoire entry (Hint+ only). */
+  coordinates?: string;
   sourceMaster?: boolean;
   relicSet?: MultiActSetId;
   underground?: boolean;
@@ -522,6 +391,7 @@ function stepMarker(stepId: string, pin: StepPin): MapMarker {
     tacticianStepId: step.id,
     entryIds: [...step.relatedEntryIds],
     summary: step.summary,
+    ...(pin.coordinates !== undefined ? { coordinates: pin.coordinates } : {}),
     ...(step.hint !== undefined ? { hint: step.hint } : {}),
     ...(pin.sourceMaster ? { sourceMaster: true } : {}),
     ...(pin.relicSet ? { relicSet: pin.relicSet } : {}),
@@ -532,61 +402,159 @@ function stepMarker(stepId: string, pin: StepPin): MapMarker {
 
 const SHIP = { zoneId: 'z-a2-lady-vengeance', insetId: 'in-a2-lady-vengeance' } as const;
 const UNDERTAVERN = { zoneId: 'z-a2-undertavern', insetId: 'in-a2-undertavern' } as const;
+const DUNES = 'z-a2-landing-beach';
+const DRIFTWOOD = 'z-a2-driftwood';
+const FIELDS = 'z-a2-driftwood-fields';
+const BLUFFS = 'z-a2-reapers-bluffs';
+const STONEGARDEN = 'z-a2-stonegarden';
+const CLOISTERWOOD = 'z-a2-cloisterwood';
+const BLACKPITS = 'z-a2-blackpits';
+const SAWMILL = 'z-a2-sawmill';
+const PARADISE = 'z-a2-paradise-downs';
+const BLOODMOON = 'z-a2-bloodmoon-island';
 
 const STEP_MARKERS: MapMarker[] = [
-  stepMarker('ts-a2-lady-vengeance-setup', { ...SHIP, x: 232, y: 658 }),
-  stepMarker('ts-a2-wrecked-caravan', { zoneId: 'z-a2-landing-beach', x: 415, y: 565 }),
-  stepMarker('ts-a2-siva-gallows', { zoneId: 'z-a2-driftwood', x: 462, y: 472 }),
-  stepMarker('ts-a2-spirit-vision-ritual', { zoneId: 'z-a2-driftwood', x: 360, y: 468 }),
-  stepMarker('ts-a2-driftwood-town-quests', { zoneId: 'z-a2-driftwood', x: 428, y: 490, kind: 'hub' }),
-  stepMarker('ts-a2-driftwood-vendors-crafting', { zoneId: 'z-a2-driftwood', x: 412, y: 516 }),
-  stepMarker('ts-a2-undertavern', { ...UNDERTAVERN, x: 560, y: 660, kind: 'hub' }),
-  stepMarker('ts-a2-driftwood-arena', { ...UNDERTAVERN, x: 622, y: 660 }),
-  stepMarker('ts-a2-driftwood-fields', { zoneId: 'z-a2-driftwood-fields', x: 330, y: 376 }),
-  stepMarker('ts-a2-eastern-bridge', { zoneId: 'z-a2-driftwood-fields', x: 498, y: 410 }),
-  stepMarker('ts-a2-vulture-ritual', { zoneId: 'z-a2-reapers-bluffs', x: 200, y: 486, relicSet: 'vulture-set' }),
-  stepMarker('ts-a2-wreckers-cave', { zoneId: 'z-a2-reapers-bluffs', x: 166, y: 545, underground: true }),
+  // Ship (inset): the main deck amidships and the stern quarters.
+  stepMarker('ts-a2-lady-vengeance-setup', { ...SHIP, x: 290, y: 846 }),
+  // Landing dunes: the convoy on the peninsula road north of the shrine.
+  stepMarker('ts-a2-wrecked-caravan', { zoneId: DUNES, x: 585, y: 664, coordinates: 'X:390, Y:55' }),
+  // Driftwood: gallows on the east approach road, Meistr Siva’s house in the north-east of town.
+  stepMarker('ts-a2-siva-gallows', { zoneId: DRIFTWOOD, x: 548, y: 488, coordinates: 'X:429, Y:189' }),
+  stepMarker('ts-a2-spirit-vision-ritual', { zoneId: DRIFTWOOD, x: 472, y: 462, coordinates: 'X:382, Y:151' }),
+  stepMarker('ts-a2-driftwood-town-quests', {
+    zoneId: DRIFTWOOD,
+    x: 398,
+    y: 486,
+    kind: 'hub',
+    coordinates: 'X:371, Y:110',
+  }),
+  stepMarker('ts-a2-driftwood-vendors-crafting', { zoneId: DRIFTWOOD, x: 410, y: 540 }),
+  // Undertavern (inset): the tavern hall mid-cellar, the arena pit at the top.
+  stepMarker('ts-a2-undertavern', { ...UNDERTAVERN, x: 684, y: 856, kind: 'hub', coordinates: 'X:421, Y:765' }),
+  stepMarker('ts-a2-driftwood-arena', { ...UNDERTAVERN, x: 680, y: 824, coordinates: 'X:390, Y:750' }),
+  // Fields: the witch’s cottage north of town.
+  stepMarker('ts-a2-driftwood-fields', { zoneId: FIELDS, x: 478, y: 392 }),
+  // Raised drawbridge to the bridgekeeper’s cottage across the river.
+  stepMarker('ts-a2-eastern-bridge', { zoneId: DUNES, x: 612, y: 596, coordinates: 'X:497, Y:65' }),
+  // Reaper’s Bluffs: altar on the southern heights, cave mouth on the western coast.
+  stepMarker('ts-a2-vulture-ritual', {
+    zoneId: BLUFFS,
+    x: 210,
+    y: 628,
+    relicSet: 'vulture-set',
+    coordinates: 'X:217, Y:28',
+  }),
+  stepMarker('ts-a2-wreckers-cave', { zoneId: BLUFFS, x: 90, y: 528, underground: true, coordinates: 'X:95, Y:85' }),
   stepMarker('ts-a2-wreckers-cave-boss', {
-    zoneId: 'z-a2-reapers-bluffs',
-    x: 132,
-    y: 588,
+    zoneId: BLUFFS,
+    x: 96,
+    y: 580,
     underground: true,
     sourceMaster: true,
   }),
-  stepMarker('ts-a2-second-ritual', { zoneId: 'z-a2-driftwood', x: 385, y: 456 }),
-  stepMarker('ts-a2-stonegarden-arrival', { zoneId: 'z-a2-stonegarden', x: 562, y: 472 }),
-  stepMarker('ts-a2-stonegarden-mansion-visit', { zoneId: 'z-a2-stonegarden', x: 650, y: 394, sourceMaster: true }),
-  stepMarker('ts-a2-stonegarden-graveyard-fights', { zoneId: 'z-a2-stonegarden', x: 612, y: 482 }),
-  stepMarker('ts-a2-cloisterwood-camps', { zoneId: 'z-a2-cloisterwood', x: 438, y: 256, kind: 'hub' }),
-  stepMarker('ts-a2-demon-hunter-cabin', { zoneId: 'z-a2-cloisterwood', x: 330, y: 220, sourceMaster: true }),
-  stepMarker('ts-a2-cloisterwood-ruins-hannag', { zoneId: 'z-a2-cloisterwood', x: 228, y: 262, sourceMaster: true }),
-  stepMarker('ts-a2-three-altars', { zoneId: 'z-a2-cloisterwood', x: 178, y: 240 }),
-  stepMarker('ts-a2-heroes-rest', { zoneId: 'z-a2-stonegarden', x: 600, y: 438 }),
-  stepMarker('ts-a2-contamination-fight', { zoneId: 'z-a2-cloisterwood', x: 398, y: 276, relicSet: 'contamination-set' }),
-  stepMarker('ts-a2-paladin-bridgehead', { zoneId: 'z-a2-blackpits', x: 760, y: 414, kind: 'hub' }),
-  stepMarker('ts-a2-blackpits-burning-house', { zoneId: 'z-a2-blackpits', x: 800, y: 452 }),
-  stepMarker('ts-a2-blackpits-tower', { zoneId: 'z-a2-blackpits', x: 868, y: 420 }),
-  stepMarker('ts-a2-sawmill', { zoneId: 'z-a2-sawmill', x: 622, y: 152, sourceMaster: true }),
-  stepMarker('ts-a2-sawmill-undead-bounty', { zoneId: 'z-a2-sawmill', x: 576, y: 196 }),
-  stepMarker('ts-a2-seasonal-trial', { zoneId: 'z-a2-driftwood-fields', x: 456, y: 346 }),
+  stepMarker('ts-a2-second-ritual', { zoneId: DRIFTWOOD, x: 492, y: 470, coordinates: 'X:382, Y:151' }),
+  // Stonegarden: waypoint and gates, the mansion on the north-west hill, crypts across the graveyard.
+  stepMarker('ts-a2-stonegarden-arrival', { zoneId: STONEGARDEN, x: 762, y: 486 }),
+  stepMarker('ts-a2-stonegarden-mansion-visit', {
+    zoneId: STONEGARDEN,
+    x: 645,
+    y: 458,
+    sourceMaster: true,
+    coordinates: 'X:580, Y:225',
+  }),
+  stepMarker('ts-a2-stonegarden-graveyard-fights', {
+    zoneId: STONEGARDEN,
+    x: 736,
+    y: 572,
+    coordinates: 'X:575, Y:185',
+  }),
+  // Cloisterwood: traders in the southern woods, the cabin by the north shore, the ruins at the centre.
+  stepMarker('ts-a2-cloisterwood-camps', { zoneId: CLOISTERWOOD, x: 205, y: 392, kind: 'hub', coordinates: 'X:220, Y:210' }),
+  stepMarker('ts-a2-demon-hunter-cabin', {
+    zoneId: CLOISTERWOOD,
+    x: 372,
+    y: 305,
+    sourceMaster: true,
+    coordinates: 'X:310, Y:345',
+  }),
+  stepMarker('ts-a2-cloisterwood-ruins-hannag', {
+    zoneId: CLOISTERWOOD,
+    x: 258,
+    y: 322,
+    sourceMaster: true,
+    coordinates: 'X:225, Y:285',
+  }),
+  stepMarker('ts-a2-three-altars', { zoneId: CLOISTERWOOD, x: 135, y: 330, coordinates: 'X:115, Y:269' }),
+  stepMarker('ts-a2-heroes-rest', { zoneId: STONEGARDEN, x: 700, y: 520, coordinates: 'X:535, Y:135' }),
+  // Spore trail north of Driftwood, on the way toward the elven camp.
+  stepMarker('ts-a2-contamination-fight', {
+    zoneId: FIELDS,
+    x: 540,
+    y: 318,
+    relicSet: 'contamination-set',
+    coordinates: 'X:437, Y:319',
+  }),
+  // Paladin checkpoint on the eastern road (the way on to the Blackpits).
+  stepMarker('ts-a2-paladin-bridgehead', { zoneId: FIELDS, x: 626, y: 396, kind: 'hub', coordinates: 'X:510, Y:260' }),
+  // Blackpits: the burning village by the gates, the oil-field tower on the southern pits.
+  stepMarker('ts-a2-blackpits-burning-house', { zoneId: BLACKPITS, x: 862, y: 470 }),
+  stepMarker('ts-a2-blackpits-tower', { zoneId: BLACKPITS, x: 880, y: 602 }),
+  // Cullwoods: the walled sawmill to the north.
+  stepMarker('ts-a2-sawmill', {
+    zoneId: SAWMILL,
+    x: 662,
+    y: 102,
+    sourceMaster: true,
+    coordinates: 'X:580, Y:345',
+  }),
+  stepMarker('ts-a2-sawmill-undead-bounty', { zoneId: SAWMILL, x: 620, y: 152, coordinates: 'X:495, Y:435' }),
+  stepMarker('ts-a2-seasonal-trial', { zoneId: FIELDS, x: 628, y: 352, coordinates: 'X:445, Y:285' }),
   stepMarker('ts-a2-blackpits-ancient-temple', {
-    zoneId: 'z-a2-blackpits',
-    x: 884,
-    y: 502,
+    zoneId: BLACKPITS,
+    x: 940,
+    y: 590,
     underground: true,
     relicSet: 'swornbreaker',
+    coordinates: 'X:725, Y:215',
   }),
-  stepMarker('ts-a2-stonegarden-mansion-showdown', { zoneId: 'z-a2-stonegarden', x: 682, y: 414 }),
-  stepMarker('ts-a2-paradise-downs', { zoneId: 'z-a2-paradise-downs', x: 792, y: 272, sourceMaster: true }),
-  stepMarker('ts-a2-paradise-downs-boss', { zoneId: 'z-a2-paradise-downs', x: 896, y: 202 }),
-  stepMarker('ts-a2-river-bridge-troll', { zoneId: 'z-a2-driftwood-fields', x: 488, y: 324 }),
-  stepMarker('ts-a2-cloisterwood-cliff-witch', { zoneId: 'z-a2-cloisterwood', x: 152, y: 224 }),
-  stepMarker('ts-a2-bloodmoon-crossing', { zoneId: 'z-a2-bloodmoon-island', x: 300, y: 140 }),
-  stepMarker('ts-a2-bloodmoon-ancestor-tree', { zoneId: 'z-a2-bloodmoon-island', x: 300, y: 90 }),
-  stepMarker('ts-a2-bloodmoon-vaults', { zoneId: 'z-a2-bloodmoon-island', x: 360, y: 112, underground: true }),
-  stepMarker('ts-a2-bloodmoon-island-boss', { zoneId: 'z-a2-bloodmoon-island', x: 200, y: 100, sourceMaster: true }),
-  stepMarker('ts-a2-source-mastery', { zoneId: 'z-a2-driftwood', x: 372, y: 492 }),
-  stepMarker('ts-a2-leave-reapers-coast', { ...SHIP, x: 294, y: 658 }),
+  stepMarker('ts-a2-stonegarden-mansion-showdown', {
+    zoneId: STONEGARDEN,
+    x: 668,
+    y: 440,
+    coordinates: 'X:580, Y:225',
+  }),
+  // Paradise Downs: ruined farmhouses in the south, the boss in the north-eastern corner.
+  stepMarker('ts-a2-paradise-downs', {
+    zoneId: PARADISE,
+    x: 852,
+    y: 300,
+    sourceMaster: true,
+    coordinates: 'X:695, Y:276',
+  }),
+  stepMarker('ts-a2-paradise-downs-boss', { zoneId: PARADISE, x: 905, y: 92 }),
+  // Western river bridge between the Fields and Cloisterwood.
+  stepMarker('ts-a2-river-bridge-troll', { zoneId: FIELDS, x: 418, y: 396, coordinates: 'X:370, Y:325' }),
+  // Flaming cliff on Cloisterwood’s north-west coast.
+  stepMarker('ts-a2-cloisterwood-cliff-witch', { zoneId: CLOISTERWOOD, x: 272, y: 268 }),
+  // Bloodmoon Island: ferry landing on the south-west shore, the tree at the centre, the vaults to the east.
+  stepMarker('ts-a2-bloodmoon-crossing', { zoneId: BLOODMOON, x: 262, y: 176 }),
+  stepMarker('ts-a2-bloodmoon-ancestor-tree', { zoneId: BLOODMOON, x: 352, y: 102, coordinates: 'X:308, Y:381' }),
+  stepMarker('ts-a2-bloodmoon-vaults', {
+    zoneId: BLOODMOON,
+    x: 420,
+    y: 100,
+    underground: true,
+    coordinates: 'X:367, Y:461',
+  }),
+  stepMarker('ts-a2-bloodmoon-island-boss', {
+    zoneId: BLOODMOON,
+    x: 286,
+    y: 148,
+    sourceMaster: true,
+    coordinates: 'X:225, Y:435',
+  }),
+  stepMarker('ts-a2-source-mastery', { zoneId: DRIFTWOOD, x: 480, y: 489, coordinates: 'X:382, Y:151' }),
+  stepMarker('ts-a2-leave-reapers-coast', { ...SHIP, x: 368, y: 846 }),
 ];
 
 /** Curated landmarks that no Tactician step fronts directly. */
@@ -594,16 +562,17 @@ const LANDMARK_MARKERS: MapMarker[] = [
   {
     id: 'mk-a2-shoreline-lamp',
     act: 'act2',
-    zoneId: 'z-a2-landing-beach',
+    zoneId: DUNES,
     kind: 'quest',
     title: 'Something Half-Buried on the Shore',
-    subtitle: 'Landing Beach — Western Sand',
-    x: 366,
-    y: 584,
+    subtitle: 'Driftwood Dunes — Southern Sand',
+    x: 562,
+    y: 736,
     level: { min: 9, max: 16 },
     danger: 'moderate',
     priority: 'optional',
     entryIds: ['u-a2-djinns-scimitar', 'u-a2-djinns-gift'],
+    coordinates: 'X:193, Y:14',
     summary:
       'Something glints in the sand not far from where you come ashore. What it leads to scales with your party, so it is worth a look at any level.',
     hint: 'Pick up the old lamp and give it a rub. A clever tongue earns a better bargain than a blade.',
@@ -611,12 +580,12 @@ const LANDMARK_MARKERS: MapMarker[] = [
   {
     id: 'mk-a2-beached-shark',
     act: 'act2',
-    zoneId: 'z-a2-landing-beach',
+    zoneId: DUNES,
     kind: 'quest',
     title: 'The Beached Shark',
     subtitle: 'Driftwood Coast — Southern Shoreline',
-    x: 452,
-    y: 586,
+    x: 522,
+    y: 698,
     level: { min: 9, max: 10 },
     danger: 'low',
     priority: 'optional',
@@ -627,65 +596,69 @@ const LANDMARK_MARKERS: MapMarker[] = [
   {
     id: 'mk-a2-ambushed-supply-cart',
     act: 'act2',
-    zoneId: 'z-a2-driftwood-fields',
+    zoneId: FIELDS,
     kind: 'quest',
     title: 'Ambushed Supply Cart',
     subtitle: 'Driftwood Fields — Western Road',
-    x: 292,
-    y: 424,
+    x: 428,
+    y: 418,
     level: { min: 10, max: 11 },
     danger: 'low',
     priority: 'optional',
     entryIds: ['q-a2-aggressive-takeover', 'q-a2-red-ink-in-the-ledger'],
+    coordinates: 'X:345, Y:290',
     summary:
-      'A wrecked trader’s cart on the road west of Driftwood, tied to a merchant’s missing delivery in town. Look around before you report back.',
+      'A wrecked trader’s cart on the road north of Driftwood, tied to a merchant’s missing delivery in town. Look around before you report back.',
     hint: 'High Wits, a shovel and Spirit Vision each turn up something at the cart.',
   },
   {
     id: 'mk-a2-soot-stained-statue',
     act: 'act2',
-    zoneId: 'z-a2-reapers-bluffs',
+    zoneId: BLUFFS,
     kind: 'quest',
     title: 'The Soot-Stained Statue',
     subtitle: 'Reaper’s Bluffs — Clifftop Shrine',
-    x: 112,
-    y: 506,
+    x: 165,
+    y: 598,
     level: { min: 11, max: 12 },
     danger: 'moderate',
     priority: 'optional',
     entryIds: ['q-a2-the-burning-prophet'],
+    coordinates: 'X:185, Y:45',
     summary: 'A blackened statue on the western bluffs, ringed by braziers that refuse to stay lit.',
     hint: 'Lighting the braziers one at a time will not work; they all need to burn at once.',
   },
   {
     id: 'mk-a2-fog-shrouded-wreck',
     act: 'act2',
-    zoneId: 'z-a2-reapers-bluffs',
+    zoneId: BLUFFS,
     kind: 'quest',
     title: 'Fog-Shrouded Shipwreck',
-    subtitle: 'Reaper’s Bluffs — Western Shoreline',
-    x: 98,
-    y: 556,
+    subtitle: 'Reaper’s Bluffs — Northwestern Shoreline',
+    x: 128,
+    y: 456,
     level: { min: 12, max: 12 },
     danger: 'high',
     priority: 'optional',
     entryIds: ['u-a2-captains-compass-amulet', 'q-a2-drowning-her-sorrows'],
+    coordinates: 'X:134, Y:110',
     summary: 'A wreck off the western bluffs, choked with lethal fog. Living characters should not wander in unprepared.',
     hint: 'Teleportation, or a party member who does not need to breathe, reaches the wreck safely. A grieving captain in the Driftwood tavern knows this ship.',
   },
   {
     id: 'mk-a2-eternal-flames-relic',
     act: 'act2',
-    zoneId: 'z-a2-stonegarden',
+    zoneId: STONEGARDEN,
     kind: 'quest',
     title: 'Relic Lead by the Eternal Flames',
     subtitle: 'Stonegarden — Dragon Flame Statues',
-    x: 684,
-    y: 486,
+    x: 762,
+    y: 604,
     level: { min: 12, max: 12 },
     danger: 'low',
     priority: 'recommended',
     entryIds: ['q-a2-a-hunger-from-beyond', 'u-a2-devourers-steps', 'sec-a2-stonegarden-hidden-chests'],
+    coordinates: 'X:591, Y:103',
     summary: 'A Relics of Rivellon trail from Act I continues in the corner of the graveyard beside the eternal dragon flames.',
     hint: 'A visitor ledger in the mansion mentions a shady digger. Search near the flames with Spirit Vision active.',
     relicSet: 'devourer-set',
@@ -693,16 +666,17 @@ const LANDMARK_MARKERS: MapMarker[] = [
   {
     id: 'mk-a2-hunters-buried-cache',
     act: 'act2',
-    zoneId: 'z-a2-stonegarden',
+    zoneId: STONEGARDEN,
     kind: 'quest',
     title: 'Hunter’s Buried Cache',
     subtitle: 'Stonegarden — Outside the Northern Wall',
-    x: 572,
-    y: 406,
+    x: 722,
+    y: 428,
     level: { min: 12, max: 12 },
     danger: 'low',
     priority: 'optional',
     entryIds: ['u-a2-antler-bow'],
+    coordinates: 'X:543, Y:227',
     summary: 'A patch of wildflowers outside the graveyard’s northern wall hides something worth digging for.',
     hint: 'Spirit Vision shows a spectral stag nearby; high Wits and a shovel do the rest.',
   },
@@ -714,10 +688,11 @@ export const ACT2_MAP: ActMapData = {
   title: 'Act II — Reaper’s Coast',
   subtitle: 'Driftwood, Stonegarden, Cloisterwood, the Blackpits, the Sawmill, Paradise Downs & Bloodmoon Island',
   description:
-    'The open mainland of Reaper’s Coast, charted in rings of difficulty outward from Driftwood. Every Tactician walkthrough step has a pin, and zone colours track enemy level from the Level 9 beachhead to Level 16 on Bloodmoon Island.',
+    'The in-game Reaper’s Coast map. You land on the dunes south-east of Driftwood; the Fields and Cloisterwood rise to the north and west above Reaper’s Bluffs, Stonegarden and the Blackpits lie east across the river, the Sawmill and Paradise Downs hold the northern hills, and Bloodmoon Island waits across the strait. Zone colours track enemy level from Level 9 on the beach to Level 16 on the island, and every Tactician walkthrough step has a pin.',
   levelRange: { ...ACT2_TACTICIAN_GUIDE.levelRange },
-  viewBox: { width: 1000, height: 700 },
-  terrain: TERRAIN,
+  viewBox: { width: 1000, height: 900 },
+  baseImage: { src: './maps/act2-reapers-coast.webp', x: 0, y: 0, width: 1000, height: 763 },
+  terrain: [],
   insets: INSETS,
   zones: ZONES,
   waypoints: WAYPOINTS,
