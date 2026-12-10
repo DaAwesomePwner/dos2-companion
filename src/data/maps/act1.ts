@@ -12,267 +12,82 @@ import type { TacticianStepKind } from '../../types/tactician';
 import { ACT1_TACTICIAN_GUIDE } from '../tactician/walkthrough/act1';
 
 /*
- * Act I — Fort Joy & Reaper’s Eye cartography (viewBox 1000 × 700, North = top).
+ * Act I — Fort Joy & Reaper’s Eye, drawn over the exact in-game minimap
+ * (`act1-reapers-eye.webp`, 2000 × 1572, rendered at 1000 × 786 in a 1000 × 930 viewBox; North = top).
  *
- * Layout follows the in-game chart of Reaper’s Eye: the landing beach, Hidden Alcove and Elf
- * Cavern wrap the western coast; Fort Joy sits just inland with the ghetto in its southern half
- * and the upper keep and Magister docks to the north. East of the ruined bridge the Hollow
- * Marshes spread across the centre of the island, with the Dark Cavern ruins to the north, the
- * Sanctuary of Amadia to the south, Gargoyle’s Maze on the southeastern headland and the
- * Abandoned Camp and harbour on the northeastern peninsula. The Merryweather, the Fort Joy
- * dungeon and the Lady Vengeance are drawn as inset frames along the southern sea.
+ * Geography follows the in-game map: the landing beach, Hidden Alcove and turtle beach line the
+ * northwestern coast; the Fort Joy ghetto fills the southwest, with the Magister keep, courtyard
+ * and harbour directly east of it and the elves’ cavern and a rocky beach to the south. The
+ * Hollow Marshes open east of the ruined bridge, with the Ruined Castle and the Static Tower to
+ * the north, the Sanctuary of Amadia on the southern peninsula, the frozen Dragon’s Beach on the
+ * eastern shore, the Dark Cavern, Gargoyle’s Maze, the witch’s cave and the cliff tower in the
+ * southeast, and the Abandoned Camp and Magister harbour on the northeastern headland. The
+ * Merryweather, the Fort Joy dungeon and the Lady Vengeance are inset frames in the bottom strip.
+ *
+ * In-game `coordinates` come from Grimoire entries where one marks the spot; otherwise they are
+ * projected from the minimap position (X ≈ (x + 142) / 1.626, Y ≈ (714 − y) / 1.700).
  */
 
 type Point = readonly [number, number];
 
-const round = (value: number): number => Math.round(value * 10) / 10;
-const fmt = ([x, y]: Point): string => `${round(x)} ${round(y)}`;
-
-/** Catmull-Rom spline through `points`, emitted as absolute cubic Béziers. */
-function smoothPath(points: readonly Point[], closed: boolean): string {
-  const count = points.length;
-  const at = (index: number): Point => {
-    if (closed) return points[(index + count) % count];
-    return points[Math.min(Math.max(index, 0), count - 1)];
-  };
-  const segments = closed ? count : count - 1;
-  let d = `M ${fmt(points[0])}`;
-  for (let i = 0; i < segments; i += 1) {
-    const p0 = at(i - 1);
-    const p1 = at(i);
-    const p2 = at(i + 1);
-    const p3 = at(i + 2);
-    const c1: Point = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
-    const c2: Point = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
-    d += ` C ${fmt(c1)} ${fmt(c2)} ${fmt(p2)}`;
-  }
-  return closed ? `${d} Z` : d;
-}
-
-const closedShape = (points: readonly Point[]): string => smoothPath(points, true);
-const openLine = (points: readonly Point[]): string => smoothPath(points, false);
-
-/** Small conifer glyphs for forest stippling. */
-const trees = (points: readonly Point[]): string =>
-  points.map(([x, y]) => `M ${x - 4} ${y + 3} L ${x} ${y - 6} L ${x + 4} ${y + 3}`).join(' ');
-
-/** Short wave glyphs for open water. */
-const waves = (points: readonly Point[]): string =>
-  points
-    .map(([x, y]) => `M ${x} ${y} Q ${x + 6} ${y - 4} ${x + 12} ${y} Q ${x + 18} ${y + 4} ${x + 24} ${y}`)
-    .join(' ');
-
-/** Tiny closed rock / islet / pool outline. */
-const islet = (cx: number, cy: number, rx: number, ry: number): string =>
-  closedShape([
-    [cx - rx, cy],
-    [cx - rx * 0.4, cy - ry],
-    [cx + rx * 0.5, cy - ry * 0.8],
-    [cx + rx, cy + ry * 0.1],
-    [cx + rx * 0.3, cy + ry],
-    [cx - rx * 0.6, cy + ry * 0.8],
-  ]);
+/** Straight-edged closed outline (absolute M/L/Z commands). */
+const outline = (points: readonly Point[]): string =>
+  `M ${points.map(([x, y]) => `${x} ${y}`).join(' L ')} Z`;
 
 // ---------------------------------------------------------------------------
-// Outlines
+// Terrain — the raster base map already shows every coastline, road, river and cliff.
 // ---------------------------------------------------------------------------
 
-const REAPERS_EYE: Point[] = [
-  [68, 120], [100, 78], [170, 58], [250, 60], [330, 72], [400, 58], [470, 62],
-  [540, 48], [620, 42], [700, 52], [760, 48], [830, 62], [890, 72], [930, 108],
-  [948, 170], [940, 240], [950, 310], [935, 380], [922, 440], [925, 490], [890, 522],
-  [820, 526], [740, 528], [660, 520], [590, 526], [520, 524], [450, 522], [380, 512],
-  [300, 520], [230, 524], [160, 522], [100, 512], [66, 475], [56, 400], [64, 330],
-  [54, 260], [62, 190],
-];
-
-/** Ravine east of Fort Joy, crossed by the ruined bridge and draining into the marsh. */
-const RAVINE: Point[] = [
-  [498, 50], [501, 110], [500, 180], [482, 232], [452, 272], [432, 320], [426, 368],
-];
+const TERRAIN: MapTerrainFeature[] = [];
 
 // ---------------------------------------------------------------------------
-// Terrain
-// ---------------------------------------------------------------------------
-
-const TERRAIN: MapTerrainFeature[] = [
-  { id: 't-a1-reapers-eye', kind: 'landmass', d: closedShape(REAPERS_EYE) },
-  {
-    id: 't-a1-western-rocks',
-    kind: 'island',
-    d: `${islet(36, 210, 8, 5)} ${islet(40, 452, 9, 6)} ${islet(118, 40, 7, 4)}`,
-  },
-  { id: 't-a1-eastern-skerries', kind: 'island', d: `${islet(972, 216, 7, 5)} ${islet(958, 516, 8, 5)}` },
-  {
-    id: 't-a1-marsh-pools',
-    kind: 'water-detail',
-    d: [
-      islet(600, 312, 16, 8),
-      islet(690, 262, 13, 7),
-      islet(540, 282, 10, 6),
-      islet(760, 318, 12, 7),
-      islet(660, 335, 9, 5),
-    ].join(' '),
-  },
-  {
-    id: 't-a1-northern-sea-waves',
-    kind: 'water-detail',
-    d: waves([[180, 30], [420, 30], [520, 20], [700, 24], [820, 30]]),
-  },
-  {
-    id: 't-a1-open-sea-waves',
-    kind: 'water-detail',
-    d: waves([[14, 150], [12, 300], [16, 520], [960, 380], [962, 450], [290, 540], [560, 540], [660, 690], [690, 560]]),
-  },
-  { id: 't-a1-ravine', kind: 'river', d: openLine(RAVINE) },
-  {
-    id: 't-a1-marsh-channel-west',
-    kind: 'river',
-    d: openLine([[426, 368], [470, 340], [520, 336], [570, 318], [600, 312]]),
-  },
-  {
-    id: 't-a1-marsh-channel-east',
-    kind: 'river',
-    d: openLine([[600, 312], [650, 290], [690, 262], [730, 290], [760, 318], [800, 350], [830, 396]]),
-  },
-  {
-    id: 't-a1-road-beach-gate',
-    kind: 'road',
-    d: openLine([[150, 452], [190, 430], [225, 410], [250, 398]]),
-  },
-  {
-    id: 't-a1-road-fort-bridge',
-    kind: 'road',
-    d: openLine([[440, 214], [462, 236], [478, 246], [495, 262], [512, 280]]),
-  },
-  {
-    id: 't-a1-road-marsh-sanctuary',
-    kind: 'road',
-    d: openLine([[512, 280], [520, 310], [510, 350], [500, 390], [490, 420]]),
-  },
-  {
-    id: 't-a1-road-marsh-east',
-    kind: 'road',
-    d: openLine([[512, 280], [560, 262], [620, 248], [680, 230], [740, 222], [800, 232], [850, 240]]),
-  },
-  {
-    id: 't-a1-road-sanctuary-maze',
-    kind: 'road',
-    d: openLine([[520, 430], [580, 420], [640, 418], [690, 430], [720, 448]]),
-  },
-  {
-    id: 't-a1-road-camp-harbour',
-    kind: 'road',
-    d: openLine([[850, 240], [870, 280], [890, 312], [912, 330]]),
-  },
-  {
-    id: 't-a1-road-marsh-north',
-    kind: 'road',
-    d: openLine([[680, 230], [700, 200], [720, 160], [745, 125]]),
-  },
-  { id: 't-a1-bridge-ruined', kind: 'bridge', d: 'M 468 236 L 476 243 M 482 249 L 492 258' },
-  { id: 't-a1-bridge-marsh-boardwalk', kind: 'bridge', d: 'M 590 300 L 612 324' },
-  {
-    id: 't-a1-cliff-fort-joy-walls',
-    kind: 'cliff',
-    d: closedShape([
-      [256, 140], [330, 108], [420, 90], [474, 96], [486, 142], [478, 200], [440, 238],
-      [404, 262], [406, 330], [400, 420], [374, 458], [320, 466], [282, 452], [250, 418],
-      [240, 360], [246, 300], [258, 258], [250, 200],
-    ]),
-  },
-  {
-    id: 't-a1-cliff-keep-inner-wall',
-    kind: 'cliff',
-    d: openLine([[250, 254], [300, 250], [350, 252], [404, 258]]),
-  },
-  {
-    id: 't-a1-cliff-western-ridge',
-    kind: 'cliff',
-    d: openLine([[212, 140], [196, 190], [194, 250], [200, 320]]),
-  },
-  {
-    id: 't-a1-cliff-southeastern-headland',
-    kind: 'cliff',
-    d: openLine([[880, 404], [906, 440], [912, 476], [892, 506]]),
-  },
-  {
-    id: 't-a1-cliff-dark-cavern-rim',
-    kind: 'cliff',
-    d: openLine([[520, 110], [560, 84], [630, 80], [668, 98]]),
-  },
-  {
-    id: 't-a1-forest-western-coast',
-    kind: 'forest',
-    d: trees([[160, 200], [176, 250], [150, 270], [176, 330], [140, 360], [90, 410], [232, 470]]),
-  },
-  {
-    id: 't-a1-forest-marsh-woods',
-    kind: 'forest',
-    d: trees([
-      [560, 232], [585, 222], [630, 236], [655, 216], [710, 290], [740, 260], [780, 280],
-      [560, 380], [540, 402], [620, 450], [640, 470], [790, 360], [680, 420],
-    ]),
-  },
-  {
-    id: 't-a1-forest-northeast',
-    kind: 'forest',
-    d: trees([[700, 140], [810, 180], [900, 200], [840, 300], [905, 240]]),
-  },
-  { id: 't-a1-label-title', kind: 'label', x: 300, y: 26, text: 'Reaper’s Eye', subtext: 'Fort Joy Island' },
-  { id: 't-a1-label-fort-joy', kind: 'label', x: 362, y: 256, text: 'Fort Joy' },
-  { id: 't-a1-label-hollow-marshes', kind: 'label', x: 748, y: 238, text: 'Hollow Marshes' },
-  { id: 't-a1-label-eastern-harbour', kind: 'label', x: 972, y: 330, text: 'Eastern Harbour', rotation: 90 },
-  { id: 't-a1-label-western-sea', kind: 'label', x: 28, y: 330, text: 'Western Sea', rotation: -90 },
-  { id: 't-a1-label-northern-sea', kind: 'label', x: 640, y: 24, text: 'Northern Sea' },
-  { id: 't-a1-label-southern-sea', kind: 'label', x: 683, y: 616, text: 'Southern Sea', rotation: -90 },
-];
-
-// ---------------------------------------------------------------------------
-// Insets
+// Insets (bottom strip, below the 786-unit-tall base map)
 // ---------------------------------------------------------------------------
 
 const INSETS: MapInsetBox[] = [
   {
     id: 'in-a1-merryweather',
     title: 'The Hold (Merryweather)',
-    subtitle: 'Prison ship off the southwestern coast',
-    x: 24,
-    y: 555,
-    width: 250,
-    height: 122,
-    anchorX: 90,
-    anchorY: 500,
+    subtitle: 'Prison ship that founders off the landing beach',
+    x: 16,
+    y: 792,
+    width: 256,
+    height: 132,
+    anchorX: 192,
+    anchorY: 128,
     zoneId: 'z-a1-merryweather',
+    image: './maps/in-a1-merryweather.webp',
   },
   {
     id: 'in-a1-fort-joy-dungeon',
     title: 'Fort Joy Dungeon & Ancient Passage',
     subtitle: 'Beneath the ghetto and the keep',
-    x: 300,
-    y: 555,
-    width: 340,
-    height: 122,
-    anchorX: 300,
-    anchorY: 295,
+    x: 288,
+    y: 792,
+    width: 424,
+    height: 132,
+    anchorX: 309,
+    anchorY: 437,
     zoneId: 'z-a1-fort-joy-dungeon',
+    image: './maps/in-a1-fort-joy-dungeon.webp',
   },
   {
     id: 'in-a1-lady-vengeance',
     title: 'Lady Vengeance (Act I → II)',
-    subtitle: 'Warship moored in the eastern harbour',
-    x: 725,
-    y: 555,
-    width: 250,
-    height: 122,
-    anchorX: 924,
-    anchorY: 152,
+    subtitle: 'Warship moored off the northern harbour',
+    x: 728,
+    y: 792,
+    width: 256,
+    height: 132,
+    anchorX: 635,
+    anchorY: 170,
     zoneId: 'z-a1-lady-vengeance',
+    image: './maps/in-lady-vengeance.webp',
   },
 ];
 
 // ---------------------------------------------------------------------------
-// Zones
+// Zones — overworld outlines share edges so neighbouring zones never overlap.
 // ---------------------------------------------------------------------------
 
 const ZONES: MapZone[] = [
@@ -283,28 +98,29 @@ const ZONES: MapZone[] = [
     regionId: 'merryweather',
     level: { min: 1, max: 2 },
     tier: 'tier-1',
-    polygon: closedShape([[40, 612], [70, 598], [150, 594], [230, 598], [262, 614], [236, 638], [150, 646], [66, 640]]),
-    labelX: 150,
-    labelY: 664,
+    polygon: outline([[86, 852], [196, 850], [206, 868], [196, 886], [86, 886], [78, 868]]),
+    labelX: 230,
+    labelY: 908,
     summary: 'The prison ship carrying you to Fort Joy: the tutorial, your first conversations and your first fights.',
     inset: true,
   },
   {
     id: 'z-a1-beach',
-    name: 'Fort Joy — Western Beach & Cavern',
+    name: 'Fort Joy — Beaches, Coves & Cavern',
     shortName: 'Beach & Cavern',
     regionId: 'fort-joy-beach',
     level: { min: 2, max: 4 },
     tier: 'tier-1',
-    polygon: closedShape([
-      [84, 122], [118, 84], [180, 70], [250, 74], [262, 104], [240, 128], [214, 150],
-      [200, 200], [202, 270], [208, 340], [222, 400], [248, 440], [270, 470], [262, 505],
-      [200, 512], [130, 505], [88, 470], [74, 400], [82, 330], [72, 260], [80, 190],
+    polygon: outline([
+      [80, 175], [110, 130], [150, 100], [215, 92], [260, 95], [330, 108], [355, 140], [345, 190],
+      [345, 250], [340, 290], [270, 300], [262, 352], [110, 356], [98, 370], [108, 528], [274, 526],
+      [285, 530], [335, 535], [330, 575], [300, 600], [250, 618], [170, 612], [110, 575], [60, 540],
+      [25, 500], [20, 420], [28, 330], [60, 300], [85, 250], [70, 200],
     ]),
-    labelX: 158,
-    labelY: 168,
+    labelX: 250,
+    labelY: 175,
     summary:
-      'The western shore around Fort Joy: the landing beach, a hidden alcove, rocky coves, a shipwreck and the cavern where the elves shelter.',
+      'The coast wrapped around Fort Joy: the landing beach, turtle beach and hidden alcove in the northwest, rocky coves and a shipwreck on the western shore, and the elves’ cavern and a rocky beach south of the ghetto.',
     warning: 'The shipwreck crocodiles hit far harder than their Level 3–4 suggests — bring a full party.',
   },
   {
@@ -314,14 +130,11 @@ const ZONES: MapZone[] = [
     regionId: 'fort-joy-ghetto',
     level: { min: 2, max: 5 },
     tier: 'tier-2',
-    polygon: closedShape([
-      [268, 268], [320, 258], [385, 262], [408, 300], [410, 360], [402, 420],
-      [378, 462], [320, 470], [280, 458], [248, 420], [236, 360], [244, 305],
-    ]),
-    labelX: 335,
-    labelY: 455,
+    polygon: outline([[98, 370], [110, 356], [262, 352], [272, 362], [274, 526], [108, 528]]),
+    labelX: 150,
+    labelY: 516,
     summary:
-      'The walled prison camp at the heart of Fort Joy: the front gate, the square, traders, a camp kitchen and an underground arena.',
+      'The walled prison camp in the southwest of Fort Joy: the front gate, the square, traders, a camp kitchen and an underground arena.',
     warning: 'The arena and the camp-kitchen gang are Level 4–5 fights. Finish the peaceful quests first.',
   },
   {
@@ -331,12 +144,12 @@ const ZONES: MapZone[] = [
     regionId: 'fort-joy-dungeon',
     level: { min: 4, max: 5 },
     tier: 'tier-3',
-    polygon: closedShape([
-      [315, 600], [360, 590], [450, 594], [540, 588], [620, 598],
-      [628, 630], [590, 646], [480, 644], [380, 648], [322, 638],
+    polygon: outline([
+      [466, 828], [536, 828], [536, 852], [526, 858], [530, 882], [526, 912], [472, 912], [466, 882],
+      [472, 858], [466, 852],
     ]),
-    labelX: 470,
-    labelY: 664,
+    labelX: 610,
+    labelY: 876,
     summary:
       'Cells, kennels, torture rooms and caves beneath Fort Joy, plus an ancient passage under the square and an underground dock.',
     warning: 'Most rooms here are Level 4–5 Tactician fights. Arrive at Level 4 with your Level 4 gear.',
@@ -349,30 +162,31 @@ const ZONES: MapZone[] = [
     regionId: 'fort-joy-castle',
     level: { min: 5, max: 6 },
     tier: 'tier-4',
-    polygon: closedShape([
-      [262, 128], [330, 100], [420, 82], [478, 88], [494, 140], [486, 200],
-      [446, 244], [385, 248], [300, 244], [258, 210], [250, 165],
+    polygon: outline([
+      [262, 352], [270, 300], [340, 290], [380, 295], [430, 300], [440, 340], [432, 400], [425, 470],
+      [410, 530], [335, 535], [285, 530], [274, 526], [272, 362],
     ]),
-    labelX: 300,
-    labelY: 215,
-    summary: 'The Magister battlements of Fort Joy: the keep’s great hall, the courtyard and the northern docks.',
+    labelX: 388,
+    labelY: 412,
+    summary:
+      'The Magister half of Fort Joy, east of the ghetto: the courtyard, the keep’s great hall and the harbour docks on the northern shore.',
     warning: 'Open fighting in the keep or on the docks pulls in many Level 5–6 Magisters at once.',
   },
   {
     id: 'z-a1-sanctuary',
-    name: 'Sanctuary of Amadia & Ruined Castle',
+    name: 'Sanctuary of Amadia',
     shortName: 'Sanctuary',
     regionId: 'seekers-camp',
     level: { min: 5, max: 6 },
     tier: 'tier-4',
-    polygon: closedShape([
-      [430, 404], [490, 392], [560, 396], [630, 400], [650, 440],
-      [640, 490], [580, 510], [500, 512], [440, 500], [420, 450],
+    polygon: outline([
+      [470, 560], [530, 566], [600, 566], [660, 560], [648, 595], [660, 632], [655, 700], [620, 745],
+      [560, 760], [500, 750], [465, 710], [460, 640], [480, 600],
     ]),
-    labelX: 540,
-    labelY: 490,
-    summary: 'A hidden Seeker refuge south of the marshes where you can heal, trade and plan the assault on the harbour.',
-    warning: 'A Magister squad holds the ruined castle at Level 5–6 — arrive rested.',
+    labelX: 560,
+    labelY: 732,
+    summary: 'A hidden Seeker refuge on the southern peninsula where you can heal, trade and plan the assault on the harbour.',
+    warning: 'The wounded Seekers here are allies — keep fights away from the sanctuary.',
   },
   {
     id: 'z-a1-hollow-marshes',
@@ -381,47 +195,63 @@ const ZONES: MapZone[] = [
     regionId: 'hollow-marshes',
     level: { min: 5, max: 8 },
     tier: 'tier-5',
-    polygon: closedShape([
-      [505, 222], [560, 210], [640, 214], [700, 196], [705, 130], [728, 80], [790, 72],
-      [812, 120], [808, 200], [805, 290], [790, 350], [740, 378], [660, 372], [600, 366],
-      [540, 364], [470, 352], [440, 320], [460, 265],
+    polygon: outline([
+      [430, 300], [470, 285], [520, 300], [530, 388], [680, 388], [700, 395], [740, 400], [760, 410],
+      [800, 405], [835, 402], [845, 440], [838, 480], [820, 505], [760, 500], [700, 500], [690, 560],
+      [660, 560], [600, 566], [530, 566], [470, 560], [440, 545], [410, 530], [425, 470], [432, 400],
+      [440, 340],
     ]),
-    labelX: 630,
-    labelY: 352,
+    labelX: 540,
+    labelY: 440,
     summary:
-      'The swamps beyond Fort Joy’s ruined bridge: roads full of Voidwoken and undead, a witch’s cave and an icy northern shore.',
-    warning: 'The northern shore and the witch’s cave hold deadly Level 7–8 fights. Talk first and fight later.',
+      'The swamps east of Fort Joy’s ruined bridge: roads full of Voidwoken and undead, burning ruins in the south and a frozen beach on the eastern shore.',
+    warning: 'The frozen eastern beach holds a deadly Level 7–8 fight. Talk first and fight later.',
+  },
+  {
+    id: 'z-a1-northern-ruins',
+    name: 'Hollow Marshes — Ruined Castle & Static Tower',
+    shortName: 'Ruined Castle',
+    regionId: 'braccus-vault-armory',
+    level: { min: 5, max: 7 },
+    tier: 'tier-5',
+    polygon: outline([
+      [520, 300], [525, 250], [535, 205], [560, 195], [585, 215], [600, 235], [640, 232], [680, 240],
+      [685, 300], [680, 388], [530, 388],
+    ]),
+    labelX: 620,
+    labelY: 376,
+    summary:
+      'Old ruins in the northern marsh: a castle where a Magister squad corners the Seekers, a sealed armoury cellar beneath them and a crackling tower on the peninsula to the west.',
+    warning: 'A Magister squad holds the ruined castle at Level 5–6, and the armoury cellar is a Level 6–7 trap gauntlet.',
   },
   {
     id: 'z-a1-braccus-vault',
-    name: 'Dark Cavern & Sealed Armoury',
+    name: 'Dark Cavern Vault',
     shortName: 'Dark Cavern',
     regionId: 'braccus-vault-armory',
     level: { min: 6, max: 7 },
     tier: 'tier-5',
-    polygon: closedShape([
-      [518, 96], [565, 68], [640, 62], [680, 78], [686, 130],
-      [676, 182], [625, 194], [562, 192], [512, 180], [504, 135],
-    ]),
-    labelX: 610,
-    labelY: 170,
-    summary: 'Old ruins in the northern marsh hiding a trapped cavern vault and a sealed armoury cellar.',
+    polygon: outline([[660, 560], [690, 560], [730, 565], [736, 630], [700, 642], [660, 632], [648, 595]]),
+    labelX: 697,
+    labelY: 628,
+    summary: 'A trapped cavern vault in the southeastern marsh, just west of the maze.',
     warning: 'The vault ends in a Level 6–7 boss fight among traps. Bring fire resistance and healing.',
   },
   {
     id: 'z-a1-gargoyle-maze',
-    name: 'Gargoyle’s Maze & Cliff Tower',
+    name: 'Gargoyle’s Maze, Witch’s Cave & Cliff Tower',
     shortName: 'Gargoyle’s Maze',
     regionId: 'gargoyle-maze',
     level: { min: 6, max: 8 },
     tier: 'tier-6',
-    polygon: closedShape([
-      [668, 412], [740, 404], [810, 400], [880, 410], [908, 455],
-      [885, 500], [810, 510], [730, 512], [675, 495], [655, 450],
+    polygon: outline([
+      [700, 500], [760, 500], [820, 505], [850, 540], [852, 620], [825, 680], [765, 692], [722, 665],
+      [736, 630], [730, 565], [690, 560],
     ]),
-    labelX: 812,
-    labelY: 494,
-    summary: 'A statue-guarded maze on the southeastern headland, with a cursed tower on the cliffs beyond it.',
+    labelX: 790,
+    labelY: 662,
+    summary:
+      'The southeastern marsh: a statue-guarded maze, a witch’s cave on the cliffs to its east and a cursed tower beyond them.',
     warning: 'The tower beyond the maze holds Level 7–8 undead. It is optional and best left until late in the act.',
   },
   {
@@ -431,14 +261,14 @@ const ZONES: MapZone[] = [
     regionId: 'seekers-camp',
     level: { min: 7, max: 9 },
     tier: 'tier-7',
-    polygon: closedShape([
-      [835, 100], [880, 92], [915, 125], [930, 190], [925, 260], [930, 320],
-      [905, 380], [845, 385], [818, 330], [822, 250], [826, 170],
+    polygon: outline([
+      [690, 195], [700, 150], [750, 130], [820, 140], [870, 170], [895, 240], [885, 320], [865, 385],
+      [835, 402], [800, 405], [760, 410], [740, 400], [700, 395], [680, 388], [685, 300], [680, 240],
     ]),
-    labelX: 868,
-    labelY: 368,
+    labelX: 836,
+    labelY: 376,
     summary:
-      'The northeastern peninsula: a deserted camp, a barricaded road and the Magister harbour where the act’s last battle on land is fought.',
+      'The northeastern headland: a deserted Seeker camp, a barricaded road and the Magister harbour where the act’s last battle on land is fought.',
     warning: 'The harbour assault is a deadly Level 8–9 fight. Clear the barricade and hit Level 8 first.',
   },
   {
@@ -448,9 +278,9 @@ const ZONES: MapZone[] = [
     regionId: 'lady-vengeance-act1',
     level: { min: 8, max: 9 },
     tier: 'tier-7',
-    polygon: closedShape([[742, 612], [775, 598], [860, 594], [935, 598], [962, 614], [935, 638], [860, 646], [770, 640]]),
-    labelX: 850,
-    labelY: 664,
+    polygon: outline([[770, 842], [950, 840], [958, 866], [950, 894], [770, 892], [752, 866]]),
+    labelX: 786,
+    labelY: 908,
     summary: 'The warship that carries you off Reaper’s Eye: your last chance to finalise the party and respec.',
     warning: 'Setting sail starts a deadly Level 9 battle. Prepare fully before giving the order.',
     inset: true,
@@ -458,19 +288,98 @@ const ZONES: MapZone[] = [
 ];
 
 // ---------------------------------------------------------------------------
-// Waypoints
+// Waypoints (in-game waypoint shrines)
 // ---------------------------------------------------------------------------
 
 const WAYPOINTS: MapWaypoint[] = [
-  { id: 'wp-a1-fort-joy-beach', name: 'Fort Joy — Beach', zoneId: 'z-a1-beach', x: 178, y: 430, level: 2, note: 'First waypoint after you wash ashore.' },
-  { id: 'wp-a1-fort-joy-square', name: 'Fort Joy — Square', zoneId: 'z-a1-ghetto', x: 320, y: 392, level: 3 },
-  { id: 'wp-a1-fort-joy-harbour', name: 'Fort Joy — Harbour', zoneId: 'z-a1-castle', x: 395, y: 122, level: 5, note: 'On the fort’s northern docks.' },
-  { id: 'wp-a1-hollow-marshes-bridge', name: 'Hollow Marshes — Bridge', zoneId: 'z-a1-hollow-marshes', x: 480, y: 290, level: 5, note: 'Just across the ruined bridge east of Fort Joy.' },
-  { id: 'wp-a1-hollow-marshes-swamp', name: 'Hollow Marshes — Swamp', zoneId: 'z-a1-hollow-marshes', x: 700, y: 320, level: 6 },
-  { id: 'wp-a1-sanctuary-of-amadia', name: 'Sanctuary of Amadia', zoneId: 'z-a1-sanctuary', x: 470, y: 470, level: 5 },
-  { id: 'wp-a1-gargoyles-maze', name: 'Gargoyle’s Maze', zoneId: 'z-a1-gargoyle-maze', x: 680, y: 450, level: 6 },
-  { id: 'wp-a1-dragon-beach', name: 'Hollow Marshes — Dragon Beach', zoneId: 'z-a1-hollow-marshes', x: 785, y: 95, level: 7 },
-  { id: 'wp-a1-abandoned-camp', name: 'Abandoned Camp', zoneId: 'z-a1-abandoned-camp', x: 875, y: 322, level: 7 },
+  {
+    id: 'wp-a1-fort-joy-beach',
+    name: 'Fort Joy — Beach',
+    zoneId: 'z-a1-beach',
+    x: 192,
+    y: 128,
+    level: 2,
+    coordinates: 'X:205, Y:345',
+    note: 'First waypoint after you wash ashore, on the northwestern beach.',
+  },
+  {
+    id: 'wp-a1-fort-joy-square',
+    name: 'Fort Joy — Square',
+    zoneId: 'z-a1-ghetto',
+    x: 186,
+    y: 452,
+    level: 3,
+    coordinates: 'X:202, Y:154',
+    note: 'In the middle of the ghetto.',
+  },
+  {
+    id: 'wp-a1-fort-joy-harbour',
+    name: 'Fort Joy — Harbour',
+    zoneId: 'z-a1-castle',
+    x: 388,
+    y: 326,
+    level: 5,
+    coordinates: 'X:326, Y:228',
+    note: 'On the fort’s northern docks.',
+  },
+  {
+    id: 'wp-a1-hollow-marshes-bridge',
+    name: 'Hollow Marshes — Bridge',
+    zoneId: 'z-a1-hollow-marshes',
+    x: 477,
+    y: 436,
+    level: 5,
+    coordinates: 'X:381, Y:163',
+    note: 'Just across the ruined bridge east of Fort Joy.',
+  },
+  {
+    id: 'wp-a1-ruined-castle',
+    name: 'Hollow Marshes — Ruined Castle',
+    zoneId: 'z-a1-northern-ruins',
+    x: 618,
+    y: 272,
+    level: 6,
+    coordinates: 'X:467, Y:260',
+    note: 'A knight’s statue at the northern ruins.',
+  },
+  {
+    id: 'wp-a1-sanctuary-of-amadia',
+    name: 'Sanctuary of Amadia',
+    zoneId: 'z-a1-sanctuary',
+    x: 552,
+    y: 680,
+    level: 5,
+    coordinates: 'X:427, Y:20',
+    note: 'A goddess statue on the southern peninsula.',
+  },
+  {
+    id: 'wp-a1-gargoyles-maze',
+    name: 'Gargoyle’s Maze',
+    zoneId: 'z-a1-gargoyle-maze',
+    x: 803,
+    y: 536,
+    level: 6,
+    coordinates: 'X:581, Y:105',
+  },
+  {
+    id: 'wp-a1-dragon-beach',
+    name: 'Hollow Marshes — Dragon Beach',
+    zoneId: 'z-a1-hollow-marshes',
+    x: 758,
+    y: 482,
+    level: 7,
+    coordinates: 'X:553, Y:136',
+    note: 'On the frozen eastern shore.',
+  },
+  {
+    id: 'wp-a1-abandoned-camp',
+    name: 'Abandoned Camp',
+    zoneId: 'z-a1-abandoned-camp',
+    x: 787,
+    y: 329,
+    level: 7,
+    coordinates: 'X:571, Y:226',
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -491,8 +400,10 @@ interface StepPin {
   x: number;
   y: number;
   kind?: MapMarkerKind;
-  /** Spoiler-safe replacement for the step's area when it names a hidden character. */
+  /** Spoiler-safe replacement for the step's area when it names a hidden character or misplaces the spot. */
   subtitle?: string;
+  /** In-game coordinates, Hint+ only. */
+  coordinates?: string;
   sourceMaster?: boolean;
   relicSet?: MultiActSetId;
   underground?: boolean;
@@ -520,6 +431,7 @@ function stepMarker(stepId: string, pin: StepPin): MapMarker {
     order: step.order,
     tacticianStepId: step.id,
     entryIds: [...step.relatedEntryIds],
+    ...(pin.coordinates !== undefined ? { coordinates: pin.coordinates } : {}),
     summary: step.summary,
     ...(step.hint !== undefined ? { hint: step.hint } : {}),
     ...(pin.sourceMaster ? { sourceMaster: true } : {}),
@@ -536,79 +448,99 @@ const BEACH = { zoneId: 'z-a1-beach' } as const;
 const GHETTO = { zoneId: 'z-a1-ghetto' } as const;
 const CASTLE = { zoneId: 'z-a1-castle' } as const;
 const MARSHES = { zoneId: 'z-a1-hollow-marshes' } as const;
+const RUINS = { zoneId: 'z-a1-northern-ruins' } as const;
+const MAZE = { zoneId: 'z-a1-gargoyle-maze' } as const;
+const CAMP = { zoneId: 'z-a1-abandoned-camp' } as const;
+
+const FROZEN_SHORE = 'Hollow Marshes — Frozen Eastern Shore';
 
 const STEP_MARKERS: MapMarker[] = [
-  // The Merryweather
-  stepMarker('ts-a1-merryweather-registration', { ...SHIP, x: 85, y: 618 }),
-  stepMarker('ts-a1-merryweather-deck-voidwoken', { ...SHIP, x: 150, y: 614 }),
-  stepMarker('ts-a1-merryweather-sinking-ship', { ...SHIP, x: 215, y: 620 }),
-  // Western beach & cavern
-  stepMarker('ts-a1-beach-landing', { ...BEACH, x: 130, y: 440 }),
-  stepMarker('ts-a1-recruit-origins', { ...BEACH, x: 160, y: 380 }),
-  stepMarker('ts-a1-hidden-alcove', { ...BEACH, x: 128, y: 110 }),
-  stepMarker('ts-a1-beach-turtles', { ...BEACH, x: 205, y: 96, relicSet: 'contamination-set' }),
+  // The Merryweather (inset: hold aft, deck amidships, bow forward)
+  stepMarker('ts-a1-merryweather-registration', { ...SHIP, x: 106, y: 868 }),
+  stepMarker('ts-a1-merryweather-deck-voidwoken', { ...SHIP, x: 142, y: 868 }),
+  stepMarker('ts-a1-merryweather-sinking-ship', { ...SHIP, x: 178, y: 868 }),
+  // Northwestern beach, western coves, southern cavern & beach
+  stepMarker('ts-a1-beach-landing', { ...BEACH, x: 155, y: 217, coordinates: 'X:183, Y:292' }),
+  stepMarker('ts-a1-recruit-origins', { ...GHETTO, x: 176, y: 432, coordinates: 'X:199, Y:167' }),
+  stepMarker('ts-a1-hidden-alcove', { ...BEACH, x: 309, y: 267, coordinates: 'X:294, Y:278' }),
+  stepMarker('ts-a1-beach-turtles', {
+    ...BEACH,
+    x: 296,
+    y: 118,
+    coordinates: 'X:270, Y:363',
+    relicSet: 'contamination-set',
+  }),
   // Fort Joy ghetto
-  stepMarker('ts-a1-fort-joy-gate', { ...GHETTO, x: 258, y: 395 }),
-  stepMarker('ts-a1-ghetto-shakedown', { ...GHETTO, x: 290, y: 420 }),
-  stepMarker('ts-a1-ghetto-quest-hub', { ...GHETTO, x: 330, y: 350, kind: 'hub' }),
-  stepMarker('ts-a1-elf-cavern', { ...BEACH, x: 122, y: 215, underground: true }),
-  stepMarker('ts-a1-stingtail-oranges', { ...GHETTO, x: 270, y: 330 }),
-  stepMarker('ts-a1-migo-peaceful', { ...BEACH, x: 215, y: 488 }),
-  stepMarker('ts-a1-crocodiles', { ...BEACH, x: 100, y: 330 }),
-  stepMarker('ts-a1-frogs', { ...BEACH, x: 96, y: 258, underground: true }),
-  stepMarker('ts-a1-level-four-shopping', { ...GHETTO, x: 372, y: 322 }),
-  stepMarker('ts-a1-griff-gang', { ...GHETTO, x: 372, y: 418 }),
-  stepMarker('ts-a1-arena', { ...GHETTO, x: 385, y: 380, underground: true }),
-  // Fort Joy dungeon (inset)
-  stepMarker('ts-a1-ancient-passage-soul-jar', { ...DUNGEON, x: 345, y: 615, relicSet: 'tyrants-set' }),
-  stepMarker('ts-a1-dungeon-kennels', { ...DUNGEON, x: 400, y: 626 }),
-  stepMarker('ts-a1-houndmaster', { ...DUNGEON, x: 455, y: 612 }),
-  stepMarker('ts-a1-fire-slugs', { ...DUNGEON, x: 510, y: 626 }),
-  stepMarker('ts-a1-kniles', { ...DUNGEON, x: 560, y: 612 }),
-  stepMarker('ts-a1-dungeon-boat-dock', { ...DUNGEON, x: 610, y: 624 }),
+  stepMarker('ts-a1-fort-joy-gate', { ...GHETTO, x: 189, y: 374, coordinates: 'X:203, Y:200' }),
+  stepMarker('ts-a1-ghetto-shakedown', { ...GHETTO, x: 199, y: 412, coordinates: 'X:210, Y:178' }),
+  stepMarker('ts-a1-ghetto-quest-hub', { ...GHETTO, x: 210, y: 448, kind: 'hub', coordinates: 'X:216, Y:156' }),
+  stepMarker('ts-a1-elf-cavern', { ...BEACH, x: 210, y: 568, underground: true, coordinates: 'X:216, Y:86' }),
+  stepMarker('ts-a1-stingtail-oranges', { ...GHETTO, x: 190, y: 492, coordinates: 'X:204, Y:130' }),
+  stepMarker('ts-a1-migo-peaceful', { ...BEACH, x: 278, y: 577, coordinates: 'X:257, Y:80' }),
+  stepMarker('ts-a1-crocodiles', { ...BEACH, x: 62, y: 352, coordinates: 'X:125, Y:213' }),
+  stepMarker('ts-a1-frogs', { ...BEACH, x: 188, y: 586, underground: true, coordinates: 'X:203, Y:75' }),
+  stepMarker('ts-a1-level-four-shopping', { ...GHETTO, x: 246, y: 450, coordinates: 'X:239, Y:155' }),
+  stepMarker('ts-a1-griff-gang', { ...GHETTO, x: 176, y: 474, coordinates: 'X:195, Y:141' }),
+  stepMarker('ts-a1-arena', { ...GHETTO, x: 212, y: 505, underground: true, coordinates: 'X:218, Y:123' }),
+  // Fort Joy dungeon (inset: cells and torture rooms above, caves and dock below)
+  stepMarker('ts-a1-ancient-passage-soul-jar', { ...DUNGEON, x: 482, y: 900, relicSet: 'tyrants-set' }),
+  stepMarker('ts-a1-dungeon-kennels', { ...DUNGEON, x: 478, y: 842 }),
+  stepMarker('ts-a1-houndmaster', { ...DUNGEON, x: 500, y: 836 }),
+  stepMarker('ts-a1-fire-slugs', { ...DUNGEON, x: 488, y: 878 }),
+  stepMarker('ts-a1-kniles', { ...DUNGEON, x: 522, y: 842 }),
+  stepMarker('ts-a1-dungeon-boat-dock', { ...DUNGEON, x: 512, y: 896 }),
   // Gate, keep & harbour
-  stepMarker('ts-a1-gate-commanders', { ...GHETTO, x: 262, y: 365 }),
-  stepMarker('ts-a1-orivand', { ...CASTLE, x: 330, y: 170 }),
-  stepMarker('ts-a1-harbour-interrogation', { ...CASTLE, x: 440, y: 115 }),
-  stepMarker('ts-a1-escape-fort-joy', { ...CASTLE, x: 450, y: 205 }),
+  stepMarker('ts-a1-gate-commanders', { ...CASTLE, x: 306, y: 390, coordinates: 'X:275, Y:190' }),
+  stepMarker('ts-a1-orivand', { ...CASTLE, x: 316, y: 492, coordinates: 'X:282, Y:130' }),
+  stepMarker('ts-a1-harbour-interrogation', { ...CASTLE, x: 356, y: 338, coordinates: 'X:306, Y:221' }),
+  stepMarker('ts-a1-escape-fort-joy', { ...CASTLE, x: 366, y: 456, coordinates: 'X:312, Y:152' }),
   // Sanctuary & Hollow Marshes
-  stepMarker('ts-a1-sanctuary-arrival', { zoneId: 'z-a1-sanctuary', x: 500, y: 440, kind: 'hub' }),
-  stepMarker('ts-a1-marsh-voidwoken-undead', { ...MARSHES, x: 530, y: 320 }),
-  stepMarker('ts-a1-ruined-castle-skirmish', { zoneId: 'z-a1-braccus-vault', x: 545, y: 118 }),
-  stepMarker('ts-a1-voidwoken-deep-dweller', { ...MARSHES, x: 650, y: 290 }),
+  stepMarker('ts-a1-sanctuary-arrival', {
+    zoneId: 'z-a1-sanctuary',
+    x: 560,
+    y: 645,
+    kind: 'hub',
+    coordinates: 'X:425, Y:28',
+  }),
+  stepMarker('ts-a1-marsh-voidwoken-undead', { ...MARSHES, x: 590, y: 525, coordinates: 'X:450, Y:111' }),
+  stepMarker('ts-a1-ruined-castle-skirmish', { ...RUINS, x: 619, y: 317, coordinates: 'X:468, Y:255' }),
+  stepMarker('ts-a1-voidwoken-deep-dweller', { ...MARSHES, x: 515, y: 478, coordinates: 'X:404, Y:139' }),
   stepMarker('ts-a1-braccus-vault', {
     zoneId: 'z-a1-braccus-vault',
-    x: 600,
-    y: 120,
+    x: 698,
+    y: 592,
     subtitle: 'Hollow Marshes — Dark Cavern Vault',
+    coordinates: 'X:514, Y:69',
     underground: true,
     relicSet: 'tyrants-set',
   }),
   stepMarker('ts-a1-armoury', {
-    zoneId: 'z-a1-braccus-vault',
-    x: 550,
-    y: 160,
+    ...RUINS,
+    x: 620,
+    y: 345,
+    coordinates: 'X:467, Y:229',
     underground: true,
     relicSet: 'tyrants-set',
   }),
-  stepMarker('ts-a1-burning-pigs', { ...MARSHES, x: 575, y: 345 }),
-  stepMarker('ts-a1-slane-meet', { ...MARSHES, x: 745, y: 100 }),
-  stepMarker('ts-a1-gargoyle-maze', { zoneId: 'z-a1-gargoyle-maze', x: 735, y: 478 }),
-  stepMarker('ts-a1-radeka', { ...MARSHES, x: 740, y: 170, underground: true }),
+  stepMarker('ts-a1-burning-pigs', { ...MARSHES, x: 560, y: 405, coordinates: 'X:433, Y:177' }),
+  stepMarker('ts-a1-slane-meet', { ...MARSHES, x: 775, y: 468, subtitle: FROZEN_SHORE, coordinates: 'X:575, Y:160' }),
+  stepMarker('ts-a1-gargoyle-maze', { ...MAZE, x: 730, y: 540, coordinates: 'X:536, Y:102' }),
+  stepMarker('ts-a1-radeka', { ...MAZE, x: 811, y: 555, underground: true, coordinates: 'X:580, Y:95' }),
   stepMarker('ts-a1-braccus-tower', {
-    zoneId: 'z-a1-gargoyle-maze',
-    x: 850,
-    y: 450,
+    ...MAZE,
+    x: 785,
+    y: 608,
     subtitle: 'Hollow Marshes — Tower Beyond the Maze',
+    coordinates: 'X:570, Y:62',
     relicSet: 'devourer-set',
   }),
-  stepMarker('ts-a1-slane-choice', { ...MARSHES, x: 780, y: 135 }),
+  stepMarker('ts-a1-slane-choice', { ...MARSHES, x: 797, y: 448, subtitle: FROZEN_SHORE, coordinates: 'X:577, Y:156' }),
   // Abandoned camp & harbour
-  stepMarker('ts-a1-shriekers', { zoneId: 'z-a1-abandoned-camp', x: 876, y: 232 }),
-  stepMarker('ts-a1-alexandar', { zoneId: 'z-a1-abandoned-camp', x: 888, y: 134 }),
-  // Lady Vengeance (inset)
-  stepMarker('ts-a1-lady-vengeance-prep', { ...VENGEANCE, x: 815, y: 618 }),
-  stepMarker('ts-a1-lady-vengeance-departure', { ...VENGEANCE, x: 905, y: 618 }),
+  stepMarker('ts-a1-shriekers', { ...CAMP, x: 756, y: 268, coordinates: 'X:552, Y:262' }),
+  stepMarker('ts-a1-alexandar', { ...CAMP, x: 740, y: 214, coordinates: 'X:542, Y:294' }),
+  // Lady Vengeance (inset: cabins aft, main deck amidships)
+  stepMarker('ts-a1-lady-vengeance-prep', { ...VENGEANCE, x: 928, y: 866 }),
+  stepMarker('ts-a1-lady-vengeance-departure', { ...VENGEANCE, x: 862, y: 866 }),
 ];
 
 /** Curated landmarks that no Tactician step fronts directly. */
@@ -620,12 +552,13 @@ const LANDMARK_MARKERS: MapMarker[] = [
     kind: 'hub',
     title: 'Undead Trader at the Ruined Bridge',
     subtitle: 'Hollow Marshes — East End of the Ruined Bridge',
-    x: 512,
-    y: 255,
+    x: 460,
+    y: 406,
     level: { min: 5, max: 6 },
     danger: 'low',
     priority: 'optional',
     entryIds: ['u-a1-commander-of-the-tides', 'u-a1-shadows-eye'],
+    coordinates: 'X:386, Y:190',
     summary:
       'A lone merchant has set up shop just past the broken bridge outside Fort Joy. His unique stock scales to your level the first time you trade.',
     hint: 'Hold off opening his trade window until you are close to Level 6 so his staff scales up; a certain mercenary in your party has unfinished business with him.',
@@ -637,29 +570,31 @@ const LANDMARK_MARKERS: MapMarker[] = [
     kind: 'quest',
     title: 'Orphaned Bear Cub',
     subtitle: 'Hollow Marshes — Central Woods',
-    x: 600,
-    y: 250,
+    x: 640,
+    y: 450,
     level: { min: 5, max: 6 },
     danger: 'low',
     priority: 'optional',
     entryIds: ['sec-a1-hollow-marshes-bear-cub'],
+    coordinates: 'X:481, Y:155',
     summary: 'A young animal in distress in a woodland clearing of the central marsh. A short, memorable stop for Pet Pal characters.',
     hint: 'Bring a Pet Pal character and choose the gentle, encouraging words.',
   },
   {
     id: 'mk-a1-shattered-watchtower',
     act: 'act1',
-    zoneId: 'z-a1-abandoned-camp',
+    zoneId: 'z-a1-northern-ruins',
     kind: 'quest',
     title: 'Shattered Coastal Watchtower',
-    subtitle: 'Northeastern Coast — Broken Tower',
-    x: 848,
-    y: 182,
+    subtitle: 'Hollow Marshes — Northern Peninsula Tower',
+    x: 557,
+    y: 229,
     level: { min: 6, max: 7 },
     danger: 'low',
     priority: 'optional',
     entryIds: ['u-a1-tracks-of-the-tyrant', 'q-a1-artefacts-of-the-tyrant'],
-    summary: 'A ruined watchtower on the northeastern shore with something stranded high inside it, out of walking reach.',
+    coordinates: 'X:436, Y:280',
+    summary: 'A ruined, crackling watchtower on a northern peninsula with something stranded high inside it, out of walking reach.',
     hint: 'Bring a teleport or jump skill to reach the fallen soldier inside the tower.',
     relicSet: 'tyrants-set',
   },
@@ -670,12 +605,13 @@ const LANDMARK_MARKERS: MapMarker[] = [
     kind: 'quest',
     title: 'Buried Pirate Stash',
     subtitle: 'Northeastern Coast — Near the Abandoned Camp',
-    x: 848,
-    y: 282,
+    x: 846,
+    y: 298,
     level: { min: 7, max: 8 },
     danger: 'moderate',
     priority: 'optional',
     entryIds: ['u-a1-captains-dextrous-heels', 'q-a1-threads-of-a-curse'],
+    coordinates: 'X:608, Y:239',
     summary: 'A Relics of Rivellon trail along the island’s coast ends with a locked chest buried near the abandoned camp.',
     hint: 'Bring a shovel, lockpicks and good Wits, and be ready for company if the chest’s old owner is still around.',
     relicSet: 'captains-set',
@@ -688,9 +624,10 @@ export const ACT1_MAP: ActMapData = {
   title: 'Act I — Fort Joy & Reaper’s Eye',
   subtitle: 'The Merryweather, Fort Joy, the Hollow Marshes, Gargoyle’s Maze & the Lady Vengeance',
   description:
-    'The island of Reaper’s Eye, charted outward from the Fort Joy landing beach to the far end of the Hollow Marshes. Every Tactician walkthrough step has a pin, and zone colours track enemy level from Level 1 aboard the prison ship to Level 9 for the act’s finale.',
+    'The island of Reaper’s Eye on the in-game map: the landing beach and Hidden Alcove in the northwest, the Fort Joy ghetto in the southwest with the keep and harbour to its east, the Hollow Marshes across the centre with the Ruined Castle to the north and the Sanctuary of Amadia on the southern peninsula, the frozen beach, Gargoyle’s Maze and a cliff tower in the southeast, and the Abandoned Camp and Magister harbour in the northeast. Every Tactician walkthrough step has a pin, and zone colours track enemy level from Level 1 aboard the prison ship to Level 9 for the act’s finale.',
   levelRange: { ...ACT1_TACTICIAN_GUIDE.levelRange },
-  viewBox: { width: 1000, height: 700 },
+  viewBox: { width: 1000, height: 930 },
+  baseImage: { src: './maps/act1-reapers-eye.webp', x: 0, y: 0, width: 1000, height: 786 },
   terrain: TERRAIN,
   insets: INSETS,
   zones: ZONES,
