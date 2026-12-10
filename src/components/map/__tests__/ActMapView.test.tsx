@@ -369,7 +369,14 @@ describe('MapCanvas — raster base maps and insets', () => {
   }
 
   it('keeps legacy maps purely vector, with schematic terrain and no raster images', () => {
-    const html = renderCanvas(ACT2_MAP);
+    // Act II stripped back to a schematic map: no raster base or insets, one landmass outline.
+    const { baseImage: _base, ...vectorAct2 } = ACT2_MAP;
+    const legacyMap: ActMapData = {
+      ...vectorAct2,
+      terrain: [{ id: 't-a2-test-landmass', kind: 'landmass', d: 'M 50 50 L 950 50 L 950 700 L 50 700 Z' }],
+      insets: ACT2_MAP.insets.map(({ image: _image, ...inset }) => inset),
+    };
+    const html = renderCanvas(legacyMap);
     expect(html).not.toContain('map-canvas--raster');
     expect(html).not.toContain('<image');
     expect(html).not.toContain('<clipPath');
