@@ -1,3 +1,8 @@
+// The project ships no @types/node; these test-only Node imports are typed locally below.
+// @ts-ignore -- resolved at runtime by vitest (Node)
+import * as nodeFs from 'node:fs';
+// @ts-ignore -- resolved at runtime by vitest (Node)
+import * as nodePath from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { ActMapData, MapMarker } from '../../types/actMap';
 import type { ActId } from '../../types/grimoire';
@@ -55,6 +60,82 @@ function bbox(d: string) {
   return { minX: Math.min(...xs), maxX: Math.max(...xs), minY: Math.min(...ys), maxY: Math.max(...ys) };
 }
 
+type Pt = [number, number];
+
+/** Samples an absolute M/L/Q/C/Z path into one dense polyline per subpath (curves flattened). */
+function samplePath(d: string, samplesPerCurve = 16): Pt[] {
+  const tokens = d.match(/[MLQCZ]|-?\d+(?:\.\d+)?/g) ?? [];
+  const out: Pt[] = [];
+  let cmd = '';
+  let cur: Pt = [0, 0];
+  let start: Pt = [0, 0];
+  let i = 0;
+  const num = () => Number(tokens[i++]);
+  const pt = (): Pt => [num(), num()];
+  while (i < tokens.length) {
+    if (/[MLQCZ]/.test(tokens[i])) cmd = tokens[i++];
+    if (cmd === 'Z') {
+      cur = start;
+      continue;
+    }
+    if (cmd === 'M' || cmd === 'L') {
+      cur = pt();
+      if (cmd === 'M') {
+        start = cur;
+        cmd = 'L';
+      }
+      out.push(cur);
+    } else if (cmd === 'Q') {
+      const c = pt();
+      const e = pt();
+      for (let k = 1; k <= samplesPerCurve; k += 1) {
+        const t = k / samplesPerCurve;
+        const u = 1 - t;
+        out.push([u * u * cur[0] + 2 * u * t * c[0] + t * t * e[0], u * u * cur[1] + 2 * u * t * c[1] + t * t * e[1]]);
+      }
+      cur = e;
+    } else if (cmd === 'C') {
+      const c1 = pt();
+      const c2 = pt();
+      const e = pt();
+      for (let k = 1; k <= samplesPerCurve; k += 1) {
+        const t = k / samplesPerCurve;
+        const u = 1 - t;
+        out.push([
+          u ** 3 * cur[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t ** 3 * e[0],
+          u ** 3 * cur[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t ** 3 * e[1],
+        ]);
+      }
+      cur = e;
+    } else {
+      throw new Error(`Unsupported path command "${cmd}" in ${d}`);
+    }
+  }
+  return out;
+}
+
+/** Ray-casting point-in-polygon test (even-odd rule). */
+function pointInPolygon(x: number, y: number, poly: Pt[]): boolean {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i, i += 1) {
+    const [xi, yi] = poly[i];
+    const [xj, yj] = poly[j];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+/** Mirrors `insetMapRegion` in MapCanvas: the inner map area of an inset frame. */
+const strictlyInInsetRegion = (inset: { x: number; y: number; width: number; height: number }, x: number, y: number) =>
+  x > inset.x + 4 && x < inset.x + inset.width - 4 && y > inset.y + 30 && y < inset.y + inset.height - 4;
+
+const statSync = (nodeFs as unknown as {
+  statSync: (file: string, options: { throwIfNoEntry: false }) => { isFile(): boolean; size: number } | undefined;
+}).statSync;
+const path = nodePath as unknown as { resolve: (...parts: string[]) => string; join: (...parts: string[]) => string; basename: (file: string) => string };
+const MAPS_DIR = path.resolve((import.meta as unknown as { dirname: string }).dirname, '../../../public/maps');
+const COORDINATE_FORMAT = /X:-?\d+.*Y:-?\d+/;
+
 const distance = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);
 
 const insideViewBox = (map: ActMapData, x: number, y: number) =>
@@ -82,13 +163,15 @@ describe('Act map registry', () => {
       expect(map.viewBox.width, map.act).toBeGreaterThan(0);
       expect(map.viewBox.height, map.act).toBeGreaterThan(0);
     }
-    expect(getActMap('act2').viewBox).toEqual({ width: 1000, height: 700 });
+    for (const map of completeMaps()) {
+      expect(map.viewBox.width >= 800 && map.viewBox.height >= 600, map.act).toBe(true);
+    }
   });
 
-  it('gives every complete map non-empty terrain, zones, waypoints and markers', () => {
+  it('gives every complete map terrain (or a raster base map), zones, waypoints and markers', () => {
     expect(completeMaps().length).toBeGreaterThan(0);
     for (const map of completeMaps()) {
-      expect(map.terrain.length, map.act).toBeGreaterThan(0);
+      expect(map.baseImage !== undefined || map.terrain.length > 0, map.act).toBe(true);
       expect(map.zones.length, map.act).toBeGreaterThan(0);
       expect(map.waypoints.length, map.act).toBeGreaterThan(0);
       expect(map.markers.length, map.act).toBeGreaterThan(0);
@@ -200,6 +283,7 @@ describe('Act map structure', () => {
         [`${map.act} title`, map.title],
         [`${map.act} subtitle`, map.subtitle],
         [`${map.act} description`, map.description],
+        [`${map.act} baseImage`, map.baseImage?.src],
         ...map.zones.flatMap((zone): Array<[string, string | undefined]> => [
           [`${zone.id} name`, zone.name],
           [`${zone.id} shortName`, zone.shortName],
@@ -209,6 +293,8 @@ describe('Act map structure', () => {
         ...map.insets.flatMap((inset): Array<[string, string | undefined]> => [
           [`${inset.id} title`, inset.title],
           [`${inset.id} subtitle`, inset.subtitle],
+          [`${inset.id} id`, inset.id],
+          [`${inset.id} image`, inset.image],
         ]),
         ...map.waypoints.flatMap((waypoint): Array<[string, string | undefined]> => [
           [`${waypoint.id} name`, waypoint.name],
@@ -321,6 +407,82 @@ describe('Act map Tactician and Grimoire links', () => {
   });
 });
 
+const RASTER_SRC = /^\.\/maps\/[a-z0-9-]+\.webp$/;
+
+describe('Act map raster assets', () => {
+  it('positions every raster base map inside the viewBox with a relative WebP path', () => {
+    for (const map of ACT_MAPS) {
+      const image = map.baseImage;
+      if (!image) continue;
+      expect(image.src, map.act).toMatch(RASTER_SRC);
+      expect(image.width, map.act).toBeGreaterThan(0);
+      expect(image.height, map.act).toBeGreaterThan(0);
+      expect(image.x >= 0 && image.y >= 0, map.act).toBe(true);
+      expect(image.x + image.width <= map.viewBox.width, map.act).toBe(true);
+      expect(image.y + image.height <= map.viewBox.height, map.act).toBe(true);
+    }
+  });
+
+  it('uses relative WebP paths for raster insets', () => {
+    for (const map of ACT_MAPS) {
+      for (const inset of map.insets) {
+        if (inset.image !== undefined) expect(inset.image, inset.id).toMatch(RASTER_SRC);
+      }
+    }
+  });
+});
+
+describe('Act map raster assets on disk', () => {
+  const assetPath = (src: string) => path.join(MAPS_DIR, path.basename(src));
+  const expectFile = (src: string, label: string) => {
+    expect(src, label).toMatch(RASTER_SRC);
+    const stats = statSync(assetPath(src), { throwIfNoEntry: false });
+    expect(stats?.isFile(), `${label}: ${src} missing in public/maps`).toBe(true);
+    expect(stats?.size ?? 0, `${label}: ${src} is empty`).toBeGreaterThan(0);
+  };
+
+  it('gives every complete act a base image that exists, non-empty, under public/maps', () => {
+    for (const map of completeMaps()) {
+      expect(map.baseImage, `${map.act} baseImage`).toBeDefined();
+      expectFile(map.baseImage?.src as string, `${map.act} baseImage`);
+    }
+  });
+
+  it('gives every inset an existing raster image and a positive inner map region', () => {
+    for (const map of completeMaps()) {
+      for (const inset of map.insets) {
+        expect(inset.image, `${inset.id} image`).toBeDefined();
+        expectFile(inset.image as string, inset.id);
+        expect(inset.width > 8, `${inset.id} width`).toBe(true);
+        expect(inset.height > 34, `${inset.id} height`).toBe(true);
+      }
+    }
+  });
+});
+
+describe('Act map in-game coordinates', () => {
+  it('formats every defined marker and waypoint coordinate as X:<int>, Y:<int>', () => {
+    for (const map of ACT_MAPS) {
+      for (const point of [...map.markers, ...map.waypoints]) {
+        if (point.coordinates === undefined) continue;
+        expect(point.coordinates, point.id).toMatch(COORDINATE_FORMAT);
+      }
+    }
+  });
+
+  it('populates coordinates on at least 70% of overworld markers in every complete act', () => {
+    for (const map of completeMaps()) {
+      const overworld = map.markers.filter((marker) => marker.insetId === undefined);
+      expect(overworld.length, map.act).toBeGreaterThan(0);
+      const withCoordinates = overworld.filter((marker) => marker.coordinates !== undefined);
+      expect(
+        withCoordinates.length / overworld.length,
+        `${map.act}: ${withCoordinates.length}/${overworld.length} overworld markers have coordinates`,
+      ).toBeGreaterThanOrEqual(0.7);
+    }
+  });
+});
+
 describe('Act map geometry', () => {
   it('places every marker, waypoint, label and inset strictly inside the viewBox', () => {
     for (const map of ACT_MAPS) {
@@ -393,6 +555,44 @@ describe('Act map geometry', () => {
           const inside = pin.x >= box.minX && pin.x <= box.maxX && pin.y >= box.minY && pin.y <= box.maxY;
           expect(inside, `${pin.id} (${pin.x}, ${pin.y}) outside ${zone.id}`).toBe(true);
         }
+      }
+    }
+  });
+
+  it('keeps every overworld marker and waypoint strictly inside its zone\'s true curved outline', () => {
+    for (const map of completeMaps()) {
+      const zonesById = new Map(map.zones.map((zone) => [zone.id, zone]));
+      for (const pin of [...map.markers, ...map.waypoints]) {
+        const zone = zonesById.get(pin.zoneId);
+        if (!zone || zone.inset) continue;
+        const outline = samplePath(zone.polygon);
+        expect(outline.length, zone.id).toBeGreaterThan(2);
+        expect(pointInPolygon(pin.x, pin.y, outline), `${pin.id} (${pin.x}, ${pin.y}) outside ${zone.id} outline`).toBe(
+          true,
+        );
+      }
+    }
+  });
+
+  it('keeps every inset zone outline and inset marker strictly inside the inset inner map region', () => {
+    for (const map of completeMaps()) {
+      const insetByZone = new Map(map.insets.map((inset) => [inset.zoneId, inset]));
+      const insetById = new Map(map.insets.map((inset) => [inset.id, inset]));
+      for (const zone of map.zones.filter((candidate) => candidate.inset)) {
+        const inset = insetByZone.get(zone.id);
+        expect(inset, zone.id).toBeDefined();
+        if (!inset) continue;
+        for (const [x, y] of samplePath(zone.polygon)) {
+          expect(strictlyInInsetRegion(inset, x, y), `${zone.id} outline point (${x.toFixed(1)}, ${y.toFixed(1)})`).toBe(
+            true,
+          );
+        }
+      }
+      for (const marker of map.markers.filter((candidate) => candidate.insetId !== undefined)) {
+        const inset = insetById.get(marker.insetId as string);
+        expect(inset, marker.id).toBeDefined();
+        if (!inset) continue;
+        expect(strictlyInInsetRegion(inset, marker.x, marker.y), `${marker.id} (${marker.x}, ${marker.y})`).toBe(true);
       }
     }
   });

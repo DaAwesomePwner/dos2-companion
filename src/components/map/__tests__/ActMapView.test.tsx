@@ -7,6 +7,7 @@ import { TACTICIAN_STEPS_BY_ID } from '../../../data/tactician';
 import { ENTRIES_BY_ID } from '../../../data';
 import { createInitialState, getActiveProfile } from '../../../state/profileStore';
 import { ActMapView, ActMapViewBody, type ActMapViewProps } from '../ActMapView';
+import { MapCanvas, MAX_SCALE, MIN_SCALE, clampView, insetClipId, zoomAround, type MapCanvasProps } from '../MapCanvas';
 
 const noop = () => {};
 
@@ -96,7 +97,7 @@ function blindForbiddenStrings(map: ActMapData = ACT2_MAP): string[] {
 }
 
 function expectBlindSafe(html: string, map: ActMapData = ACT2_MAP) {
-  for (const name of SPOILER_NAMES) expect(html, name).not.toMatch(new RegExp(`\\b${name}\\b`));
+  for (const name of SPOILER_NAMES) expect(html, name).not.toMatch(new RegExp(`\\b${name}\\b`, 'i'));
   for (const text of blindForbiddenStrings(map)) expect(html, text).not.toContain(text);
   expect(html).not.toMatch(/mk-a[1-4]-/);
   // Some step summaries mention Source Masters in general; the per-pin badge and filter label must not.
@@ -107,7 +108,7 @@ function expectBlindSafe(html: string, map: ActMapData = ACT2_MAP) {
 describe('ActMapView — Act II map', () => {
   it('renders the SVG map, every zone, waypoint and marker, the controls bar and the level checklist', () => {
     const html = render('blind');
-    expect(html).toContain('viewBox="0 0 1000 700"');
+    expect(html).toContain(`viewBox="0 0 ${ACT2_MAP.viewBox.width} ${ACT2_MAP.viewBox.height}"`);
     expect(html).toContain(escapeHtml(ACT2_MAP.title));
     for (const zone of ACT2_MAP.zones) {
       expect(html).toContain(escapeHtml(zone.name));
@@ -166,6 +167,18 @@ describe.each(ALL_MAPS.map((map) => [map.act, map] as const))('ActMapView — %s
     }
     expect(html).toContain('Act Progression by Level');
     expect(html).toContain(`0/${map.markers.length}`);
+  });
+
+  it('renders the raster base image and raster canvas class, with no coordinates in Blind mode', () => {
+    const html = render('blind', { selectedAct: act });
+    expect(map.baseImage, act).toBeDefined();
+    expect(html).toContain('map-canvas--raster');
+    expect(html).toContain('<image class="map-canvas__base-image"');
+    expect(html).toContain(`href="${map.baseImage!.src}"`);
+    for (const point of [...map.markers, ...map.waypoints]) {
+      if (point.coordinates) expect(html, point.id).not.toContain(escapeHtml(point.coordinates));
+    }
+    expect(html).not.toMatch(/X:-?\d+.*Y:-?\d+/);
   });
 
   it('keeps the Blind Spoiler Shield intact on the overview and every marker inspector', () => {
@@ -329,5 +342,130 @@ describe('ActMapView per-profile state isolation', () => {
     expect(elementA.type).toBe(ActMapViewBody);
     expect(elementA.key).toBe('profile-a');
     expect(elementB.key).toBe('profile-b');
+  });
+});
+
+describe('MapCanvas — raster base maps and insets', () => {
+  /** Act II re-dressed as a raster map, with every inset given its own clipped minimap. */
+  const RASTER_MAP: ActMapData = {
+    ...ACT2_MAP,
+    baseImage: {
+      src: './maps/act2-test-base.webp',
+      x: 0,
+      y: 0,
+      width: ACT2_MAP.viewBox.width,
+      height: ACT2_MAP.viewBox.height,
+    },
+    terrain: [
+      { id: 't-a2-test-landmass', kind: 'landmass', d: 'M 50 50 L 950 50 L 950 700 L 50 700 Z' },
+      { id: 't-a2-test-label', kind: 'label', x: 500, y: 350, text: 'Reaper’s Coast' },
+    ],
+    insets: ACT2_MAP.insets.map((inset) => ({ ...inset, image: `./maps/${inset.id}.webp` })),
+  };
+
+  function renderCanvas(actMap: ActMapData, overrides: Partial<MapCanvasProps> = {}) {
+    const props: MapCanvasProps = {
+      actMap,
+      markers: actMap.markers,
+      profile: getActiveProfile(createInitialState()),
+      spoilerMode: 'blind',
+      entriesById: ENTRIES_BY_ID,
+      partyLevel: null,
+      showZones: true,
+      showWaypoints: true,
+      focusZoneId: null,
+      selectedMarkerId: null,
+      selectedZoneId: null,
+      onSelectMarker: noop,
+      onSelectZone: noop,
+      onClearSelection: noop,
+      ...overrides,
+    };
+    return renderToStaticMarkup(<MapCanvas {...props} />);
+  }
+
+  it('keeps legacy maps purely vector, with schematic terrain and no raster images', () => {
+    // Act II stripped back to a schematic map: no raster base or insets, one landmass outline.
+    const { baseImage: _base, ...vectorAct2 } = ACT2_MAP;
+    const legacyMap: ActMapData = {
+      ...vectorAct2,
+      terrain: [{ id: 't-a2-test-landmass', kind: 'landmass', d: 'M 50 50 L 950 50 L 950 700 L 50 700 Z' }],
+      insets: ACT2_MAP.insets.map(({ image: _image, ...inset }) => inset),
+    };
+    const html = renderCanvas(legacyMap);
+    expect(html).not.toContain('map-canvas--raster');
+    expect(html).not.toContain('<image');
+    expect(html).not.toContain('<clipPath');
+    expect(html).toContain('class="map-terrain map-terrain--landmass"');
+    expect(html).toContain('fill="url(#act-map-ocean)"');
+  });
+
+  it('draws the base image behind the grid, zones, waypoints and markers', () => {
+    const html = renderCanvas(RASTER_MAP);
+    expect(html).toContain('class="map-canvas map-canvas--raster"');
+    const base = RASTER_MAP.baseImage!;
+    expect(html).toContain(
+      `<image class="map-canvas__base-image" href="${base.src}" x="${base.x}" y="${base.y}" width="${base.width}" height="${base.height}" preserveAspectRatio="xMidYMid meet" pointer-events="none"></image>`,
+    );
+    const baseAt = html.indexOf('map-canvas__base-image');
+    expect(baseAt).toBeGreaterThan(html.indexOf('class="map-canvas__world"'));
+    expect(baseAt).toBeLessThan(html.indexOf('class="map-canvas__grid"'));
+    expect(baseAt).toBeLessThan(html.indexOf('class="map-canvas__zones"'));
+    expect(baseAt).toBeLessThan(html.indexOf('class="map-canvas__waypoints"'));
+    expect(baseAt).toBeLessThan(html.indexOf('class="map-canvas__markers"'));
+    expect(html).toContain('fill="#04070d"');
+    expect(html).not.toContain('url(#act-map-ocean)');
+  });
+
+  it('skips schematic terrain shapes but keeps labels on raster maps', () => {
+    const html = renderCanvas(RASTER_MAP);
+    expect(RASTER_MAP.terrain.some((candidate) => candidate.kind === 'landmass')).toBe(true);
+    expect(html).not.toContain('class="map-terrain ');
+    expect(html).not.toContain('M 50 50 L 950 50');
+    const labels = RASTER_MAP.terrain.filter((candidate) => candidate.kind === 'label');
+    expect(labels.length).toBeGreaterThan(0);
+    for (const feature of labels) {
+      expect(html).toContain(escapeHtml(feature.text!));
+    }
+    expect(html.match(/data-marker-kind="/g)?.length).toBe(RASTER_MAP.markers.length);
+  });
+
+  it('syncs the svg aspect-ratio style to non-10:7 map viewBoxes', () => {
+    const html = renderCanvas({ ...RASTER_MAP, viewBox: { width: 1000, height: 1000 } });
+    expect(html).toContain('style="aspect-ratio:1000 / 1000"');
+  });
+
+  it('clips each raster inset to its inner map region, under the inset zone', () => {
+    const html = renderCanvas(RASTER_MAP);
+    for (const inset of RASTER_MAP.insets) {
+      const clipId = insetClipId(inset);
+      expect(clipId).toBe(`map-inset-clip-${inset.id}`);
+      const region = `x="${inset.x + 4}" y="${inset.y + 30}" width="${inset.width - 8}" height="${inset.height - 34}"`;
+      expect(html).toContain(`<clipPath id="${clipId}"><rect ${region} rx="3"></rect></clipPath>`);
+      expect(html).toContain(
+        `<image class="map-inset__image" href="${inset.image}" ${region} preserveAspectRatio="xMidYMid meet" clip-path="url(#${clipId})"></image>`,
+      );
+      const zone = RASTER_MAP.zones.find((candidate) => candidate.id === inset.zoneId)!;
+      const imageAt = html.indexOf(`href="${inset.image}"`);
+      expect(imageAt).toBeLessThan(html.indexOf(`aria-label="${escapeHtml(zone.name)},`));
+    }
+  });
+
+  it('keeps raster maps inside the Blind Spoiler Shield', () => {
+    const html = renderCanvas(RASTER_MAP);
+    expectBlindSafe(html, RASTER_MAP);
+    expect(html).not.toMatch(/ts-a[1-4]-/);
+  });
+
+  it('clamps zoom to 6×', () => {
+    expect(MAX_SCALE).toBe(6);
+    const { width, height } = RASTER_MAP.viewBox;
+    expect(clampView({ scale: 12, tx: 0, ty: 0 }, width, height).scale).toBe(MAX_SCALE);
+    expect(clampView({ scale: 0.2, tx: 0, ty: 0 }, width, height).scale).toBe(MIN_SCALE);
+    const zoomed = zoomAround({ scale: 5, tx: 0, ty: 0 }, 5 * 1.4, width / 2, height / 2, width, height);
+    expect(zoomed.scale).toBe(MAX_SCALE);
+    expect(zoomed.tx).toBeLessThanOrEqual(0);
+    expect(zoomed.tx).toBeGreaterThanOrEqual(width - width * MAX_SCALE);
+    expect(zoomAround({ scale: 4, tx: 0, ty: 0 }, 5, 0, 0, width, height).scale).toBe(5);
   });
 });

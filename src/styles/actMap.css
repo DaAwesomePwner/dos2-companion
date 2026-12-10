@@ -951,6 +951,119 @@
   }
 }
 
+/* --------------------------------------------------------------------------
+   Raster base maps (exact in-game minimaps under the SVG overlays)
+   -------------------------------------------------------------------------- */
+.map-canvas--raster {
+  /* Deep obsidian that melts into the black vignette edges of in-game minimaps. */
+  background: #04070d;
+}
+
+.map-canvas--raster .map-canvas__ocean {
+  fill: #04070d;
+}
+
+.map-canvas__base-image,
+.map-inset__image {
+  pointer-events: none;
+  image-rendering: auto;
+}
+
+.map-canvas--raster .map-canvas__grid {
+  opacity: 0.14;
+}
+
+/* Translucent zone tints so the real terrain stays readable underneath. */
+.map-canvas--raster .map-zone__shape {
+  fill-opacity: 0.13;
+  stroke-opacity: 0.92;
+  stroke-width: 1.6;
+}
+
+.map-canvas--raster .map-zone--ready .map-zone__shape {
+  fill-opacity: 0.2;
+  stroke-opacity: 1;
+  stroke-width: 2.1;
+}
+
+.map-canvas--raster .map-zone--below .map-zone__shape {
+  fill-opacity: 0.06;
+  stroke-opacity: 0.55;
+}
+
+.map-canvas--raster .map-zone--above .map-zone__shape {
+  fill-opacity: 0.05;
+  stroke-opacity: 0.65;
+}
+
+.map-canvas--raster .map-zone--hover .map-zone__shape,
+.map-canvas--raster .map-zone:focus-visible .map-zone__shape {
+  fill-opacity: 0.24;
+  stroke-opacity: 1;
+  stroke-width: 2.3;
+}
+
+.map-canvas--raster .map-zone--selected .map-zone__shape {
+  fill-opacity: 0.28;
+  stroke-opacity: 1;
+  stroke-width: 2.8;
+}
+
+/* Dark, high-contrast labels that read over bright sand, snow and lava. */
+.map-canvas--raster .map-zone__name-bg {
+  fill: rgba(4, 7, 13, 0.88);
+  stroke: rgba(245, 191, 78, 0.28);
+  stroke-width: 0.6;
+}
+
+.map-canvas--raster .map-zone__pill {
+  fill: color-mix(in srgb, var(--zone-color) 18%, #04070d);
+  fill-opacity: 0.94;
+  stroke-width: 1;
+}
+
+.map-canvas--raster .map-zone__name,
+.map-canvas--raster .map-zone__pill-text {
+  paint-order: stroke;
+  stroke: rgba(4, 7, 13, 0.85);
+  stroke-width: 1.6px;
+  stroke-linejoin: round;
+}
+
+.map-canvas--raster .map-terrain-label text {
+  fill: rgba(241, 245, 249, 0.78);
+  paint-order: stroke;
+  stroke: rgba(4, 7, 13, 0.85);
+  stroke-width: 2.4px;
+  stroke-linejoin: round;
+}
+
+/* Crisp dark halos so pins and waypoint diamonds pop on any terrain colour. */
+.map-canvas--raster .map-marker,
+.map-canvas--raster .map-waypoint {
+  filter: drop-shadow(0 0 1.2px rgba(0, 0, 0, 0.95)) drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.75));
+}
+
+/* Raster insets */
+.map-inset__image-backing {
+  fill: #04070d;
+  stroke: rgba(245, 191, 78, 0.22);
+  stroke-width: 0.8;
+}
+
+.map-canvas--raster .map-inset__frame {
+  fill: rgba(4, 7, 13, 0.96);
+  stroke: rgba(245, 191, 78, 0.7);
+}
+
+.map-canvas--raster .map-inset__title {
+  fill: var(--gold-bright);
+}
+
+.map-canvas--raster .map-inset__subtitle {
+  fill: rgba(226, 232, 240, 0.78);
+}
+
 /* Frame, ticks and compass */
 .map-canvas__border {
   fill: none;
