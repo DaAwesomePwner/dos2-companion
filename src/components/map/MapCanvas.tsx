@@ -227,7 +227,9 @@ export function MapCanvas(props: MapCanvasProps) {
       if (rect.width === 0 || rect.height === 0) return;
       const px = ((event.clientX - rect.left) / rect.width) * width;
       const py = ((event.clientY - rect.top) / rect.height) * height;
-      const factor = Math.exp(-event.deltaY * 0.0015);
+      const deltaPx =
+        event.deltaMode === 1 ? event.deltaY * 28 : event.deltaMode === 2 ? event.deltaY * rect.height : event.deltaY;
+      const factor = Math.exp(-deltaPx * 0.0015);
       setView((current) => zoomAround(current, current.scale * factor, px, py, width, height));
     };
     svg.addEventListener('wheel', onWheel, { passive: false });
@@ -282,6 +284,10 @@ export function MapCanvas(props: MapCanvasProps) {
   const handlePointerMove = (event: ReactPointerEvent<SVGSVGElement>) => {
     const drag = dragRef.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
+    if (event.pointerType === 'mouse' && (event.buttons & 1) === 0) {
+      endDrag(event);
+      return;
+    }
     const dxPx = event.clientX - drag.startX;
     const dyPx = event.clientY - drag.startY;
     if (!drag.moved) {
@@ -302,15 +308,17 @@ export function MapCanvas(props: MapCanvasProps) {
   const endDrag = (event: ReactPointerEvent<SVGSVGElement>) => {
     const drag = dragRef.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
+    dragRef.current = null;
+    setDragging(false);
     if (drag.moved) {
       suppressClickRef.current = true;
       window.setTimeout(() => {
         suppressClickRef.current = false;
       }, 0);
-      event.currentTarget.releasePointerCapture?.(event.pointerId);
+      if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
+        event.currentTarget.releasePointerCapture?.(event.pointerId);
+      }
     }
-    dragRef.current = null;
-    setDragging(false);
   };
 
   const guarded = (action: () => void) => () => {
@@ -641,6 +649,7 @@ export function MapCanvas(props: MapCanvasProps) {
         onPointerMove={handlePointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
+        onLostPointerCapture={endDrag}
       >
         <defs>
           <radialGradient id="act-map-ocean" cx="50%" cy="46%" r="75%">
