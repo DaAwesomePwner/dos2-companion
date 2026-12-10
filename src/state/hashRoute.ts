@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
+import type { ActId } from '../types/grimoire';
 
 /**
  * Hash-based routing for the static GitHub Pages build (`base: './'`), so every page is
@@ -7,16 +8,28 @@ import { useCallback, useMemo, useSyncExternalStore } from 'react';
  *   #/                    → Completionist Grimoire (also '', '#', unknown paths)
  *   #/tactician           → Tactician Guide, walkthrough section
  *   #/tactician/builds    → Tactician Guide, builds & party comps section
+ *   #/map                 → Act Maps, act picker
+ *   #/map/act1 … act4     → Act Maps, one act's map
  */
 export type TacticianRouteSection = 'walkthrough' | 'builds';
 
 export type HashRoute =
   | { page: 'grimoire' }
-  | { page: 'tactician'; section: TacticianRouteSection };
+  | { page: 'tactician'; section: TacticianRouteSection }
+  | { page: 'map'; act?: ActId };
 
 export type AppPage = HashRoute['page'];
 
 export const GRIMOIRE_ROUTE: HashRoute = { page: 'grimoire' };
+export const MAP_ROUTE: HashRoute = { page: 'map' };
+
+const MAP_ACT_IDS: readonly ActId[] = ['act1', 'act2', 'act3', 'act4'];
+const MAP_ACT_TITLES: Record<ActId, string> = {
+  act1: 'Act I Map',
+  act2: 'Act II Map',
+  act3: 'Act III Map',
+  act4: 'Act IV Map',
+};
 
 const BASE_DOCUMENT_TITLE = 'Rivellon Completionist Grimoire — DOS2: Definitive Edition';
 
@@ -28,6 +41,11 @@ export function parseHashRoute(hash: string): HashRoute {
     .map((segment) => segment.trim().toLowerCase())
     .filter((segment) => segment.length > 0);
 
+  if (segments[0] === 'map') {
+    const act = MAP_ACT_IDS.find((id) => id === segments[1]);
+    // Unknown act segment: still the maps page, landing on the act picker.
+    return act ? { page: 'map', act } : MAP_ROUTE;
+  }
   if (segments[0] !== 'tactician') return GRIMOIRE_ROUTE;
   if (segments.length === 1 || segments[1] === 'walkthrough') {
     return { page: 'tactician', section: 'walkthrough' };
@@ -40,10 +58,14 @@ export function parseHashRoute(hash: string): HashRoute {
 /** Canonical hash for a route; `parseHashRoute(formatHashRoute(r))` round-trips. */
 export function formatHashRoute(route: HashRoute): string {
   if (route.page === 'grimoire') return '#/';
+  if (route.page === 'map') return route.act ? `#/map/${route.act}` : '#/map';
   return route.section === 'builds' ? '#/tactician/builds' : '#/tactician';
 }
 
 export function getRouteDocumentTitle(route: HashRoute): string {
+  if (route.page === 'map') {
+    return `${route.act ? MAP_ACT_TITLES[route.act] : 'Act Maps'} · Rivellon Grimoire`;
+  }
   if (route.page === 'tactician') {
     return route.section === 'builds'
       ? 'Builds & Party Comps · Tactician Guide · Rivellon Grimoire'
@@ -73,6 +95,12 @@ export function getPageNavItems(route: HashRoute): PageNavItem[] {
       label: 'Tactician Guide',
       href: formatHashRoute({ page: 'tactician', section: 'walkthrough' }),
       current: route.page === 'tactician',
+    },
+    {
+      page: 'map',
+      label: 'Act Maps',
+      href: formatHashRoute(MAP_ROUTE),
+      current: route.page === 'map',
     },
   ];
 }

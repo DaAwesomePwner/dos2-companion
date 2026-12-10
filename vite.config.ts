@@ -19,6 +19,9 @@ export default defineConfig({
           if (id.includes('/src/data/tactician/') || id.includes('\\src\\data\\tactician\\')) {
             return 'data-tactician';
           }
+          if (id.includes('/src/data/maps/') || id.includes('\\src\\data\\maps\\')) {
+            return 'data-maps';
+          }
           return undefined;
         },
       },
