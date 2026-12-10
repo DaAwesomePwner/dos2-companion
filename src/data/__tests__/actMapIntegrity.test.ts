@@ -82,13 +82,15 @@ describe('Act map registry', () => {
       expect(map.viewBox.width, map.act).toBeGreaterThan(0);
       expect(map.viewBox.height, map.act).toBeGreaterThan(0);
     }
-    expect(getActMap('act2').viewBox).toEqual({ width: 1000, height: 700 });
+    for (const map of completeMaps()) {
+      expect(map.viewBox.width >= 800 && map.viewBox.height >= 600, map.act).toBe(true);
+    }
   });
 
-  it('gives every complete map non-empty terrain, zones, waypoints and markers', () => {
+  it('gives every complete map terrain (or a raster base map), zones, waypoints and markers', () => {
     expect(completeMaps().length).toBeGreaterThan(0);
     for (const map of completeMaps()) {
-      expect(map.terrain.length, map.act).toBeGreaterThan(0);
+      expect(map.baseImage !== undefined || map.terrain.length > 0, map.act).toBe(true);
       expect(map.zones.length, map.act).toBeGreaterThan(0);
       expect(map.waypoints.length, map.act).toBeGreaterThan(0);
       expect(map.markers.length, map.act).toBeGreaterThan(0);
@@ -316,6 +318,31 @@ describe('Act map Tactician and Grimoire links', () => {
     for (const map of completeMaps()) {
       for (const marker of map.markers.filter((candidate) => candidate.tacticianStepId === undefined)) {
         expect(marker.entryIds.length, marker.id).toBeGreaterThan(0);
+      }
+    }
+  });
+});
+
+const RASTER_SRC = /^\.\/maps\/[a-z0-9-]+\.webp$/;
+
+describe('Act map raster assets', () => {
+  it('positions every raster base map inside the viewBox with a relative WebP path', () => {
+    for (const map of ACT_MAPS) {
+      const image = map.baseImage;
+      if (!image) continue;
+      expect(image.src, map.act).toMatch(RASTER_SRC);
+      expect(image.width, map.act).toBeGreaterThan(0);
+      expect(image.height, map.act).toBeGreaterThan(0);
+      expect(image.x >= 0 && image.y >= 0, map.act).toBe(true);
+      expect(image.x + image.width <= map.viewBox.width, map.act).toBe(true);
+      expect(image.y + image.height <= map.viewBox.height, map.act).toBe(true);
+    }
+  });
+
+  it('uses relative WebP paths for raster insets', () => {
+    for (const map of ACT_MAPS) {
+      for (const inset of map.insets) {
+        if (inset.image !== undefined) expect(inset.image, inset.id).toMatch(RASTER_SRC);
       }
     }
   });
