@@ -167,14 +167,13 @@ export function markerMatchesSearch(
     zone?.name,
     zone?.shortName,
     ...(step?.combatTips ?? []),
-    ...entries.map((entry) => entry.title),
   ];
 
   if (spoilerMode !== 'blind') {
     const details = getVisibleMarkerDetails(marker, spoilerMode, step);
     parts.push(details.hint, details.coordinates);
     if (details.sourceMaster) parts.push('source master');
-    for (const entry of entries) parts.push(entry.hint, entry.coordinates);
+    for (const entry of entries) parts.push(entry.title, entry.hint, entry.coordinates);
     if (spoilerMode === 'walkthrough') {
       parts.push(...(details.spoilerDetails ?? []));
       for (const entry of entries) parts.push(...entry.walkthrough);

@@ -301,7 +301,7 @@ describe('markerMatchesSearch', () => {
   });
 
   it('searches always-visible fields case-insensitively in blind mode', () => {
-    for (const q of ['gate fight', 'OLD QUAY', 'tough brawl', 'boss', 'driftwood shore', 'dws', 'kite the', 'lost amulet']) {
+    for (const q of ['gate fight', 'OLD QUAY', 'tough brawl', 'boss', 'driftwood shore', 'dws', 'kite the']) {
       expect(search(q, 'blind')).toBe(true);
     }
     expect(search('  gate  ', 'blind')).toBe(true);
@@ -315,7 +315,7 @@ describe('markerMatchesSearch', () => {
   });
 
   it('does not leak hint-tier text in blind mode', () => {
-    for (const q of ['markerhintword', 'stephintword', 'x:12', 'source master', 'entryhintword', 'x:99']) {
+    for (const q of ['markerhintword', 'stephintword', 'x:12', 'source master', 'lost amulet', 'entryhintword', 'x:99']) {
       expect(search(q, 'blind')).toBe(false);
     }
   });
@@ -326,7 +326,7 @@ describe('markerMatchesSearch', () => {
   });
 
   it('searches hint-tier text at hint but not walkthrough-tier text', () => {
-    for (const q of ['markerhintword', 'x:12', 'source master', 'entryhintword', 'x:99']) {
+    for (const q of ['markerhintword', 'x:12', 'source master', 'lost amulet', 'entryhintword', 'x:99']) {
       expect(search(q, 'hint')).toBe(true);
     }
     expect(search('plotname', 'hint')).toBe(false);
@@ -353,6 +353,8 @@ describe('markerMatchesSearch', () => {
     expect(run('source master', 'hint')).toBe(true);
     expect(run('undertavern', 'blind')).toBe(false);
     expect(run('undertavern', 'hint')).toBe(true);
+    expect(run('mordus', 'blind')).toBe(false);
+    expect(run('mordus', 'hint')).toBe(true);
     expect(run('akaim', 'blind')).toBe(false);
     expect(run('akaim', 'hint')).toBe(false);
     expect(run('akaim', 'walkthrough')).toBe(true);
