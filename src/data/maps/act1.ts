@@ -490,7 +490,7 @@ const STEP_MARKERS: MapMarker[] = [
   stepMarker('ts-a1-kniles', { ...DUNGEON, x: 522, y: 842 }),
   stepMarker('ts-a1-dungeon-boat-dock', { ...DUNGEON, x: 512, y: 896 }),
   // Gate, keep & harbour
-  stepMarker('ts-a1-gate-commanders', { ...CASTLE, x: 306, y: 390, coordinates: 'X:275, Y:190' }),
+  stepMarker('ts-a1-gate-commanders', { ...GHETTO, x: 168, y: 384, coordinates: 'X:188, Y:220' }),
   stepMarker('ts-a1-orivand', { ...CASTLE, x: 316, y: 492, coordinates: 'X:282, Y:130' }),
   stepMarker('ts-a1-harbour-interrogation', { ...CASTLE, x: 356, y: 338, coordinates: 'X:306, Y:221' }),
   stepMarker('ts-a1-escape-fort-joy', { ...CASTLE, x: 366, y: 456, coordinates: 'X:312, Y:152' }),
