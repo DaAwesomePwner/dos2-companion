@@ -265,8 +265,8 @@ const INSETS: MapInsetBox[] = [
     y: 555,
     width: 250,
     height: 122,
-    anchorX: 922,
-    anchorY: 285,
+    anchorX: 924,
+    anchorY: 152,
     zoneId: 'z-a1-lady-vengeance',
   },
 ];
@@ -371,7 +371,7 @@ const ZONES: MapZone[] = [
     ]),
     labelX: 540,
     labelY: 490,
-    summary: 'A hidden refuge south of the marshes, and the ruins of an old castle on the road toward it.',
+    summary: 'A hidden Seeker refuge south of the marshes where you can heal, trade and plan the assault on the harbour.',
     warning: 'A Magister squad holds the ruined castle at Level 5–6 — arrive rested.',
   },
   {
@@ -470,7 +470,7 @@ const WAYPOINTS: MapWaypoint[] = [
   { id: 'wp-a1-sanctuary-of-amadia', name: 'Sanctuary of Amadia', zoneId: 'z-a1-sanctuary', x: 470, y: 470, level: 5 },
   { id: 'wp-a1-gargoyles-maze', name: 'Gargoyle’s Maze', zoneId: 'z-a1-gargoyle-maze', x: 680, y: 450, level: 6 },
   { id: 'wp-a1-dragon-beach', name: 'Hollow Marshes — Dragon Beach', zoneId: 'z-a1-hollow-marshes', x: 785, y: 95, level: 7 },
-  { id: 'wp-a1-abandoned-camp', name: 'Abandoned Camp', zoneId: 'z-a1-abandoned-camp', x: 875, y: 265, level: 7 },
+  { id: 'wp-a1-abandoned-camp', name: 'Abandoned Camp', zoneId: 'z-a1-abandoned-camp', x: 875, y: 322, level: 7 },
 ];
 
 // ---------------------------------------------------------------------------
@@ -574,7 +574,7 @@ const STEP_MARKERS: MapMarker[] = [
   // Sanctuary & Hollow Marshes
   stepMarker('ts-a1-sanctuary-arrival', { zoneId: 'z-a1-sanctuary', x: 500, y: 440, kind: 'hub' }),
   stepMarker('ts-a1-marsh-voidwoken-undead', { ...MARSHES, x: 530, y: 320 }),
-  stepMarker('ts-a1-ruined-castle-skirmish', { zoneId: 'z-a1-sanctuary', x: 590, y: 460 }),
+  stepMarker('ts-a1-ruined-castle-skirmish', { zoneId: 'z-a1-braccus-vault', x: 545, y: 118 }),
   stepMarker('ts-a1-voidwoken-deep-dweller', { ...MARSHES, x: 650, y: 290 }),
   stepMarker('ts-a1-braccus-vault', {
     zoneId: 'z-a1-braccus-vault',
@@ -604,8 +604,8 @@ const STEP_MARKERS: MapMarker[] = [
   }),
   stepMarker('ts-a1-slane-choice', { ...MARSHES, x: 780, y: 135 }),
   // Abandoned camp & harbour
-  stepMarker('ts-a1-shriekers', { zoneId: 'z-a1-abandoned-camp', x: 860, y: 215 }),
-  stepMarker('ts-a1-alexandar', { zoneId: 'z-a1-abandoned-camp', x: 905, y: 330 }),
+  stepMarker('ts-a1-shriekers', { zoneId: 'z-a1-abandoned-camp', x: 876, y: 232 }),
+  stepMarker('ts-a1-alexandar', { zoneId: 'z-a1-abandoned-camp', x: 888, y: 134 }),
   // Lady Vengeance (inset)
   stepMarker('ts-a1-lady-vengeance-prep', { ...VENGEANCE, x: 815, y: 618 }),
   stepMarker('ts-a1-lady-vengeance-departure', { ...VENGEANCE, x: 905, y: 618 }),
@@ -653,8 +653,8 @@ const LANDMARK_MARKERS: MapMarker[] = [
     kind: 'quest',
     title: 'Shattered Coastal Watchtower',
     subtitle: 'Northeastern Coast — Broken Tower',
-    x: 882,
-    y: 130,
+    x: 848,
+    y: 182,
     level: { min: 6, max: 7 },
     danger: 'low',
     priority: 'optional',
@@ -671,7 +671,7 @@ const LANDMARK_MARKERS: MapMarker[] = [
     title: 'Buried Pirate Stash',
     subtitle: 'Northeastern Coast — Near the Abandoned Camp',
     x: 848,
-    y: 168,
+    y: 282,
     level: { min: 7, max: 8 },
     danger: 'moderate',
     priority: 'optional',
