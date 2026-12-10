@@ -403,6 +403,11 @@ describe('MapCanvas — raster base maps and insets', () => {
     expect(html.match(/data-marker-kind="/g)?.length).toBe(RASTER_MAP.markers.length);
   });
 
+  it('syncs the svg aspect-ratio style to non-10:7 map viewBoxes', () => {
+    const html = renderCanvas({ ...RASTER_MAP, viewBox: { width: 1000, height: 1000 } });
+    expect(html).toContain('style="aspect-ratio:1000 / 1000"');
+  });
+
   it('clips each raster inset to its inner map region, under the inset zone', () => {
     const html = renderCanvas(RASTER_MAP);
     for (const inset of RASTER_MAP.insets) {

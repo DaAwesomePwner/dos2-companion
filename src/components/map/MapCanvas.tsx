@@ -678,6 +678,7 @@ export function MapCanvas(props: MapCanvasProps) {
         ref={svgRef}
         className="map-canvas__svg"
         viewBox={`0 0 ${width} ${height}`}
+        style={{ aspectRatio: `${width} / ${height}` }}
         role="group"
         aria-label={`${actMap.title} map. Drag to pan, scroll or use the zoom buttons to zoom.`}
         onPointerDown={handlePointerDown}
