@@ -15,9 +15,9 @@ export function quest(id: string, flags: Attrs, ...states: string[]) {
     node('Quest', flags, ...states.map((Status) => node('ActivatedState', { Status })))));
 }
 
-export function defaultGlobals() {
+export function defaultGlobals(experience = 2_236_300) {
   return [
-    characters({ InParty: true, Experience: 2_236_300, MaxMpOverride: 3 },
+    characters({ InParty: true, Experience: experience, MaxMpOverride: 3 },
       node('PlayerData', {}, node('PlayerCustomData', { OriginName: 'Sebille', Name: 'Synthetic' })),
       node('Tags', {}, node('Tag', { Object: 'AVATAR' }), node('Tag', { Object: 'SCHOLAR' })),
       node('SkillManager', {}, node('Skills', { MapKey: 'Target_Bless', IsLearned: true }))),
