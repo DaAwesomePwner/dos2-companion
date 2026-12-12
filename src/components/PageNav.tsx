@@ -26,7 +26,11 @@ export function PageNav({ route }: PageNavProps) {
                 aria-current={item.current ? 'page' : undefined}
               >
                 <Icon size={16} aria-hidden="true" />
-                <span>{item.label}</span>
+                <span>
+                  {item.page === 'grimoire'
+                    ? <><span className="sr-only">Completionist </span>Grimoire</>
+                    : item.label}
+                </span>
               </a>
             </li>
           );

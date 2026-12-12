@@ -9,6 +9,7 @@ import { Recommendations } from './advisor/Recommendations';
 import '../styles/advisor.css';
 
 interface NextUpAdvisorProps {
+  standalone?: boolean;
   act: ActId;
   actLabel: string;
   profile: SaveProfile;
@@ -28,6 +29,7 @@ export function NextUpAdvisor(props: NextUpAdvisorProps) {
 }
 
 function AdvisorPanel({
+  standalone,
   act,
   actLabel,
   profile,
@@ -40,7 +42,7 @@ function AdvisorPanel({
   onOpenPonrTab,
   onOpenSaveSync,
 }: NextUpAdvisorProps) {
-  const [expanded, setExpanded] = useState(Boolean(profile.saveSync));
+  const [expanded, setExpanded] = useState(Boolean(standalone || profile.saveSync));
   const sync = getActSync(act, profile);
   const radar = useMemo(
     () => computeMissablesRadar(act, profile, actEntries, actCutoffs),
@@ -78,7 +80,7 @@ function AdvisorPanel({
           {radar.totalRemainingMissablesInAct > 0 && (
             <span className="badge badge--crimson">
               {radar.totalRemainingMissablesInAct} missable
-              {radar.totalRemainingMissablesInAct === 1 ? '' : 's'} left
+              {radar.totalRemainingMissablesInAct === 1 ? '' : 's'} left for this party
             </span>
           )}
         </button>
