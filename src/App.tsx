@@ -42,6 +42,7 @@ import { HeaderBar } from './components/HeaderBar';
 import { ActRibbon } from './components/ActRibbon';
 import { ProgressDashboard, type GrimoireViewTab } from './components/ProgressDashboard';
 import { FilterBar } from './components/FilterBar';
+import { NextUpAdvisor } from './components/NextUpAdvisor';
 import { EntryCard } from './components/EntryCard';
 import { PonrView } from './components/PonrView';
 import { RelicsView } from './components/RelicsView';
@@ -473,6 +474,20 @@ export default function App() {
               selectedCategory={filters.category}
               onSelectTab={setActiveTab}
               onQuickFilterCategory={handleQuickFilterCategory}
+            />
+
+            <NextUpAdvisor
+              act={selectedAct}
+              spoilerMode={state.globalSpoilerMode}
+              onOpenGuide={() => handleJumpToTactician(selectedAct)}
+              actLabel={actLabel}
+              profile={activeProfile}
+              actEntries={actEntries}
+              actCutoffs={actCutoffs}
+              entriesById={ENTRIES_BY_ID}
+              onJumpToEntry={handleJumpToEntry}
+              onOpenPonrTab={() => setActiveTab('ponr')}
+              onOpenSaveSync={() => setSaveSyncModalOpen(true)}
             />
 
             {activeTab === 'quest-book' && (
