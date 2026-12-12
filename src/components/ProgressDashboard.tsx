@@ -1,229 +1,119 @@
 import {
-  AlertOctagon,
-  Award,
-  BookOpen,
-  Crown,
-  Gem,
-  Trophy,
+  BookOpen, Compass, Footprints, Gem, Hourglass, Layers, Package,
+  ScrollText, Sparkles, Trophy,
 } from 'lucide-react';
-import type { EntryCategory } from '../types/grimoire';
-import { CATEGORY_LABELS } from '../data/meta';
-import { CATEGORY_ORDER, type ProgressStats } from '../state/selectors';
+import { CATEGORY_LABELS, REQUIREMENT_LABELS } from '../data/meta';
+import type { RegionMetadata } from '../types/grimoire';
+import { REMAINING_FILTERS, type ReferenceResults, type ReferenceView } from '../state/reference';
+import { CATEGORY_ORDER, type EntryFilterState, type ProgressStats } from '../state/selectors';
 
-export type GrimoireViewTab = 'quest-book' | 'ponr' | 'relics';
+type GrimoireViewTab = ReferenceView['activeTab'];
 
 interface ProgressDashboardProps {
+  indexOpen: boolean;
   actLabel: string;
   stats: ProgressStats;
-  campaignAchievements: {
-    accountDone: number;
-    accountTotal: number;
-  };
+  campaignAchievements: { accountDone: number; accountTotal: number };
   activeTab: GrimoireViewTab;
   ponrRemainingCount: number;
   setsCount: number;
-  selectedCategory: EntryCategory | 'all';
+  regions: RegionMetadata[];
+  filters: EntryFilterState;
+  categories: ReferenceResults['categories'];
   onSelectTab: (tab: GrimoireViewTab) => void;
-  onQuickFilterCategory: (category: EntryCategory) => void;
+  onChangeFilters: (filters: EntryFilterState) => void;
 }
 
+const CATEGORY_ICONS = {
+  all: Layers, quest: ScrollText, 'unique-item': Gem, achievement: Trophy,
+  skill: Sparkles, collectable: Package, secret: Footprints,
+};
+const REQUIREMENTS = Object.entries(REQUIREMENT_LABELS).sort((a, b) => a[1].localeCompare(b[1]));
+
 export function ProgressDashboard({
-  actLabel,
-  stats,
-  campaignAchievements,
-  activeTab,
-  ponrRemainingCount,
-  setsCount,
-  selectedCategory,
-  onSelectTab,
-  onQuickFilterCategory,
+  indexOpen, actLabel, stats, campaignAchievements, activeTab, ponrRemainingCount, setsCount,
+  filters, regions, categories, onSelectTab, onChangeFilters,
 }: ProgressDashboardProps) {
+  const inBook = activeTab === 'quest-book';
+  const patch = (next: Partial<EntryFilterState>) => onChangeFilters({ ...filters, ...next });
+
   return (
-    <section className="dashboard" aria-label={`${actLabel} Completionist Progress`}>
-      <div className="dashboard__top-grid">
-        <div className="rank-card">
-          <div className="rank-card__header">
-            <div className="rank-card__crest">
-              <Crown size={22} aria-hidden="true" />
-            </div>
-            <div>
-              <span className="rank-card__label">Rivellon Completionist Rank</span>
-              <h2 className="rank-card__title">{stats.rank.title}</h2>
-            </div>
-            <div className="rank-card__percent">{stats.percent}%</div>
+    <aside className="reference-index" aria-label="Grimoire index" data-open={indexOpen} id="reference-index">
+      <div className="index-body">
+        <section aria-label="Categories">
+          <h2>{inBook ? 'Categories' : 'Remaining by category'}</h2>
+          {(['all', ...CATEGORY_ORDER] as const).map(category => {
+            const Icon = CATEGORY_ICONS[category];
+            const remaining = category === 'all' ? stats.remaining : stats.byCategory[category].remaining;
+            return (
+              <button type="button" key={category} aria-pressed={inBook && filters.category === category}
+                onClick={() => {
+                  onChangeFilters(inBook
+                    ? { ...filters, category: filters.category === category ? 'all' : category }
+                    : { ...REMAINING_FILTERS, category });
+                  onSelectTab('quest-book');
+                }}>
+                <Icon size={16} aria-hidden="true" />
+                {category === 'all' ? 'All categories' : CATEGORY_LABELS[category].shortLabel}
+                <small>{inBook ? categories[category] : remaining}</small>
+              </button>
+            );
+          })}
+        </section>
+
+        {inBook && (
+          <section className="index-filters" aria-label="Filter Grimoire entries">
+            <h2>Filters</h2>
+            <select aria-label="Region" value={filters.region}
+              onChange={event => patch({ region: event.target.value as EntryFilterState['region'] })}>
+              <option value="all">All regions</option>
+              {regions.map(region => <option key={region.id} value={region.id}>{region.name}</option>)}
+            </select>
+            <select aria-label="Requirement" value={filters.requirement}
+              onChange={event => patch({ requirement: event.target.value as EntryFilterState['requirement'] })}>
+              <option value="all">Any requirement</option>
+              {REQUIREMENTS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+            </select>
+            <label>
+              <input type="checkbox" checked={filters.achievableOnly}
+                onChange={event => patch({ achievableOnly: event.target.checked })} />
+              Achievable with my party
+            </label>
+            <label>
+              <input type="checkbox" checked={filters.missableOnly}
+                onChange={event => patch({ missableOnly: event.target.checked })} />
+              Missable only
+            </label>
+          </section>
+        )}
+
+        <section aria-label="Grimoire views">
+          <h2>Reference</h2>
+          <button type="button" aria-pressed={activeTab === 'advisor'} onClick={() => onSelectTab('advisor')}>
+            <Compass size={16} aria-hidden="true" /> Try This Next
+          </button>
+          <button type="button" aria-pressed={activeTab === 'ponr'} onClick={() => onSelectTab('ponr')}>
+            <Hourglass size={16} aria-hidden="true" /> Points of no return
+            <small>{ponrRemainingCount}<span className="sr-only"> remaining</span></small>
+          </button>
+          <button type="button" aria-pressed={activeTab === 'relics'} onClick={() => onSelectTab('relics')}>
+            <BookOpen size={16} aria-hidden="true" /> Relic sets <small>{setsCount}</small>
+          </button>
+        </section>
+
+        <section className="index-ledger" aria-label="Steam achievements">
+          <h2>Steam achievements</h2>
+          <div>This save · {actLabel}
+            <span>{stats.achievements.saveDone} / {stats.achievements.saveTotal}</span>
           </div>
-
-          <p className="rank-card__tagline">{stats.rank.tagline}</p>
-
-          <div
-            className="progress-track progress-track--lg"
-            role="progressbar"
-            aria-valuenow={stats.percent}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-label={`${actLabel} overall completion`}
-          >
-            <div className="progress-track__fill" style={{ width: `${stats.percent}%` }} />
+          <div>Account · All acts
+            <span>{campaignAchievements.accountDone} / {campaignAchievements.accountTotal}</span>
           </div>
-
-          <div className="rank-card__counts">
-            <span>
-              <strong className="text-gold">{stats.done}</strong> / {stats.total} sealed
-            </span>
-            <span>
-              <strong>{stats.remaining}</strong> remaining
-            </span>
-            {stats.missed > 0 && (
-              <span className="text-crimson">
-                <strong>{stats.missed}</strong> missed
-              </span>
-            )}
-            {stats.skipped > 0 && (
-              <span className="text-muted">
-                <strong>{stats.skipped}</strong> skipped
-              </span>
-            )}
-          </div>
-        </div>
-
-        <div className="achievement-card">
-          <div className="achievement-card__header">
-            <Trophy size={18} className="text-gold" aria-hidden="true" />
-            <h3>Steam Achievements</h3>
-          </div>
-          <div className="achievement-card__meters">
-            <div className="achievement-meter">
-              <div className="achievement-meter__row">
-                <span>This Save ({actLabel})</span>
-                <strong>
-                  {stats.achievements.saveDone} / {stats.achievements.saveTotal}
-                </strong>
-              </div>
-              <div className="progress-track">
-                <div
-                  className="progress-track__fill progress-track__fill--source"
-                  style={{
-                    width: `${
-                      stats.achievements.saveTotal > 0
-                        ? Math.round(
-                            (stats.achievements.saveDone / stats.achievements.saveTotal) * 100,
-                          )
-                        : 0
-                    }%`,
-                  }}
-                />
-              </div>
-            </div>
-
-            <div className="achievement-meter">
-              <div className="achievement-meter__row">
-                <span>
-                  <Award size={13} aria-hidden="true" /> Account-Wide (All Acts)
-                </span>
-                <strong className="text-gold">
-                  {campaignAchievements.accountDone} / {campaignAchievements.accountTotal}
-                </strong>
-              </div>
-              <div className="progress-track">
-                <div
-                  className="progress-track__fill"
-                  style={{
-                    width: `${
-                      campaignAchievements.accountTotal > 0
-                        ? Math.round(
-                            (campaignAchievements.accountDone / campaignAchievements.accountTotal) *
-                              100,
-                          )
-                        : 0
-                    }%`,
-                  }}
-                />
-              </div>
-            </div>
-          </div>
-          <p className="achievement-card__note">
-            Checking an achievement in any profile auto-syncs to your Account-Wide Steam ledger.
-          </p>
-        </div>
-      </div>
-
-      <div className="category-strip" role="group" aria-label="Progress by category">
-        {CATEGORY_ORDER.map((cat) => {
-          const item = stats.byCategory[cat];
-          const meta = CATEGORY_LABELS[cat];
-          const isSelected = activeTab === 'quest-book' && selectedCategory === cat;
-          return (
-            <button
-              key={cat}
-              type="button"
-              className={`category-tile category-tile--cat-${cat} ${
-                isSelected ? 'category-tile--active' : ''
-              }`}
-              aria-pressed={isSelected}
-              onClick={() => onQuickFilterCategory(cat)}
-              title={`Filter Quest Book to ${meta.label}`}
-            >
-              <div className="category-tile__top">
-                <span className="category-tile__name">{meta.shortLabel}</span>
-                <span className="category-tile__count">
-                  {item.done}/{item.total}
-                </span>
-              </div>
-              <div className="progress-track progress-track--sm">
-                <div className="progress-track__fill" style={{ width: `${item.percent}%` }} />
-              </div>
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="view-tabs" role="tablist" aria-label="Grimoire Views">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'quest-book'}
-          className={`view-tab view-tab--quest-book ${
-            activeTab === 'quest-book' ? 'view-tab--active' : ''
-          }`}
-          onClick={() => onSelectTab('quest-book')}
-        >
-          <BookOpen size={16} aria-hidden="true" />
-          <span>Quest Book</span>
-          <span className="view-tab__badge">{stats.total}</span>
-        </button>
-
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'ponr'}
-          className={`view-tab view-tab--ponr ${activeTab === 'ponr' ? 'view-tab--active' : ''}`}
-          onClick={() => onSelectTab('ponr')}
-        >
-          <AlertOctagon size={16} aria-hidden="true" />
-          <span>Before You Leave</span>
-          <span
-            className={`view-tab__badge ${
-              ponrRemainingCount > 0 ? 'view-tab__badge--crimson' : 'view-tab__badge--emerald'
-            }`}
-          >
-            {ponrRemainingCount} left
-          </span>
-        </button>
-
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'relics'}
-          className={`view-tab view-tab--relics ${
-            activeTab === 'relics' ? 'view-tab--active' : ''
-          }`}
-          onClick={() => onSelectTab('relics')}
-        >
-          <Gem size={16} aria-hidden="true" />
-          <span>Relics &amp; Sets</span>
-          <span className="view-tab__badge view-tab__badge--relic">{setsCount}</span>
+        </section>
+        <button type="button" className="index-toggle" onClick={() => onSelectTab(activeTab)}>
+          {inBook ? `Show ${categories[filters.category]} entries` : 'Close index'}
         </button>
       </div>
-    </section>
+    </aside>
   );
 }

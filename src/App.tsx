@@ -4,13 +4,14 @@ import {
   Suspense,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
   type ReactNode,
 } from 'react';
-import { AlertTriangle, BookOpen, BookOpenCheck, Compass, Lock, Map as MapIcon, RotateCcw } from 'lucide-react';
-import type { ActId, EntryCategory, GrimoireEntry } from './types/grimoire';
+import { AlertTriangle, ArrowLeft, BookOpenCheck, Compass, Lock, Map as MapIcon, RotateCcw } from 'lucide-react';
+import type { ActId, GrimoireEntry } from './types/grimoire';
 import {
   ACT_METADATA,
   CUTOFFS_BY_ACT,
@@ -31,8 +32,6 @@ import {
 } from './state/hashRoute';
 import {
   computeProgressStats,
-  DEFAULT_FILTERS,
-  filterEntries,
   getEntryStatus,
   groupEntriesByCutoff,
   groupEntriesByMultiActSet,
@@ -40,10 +39,12 @@ import {
 } from './state/selectors';
 import { HeaderBar } from './components/HeaderBar';
 import { ActRibbon } from './components/ActRibbon';
-import { ProgressDashboard, type GrimoireViewTab } from './components/ProgressDashboard';
+import { EmptyResults } from './components/reference/EmptyResults';
+import { ACT_LABELS, followProfile, getReferenceResults, type ReferenceView } from './state/reference';
+import { ProgressDashboard } from './components/ProgressDashboard';
 import { FilterBar } from './components/FilterBar';
 import { NextUpAdvisor } from './components/NextUpAdvisor';
-import { EntryCard } from './components/EntryCard';
+import { EntryList } from './components/reference/EntryList';
 import { PonrView } from './components/PonrView';
 import { RelicsView } from './components/RelicsView';
 import { StorageNotice } from './components/StorageNotice';
@@ -55,13 +56,6 @@ import type { TacticianSection } from './components/tactician/TacticianView';
 const SaveSyncModal = lazy(() => import('./components/SaveSyncModal'));
 const TacticianView = lazy(() => import('./components/tactician/TacticianView'));
 const ActMapView = lazy(() => import('./components/map/ActMapView'));
-
-const ACT_ROMAN_LABEL: Record<ActId, string> = {
-  act1: 'Act I',
-  act2: 'Act II',
-  act3: 'Act III',
-  act4: 'Act IV',
-};
 
 const EMPTY_ENTRIES: GrimoireEntry[] = [];
 const getEntryTitle = (entryId: string) => CATALOG_BY_ID.get(entryId)?.title;
@@ -156,30 +150,33 @@ export default function App() {
   const [density, setDensity] = useLayoutDensity();
   const onGrimoire = route.page === 'grimoire';
 
-  const [selectedAct, setSelectedAct] = useState<ActId>(activeProfile.currentAct);
-  const [activeTab, setActiveTab] = useState<GrimoireViewTab>('quest-book');
-  const [savedFilters, setFilters] = useState<EntryFilterState>(DEFAULT_FILTERS);
+  const [previousView, setView] = useState(() => followProfile(activeProfile));
+  const view = followProfile(activeProfile, previousView);
+  if (view !== previousView) setView(view);
+  const { selectedAct, savedFilters, activeTab, highlightedEntryId, scrollRequest } = view;
+  const resultsRef = useRef<HTMLDivElement>(null);
+  const focusResults = useRef(false);
+
+  const setFilters = (savedFilters: EntryFilterState) => {
+    setView(prev => ({ ...prev, savedFilters, scrollRequest: null }));
+  };
+  const selectTab = (activeTab: ReferenceView['activeTab']) => {
+    focusResults.current = true;
+    setView(prev => ({ ...prev, activeTab, indexOpen: false, scrollRequest: null }));
+  };
+
+  // Measure after closing the mobile index so its height does not affect the scroll.
+  useLayoutEffect(() => {
+    if (!focusResults.current) return;
+    focusResults.current = false;
+    const results = resultsRef.current;
+    results?.focus({ preventScroll: true });
+    if (results && results.getBoundingClientRect().top < 0) results.scrollIntoView();
+  }, [view]);
+
   const [saveSyncModalOpen, setSaveSyncModalOpen] = useState(false);
   const [profileModalOpen, setProfileModalOpen] = useState(false);
-  const [highlightedEntryId, setHighlightedEntryId] = useState<string | null>(null);
-  const highlightTimerRef = useRef<number | null>(null);
-  // Pending scroll-into-view for a jumped-to entry; consumed once the Grimoire has rendered it.
-  const [scrollRequest, setScrollRequest] = useState<{ entryId: string } | null>(null);
   const lastPageRef = useRef(route.page);
-
-  // Follow the save's act when the profile is switched or its act is edited elsewhere
-  // (Profiles modal, Tactician). Cross-act jumps change only the view, not the save, so a
-  // jump to another act's entry is never overridden here.
-  const profileActKey = `${activeProfile.id}:${activeProfile.currentAct}`;
-  const [syncedProfileActKey, setSyncedProfileActKey] = useState(profileActKey);
-  if (syncedProfileActKey !== profileActKey) {
-    setSyncedProfileActKey(profileActKey);
-    setScrollRequest(null);
-    if (selectedAct !== activeProfile.currentAct) {
-      setSelectedAct(activeProfile.currentAct);
-      setFilters((prev) => ({ ...prev, region: 'all' }));
-    }
-  }
 
   const content = useActContent(onGrimoire ? selectedAct : null);
   const act = typeof content === 'string' ? null : content;
@@ -196,7 +193,7 @@ export default function App() {
 
   const actRegions = REGIONS_BY_ACT[selectedAct];
   const actCutoffs = CUTOFFS_BY_ACT[selectedAct];
-  const actLabel = ACT_ROMAN_LABEL[selectedAct];
+  const actLabel = ACT_LABELS[selectedAct];
 
   // Grimoire-only derived data is skipped while the Tactician Guide is open.
   const actProgressById = useMemo(() => {
@@ -228,11 +225,11 @@ export default function App() {
     [actEntries, activeProfile, state.accountAchievements],
   );
 
-  const filteredEntries = useMemo(
-    () =>
-      onGrimoire ? filterEntries(actEntries, activeProfile, filters, state.globalSpoilerMode) : [],
-    [onGrimoire, actEntries, activeProfile, filters, state.globalSpoilerMode],
+  const results = useMemo(
+    () => getReferenceResults(actEntries, activeProfile, filters, state.globalSpoilerMode),
+    [actEntries, activeProfile, filters, state.globalSpoilerMode],
   );
+  const { filteredEntries } = results;
 
   const cutoffGroups = useMemo(
     () => (onGrimoire ? groupEntriesByCutoff(actEntries, actCutoffs, activeProfile) : []),
@@ -253,9 +250,10 @@ export default function App() {
   const { id: activeProfileId, currentAct: savedAct } = activeProfile;
   const handleSelectAct = useCallback(
     (actId: ActId) => {
-      setScrollRequest(null);
-      setSelectedAct(actId);
-      setFilters((prev) => ({ ...prev, region: 'all' }));
+      setView(prev => ({
+        ...prev, selectedAct: actId, indexOpen: false, scrollRequest: null, highlightedEntryId: null,
+        savedFilters: { ...prev.savedFilters, region: 'all' },
+      }));
       // Persist so the Tactician Guide (and a reload) open on the same act.
       if (actId !== savedAct) updateProfile(activeProfileId, { currentAct: actId });
     },
@@ -263,42 +261,44 @@ export default function App() {
   );
 
   useEffect(() => {
-    return () => {
-      if (highlightTimerRef.current !== null) {
-        window.clearTimeout(highlightTimerRef.current);
-      }
-    };
-  }, []);
+    if (!highlightedEntryId) return;
+    const timer = window.setTimeout(() => {
+      setView(prev => ({ ...prev, highlightedEntryId: null }));
+    }, 2800);
+    return () => window.clearTimeout(timer);
+  }, [highlightedEntryId]);
 
   const handleJumpToEntry = useCallback((entryId: string) => {
     const destination = CATALOG_BY_ID.get(entryId);
     if (!destination) return;
-    setSelectedAct(destination.act);
-    setActiveTab('quest-book');
-    setHighlightedEntryId(null);
-    setScrollRequest({ entryId });
+    setView(prev => ({
+      ...prev, selectedAct: destination.act, activeTab: 'quest-book', indexOpen: false,
+      highlightedEntryId: null, scrollRequest: { entryId },
+    }));
   }, []);
 
   // Runs after the commit that rendered the jump's act/tab/filters — and, for jumps from the
-  // guide, only once the route is back on the Grimoire — so the target card exists in the DOM.
+  // guide, only once the route is back on the Grimoire — so the expanded row exists in the DOM.
   useEffect(() => {
     const action = getPageScrollAction(lastPageRef.current, route.page, scrollRequest !== null);
     lastPageRef.current = route.page;
     if (action === 'entry' && scrollRequest) {
       if (!target) return;
       const frame = window.requestAnimationFrame(() => {
-        const el = document.getElementById(`entry-${scrollRequest.entryId}`);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        else window.scrollTo(0, 0);
-        setFilters(filters);
-        setScrollRequest(null);
-        setHighlightedEntryId(scrollRequest.entryId);
-        if (highlightTimerRef.current !== null) window.clearTimeout(highlightTimerRef.current);
-        highlightTimerRef.current = window.setTimeout(() => setHighlightedEntryId(null), 2800);
+        const el = document.getElementById(`entry-${scrollRequest.entryId}`)
+          ?.querySelector<HTMLButtonElement>('.entry-disclosure');
+        if (el) {
+          el.focus({ preventScroll: true });
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          el.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' });
+        } else window.scrollTo(0, 0);
+        setView(prev => prev.scrollRequest === scrollRequest ? {
+          ...prev, savedFilters: filters, scrollRequest: null, highlightedEntryId: scrollRequest.entryId,
+        } : prev);
       });
       return () => window.cancelAnimationFrame(frame);
     }
-    if (action === 'discard-jump') setScrollRequest(null);
+    if (action === 'discard-jump') setView(prev => ({ ...prev, scrollRequest: null }));
     if (action === 'top' || action === 'discard-jump') window.scrollTo(0, 0);
     return undefined;
   }, [route.page, scrollRequest, target, filters]);
@@ -334,27 +334,35 @@ export default function App() {
     [updateProfile, activeProfileId, savedAct, navigate],
   );
 
-  const handleQuickFilterCategory = useCallback((category: EntryCategory) => {
-    setActiveTab('quest-book');
-    setFilters((prev) => ({
-      ...prev,
-      category: prev.category === category ? 'all' : category,
-    }));
-  }, []);
-
   const handleAcknowledgeScriptExtender = useCallback(() => {
     store.updateProfile(activeProfile.id, { scriptExtenderAchievements: true });
   }, [store, activeProfile.id]);
 
+  const entryControls = {
+    profile: activeProfile,
+    globalSpoilerMode: state.globalSpoilerMode,
+    accountAchievements: state.accountAchievements,
+    entriesById: CATALOG_BY_ID,
+    onToggleDone: store.toggleEntryDone,
+    onSetStatus: store.setEntryStatus,
+    onSetRevealed: store.setEntryRevealed,
+    onSetNote: store.setEntryNote,
+    onToggleAccountAchievement: store.toggleAccountAchievement,
+    onJumpToEntry: handleJumpToEntry,
+  };
+
   const selectedActMeta = ACT_METADATA.find((a) => a.id === selectedAct) ?? ACT_METADATA[0];
 
   return (
-    <div className="grimoire-shell" data-density={density}>
+    <div className="grimoire-shell" data-density={density} data-page={route.page}>
       <div className="grimoire-container">
         <HeaderBar
           route={route}
+          indexOpen={view.indexOpen}
+          onToggleIndex={act ? () => setView(prev => ({ ...prev, indexOpen: !prev.indexOpen })) : undefined}
           activeProfile={activeProfile}
-          profileCount={state.profiles.length}
+          profiles={state.profiles}
+          onSelectProfile={store.setActiveProfile}
           globalSpoilerMode={state.globalSpoilerMode}
           onChangeSpoilerMode={store.setGlobalSpoilerMode}
           density={density}
@@ -362,18 +370,18 @@ export default function App() {
           onOpenSaveSyncModal={() => setSaveSyncModalOpen(true)}
           onOpenProfileModal={() => setProfileModalOpen(true)}
           onAcknowledgeScriptExtender={handleAcknowledgeScriptExtender}
-        />
+        >
+          {onGrimoire && (
+            <ActRibbon
+              acts={ACT_METADATA}
+              selectedAct={selectedAct}
+              actProgressById={actProgressById}
+              onSelectAct={handleSelectAct}
+            />
+          )}
+        </HeaderBar>
 
         <StorageNotice store={store} />
-
-        {route.page === 'grimoire' && (
-          <ActRibbon
-            acts={ACT_METADATA}
-            selectedAct={selectedAct}
-            actProgressById={actProgressById}
-            onSelectAct={handleSelectAct}
-          />
-        )}
 
         {route.page === 'tactician' ? (
           <main>
@@ -427,7 +435,7 @@ export default function App() {
         ) : !act ? (
           <main><ActContentStatus failed={content === 'failed'} /></main>
         ) : (
-          <main>
+          <main className="grimoire-workspace" key={activeProfile.id}>
             <ProgressDashboard
               actLabel={actLabel}
               stats={stats}
@@ -435,119 +443,70 @@ export default function App() {
               activeTab={activeTab}
               ponrRemainingCount={ponrRemainingCount}
               setsCount={MULTI_ACT_SETS.length}
-              selectedCategory={filters.category}
-              onSelectTab={setActiveTab}
-              onQuickFilterCategory={handleQuickFilterCategory}
+              regions={actRegions}
+              filters={filters}
+              indexOpen={view.indexOpen}
+              categories={results.categories}
+              onSelectTab={selectTab}
+              onChangeFilters={setFilters}
             />
 
-            <NextUpAdvisor
-              act={selectedAct}
-              spoilerMode={state.globalSpoilerMode}
-              onOpenGuide={() => handleJumpToTactician(selectedAct)}
-              actLabel={actLabel}
-              profile={activeProfile}
-              actEntries={actEntries}
-              actCutoffs={actCutoffs}
-              entriesById={act.byId}
-              onJumpToEntry={handleJumpToEntry}
-              onOpenPonrTab={() => setActiveTab('ponr')}
-              onOpenSaveSync={() => setSaveSyncModalOpen(true)}
-            />
+            <div className="grimoire-workspace__results" ref={resultsRef} tabIndex={-1}>
+              {activeTab !== 'quest-book' && (
+                <button type="button" className="back-to-book" onClick={() => selectTab('quest-book')}>
+                  <ArrowLeft size={16} aria-hidden="true" /> Back to {actLabel} entries
+                </button>
+              )}
 
-            {activeTab === 'quest-book' && (
-              <section className="grimoire-workspace" aria-label={`${actLabel} Quest Book`}>
-                <FilterBar
+              {activeTab === 'advisor' && (
+                <NextUpAdvisor
+                  standalone
+                  act={selectedAct}
+                  spoilerMode={state.globalSpoilerMode}
+                  onOpenGuide={() => handleJumpToTactician(selectedAct)}
                   actLabel={actLabel}
-                  regions={actRegions}
-                  filters={filters}
-                  globalSpoilerMode={state.globalSpoilerMode}
-                  stats={stats}
-                  visibleCount={filteredEntries.length}
-                  totalCount={actEntries.length}
-                  onChangeFilters={setFilters}
-                  onResetFilters={() => setFilters(DEFAULT_FILTERS)}
+                  profile={activeProfile}
+                  actEntries={actEntries}
+                  actCutoffs={actCutoffs}
+                  entriesById={act.byId}
+                  onJumpToEntry={handleJumpToEntry}
+                  onOpenPonrTab={() => selectTab('ponr')}
+                  onOpenSaveSync={() => setSaveSyncModalOpen(true)}
                 />
+              )}
 
-                <div className="grimoire-workspace__results">
-                  {actEntries.length === 0 ? (
-                    <div className="empty-state">
-                      <BookOpen size={34} className="text-gold" aria-hidden="true" />
-                      <h3>{actLabel} Pages Awaiting Inscription</h3>
-                      <p>
-                        The Rivellon Grimoire framework is active and ready. Once {actLabel} quests,
-                        uniques, skills, achievements, collectables, and secrets are populated, they
-                        will appear here automatically.
-                      </p>
-                    </div>
-                  ) : filteredEntries.length === 0 ? (
-                    <div className="empty-state">
-                      <Compass size={32} className="text-gold" aria-hidden="true" />
-                      <h3>No Entries Match Your Current Filters</h3>
-                      <p>
-                        Try clearing your search, switching region or status, or disabling the party /
-                        missable toggles.
-                      </p>
-                      <button
-                        type="button"
-                        className="btn btn--gold-outline"
-                        onClick={() => setFilters(DEFAULT_FILTERS)}
-                      >
-                        <RotateCcw size={14} aria-hidden="true" />
-                        Reset All Filters
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="entry-list">
-                      {filteredEntries.map((entry) => (
-                        <EntryCard
-                          key={entry.id}
-                          entry={entry}
-                          profile={activeProfile}
-                          globalSpoilerMode={state.globalSpoilerMode}
-                          accountAchievementUnlocked={
-                            state.accountAchievements[entry.id] === true
-                          }
-                          entriesById={CATALOG_BY_ID}
-                          highlighted={highlightedEntryId === entry.id}
-                          onToggleDone={store.toggleEntryDone}
-                          onSetStatus={store.setEntryStatus}
-                          onSetRevealed={store.setEntryRevealed}
-                          onSetNote={store.setEntryNote}
-                          onToggleAccountAchievement={store.toggleAccountAchievement}
-                          onJumpToEntry={handleJumpToEntry}
-                        />
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </section>
-            )}
+              {activeTab === 'quest-book' && (
+                <section aria-label={`${actLabel} Quest Book`}>
+                  <FilterBar
+                    act={selectedActMeta}
+                    filters={filters}
+                    globalSpoilerMode={state.globalSpoilerMode}
+                    stats={stats}
+                    results={results}
+                    onChangeFilters={setFilters}
+                  />
 
-            {activeTab === 'ponr' && (
-              <PonrView
-                actLabel={actLabel}
-                cutoffGroups={cutoffGroups}
-                profile={activeProfile}
-                globalSpoilerMode={state.globalSpoilerMode}
-                accountAchievements={state.accountAchievements}
-                entriesById={CATALOG_BY_ID}
-                onToggleDone={store.toggleEntryDone}
-                onSetStatus={store.setEntryStatus}
-                onSetRevealed={store.setEntryRevealed}
-                onSetNote={store.setEntryNote}
-                onToggleAccountAchievement={store.toggleAccountAchievement}
-                onJumpToEntry={handleJumpToEntry}
-              />
-            )}
+                  <EntryList {...entryControls} entries={filteredEntries}
+                    jumpTarget={target} highlightedEntryId={highlightedEntryId}>
+                    <EmptyResults actLabel={actLabel} filters={filters}
+                      remaining={stats.remaining} onChangeFilters={setFilters} />
+                  </EntryList>
+                </section>
+              )}
 
-            {activeTab === 'relics' && (
-              <RelicsView
-                setGroups={setGroups}
-                profile={activeProfile}
-                onToggleDone={store.toggleEntryDone}
-                onJumpToEntry={handleJumpToEntry}
-              />
-            )}
+              {activeTab === 'ponr' && (
+                <PonrView {...entryControls} actLabel={actLabel} cutoffGroups={cutoffGroups} />
+              )}
+
+              {activeTab === 'relics' && (
+                <RelicsView
+                  setGroups={setGroups}
+                  profile={activeProfile}
+                  onToggleDone={store.toggleEntryDone}
+                  onJumpToEntry={handleJumpToEntry}
+                />
+              )}
+            </div>
           </main>
         )}
 
