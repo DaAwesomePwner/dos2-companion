@@ -1,15 +1,11 @@
 import type { GrimoireAccountState } from '../../types/grimoire';
 import { createInitialState } from './model';
 import { validateAccountState } from './backup';
+import { readDisk, STORAGE_KEY, writeDisk, type StorageLike } from './persistence';
 
-export const STORAGE_KEY = 'dos2-grimoire-v1';
+export { STORAGE_KEY, type StorageLike };
 
-export interface StorageLike {
-  getItem(key: string): string | null;
-  setItem(key: string, value: string): void;
-}
-
-function resolveStorage(storage?: StorageLike | null): StorageLike | null {
+export function resolveStorage(storage?: StorageLike | null): StorageLike | null {
   if (storage !== undefined) return storage;
   try {
     if (typeof globalThis !== 'undefined' && 'localStorage' in globalThis && globalThis.localStorage) {
@@ -40,6 +36,13 @@ export function readGrimoireState(
   } catch {
     return { status: 'unavailable' };
   }
+  return decodeGrimoireState(raw, achievementIds);
+}
+
+export function decodeGrimoireState(
+  raw: string | null,
+  achievementIds?: ReadonlySet<string>,
+): Exclude<LoadResult, { status: 'unavailable' }> {
   if (raw === null) return { status: 'empty' };
 
   let parsed: unknown;
@@ -59,15 +62,18 @@ export function loadGrimoireState(storage?: StorageLike | null): GrimoireAccount
   return result.status === 'loaded' ? result.state : createInitialState();
 }
 
+/** One-off save. Interactive callers use createProfileSession to retain their read baseline. */
 export function saveGrimoireState(
   state: GrimoireAccountState,
   storage?: StorageLike | null,
 ): boolean {
   const store = resolveStorage(storage);
-  if (!store) return false;
+  const disk = readDisk(store);
+  if (!store || !disk) return false;
+  const current = decodeGrimoireState(disk.primary);
+  if (current.status === 'invalid' || (current.status === 'empty' && disk.backup !== null)) return false;
   try {
-    store.setItem(STORAGE_KEY, JSON.stringify(state));
-    return true;
+    return writeDisk(store, disk, state).kind === 'saved';
   } catch {
     return false;
   }

@@ -5,7 +5,7 @@ import { sanitizeAccountAchievements, sanitizeProfile } from './sanitize';
 type ImportError = { ok: false; error: string };
 type ValidationResult = { ok: true; state: GrimoireAccountState } | ImportError;
 export type ImportResult =
-  | { ok: true; state: GrimoireAccountState; summary: string }
+  | { ok: true; state: GrimoireAccountState; summary: string; warning?: string }
   | ImportError;
 
 function versionError(raw: Record<string, unknown>): ImportError | null {
