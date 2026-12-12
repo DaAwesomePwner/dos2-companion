@@ -19,6 +19,7 @@ import { GiftBagSection } from './GiftBagSection';
 
 interface ProfileModalProps {
   isOpen: boolean;
+  storageWarning?: string;
   profiles: SaveProfile[];
   activeProfileId: string;
   onClose: () => void;
@@ -66,6 +67,7 @@ function emptyNewDraft(): ProfileDraft {
 
 export function ProfileModal({
   isOpen,
+  storageWarning,
   profiles,
   activeProfileId,
   onClose,
@@ -237,6 +239,11 @@ export function ProfileModal({
           </button>
         </div>
 
+        {storageWarning && (
+          <div className="storage-modal-warning" role="alert">
+            {storageWarning} Close this dialog for recovery options. You can still export JSON here.
+          </div>
+        )}
         <div className="modal-dialog__body">
           <aside className="profile-sidebar" aria-label="Saved Playthrough Profiles">
             <div className="profile-sidebar__head">
@@ -339,7 +346,7 @@ export function ProfileModal({
               </button>
             </div>
 
-            {saveFeedback && (
+            {saveFeedback && !storageWarning && (
               <div className="inline-alert inline-alert--emerald" role="status">
                 {saveFeedback}
               </div>

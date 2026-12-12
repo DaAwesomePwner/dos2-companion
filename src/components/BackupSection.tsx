@@ -9,6 +9,16 @@ const achievementIds = new Set(
   ALL_ENTRIES.filter((e) => e.category === 'achievement').map((e) => e.id),
 );
 
+export function downloadJson(json: string, label = 'backup') {
+  const blob = new Blob([json], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `dos2-grimoire-${label}-${new Date().toISOString().slice(0, 10)}.json`;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
 interface BackupSectionProps {
   draft?: ProfileDraft;
   onImported?: (state: GrimoireAccountState) => void;
@@ -73,16 +83,7 @@ export function BackupSection({ onExportJson, onImportJson, draft, onImported }:
   const [copySuccess, setCopySuccess] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const handleDownloadBackup = () => {
-    const json = onExportJson();
-    const blob = new Blob([json], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `dos2-grimoire-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    link.click();
-    URL.revokeObjectURL(url);
-  };
+  const handleDownloadBackup = () => downloadJson(onExportJson());
 
   const handleCopyBackup = async () => {
     try {
@@ -116,7 +117,7 @@ export function BackupSection({ onExportJson, onImportJson, draft, onImported }:
     const result = preview.confirm(onExportJson(), onImportJson);
     setPreview(null);
     if (result.ok) {
-      setImportFeedback({ ok: true, message: result.summary });
+      setImportFeedback({ ok: !result.warning, message: result.warning ?? result.summary });
       setImportText('');
       onImported?.(result.state);
     } else {

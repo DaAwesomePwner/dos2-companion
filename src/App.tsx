@@ -45,6 +45,7 @@ import { FilterBar } from './components/FilterBar';
 import { EntryCard } from './components/EntryCard';
 import { PonrView } from './components/PonrView';
 import { RelicsView } from './components/RelicsView';
+import { StorageNotice } from './components/StorageNotice';
 import { ProfileModal } from './components/ProfileModal';
 // Type-only: erased at build time, so the guide's code and data stay out of the main chunk.
 import type { TacticianSection } from './components/tactician/TacticianView';
@@ -389,6 +390,8 @@ export default function App() {
           onAcknowledgeScriptExtender={handleAcknowledgeScriptExtender}
         />
 
+        <StorageNotice store={store} />
+
         {route.page === 'grimoire' && (
           <ActRibbon
             acts={ACT_METADATA}
@@ -562,12 +565,13 @@ export default function App() {
           <span>
             Rivellon Completionist Grimoire · Divinity: Original Sin 2 — Definitive Edition
           </span>
-          <span>Saved locally in your browser · Export JSON backups anytime</span>
+          <span>{store.storageIssue ? 'Check browser storage' : 'Local browser storage'} · Export JSON backups anytime</span>
         </footer>
       </div>
 
       <ProfileModal
         isOpen={profileModalOpen}
+        storageWarning={store.storageIssue?.message}
         profiles={state.profiles}
         activeProfileId={state.activeProfileId}
         onClose={() => setProfileModalOpen(false)}

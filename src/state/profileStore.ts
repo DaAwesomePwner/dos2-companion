@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import type { EntryStatus, GrimoireAccountState, GrimoireEntry, SpoilerLevel } from '../types/grimoire';
-import { createInitialState, type ProfileDraft } from './profile/model';
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import type { EntryStatus, GrimoireEntry, SpoilerLevel } from '../types/grimoire';
+import type { ProfileDraft } from './profile/model';
 import {
   createProfileInState,
   deleteProfileInState,
@@ -20,8 +20,8 @@ import {
   toggleEntryDoneInState,
   toggleTacticianStepInState,
 } from './profile/progress';
-import { exportGrimoireStateJson, importGrimoireStateJson, type ImportResult } from './profile/backup';
-import { readGrimoireState, saveGrimoireState } from './profile/storage';
+import { exportGrimoireStateJson, type ImportResult } from './profile/backup';
+import { createProfileSession } from './profile/session';
 
 export {
   createDefaultProfile,
@@ -35,103 +35,115 @@ export * from './profile/profiles';
 export * from './profile/progress';
 export * from './profile/backup';
 export * from './profile/storage';
+export { applySaveSyncInState, type SaveSyncApplyPayload, type SaveResult } from './profile/sync';
 
 export function useGrimoireStore(allEntries: GrimoireEntry[]) {
   const achievementIds = useMemo(
     () => new Set(allEntries.filter((e) => e.category === 'achievement').map((e) => e.id)),
     [allEntries],
   );
-  const [initial] = useState(() => readGrimoireState(undefined, achievementIds));
-  const [state, setState] = useState<GrimoireAccountState>(() =>
-    initial.status === 'loaded' ? initial.state : createInitialState(),
-  );
+  const [session] = useState(() => createProfileSession(achievementIds));
+  const view = useSyncExternalStore(session.subscribe, session.getSnapshot, session.getSnapshot);
+  const { state } = view;
+  const { edit } = session;
 
   useEffect(() => {
-    // Never overwrite unreadable or unsupported saves with the startup fallback.
-    if (initial.status === 'loaded' || initial.status === 'empty') saveGrimoireState(state);
-  }, [initial, state]);
+    window.addEventListener('storage', session.checkStorage);
+    session.checkStorage();
+    return () => window.removeEventListener('storage', session.checkStorage);
+  }, [session]);
+
+  useEffect(() => {
+    if (!view.unsaved) return;
+    function warn(event: BeforeUnloadEvent) {
+      event.preventDefault();
+      event.returnValue = true;
+    }
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [view.unsaved]);
 
   const activeProfile = getActiveProfile(state);
 
   const createProfile = useCallback((draft: Partial<ProfileDraft>) => {
-    setState((prev) => createProfileInState(prev, draft));
-  }, []);
+    edit((prev) => createProfileInState(prev, draft));
+  }, [edit]);
 
   const updateProfile = useCallback((profileId: string, patch: Partial<ProfileDraft>) => {
-    setState((prev) => updateProfileInState(prev, profileId, patch));
-  }, []);
+    edit((prev) => updateProfileInState(prev, profileId, patch));
+  }, [edit]);
 
   const duplicateProfile = useCallback((profileId: string) => {
-    setState((prev) => duplicateProfileInState(prev, profileId));
-  }, []);
+    edit((prev) => duplicateProfileInState(prev, profileId));
+  }, [edit]);
 
   const deleteProfile = useCallback((profileId: string) => {
-    setState((prev) => deleteProfileInState(prev, profileId));
-  }, []);
+    edit((prev) => deleteProfileInState(prev, profileId));
+  }, [edit]);
 
   const setActiveProfile = useCallback((profileId: string) => {
-    setState((prev) => setActiveProfileInState(prev, profileId));
-  }, []);
+    edit((prev) => setActiveProfileInState(prev, profileId));
+  }, [edit]);
 
   const setGlobalSpoilerMode = useCallback((mode: SpoilerLevel) => {
-    setState((prev) => setGlobalSpoilerModeInState(prev, mode));
-  }, []);
+    edit((prev) => setGlobalSpoilerModeInState(prev, mode));
+  }, [edit]);
 
   const setEntryStatus = useCallback(
     (entryId: string, status: EntryStatus) => {
       const isAch = achievementIds.has(entryId);
-      setState((prev) => setEntryStatusInState(prev, entryId, status, isAch));
+      edit((prev) => setEntryStatusInState(prev, entryId, status, isAch));
     },
-    [achievementIds],
+    [achievementIds, edit],
   );
 
   const toggleEntryDone = useCallback(
     (entryId: string) => {
       const isAch = achievementIds.has(entryId);
-      setState((prev) => toggleEntryDoneInState(prev, entryId, isAch));
+      edit((prev) => toggleEntryDoneInState(prev, entryId, isAch));
     },
-    [achievementIds],
+    [achievementIds, edit],
   );
 
   const toggleAccountAchievement = useCallback((entryId: string, unlocked?: boolean) => {
-    setState((prev) => toggleAccountAchievementInState(prev, entryId, unlocked));
-  }, []);
+    edit((prev) => toggleAccountAchievementInState(prev, entryId, unlocked));
+  }, [edit]);
 
   const setEntryNote = useCallback((entryId: string, note: string) => {
-    setState((prev) => setEntryNoteInState(prev, entryId, note));
-  }, []);
+    edit((prev) => setEntryNoteInState(prev, entryId, note));
+  }, [edit]);
 
   const setEntryRevealed = useCallback((entryId: string, level: SpoilerLevel) => {
-    setState((prev) => setEntryRevealedInState(prev, entryId, level));
-  }, []);
+    edit((prev) => setEntryRevealedInState(prev, entryId, level));
+  }, [edit]);
 
   const toggleTacticianStep = useCallback((stepId: string) => {
-    setState((prev) => toggleTacticianStepInState(prev, prev.activeProfileId, stepId));
-  }, []);
+    edit((prev) => toggleTacticianStepInState(prev, prev.activeProfileId, stepId));
+  }, [edit]);
 
   const setTacticianSteps = useCallback((stepIds: string[], done: boolean) => {
-    setState((prev) => setTacticianStepsInState(prev, prev.activeProfileId, stepIds, done));
-  }, []);
+    edit((prev) => setTacticianStepsInState(prev, prev.activeProfileId, stepIds, done));
+  }, [edit]);
 
   const resetTacticianProgress = useCallback((stepIds?: string[]) => {
-    setState((prev) => resetTacticianProgressInState(prev, prev.activeProfileId, stepIds));
-  }, []);
+    edit((prev) => resetTacticianProgressInState(prev, prev.activeProfileId, stepIds));
+  }, [edit]);
 
   const exportJson = useCallback(() => exportGrimoireStateJson(state), [state]);
 
   const importJson = useCallback(
-    (rawJson: string): ImportResult => {
-      const outcome = importGrimoireStateJson(state, rawJson, achievementIds);
-      if (outcome.ok) {
-        setState((prev) => (prev === state ? outcome.state : prev));
-      }
-      return outcome;
-    },
-    [state, achievementIds],
+    (rawJson: string): ImportResult => session.importJson(state, rawJson),
+    [state, session],
   );
 
   return {
     state,
+    storageIssue: view.issue,
+    unsaved: view.unsaved,
+    resolveStorageIssue: (choice: Parameters<typeof session.resolve>[1]) => session.resolve(view, choice),
+    applySaveSync: session.applySaveSync,
+    canUndoSaveSync: view.canUndo,
+    undoSaveSync: () => session.undoSaveSync(state),
     activeProfile,
     createProfile,
     updateProfile,
