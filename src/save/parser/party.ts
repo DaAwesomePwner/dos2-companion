@@ -98,6 +98,7 @@ export function extractParty(doc: LsfDocument) {
   const list = child(child(doc.findRegion('Characters'), 'CharacterFactory'), 'Characters');
   if (!list) throw new Error('Missing Characters or CharacterFactory region.');
   const party: ParsedPartyMember[] = [];
+  const journalOwners = new Set<string>();
   let tagsKnown = true;
   let skillsKnown = true;
   for (const ch of list.children) {
@@ -110,7 +111,10 @@ export function extractParty(doc: LsfDocument) {
     if (party.length >= 64) throw new Error('Too many party members.');
     const experience = stats.Experience;
     if (typeof experience !== 'number') throw new Error('Missing or unreadable party experience.');
-    const custom = child(child(ch, 'PlayerData'), 'PlayerCustomData');
+    const player = child(ch, 'PlayerData');
+    const owner = player && text(doc.getAttrs(player).OriginalTemplate);
+    if (owner) journalOwners.add(owner);
+    const custom = child(player, 'PlayerCustomData');
     const data = custom && doc.getAttrs(custom);
     const originName = text(data?.OriginName);
     const key = originName?.trim().toLowerCase() ?? '';
@@ -155,7 +159,11 @@ export function extractParty(doc: LsfDocument) {
   }
   if (!party.length) throw new Error('No readable in-party characters found.');
   party.sort((a, b) => Number(b.isAvatar) - Number(a.isAvatar));
-  return { party, tags: tagsKnown, skills: skillsKnown };
+  // An incomplete or repeated template could hide another member's conflicting journal.
+  return {
+    party, tags: tagsKnown, skills: skillsKnown,
+    journalOwners: journalOwners.size === party.length ? journalOwners : null,
+  };
 }
 
 export function partySummary(party: ParsedPartyMember[], animalEmpathy: boolean) {

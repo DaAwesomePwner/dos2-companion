@@ -1,49 +1,7 @@
 import type { LsfDocument } from '../lsf';
-import type { ParsedQuestEntry } from '../extractSaveData';
-import { child, flag, text } from './fields';
+import { child, text } from './fields';
 
-export function extractQuests(doc: LsfDocument): ParsedQuestEntry[] {
-  const root = child(doc.findRegion('Journal'), 'Quests');
-  if (!root) throw new Error('Missing Journal or Quests section.');
-  // Keep repeated IDs separate so the mapper can detect ambiguous evidence.
-  const entries: ParsedQuestEntry[] = [];
-  for (const list of root.children) {
-    // An empty Quests node is valid. Do not silently treat an unfamiliar
-    // record layout inside it as an empty journal.
-    if (!list.children.length && !['AcceptedQuests', 'QuestList'].includes(list.name)) {
-      throw new Error('Unrecognized journal list.');
-    }
-    for (const accepted of list.children) {
-      if (entries.length >= 20_000) throw new Error('Too many journal quests.');
-      const id = text(doc.getAttrs(accepted).MapKey);
-      const quest = child(child(accepted, 'MapValue'), 'Quest');
-      if (!id || !quest) throw new Error('Unreadable journal quest.');
-      const attrs = doc.getAttrs(quest);
-      const closed = flag(attrs.QuestClosed);
-      const archived = flag(attrs.Archived);
-      if ((attrs.QuestClosed !== undefined && closed === null) ||
-          (attrs.Archived !== undefined && archived === null)) {
-        throw new Error('Invalid journal quest flags.');
-      }
-      const states = new Set<string>();
-      for (const state of quest.children) {
-        if (state.name !== 'ActivatedState') continue;
-        const status = text(doc.getAttrs(state).Status);
-        if (!status) throw new Error('Unreadable journal state.');
-        states.add(status);
-      }
-      if (closed === null && archived === null && !states.size) {
-        throw new Error('Missing journal quest status.');
-      }
-      entries.push({
-        id, closed, archived, activatedStates: [...states],
-        objectiveId: text(attrs.ObjectiveID) ?? '',
-        parentId: text(attrs.Parent) ?? '',
-      });
-    }
-  }
-  return entries.sort((a, b) => a.id.localeCompare(b.id));
-}
+export { extractQuests } from './journal';
 
 function handle(value: unknown) {
   const id = text(value);
