@@ -4,7 +4,9 @@ import type { ActMapData, MapMarker } from '../../types/actMap';
 import type { ActId, SaveProfile, SpoilerLevel } from '../../types/grimoire';
 import { ACT_MAPS, getActMap } from '../../data/maps';
 import { TACTICIAN_STEPS_BY_ID } from '../../data/tactician';
-import { ENTRIES_BY_ID } from '../../data';
+import { CATALOG_BY_ID } from '../../data/catalog';
+import { useActContent } from '../../state/useActContent';
+import { ActContentStatus } from '../ActContentStatus';
 import {
   DEFAULT_MAP_FILTERS,
   filterMapMarkers,
@@ -159,10 +161,14 @@ function ActMapWorkspace(props: ActMapViewProps & { actMap: ActMapData }) {
   });
 
   const zonesById = useMemo(() => new Map(actMap.zones.map((zone) => [zone.id, zone])), [actMap.zones]);
+  const searchingDetails = spoilerMode !== 'blind' && filters.search.trim() !== '';
+  const content = useActContent(searchingDetails ? actMap.act : null);
+  const awaitingSearch = typeof content === 'string';
+  const entriesById = content && typeof content !== 'string' ? content.byId : CATALOG_BY_ID;
   const visibleMarkers = useMemo(
     () =>
-      filterMapMarkers(actMap.markers, filters, profile, spoilerMode, ENTRIES_BY_ID, TACTICIAN_STEPS_BY_ID, zonesById),
-    [actMap.markers, filters, profile, spoilerMode, zonesById],
+      filterMapMarkers(actMap.markers, filters, profile, spoilerMode, entriesById, TACTICIAN_STEPS_BY_ID, zonesById),
+    [actMap.markers, filters, profile, spoilerMode, entriesById, zonesById],
   );
   const stats = getMapOverviewStats(actMap, profile);
 
@@ -222,20 +228,21 @@ function ActMapWorkspace(props: ActMapViewProps & { actMap: ActMapData }) {
         actMap={actMap}
         filters={filters}
         spoilerMode={spoilerMode}
-        visibleCount={visibleMarkers.length}
+        visibleCount={awaitingSearch ? null : visibleMarkers.length}
         totalCount={actMap.markers.length}
         onChangeFilters={setFilters}
         onResetFilters={() => setFilters((prev) => ({ ...DEFAULT_MAP_FILTERS, partyLevel: prev.partyLevel }))}
       />
 
-      <div className="act-map-workspace">
+      {awaitingSearch && <ActContentStatus failed={content === 'failed'} />}
+      <div className="act-map-workspace" style={awaitingSearch ? { display: 'none' } : undefined}>
         <div className="act-map-workspace__map">
           <MapCanvas
             actMap={actMap}
             markers={visibleMarkers}
             profile={profile}
             spoilerMode={spoilerMode}
-            entriesById={ENTRIES_BY_ID}
+            entriesById={CATALOG_BY_ID}
             partyLevel={filters.partyLevel}
             showZones={filters.showZones}
             showWaypoints={filters.showWaypoints}
@@ -268,7 +275,7 @@ function ActMapWorkspace(props: ActMapViewProps & { actMap: ActMapData }) {
           visibleMarkers={visibleMarkers}
           selection={selection}
           filterZoneId={filters.zoneId}
-          entriesById={ENTRIES_BY_ID}
+          entriesById={CATALOG_BY_ID}
           stepsById={TACTICIAN_STEPS_BY_ID}
           onSelectMarker={(id) => setSelection({ kind: 'marker', id })}
           onSelectZone={(id) => setSelection({ kind: 'zone', id })}

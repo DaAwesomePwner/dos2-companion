@@ -1,3 +1,4 @@
+import type { CatalogEntry } from '../../data/catalogEntry';
 import {
   useEffect,
   useMemo,
@@ -18,7 +19,7 @@ import type {
   MapWaypoint,
   MapZone,
 } from '../../types/actMap';
-import type { GrimoireEntry, SaveProfile, SpoilerLevel } from '../../types/grimoire';
+import type { SaveProfile, SpoilerLevel } from '../../types/grimoire';
 import {
   getLevelReadiness,
   getLevelWarningDelta,
@@ -162,7 +163,7 @@ export interface MapCanvasProps {
   markers: readonly MapMarker[];
   profile: SaveProfile;
   spoilerMode: SpoilerLevel;
-  entriesById: ReadonlyMap<string, GrimoireEntry>;
+  entriesById: ReadonlyMap<string, CatalogEntry>;
   partyLevel: number | null;
   showZones: boolean;
   showWaypoints: boolean;

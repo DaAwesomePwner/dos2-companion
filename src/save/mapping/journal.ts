@@ -1,4 +1,4 @@
-import type { GrimoireEntry } from '../../types/grimoire';
+import type { CatalogEntry } from '../../data/catalogEntry';
 import type { ParsedDos2Save, ParsedQuestEntry } from '../extractSaveData';
 import { CONTEXT_ONLY_QUEST_IDS, QUEST_MAPPING_RULES, type QuestMappingRule } from '../dos2Mappings';
 
@@ -24,7 +24,7 @@ for (const rule of QUEST_MAPPING_RULES) {
 }
 
 function classify(
-  entry: GrimoireEntry,
+  entry: CatalogEntry,
   rule: QuestMappingRule,
   quest: ParsedQuestEntry,
   current: boolean,
@@ -80,7 +80,7 @@ export function indexJournal(save: ParsedDos2Save) {
     }
   }
 
-  function lookup(entry: GrimoireEntry): Evidence | undefined {
+  function lookup(entry: CatalogEntry): Evidence | undefined {
     const rule = rules.get(entry.id);
     if (!rule) return;
     if (rule.doneIfTag && tags.has(rule.doneIfTag)) {
