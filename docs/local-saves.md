@@ -16,6 +16,7 @@ Where the browser offers **Link folder**, choose the game's `Savegames/Story` di
 
 ## What the save can establish
 
+- For character journals, the reader matches owners to current party members and ignores former members and blank placeholders. A quest can appear for just one member. Copies from different members count as one when flags, objective and parent agree and one history contains every observed state. Conflicting copies and repeats from the same member or an anonymous journal stay uncertain. Missing or duplicate party identifiers prevent reliable matching, so the reader skips character journals in that case.
 - Journal matching covers known quest IDs, objectives, states and a few tags. Closure alone can include failure. A shared quest may span several acts. Check chapter milestones and outcomes in game, especially when records conflict or repeat. An empty journal is allowed. A missing journal section stops the import. Missing entries alone never establish misses.
 - Inventory checks cover mapped items directly held by current party members. Sold items, former owners, storage and items inside containers can escape detection. Learned skills and recognizable party tags supply positive evidence. Missing skill or tag data cannot establish absence.
 - Incomplete party information, multiple avatars or repeated custom origins can prevent a reliable roster replacement. Check party settings manually. Gift Bag detection can add recognized modules but cannot establish which ones are off. Enabling Gift Bags in game can disable Steam achievements.

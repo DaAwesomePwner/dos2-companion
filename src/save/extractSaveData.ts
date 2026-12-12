@@ -85,8 +85,8 @@ export async function parseDos2SaveBuffer(
     await parseLsf(await archive.extractFile('meta.lsf'), budget), visitedActs,
   );
   const globals = await parseLsf(await archive.extractFile('globals.lsf'), budget);
-  const { party, tags, skills } = extractParty(globals);
-  const quests = extractQuests(globals);
+  const { party, tags, skills, journalOwners } = extractParty(globals);
+  const quests = extractQuests(globals, journalOwners);
   const owned = extractOwnedItemStats(globals);
   return {
     fileName, ...meta, visitedActs, party,
