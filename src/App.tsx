@@ -44,7 +44,7 @@ import { ACT_LABELS, followProfile, getReferenceResults, type ReferenceView } fr
 import { ProgressDashboard } from './components/ProgressDashboard';
 import { FilterBar } from './components/FilterBar';
 import { NextUpAdvisor } from './components/NextUpAdvisor';
-import { EntryCard } from './components/EntryCard';
+import { EntryList } from './components/reference/EntryList';
 import { PonrView } from './components/PonrView';
 import { RelicsView } from './components/RelicsView';
 import { StorageNotice } from './components/StorageNotice';
@@ -278,19 +278,19 @@ export default function App() {
   }, []);
 
   // Runs after the commit that rendered the jump's act/tab/filters — and, for jumps from the
-  // guide, only once the route is back on the Grimoire — so the target card exists in the DOM.
+  // guide, only once the route is back on the Grimoire — so the expanded row exists in the DOM.
   useEffect(() => {
     const action = getPageScrollAction(lastPageRef.current, route.page, scrollRequest !== null);
     lastPageRef.current = route.page;
     if (action === 'entry' && scrollRequest) {
       if (!target) return;
       const frame = window.requestAnimationFrame(() => {
-        const el = document.getElementById(`entry-${scrollRequest.entryId}`);
+        const el = document.getElementById(`entry-${scrollRequest.entryId}`)
+          ?.querySelector<HTMLButtonElement>('.entry-disclosure');
         if (el) {
-          el.tabIndex = -1;
           el.focus({ preventScroll: true });
           const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          el.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'center' });
+          el.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' });
         } else window.scrollTo(0, 0);
         setView(prev => prev.scrollRequest === scrollRequest ? {
           ...prev, savedFilters: filters, scrollRequest: null, highlightedEntryId: scrollRequest.entryId,
@@ -337,6 +337,19 @@ export default function App() {
   const handleAcknowledgeScriptExtender = useCallback(() => {
     store.updateProfile(activeProfile.id, { scriptExtenderAchievements: true });
   }, [store, activeProfile.id]);
+
+  const entryControls = {
+    profile: activeProfile,
+    globalSpoilerMode: state.globalSpoilerMode,
+    accountAchievements: state.accountAchievements,
+    entriesById: CATALOG_BY_ID,
+    onToggleDone: store.toggleEntryDone,
+    onSetStatus: store.setEntryStatus,
+    onSetRevealed: store.setEntryRevealed,
+    onSetNote: store.setEntryNote,
+    onToggleAccountAchievement: store.toggleAccountAchievement,
+    onJumpToEntry: handleJumpToEntry,
+  };
 
   const selectedActMeta = ACT_METADATA.find((a) => a.id === selectedAct) ?? ACT_METADATA[0];
 
@@ -473,50 +486,16 @@ export default function App() {
                     onChangeFilters={setFilters}
                   />
 
-                  {filteredEntries.length === 0 ? (
+                  <EntryList {...entryControls} entries={filteredEntries}
+                    jumpTarget={target} highlightedEntryId={highlightedEntryId}>
                     <EmptyResults actLabel={actLabel} filters={filters}
                       remaining={stats.remaining} onChangeFilters={setFilters} />
-                  ) : (
-                    <div className="entry-list">
-                      {filteredEntries.map((entry) => (
-                        <EntryCard
-                          key={entry.id}
-                          entry={entry}
-                          profile={activeProfile}
-                          globalSpoilerMode={state.globalSpoilerMode}
-                          accountAchievementUnlocked={
-                            state.accountAchievements[entry.id] === true
-                          }
-                          entriesById={CATALOG_BY_ID}
-                          highlighted={highlightedEntryId === entry.id}
-                          onToggleDone={store.toggleEntryDone}
-                          onSetStatus={store.setEntryStatus}
-                          onSetRevealed={store.setEntryRevealed}
-                          onSetNote={store.setEntryNote}
-                          onToggleAccountAchievement={store.toggleAccountAchievement}
-                          onJumpToEntry={handleJumpToEntry}
-                        />
-                      ))}
-                    </div>
-                  )}
+                  </EntryList>
                 </section>
               )}
 
               {activeTab === 'ponr' && (
-                <PonrView
-                  actLabel={actLabel}
-                  cutoffGroups={cutoffGroups}
-                  profile={activeProfile}
-                  globalSpoilerMode={state.globalSpoilerMode}
-                  accountAchievements={state.accountAchievements}
-                  entriesById={CATALOG_BY_ID}
-                  onToggleDone={store.toggleEntryDone}
-                  onSetStatus={store.setEntryStatus}
-                  onSetRevealed={store.setEntryRevealed}
-                  onSetNote={store.setEntryNote}
-                  onToggleAccountAchievement={store.toggleAccountAchievement}
-                  onJumpToEntry={handleJumpToEntry}
-                />
+                <PonrView {...entryControls} actLabel={actLabel} cutoffGroups={cutoffGroups} />
               )}
 
               {activeTab === 'relics' && (
