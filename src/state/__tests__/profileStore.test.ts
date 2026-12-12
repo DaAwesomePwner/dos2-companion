@@ -464,8 +464,8 @@ describe('Tactician walkthrough progress (schema v2)', () => {
     }
   });
 
-  it('keeps existing lenient version handling: missing or newer versions still import as v2', () => {
-    for (const version of [undefined, 3, 'two']) {
+  it('migrates unversioned profiles and rejects unsupported or malformed versions', () => {
+    for (const version of [undefined, 1, 2, 3, 'two']) {
       const res = importGrimoireStateJson(
         createInitialState(),
         JSON.stringify({
@@ -474,6 +474,10 @@ describe('Tactician walkthrough progress (schema v2)', () => {
           profiles: [{ ...v1Profile, tacticianProgress: { 'ts-a1-beach-turtles': true } }],
         }),
       );
+      if (version === 3 || version === 'two') {
+        expect(res).toMatchObject({ ok: false, error: expect.stringMatching(/version/i) });
+        continue;
+      }
       expect(res.ok).toBe(true);
       if (res.ok) {
         expect(res.state.version).toBe(2);

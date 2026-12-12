@@ -10,15 +10,17 @@ import {
   type ReactNode,
 } from 'react';
 import { AlertTriangle, BookOpen, BookOpenCheck, Compass, Lock, Map as MapIcon, RotateCcw } from 'lucide-react';
-import type { ActId, EntryCategory, GrimoireEntry, SaveProfile, SpoilerLevel } from './types/grimoire';
+import type { ActId, EntryCategory, GrimoireEntry } from './types/grimoire';
 import {
   ACT_METADATA,
-  ALL_ENTRIES,
   CUTOFFS_BY_ACT,
-  ENTRIES_BY_ID,
   MULTI_ACT_SETS,
   REGIONS_BY_ACT,
-} from './data';
+} from './data/meta';
+import { CATALOG, CATALOG_BY_ID, ACHIEVEMENT_IDS } from './data/catalog';
+import { useActContent } from './state/useActContent';
+import { clearConflictingFilters } from './state/actContentJump';
+import { ActContentStatus } from './components/ActContentStatus';
 import { useGrimoireStore } from './state/profileStore';
 import { useLayoutDensity } from './state/uiPrefs';
 import {
@@ -34,58 +36,25 @@ import {
   getEntryStatus,
   groupEntriesByCutoff,
   groupEntriesByMultiActSet,
-  isEntryAchievableWithParty,
-  matchesSpoilerSafeSearch,
   type EntryFilterState,
 } from './state/selectors';
 import { HeaderBar } from './components/HeaderBar';
 import { ActRibbon } from './components/ActRibbon';
 import { ProgressDashboard, type GrimoireViewTab } from './components/ProgressDashboard';
 import { FilterBar } from './components/FilterBar';
+import { NextUpAdvisor } from './components/NextUpAdvisor';
 import { EntryCard } from './components/EntryCard';
 import { PonrView } from './components/PonrView';
 import { RelicsView } from './components/RelicsView';
+import { StorageNotice } from './components/StorageNotice';
+import { SyncDialog } from './components/saveSync/SyncDialog';
 import { ProfileModal } from './components/ProfileModal';
 // Type-only: erased at build time, so the guide's code and data stay out of the main chunk.
 import type { TacticianSection } from './components/tactician/TacticianView';
 
-// The Tactician Guide and the Act Maps (components + data) ship in their own lazily loaded chunks.
+const SaveSyncModal = lazy(() => import('./components/SaveSyncModal'));
 const TacticianView = lazy(() => import('./components/tactician/TacticianView'));
 const ActMapView = lazy(() => import('./components/map/ActMapView'));
-
-function clearConflictingFilters(
-  filters: EntryFilterState,
-  target: GrimoireEntry,
-  profile: SaveProfile,
-  globalSpoilerMode: SpoilerLevel,
-): EntryFilterState {
-  const next = { ...filters };
-  if (next.category !== 'all' && next.category !== target.category) {
-    next.category = 'all';
-  }
-  if (next.region !== 'all' && next.region !== target.region) {
-    next.region = 'all';
-  }
-  if (next.status !== 'all') {
-    const status = getEntryStatus(profile, target.id);
-    const matches =
-      next.status === 'remaining' ? status === 'todo' : status === next.status;
-    if (!matches) next.status = 'all';
-  }
-  if (next.requirement !== 'all' && !target.requirements.includes(next.requirement)) {
-    next.requirement = 'all';
-  }
-  if (next.missableOnly && !target.missable) {
-    next.missableOnly = false;
-  }
-  if (next.achievableOnly && !isEntryAchievableWithParty(target, profile)) {
-    next.achievableOnly = false;
-  }
-  if (next.search && !matchesSpoilerSafeSearch(target, next.search, globalSpoilerMode)) {
-    next.search = '';
-  }
-  return next;
-}
 
 const ACT_ROMAN_LABEL: Record<ActId, string> = {
   act1: 'Act I',
@@ -94,7 +63,8 @@ const ACT_ROMAN_LABEL: Record<ActId, string> = {
   act4: 'Act IV',
 };
 
-const getEntryTitle = (entryId: string) => ENTRIES_BY_ID.get(entryId)?.title;
+const EMPTY_ENTRIES: GrimoireEntry[] = [];
+const getEntryTitle = (entryId: string) => CATALOG_BY_ID.get(entryId)?.title;
 
 interface LazyPageCopy {
   icon: typeof BookOpenCheck;
@@ -103,6 +73,14 @@ interface LazyPageCopy {
   failedTitle: string;
   failedText: string;
 }
+
+const SYNC_COPY: LazyPageCopy = {
+  icon: RotateCcw,
+  loadingTitle: 'Opening save sync…',
+  loadingText: 'Loading the local save reader.',
+  failedTitle: 'Could not open save sync',
+  failedText: 'Close this dialog to keep using the Grimoire, or reload to try again.',
+};
 
 const GUIDE_PAGE_COPY: LazyPageCopy = {
   icon: BookOpenCheck,
@@ -172,7 +150,7 @@ function LazyPage({ copy, children }: { copy: LazyPageCopy; children: ReactNode 
 }
 
 export default function App() {
-  const store = useGrimoireStore(ALL_ENTRIES);
+  const store = useGrimoireStore(ACHIEVEMENT_IDS);
   const { state, activeProfile } = store;
   const [route, navigate] = useHashRoute();
   const [density, setDensity] = useLayoutDensity();
@@ -180,7 +158,8 @@ export default function App() {
 
   const [selectedAct, setSelectedAct] = useState<ActId>(activeProfile.currentAct);
   const [activeTab, setActiveTab] = useState<GrimoireViewTab>('quest-book');
-  const [filters, setFilters] = useState<EntryFilterState>(DEFAULT_FILTERS);
+  const [savedFilters, setFilters] = useState<EntryFilterState>(DEFAULT_FILTERS);
+  const [saveSyncModalOpen, setSaveSyncModalOpen] = useState(false);
   const [profileModalOpen, setProfileModalOpen] = useState(false);
   const [highlightedEntryId, setHighlightedEntryId] = useState<string | null>(null);
   const highlightTimerRef = useRef<number | null>(null);
@@ -195,15 +174,24 @@ export default function App() {
   const [syncedProfileActKey, setSyncedProfileActKey] = useState(profileActKey);
   if (syncedProfileActKey !== profileActKey) {
     setSyncedProfileActKey(profileActKey);
+    setScrollRequest(null);
     if (selectedAct !== activeProfile.currentAct) {
       setSelectedAct(activeProfile.currentAct);
       setFilters((prev) => ({ ...prev, region: 'all' }));
     }
   }
 
-  const actEntries = useMemo(
-    () => ALL_ENTRIES.filter((entry) => entry.act === selectedAct),
-    [selectedAct],
+  const content = useActContent(onGrimoire ? selectedAct : null);
+  const act = typeof content === 'string' ? null : content;
+  const actEntries = act?.entries ?? EMPTY_ENTRIES;
+  // A search may match a hint or walkthrough. Resolve it against the actual
+  // destination before rendering the jump, even after a slow cross-act load.
+  const target = scrollRequest && act?.byId.get(scrollRequest.entryId);
+  const filters = useMemo(
+    () => target
+      ? clearConflictingFilters(savedFilters, target, activeProfile, state.globalSpoilerMode)
+      : savedFilters,
+    [savedFilters, target, activeProfile, state.globalSpoilerMode],
   );
 
   const actRegions = REGIONS_BY_ACT[selectedAct];
@@ -215,7 +203,7 @@ export default function App() {
     const map: Partial<Record<ActId, { done: number; total: number; percent: number }>> = {};
     if (!onGrimoire) return map;
     for (const actMeta of ACT_METADATA) {
-      const items = ALL_ENTRIES.filter((e) => e.act === actMeta.id);
+      const items = CATALOG.filter((e) => e.act === actMeta.id);
       const done = items.filter((e) => getEntryStatus(activeProfile, e.id) === 'done').length;
       const total = items.length;
       map[actMeta.id] = {
@@ -228,11 +216,10 @@ export default function App() {
   }, [activeProfile, onGrimoire]);
 
   const campaignAchievements = useMemo(() => {
-    const allAch = ALL_ENTRIES.filter((e) => e.category === 'achievement');
-    const accountDone = allAch.filter((e) => state.accountAchievements[e.id] === true).length;
+    const accountDone = [...ACHIEVEMENT_IDS].filter((id) => state.accountAchievements[id] === true).length;
     return {
       accountDone,
-      accountTotal: allAch.length,
+      accountTotal: ACHIEVEMENT_IDS.size,
     };
   }, [state.accountAchievements]);
 
@@ -258,7 +245,7 @@ export default function App() {
   );
 
   const setGroups = useMemo(
-    () => (onGrimoire ? groupEntriesByMultiActSet(ALL_ENTRIES, MULTI_ACT_SETS, activeProfile) : []),
+    () => (onGrimoire ? groupEntriesByMultiActSet(CATALOG, MULTI_ACT_SETS, activeProfile) : []),
     [onGrimoire, activeProfile],
   );
 
@@ -266,6 +253,7 @@ export default function App() {
   const { id: activeProfileId, currentAct: savedAct } = activeProfile;
   const handleSelectAct = useCallback(
     (actId: ActId) => {
+      setScrollRequest(null);
       setSelectedAct(actId);
       setFilters((prev) => ({ ...prev, region: 'all' }));
       // Persist so the Tactician Guide (and a reload) open on the same act.
@@ -282,33 +270,14 @@ export default function App() {
     };
   }, []);
 
-  const handleJumpToEntry = useCallback(
-    (entryId: string) => {
-      const target = ENTRIES_BY_ID.get(entryId);
-      if (target) {
-        setSelectedAct(target.act);
-      }
-      setActiveTab('quest-book');
-      if (target) {
-        setFilters((prev) =>
-          clearConflictingFilters(prev, target, activeProfile, state.globalSpoilerMode),
-        );
-      } else {
-        setFilters(DEFAULT_FILTERS);
-      }
-
-      setHighlightedEntryId(entryId);
-      if (highlightTimerRef.current !== null) {
-        window.clearTimeout(highlightTimerRef.current);
-      }
-      highlightTimerRef.current = window.setTimeout(() => {
-        setHighlightedEntryId(null);
-      }, 2800);
-
-      setScrollRequest({ entryId });
-    },
-    [activeProfile, state.globalSpoilerMode],
-  );
+  const handleJumpToEntry = useCallback((entryId: string) => {
+    const destination = CATALOG_BY_ID.get(entryId);
+    if (!destination) return;
+    setSelectedAct(destination.act);
+    setActiveTab('quest-book');
+    setHighlightedEntryId(null);
+    setScrollRequest({ entryId });
+  }, []);
 
   // Runs after the commit that rendered the jump's act/tab/filters — and, for jumps from the
   // guide, only once the route is back on the Grimoire — so the target card exists in the DOM.
@@ -316,18 +285,23 @@ export default function App() {
     const action = getPageScrollAction(lastPageRef.current, route.page, scrollRequest !== null);
     lastPageRef.current = route.page;
     if (action === 'entry' && scrollRequest) {
+      if (!target) return;
       const frame = window.requestAnimationFrame(() => {
         const el = document.getElementById(`entry-${scrollRequest.entryId}`);
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
         else window.scrollTo(0, 0);
+        setFilters(filters);
         setScrollRequest(null);
+        setHighlightedEntryId(scrollRequest.entryId);
+        if (highlightTimerRef.current !== null) window.clearTimeout(highlightTimerRef.current);
+        highlightTimerRef.current = window.setTimeout(() => setHighlightedEntryId(null), 2800);
       });
       return () => window.cancelAnimationFrame(frame);
     }
     if (action === 'discard-jump') setScrollRequest(null);
     if (action === 'top' || action === 'discard-jump') window.scrollTo(0, 0);
     return undefined;
-  }, [route.page, scrollRequest]);
+  }, [route.page, scrollRequest, target, filters]);
 
   useEffect(() => {
     document.title = getRouteDocumentTitle(route);
@@ -385,9 +359,12 @@ export default function App() {
           onChangeSpoilerMode={store.setGlobalSpoilerMode}
           density={density}
           onChangeDensity={setDensity}
+          onOpenSaveSyncModal={() => setSaveSyncModalOpen(true)}
           onOpenProfileModal={() => setProfileModalOpen(true)}
           onAcknowledgeScriptExtender={handleAcknowledgeScriptExtender}
         />
+
+        <StorageNotice store={store} />
 
         {route.page === 'grimoire' && (
           <ActRibbon
@@ -447,6 +424,8 @@ export default function App() {
               Return to Act I — Fort Joy &amp; Reaper’s Eye
             </button>
           </main>
+        ) : !act ? (
+          <main><ActContentStatus failed={content === 'failed'} /></main>
         ) : (
           <main>
             <ProgressDashboard
@@ -459,6 +438,20 @@ export default function App() {
               selectedCategory={filters.category}
               onSelectTab={setActiveTab}
               onQuickFilterCategory={handleQuickFilterCategory}
+            />
+
+            <NextUpAdvisor
+              act={selectedAct}
+              spoilerMode={state.globalSpoilerMode}
+              onOpenGuide={() => handleJumpToTactician(selectedAct)}
+              actLabel={actLabel}
+              profile={activeProfile}
+              actEntries={actEntries}
+              actCutoffs={actCutoffs}
+              entriesById={act.byId}
+              onJumpToEntry={handleJumpToEntry}
+              onOpenPonrTab={() => setActiveTab('ponr')}
+              onOpenSaveSync={() => setSaveSyncModalOpen(true)}
             />
 
             {activeTab === 'quest-book' && (
@@ -514,7 +507,7 @@ export default function App() {
                           accountAchievementUnlocked={
                             state.accountAchievements[entry.id] === true
                           }
-                          entriesById={ENTRIES_BY_ID}
+                          entriesById={CATALOG_BY_ID}
                           highlighted={highlightedEntryId === entry.id}
                           onToggleDone={store.toggleEntryDone}
                           onSetStatus={store.setEntryStatus}
@@ -537,7 +530,7 @@ export default function App() {
                 profile={activeProfile}
                 globalSpoilerMode={state.globalSpoilerMode}
                 accountAchievements={state.accountAchievements}
-                entriesById={ENTRIES_BY_ID}
+                entriesById={CATALOG_BY_ID}
                 onToggleDone={store.toggleEntryDone}
                 onSetStatus={store.setEntryStatus}
                 onSetRevealed={store.setEntryRevealed}
@@ -562,12 +555,27 @@ export default function App() {
           <span>
             Rivellon Completionist Grimoire · Divinity: Original Sin 2 — Definitive Edition
           </span>
-          <span>Saved locally in your browser · Export JSON backups anytime</span>
+          <span>{store.storageIssue ? 'Check browser storage' : 'Local browser storage'} · Export JSON backups anytime</span>
         </footer>
       </div>
 
+      {saveSyncModalOpen && (
+        <SyncDialog onClose={() => setSaveSyncModalOpen(false)}>
+          <LazyPage copy={SYNC_COPY}>
+            <SaveSyncModal
+              activeProfile={activeProfile}
+              allEntries={CATALOG}
+              storageWarning={store.storageIssue?.message}
+              onApplySync={store.applySaveSync}
+              onClose={() => setSaveSyncModalOpen(false)}
+            />
+          </LazyPage>
+        </SyncDialog>
+      )}
+
       <ProfileModal
         isOpen={profileModalOpen}
+        storageWarning={store.storageIssue?.message}
         profiles={state.profiles}
         activeProfileId={state.activeProfileId}
         onClose={() => setProfileModalOpen(false)}

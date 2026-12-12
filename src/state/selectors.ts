@@ -1,3 +1,4 @@
+import type { CatalogEntry } from '../data/catalogEntry';
 import type {
   ActId,
   CutoffMetadata,
@@ -94,7 +95,7 @@ export interface CutoffGroup {
 
 export interface MultiActSetGroup {
   set: MultiActSetMetadata;
-  entries: GrimoireEntry[];
+  entries: CatalogEntry[];
   done: number;
   total: number;
   percent: number;
@@ -434,7 +435,7 @@ export function groupEntriesByCutoff(
 }
 
 export function groupEntriesByMultiActSet(
-  entries: GrimoireEntry[],
+  entries: readonly CatalogEntry[],
   sets: MultiActSetMetadata[],
   profile: SaveProfile,
 ): MultiActSetGroup[] {

@@ -1,3 +1,4 @@
+import type { CatalogEntry } from '../data/catalogEntry';
 import type { ActMapData, MapMarker, MapZone } from '../types/actMap';
 import type { GrimoireEntry, SaveProfile, SpoilerLevel } from '../types/grimoire';
 import type { TacticianLevelRange, TacticianStep } from '../types/tactician';
@@ -72,7 +73,7 @@ export function isMarkerDone(marker: MapMarker, profile: SaveProfile): boolean {
 }
 
 export interface MarkerEntrySummary {
-  entries: GrimoireEntry[];
+  entries: CatalogEntry[];
   done: number;
   total: number;
   missableCount: number;
@@ -85,9 +86,9 @@ export interface MarkerEntrySummary {
 export function getMarkerEntrySummary(
   marker: MapMarker,
   profile: SaveProfile,
-  entriesById: ReadonlyMap<string, GrimoireEntry>,
+  entriesById: ReadonlyMap<string, CatalogEntry>,
 ): MarkerEntrySummary {
-  const entries: GrimoireEntry[] = [];
+  const entries: CatalogEntry[] = [];
   for (const id of marker.entryIds) {
     const entry = entriesById.get(id);
     if (entry) entries.push(entry);
@@ -145,7 +146,7 @@ export function markerMatchesSearch(
   marker: MapMarker,
   query: string,
   spoilerMode: SpoilerLevel,
-  entriesById: ReadonlyMap<string, GrimoireEntry>,
+  entriesById: ReadonlyMap<string, CatalogEntry | GrimoireEntry>,
   stepsById: ReadonlyMap<string, TacticianStep>,
   zonesById: ReadonlyMap<string, MapZone>,
 ): boolean {
@@ -154,10 +155,6 @@ export function markerMatchesSearch(
 
   const step = marker.tacticianStepId ? stepsById.get(marker.tacticianStepId) : undefined;
   const zone = zonesById.get(marker.zoneId);
-  const entries = marker.entryIds
-    .map((id) => entriesById.get(id))
-    .filter((entry): entry is GrimoireEntry => entry !== undefined);
-
   // Never includes marker.id.
   const parts: Array<string | undefined> = [
     marker.title,
@@ -173,10 +170,18 @@ export function markerMatchesSearch(
     const details = getVisibleMarkerDetails(marker, spoilerMode, step);
     parts.push(details.hint, details.coordinates);
     if (details.sourceMaster) parts.push('source master');
-    for (const entry of entries) parts.push(entry.title, entry.hint, entry.coordinates);
+    // Only non-Blind text searches load the act's full linked entries.
+    for (const id of marker.entryIds) {
+      const entry = entriesById.get(id);
+      if (!entry) continue;
+      parts.push(entry.title);
+      if ('hint' in entry) {
+        parts.push(entry.hint, entry.coordinates);
+        if (spoilerMode === 'walkthrough') parts.push(...entry.walkthrough);
+      }
+    }
     if (spoilerMode === 'walkthrough') {
       parts.push(...(details.spoilerDetails ?? []));
-      for (const entry of entries) parts.push(...entry.walkthrough);
     }
   }
 
@@ -195,7 +200,7 @@ export function filterMapMarkers(
   filters: MapFilterState,
   profile: SaveProfile,
   spoilerMode: SpoilerLevel,
-  entriesById: ReadonlyMap<string, GrimoireEntry>,
+  entriesById: ReadonlyMap<string, CatalogEntry | GrimoireEntry>,
   stepsById: ReadonlyMap<string, TacticianStep>,
   zonesById: ReadonlyMap<string, MapZone>,
 ): MapMarker[] {

@@ -1,3 +1,4 @@
+import type { CatalogEntry } from '../../data/catalogEntry';
 import { useState } from 'react';
 import {
   AlertTriangle,
@@ -17,7 +18,7 @@ import {
   Swords,
 } from 'lucide-react';
 import type { ActMapData, MapMarker, MapZone } from '../../types/actMap';
-import type { GrimoireEntry, SaveProfile, SpoilerLevel } from '../../types/grimoire';
+import type { SaveProfile, SpoilerLevel } from '../../types/grimoire';
 import type { TacticianStep } from '../../types/tactician';
 import {
   getLevelChecklistGroups,
@@ -46,7 +47,7 @@ export interface MapInspectorProps {
   selection: MapSelection;
   /** Zone the map is filtered to, if any. */
   filterZoneId: string | null;
-  entriesById: ReadonlyMap<string, GrimoireEntry>;
+  entriesById: ReadonlyMap<string, CatalogEntry>;
   stepsById: ReadonlyMap<string, TacticianStep>;
   onSelectMarker: (markerId: string) => void;
   onSelectZone: (zoneId: string) => void;
@@ -503,7 +504,7 @@ function LinkedEntries({
   onJumpToEntry,
   onToggleEntryDone,
 }: {
-  entries: GrimoireEntry[];
+  entries: CatalogEntry[];
   spoilerMode: SpoilerLevel;
   profile: SaveProfile;
   onJumpToEntry: (entryId: string) => void;

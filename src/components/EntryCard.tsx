@@ -1,3 +1,4 @@
+import type { CatalogEntry } from '../data/catalogEntry';
 import { useState } from 'react';
 import {
   AlertTriangle,
@@ -41,7 +42,7 @@ interface EntryCardProps {
   profile: SaveProfile;
   globalSpoilerMode: SpoilerLevel;
   accountAchievementUnlocked: boolean;
-  entriesById: ReadonlyMap<string, GrimoireEntry>;
+  entriesById: ReadonlyMap<string, CatalogEntry>;
   highlighted?: boolean;
   domIdPrefix?: string;
   onToggleDone: (entryId: string) => void;

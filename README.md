@@ -8,6 +8,11 @@ An interactive, spoiler-safe completionist quest book and reference guide for **
 - **Point-of-No-Return (PONR) Checklists:** Never leave an Act without checking off missable quests, unique items, Relics of Rivellon pieces, and Steam achievements.
 - **Cross-Linked Reference Graph:** Quests, Unique Items, Relics Sets, Crafted/Quest Skills, Collectables, Pet Pal/Hidden Secrets, and Steam Achievements all linked together.
 
+## Local save sync
+Select **Sync Save**, choose a DOS2:DE `.lsv` file and review the proposed changes to your active profile. The reader runs on your device and leaves the game file and Steam achievements untouched. Use **Profiles → Export JSON** before applying.
+
+See [Local saves](docs/local-saves.md) for supported formats, evidence limits, undo and storage recovery, and an optional offline check for a save you supply. Compatibility tests use generated files only.
+
 ## Tactician Guide
 A second page alongside the Grimoire: a Tactician-difficulty walkthrough for all four acts (with per-step progress saved in your active profile) plus recommended builds and party compositions. It follows the same global Spoiler Shield, and its Grimoire cross-links jump straight to the matching entry.
 
@@ -30,5 +35,6 @@ npm run dev
 ## Build & Deploy (GitHub Pages)
 ```bash
 npm run build
+npm run check:bundle
 ```
 Push to `main` with GitHub Pages set to **GitHub Actions** to deploy automatically via `.github/workflows/deploy.yml`.

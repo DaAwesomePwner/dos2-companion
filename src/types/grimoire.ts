@@ -224,6 +224,19 @@ export interface GiftBagMetadata {
   impactNote: string;
 }
 
+export interface SaveSyncMetadata {
+  fileName: string;
+  syncedAt: string;
+  saveTimeIso?: string | null;
+  /** Act reported by the save, independent of later navigation. Unknown on legacy imports. */
+  importedAct?: ActId;
+  partyLevel?: number;
+  partyXpPercent: number;
+  partyRequirements: RequirementTag[];
+  /** Grimoire entry IDs currently active (in-progress) in the player's journal. */
+  activeEntryIds: string[];
+}
+
 export interface SaveProfile {
   id: string;
   name: string;
@@ -242,6 +255,8 @@ export interface SaveProfile {
   revealed: Record<string, SpoilerLevel>;
   /** Tactician walkthrough step ids marked done for this profile (only `true` values are stored). */
   tacticianProgress: Record<string, boolean>;
+  /** Optional save-sync telemetry populated when syncing a DOS2:DE `.lsv` save. */
+  saveSync?: SaveSyncMetadata;
 }
 
 export interface GrimoireAccountState {

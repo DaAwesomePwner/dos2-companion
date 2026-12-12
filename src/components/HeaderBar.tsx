@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   Eye,
   EyeOff,
+  RefreshCw,
   Rows2,
   Rows4,
   ScrollText,
@@ -27,6 +28,7 @@ interface HeaderBarProps {
   density: LayoutDensity;
   onChangeDensity: (density: LayoutDensity) => void;
   onOpenProfileModal: () => void;
+  onOpenSaveSyncModal: () => void;
   onAcknowledgeScriptExtender: () => void;
 }
 
@@ -85,6 +87,7 @@ export function HeaderBar({
   density,
   onChangeDensity,
   onOpenProfileModal,
+  onOpenSaveSyncModal,
   onAcknowledgeScriptExtender,
 }: HeaderBarProps) {
   const showGiftBagBanner = shouldShowGiftBagWarning(activeProfile);
@@ -160,6 +163,17 @@ export function HeaderBar({
               })}
             </div>
           </div>
+
+          <button
+            type="button"
+            className="btn btn--gold-outline"
+            onClick={onOpenSaveSyncModal}
+            aria-haspopup="dialog"
+            title="Preview a local DOS2:DE .lsv save for this profile"
+          >
+            <RefreshCw size={15} aria-hidden="true" />
+            Sync Save
+          </button>
 
           <button
             type="button"
