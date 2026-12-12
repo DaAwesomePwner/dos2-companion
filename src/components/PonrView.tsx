@@ -1,4 +1,3 @@
-import type { CatalogEntry } from '../data/catalogEntry';
 import { useState } from 'react';
 import {
   AlertOctagon,
@@ -7,45 +6,17 @@ import {
   ChevronRight,
   Flame,
 } from 'lucide-react';
-import type {
-  EntryStatus,
-  SaveProfile,
-  SpoilerLevel,
-} from '../types/grimoire';
 import type { CutoffGroup } from '../state/selectors';
-import { EntryCard } from './EntryCard';
+import { EntryList, type EntryControls } from './reference/EntryList';
 
-interface PonrViewProps {
+interface PonrViewProps extends EntryControls {
   actLabel: string;
   cutoffGroups: CutoffGroup[];
-  profile: SaveProfile;
-  globalSpoilerMode: SpoilerLevel;
-  accountAchievements: Record<string, boolean>;
-  entriesById: ReadonlyMap<string, CatalogEntry>;
-  onToggleDone: (entryId: string) => void;
-  onSetStatus: (entryId: string, status: EntryStatus) => void;
-  onSetRevealed: (entryId: string, level: SpoilerLevel) => void;
-  onSetNote: (entryId: string, note: string) => void;
-  onToggleAccountAchievement: (entryId: string) => void;
-  onJumpToEntry: (entryId: string) => void;
 }
 
 const ROMAN = ['I', 'II', 'III', 'IV'];
 
-export function PonrView({
-  actLabel,
-  cutoffGroups,
-  profile,
-  globalSpoilerMode,
-  accountAchievements,
-  entriesById,
-  onToggleDone,
-  onSetStatus,
-  onSetRevealed,
-  onSetNote,
-  onToggleAccountAchievement,
-  onJumpToEntry,
-}: PonrViewProps) {
+export function PonrView({ actLabel, cutoffGroups, ...controls }: PonrViewProps) {
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const [remainingOnly, setRemainingOnly] = useState(false);
 
@@ -83,7 +54,7 @@ export function PonrView({
           const isCollapsed = Boolean(collapsed[group.cutoff.id]);
           const allClear = group.total > 0 && group.remaining === 0;
           const visibleEntries = remainingOnly
-            ? group.entries.filter((e) => (profile.entries[e.id] ?? 'todo') === 'todo')
+            ? group.entries.filter((e) => (controls.profile.entries[e.id] ?? 'todo') === 'todo')
             : group.entries;
 
           const ponrStateClass = allClear
@@ -150,38 +121,13 @@ export function PonrView({
               </div>
 
               {!isCollapsed && (
-                <div className="ponr-card__entries">
-                  {group.total === 0 ? (
-                    <div className="empty-inline">
-                      No {actLabel} entries tied to this cutoff yet. Entries tagged with this Point
-                      of No Return will appear here automatically.
-                    </div>
-                  ) : visibleEntries.length === 0 ? (
-                    <div className="empty-inline empty-inline--emerald">
-                      Every missable entry before this cutoff has been resolved. Safe to advance!
-                    </div>
-                  ) : (
-                    visibleEntries.map((entry) => (
-                      <EntryCard
-                        key={entry.id}
-                        entry={entry}
-                        profile={profile}
-                        globalSpoilerMode={globalSpoilerMode}
-                        accountAchievementUnlocked={
-                          accountAchievements[entry.id] === true
-                        }
-                        entriesById={entriesById}
-                        domIdPrefix={`ponr-${group.cutoff.id}`}
-                        onToggleDone={onToggleDone}
-                        onSetStatus={onSetStatus}
-                        onSetRevealed={onSetRevealed}
-                        onSetNote={onSetNote}
-                        onToggleAccountAchievement={onToggleAccountAchievement}
-                        onJumpToEntry={onJumpToEntry}
-                      />
-                    ))
-                  )}
-                </div>
+                <EntryList {...controls} domIdPrefix={`ponr-${group.cutoff.id}`} entries={visibleEntries}>
+                  <div className="empty-inline">
+                    {group.total === 0
+                      ? `No ${actLabel} entries tied to this cutoff yet.`
+                      : 'No remaining entries for this cutoff.'}
+                  </div>
+                </EntryList>
               )}
             </section>
           );

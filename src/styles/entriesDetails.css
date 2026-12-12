@@ -1,0 +1,63 @@
+.entry-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+  padding: 0.15rem 1rem 1rem var(--check-width);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.entry-details p, .entry-details ol { margin: 0; max-width: 90ch; }
+.entry-details strong { color: var(--text-parchment); font-weight: 600; }
+.entry-warning { display: flex; gap: 0.5rem; }
+.entry-warning svg { flex: none; margin-top: 0.25rem; }
+.entry-warning svg, .entry-warning strong { color: var(--crimson-soft); }
+.entry-context, .entry-shield { font-size: 0.84rem; color: var(--text-muted); }
+
+.entry-actions, .entry-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.1rem;
+}
+.entry-details button {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  gap: 0.4rem;
+  background: none;
+  border: none;
+  color: var(--gold-bright);
+  padding: 0.25rem 0;
+  font-size: 0.85rem;
+  text-align: left;
+}
+.entry-details button:hover { color: var(--gold-soft); text-decoration: underline; }
+.entry-details button svg { flex: none; }
+.entry-details select, .entry-details textarea {
+  color: var(--text-parchment);
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--border-hover);
+  background: var(--bg-input);
+  border-radius: 5px;
+}
+.entry-details select { cursor: pointer; font-size: 0.85rem; }
+.entry-details textarea { width: 100%; max-width: 85ch; resize: vertical; }
+.entry-shield, .entry-hint, .entry-guide {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 0.65rem;
+}
+.entry-details .spoiler-panel__head { justify-content: start; gap: 0.5rem 1rem; }
+.entry-hint p + button { margin-top: 0.5rem; }
+.entry-guide ol { padding-left: 1.35rem; margin-block: 0.6rem; }
+.entry-guide li + li { margin-top: 0.45rem; }
+.entry-guide li::marker { color: var(--text-muted); }
+.entry-links { gap: 0.15rem 0.85rem; }
+.entry-links strong { font-size: 0.84rem; }
+
+@container entries (max-width: 40rem) {
+  .entry-details { padding: 0.4rem 0.65rem 0.85rem; }
+  .entry-details select, .entry-details textarea { font-size: 1rem; }
+  .entry-details button { min-height: 2.25rem; }
+}
