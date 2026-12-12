@@ -104,6 +104,26 @@ describe('closed journal histories', () => {
 });
 
 describe('open quests and cross-act milestones', () => {
+  it.each([
+    ['DevourerArmour', 'DEV02_FoundNoteRC', 'q-a2-a-hunger-from-beyond'],
+    ['ContaminationArmour', 'CON02_MagisterBlackpits', 'q-a2-seed-of-power'],
+  ])('tracks only open Act II clues for %s', (id, state, entry) => {
+    expect(preview(journalQuest(id, { activatedStates: [state] })).activeEntryIds).toEqual([entry]);
+    expect(preview(finished(id, state)).activeEntryIds).toEqual([]);
+  });
+  it.each([
+    ['FTJ_COM_Ifan_SUBA', 'ifan'], ['FTJ_Ifan_DarkFaction_SUBA', 'ifan'],
+    ['FTJ_COM_Sebille_SUBC', 'sebille'], ['FTJ_Ifan_DarkFaction_SUBB', ''],
+  ])('offers only the matching origin milestone for %s', (id, origin) => {
+    const save = preview(finished(id, 'RoostDead')).save;
+    save.partyOrigins = ['ifan', 'sebille'];
+    const plan = computeSaveSyncPlan(save, createDefaultProfile(), ALL_ENTRIES);
+    expect(plan.inferredCompletions).toMatchObject(origin ? [{ entryId: 'q-a2-origin-' + origin, defaultSelected: false }] : []);
+  });
+  it('leaves archived quests in the current act unchanged', () => {
+    const save = preview({ ...finished('FTJ_Escape', 'EnterDunes'), archived: true }).save;
+    expect(computeSaveSyncPlan({ ...save, currentAct: 'act1' }, createDefaultProfile(), ALL_ENTRIES).newlyCompleted).toEqual([]);
+  });
   it('tracks only the correct current objectives, including location names and shared quests', () => {
     const plan = preview(
       journalQuest('RC_DF_PaladinCheckpoint', { activatedStates: ['EnterBlackPits', 'MetJonathan'] }),
