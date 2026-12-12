@@ -8,6 +8,7 @@ import type {
 } from '../types/grimoire';
 import { DIFFICULTY_LABELS, ORIGIN_CHARACTERS } from '../data/meta';
 import {
+  getActiveProfile,
   getMaxPartySize,
   normalizeParty,
   type ImportResult,
@@ -319,7 +320,12 @@ export function ProfileModal({
               })}
             </div>
 
-            <BackupSection onExportJson={onExportJson} onImportJson={onImportJson} />
+            <BackupSection
+              draft={draft}
+              onExportJson={onExportJson}
+              onImportJson={onImportJson}
+              onImported={(state) => loadIntoEditor(getActiveProfile(state))}
+            />
           </aside>
 
           <form className="profile-editor" onSubmit={handleSaveForm}>
