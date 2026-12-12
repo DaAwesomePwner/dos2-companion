@@ -1,0 +1,172 @@
+.masthead,
+.grimoire-brand,
+.page-nav__list,
+.page-nav__link,
+.save-actions,
+.save-actions button,
+.reading-controls,
+.spoiler-control,
+.density-control,
+.reference-tools,
+.act-ribbon button {
+  display: flex;
+  align-items: center;
+}
+
+.masthead {
+  min-height: 4.8rem;
+  gap: 1rem;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.grimoire-brand { gap: 0.7rem; line-height: 1.15; color: var(--gold-bright); }
+.grimoire-brand span {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.625rem;
+  font-weight: 600;
+}
+.grimoire-brand h1 {
+  margin: 0.22rem 0 0;
+  font: 600 1.3rem/1.2 var(--font-display);
+  color: var(--text-parchment);
+  white-space: nowrap;
+}
+
+.page-nav__list { list-style: none; padding: 0; margin: 0; gap: clamp(0.8rem, 2vw, 2rem); }
+.page-nav__link {
+  gap: 0.45rem;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  min-height: 2.5rem;
+}
+.page-nav__link:hover { color: var(--text-parchment); }
+.page-nav__link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.page-nav__link[aria-current] { color: var(--gold-bright); }
+
+.save-actions { gap: 0.5rem; min-width: 0; }
+.save-actions button {
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  background: transparent;
+  border: 1px solid var(--border-hover);
+  border-radius: 6px;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.save-switcher {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: 0.65rem;
+  width: clamp(15rem, 20vw, 20rem);
+  min-width: 0;
+  position: relative;
+  background: var(--bg-card);
+  border-radius: 7px;
+  border: 1px solid var(--border-hover);
+  line-height: 1.35;
+  padding: 0.38rem 0.72rem;
+}
+.save-switcher strong, .save-switcher small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.save-switcher strong { font-size: 0.92rem; font-weight: 600; }
+.save-switcher small { font-size: 0.765rem; color: var(--text-muted); margin-top: 0.08rem; }
+.save-switcher svg { color: var(--gold-bright); }
+.save-switcher select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.save-switcher:focus-within { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.save-switcher:hover, .save-actions button:hover { border-color: var(--border-gold-strong); background: var(--bg-elevated); }
+
+.reference-tools {
+  justify-content: flex-end;
+  border-bottom: 1px solid var(--border-subtle);
+  gap: clamp(1rem, 3vw, 3rem);
+  font-size: 0.875rem;
+  min-height: 3.35rem;
+}
+
+.act-ribbon { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); flex: 1; align-self: stretch; }
+.act-ribbon button {
+  color: var(--text-secondary);
+  padding: 0.25rem 0.35rem;
+  background: transparent;
+  border: none;
+  gap: 0.55rem;
+  justify-content: center;
+  white-space: nowrap;
+  position: relative;
+}
+.act-ribbon strong { font: 600 0.95rem var(--font-display); }
+.act-ribbon small { font-size: 0.78rem; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+.act-ribbon button:hover { background: var(--bg-elevated); }
+.act-ribbon button[aria-pressed='true'] {
+  box-shadow: inset 0 -2px var(--gold-primary);
+  color: var(--gold-soft);
+  background: linear-gradient(0deg, var(--gold-bg), transparent);
+}
+.act-ribbon button[aria-pressed='true'] strong { color: var(--gold-bright); }
+
+.reading-controls { gap: 1rem; color: var(--text-muted); }
+.spoiler-control { gap: 0.35rem; position: relative; }
+.spoiler-control select {
+  appearance: none;
+  color: var(--text-parchment);
+  background: transparent;
+  border: none;
+  padding: 0.45rem 1.2rem 0.45rem 0.2rem;
+  field-sizing: content;
+  cursor: pointer;
+}
+.spoiler-control svg:last-child { position: absolute; right: 0; pointer-events: none; }
+.density-control { border: 1px solid var(--border-hover); padding: 2px; border-radius: 6px; }
+.density-control button { display: grid; place-items: center; padding: 0.38rem 0.5rem; border: 0; border-radius: 4px; background: none; }
+.density-control button:hover { color: var(--text-parchment); }
+.density-control button[aria-pressed='true'] { color: var(--gold-bright); background: var(--gold-bg); }
+
+[data-density='compact'] .masthead { min-height: 4rem; }
+[data-density='compact'] .reference-tools { min-height: 2.85rem; }
+
+@media (max-width: 1150px) {
+  .masthead { flex-wrap: wrap; padding-top: 0.65rem; gap: 0.35rem; }
+  .page-nav { order: 1; width: 100%; }
+  .page-nav__list { justify-content: center; gap: 2rem; }
+  .act-ribbon button { flex-wrap: wrap; align-content: center; gap: 0.05rem 0.5rem; }
+  .act-ribbon button span { order: 1; width: 100%; }
+}
+
+@media (max-width: 860px) {
+  .reference-tools { flex-direction: column; gap: 0.45rem; padding-bottom: 0.45rem; }
+  .act-ribbon button { min-height: 3rem; }
+  .reading-controls { align-self: stretch; justify-content: space-between; gap: 0.35rem; flex-wrap: wrap; }
+  .reference-tools:not(:has(.act-ribbon)) { padding-top: 0.45rem; }
+}
+
+@media (max-width: 760px) {
+  .grimoire-brand { margin: 0 auto 0.35rem; }
+  .grimoire-brand svg { width: 2.15rem; height: 2.15rem; }
+  .grimoire-brand h1 { font-size: 1.15rem; }
+  .save-actions { width: 100%; gap: 0.35rem; }
+  .save-actions button { padding: 0.35rem 0.5rem; }
+  .save-switcher { flex: 1; padding-inline: 0.5rem; gap: 0.4rem; }
+  .page-nav__list { justify-content: space-evenly; gap: 0.45rem; }
+}
+
+@media (max-width: 540px) {
+  .page-nav__link svg, .save-actions button svg, .save-switcher svg:first-child, .act-ribbon span { display: none; }
+  .save-switcher { grid-template-columns: minmax(0, 1fr) auto; }
+  .act-ribbon button { flex-direction: column; }
+  .page-nav__link, .save-actions button { font-size: 0.82rem; }
+  .reading-controls .spoiler-control svg:first-child { display: none; }
+  .density-control button { padding-inline: 0.35rem; }
+}
