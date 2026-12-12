@@ -1,5 +1,7 @@
 import { expect, it } from 'vitest';
 import { getActiveProfile, updateProfileInState } from '../../state/profile/profiles';
+import { parseLsf } from '../lsf';
+import { extractQuests } from '../parser/progress';
 import { buildArchive, buildLsf, node, type Tree } from './fixtures/binary';
 import { buildSave, characters, defaultGlobals, journal, quest } from './fixtures/save';
 import { memoryProfiles, reviewSave } from './localSave';
@@ -66,6 +68,32 @@ it.each(['COMPLETION', 'FAILED'])('leaves conflicting duplicates uncertain with 
   expect(preview().plan.inferredCompletions).toEqual([]);
   expect(preview().plan.newlyMissed).toEqual([]);
   close();
+});
+
+it('sorts journal IDs while retaining each duplicate’s own evidence in source order', async () => {
+  const bytes = buildSave([characters(), journal(
+    quest('FTJ_Escape', { ...closed, Parent: 'First', ObjectiveID: 'A' }, 'Started'),
+    quest('FTJ_Elodi', completed),
+    quest('FTJ_Escape', { QuestClosed: false, Archived: true, Parent: 'Second', ObjectiveID: 'B' }, 'Failed'),
+  )]);
+  const { preview, close } = await reviewSave(memoryProfiles().store, bytes);
+  expect(preview().plan.save.quests).toMatchObject([
+    { id: 'FTJ_Elodi' },
+    { id: 'FTJ_Escape', closed: true, archived: false, parentId: 'First', objectiveId: 'A', activatedStates: ['Started'] },
+    { id: 'FTJ_Escape', closed: false, archived: true, parentId: 'Second', objectiveId: 'B', activatedStates: ['Failed'] },
+  ]);
+  close();
+});
+
+it('counts every repeated record toward the journal limit', async () => {
+  const doc = await parseLsf(buildLsf([journal(quest('FTJ_Escape', completed))]));
+  const list = doc.nodes.find((n) => n.name === 'AcceptedQuests')!;
+  // Reuse one decoded record to avoid encoding a huge archive for a boundary check.
+  const record = list.children[0];
+  list.children = Array(20_000).fill(record);
+  expect(extractQuests(doc)).toHaveLength(20_000);
+  list.children.push(record);
+  expect(() => extractQuests(doc)).toThrow(/Too many journal quests/);
 });
 
 it('allows a record-only sync from an empty journal but rejects an absent journal', async () => {
