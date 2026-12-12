@@ -7,8 +7,10 @@
 export interface QuestMappingRule {
   entryId: string;
   questIds: string[];
-  /** Exact states only. Shared journal IDs never establish a chapter on their own. */
+  /** All listed states are required. Shared journal IDs alone never establish a chapter. */
   confirmedStates?: string[];
+  /** Evidence that an open shared record is tracking this chapter. */
+  activeStates?: string[];
   /** Relevant chapter milestones which may represent only part of the tracker objective. */
   inferredStates?: string[];
   doneIfTag?: string;
@@ -70,7 +72,12 @@ export const QUEST_MAPPING_RULES: QuestMappingRule[] = [
     inferredStates: ['Saheila_Lives', 'Saheila_Dead'],
   },
   { entryId: 'q-a1-nothing-but-childs-play', questIds: ['FTJ_HideAndSeek', 'FTJ_Mody'] },
-  { entryId: 'q-a1-keep-calm-and-carrion', questIds: ['VultureArmour'] },
+  {
+    entryId: 'q-a1-keep-calm-and-carrion',
+    questIds: ['VultureArmour'],
+    // The book can be read after leaving Fort Joy.
+    inferredStates: ['VUL01_AfterReadingBook1'],
+  },
   { entryId: 'q-a1-escape-from-reapers-eye', questIds: ['FTJ_Escape_Island'] },
   { entryId: 'q-a1-the-burning-pigs', questIds: ['FTJ_SW_CursedPig'] },
   { entryId: 'q-a1-the-purged-dragon', questIds: ['FTJ_SW_PurgedDragon'] },
@@ -107,56 +114,65 @@ export const QUEST_MAPPING_RULES: QuestMappingRule[] = [
   { entryId: 'q-a2-the-driftwood-arena', questIds: ['RC_DW_Arena'], doneIfTag: 'CHAMPION_DW' },
   { entryId: 'q-a2-a-web-of-desire', questIds: ['RC_DW_SpidersKiss'] },
   { entryId: 'q-a2-love-has-a-price', questIds: ['RC_DW_SurpriseDate'] },
-  { entryId: 'q-a2-aggressive-takeover', questIds: ['RC_DW_Garvan', 'RC_DW_AggressiveTakeover'] },
+  { entryId: 'q-a2-aggressive-takeover', questIds: ['RC_WC_TheDeadTrader'] },
   { entryId: 'q-a2-strange-cargo', questIds: ['RC_DW_Higba', 'RC_DW_StrangeCargo'] },
   { entryId: 'q-a2-red-ink-in-the-ledger', questIds: ['RC_DW_RedInk', 'RC_DW_TavernDebt'] },
-  { entryId: 'q-a2-drowning-her-sorrows', questIds: ['RC_DW_FishermanRing'] },
   { entryId: 'q-a2-the-snoozing-adventurer', questIds: ['RC_DW_SnoozingAdventurer', 'RC_DW_Drunk'] },
   { entryId: 'q-a2-a-man-and-his-dog', questIds: ['RC_DW_Beggar'] },
   { entryId: 'q-a2-hide-and-seek', questIds: ['RC_DW_HideAndSeek', 'RC_DW_Shark'] },
   { entryId: 'q-a2-a-taste-of-freedom', questIds: ['RC_DW_SourceLich'] },
-  { entryId: 'q-a2-they-shall-not-pass', questIds: ['RC_DF_PaladinCheckpoint'] },
+  { entryId: 'q-a2-they-shall-not-pass', questIds: ['RC_DU_HeroicRescue'] },
   { entryId: 'q-a2-counting-your-chickens', questIds: ['RC_DF_CountingChickens', 'RC_DW_CountingChickens', 'RC_DF_Chicken'] },
   { entryId: 'q-a2-treated-like-cattle', questIds: ['RC_DF_PolyLovers'] },
   { entryId: 'q-a2-the-ugly-little-bird', questIds: ['RC_GY_UglyBird'] },
   { entryId: 'q-a2-a-trial-for-all-seasons', questIds: ['RC_DF_FourSeasons', 'RC_BF_FourSeasons', 'RC_FourSeasons'] },
-  { entryId: 'q-a2-keep-calm-and-carrion', questIds: ['VultureArmour'] },
-  { entryId: 'q-a2-the-burning-prophet', questIds: ['RC_DF_BurningProphet', 'RC_GY_BurningProphet'] },
+  {
+    entryId: 'q-a2-keep-calm-and-carrion',
+    questIds: ['VultureArmour'],
+    confirmedStates: ['VUL02_ArmourCrafted'],
+    activeStates: ['VUL02_VultureAppearNoBook', 'VUL02_VultureCalm'],
+  },
+  { entryId: 'q-a2-the-burning-prophet', questIds: ['RC_WH_SeaGodStatue'] },
   { entryId: 'q-a2-origin-beast', questIds: ['FTJ_OriginBeast', 'RC_ARX_TheImperialDwarves'] },
   { entryId: 'q-a2-a-generous-offer', questIds: ['RC_GY_RykersContract'] },
   { entryId: 'q-a2-all-in-the-family', questIds: ['RC_GY_Godslayer'] },
-  { entryId: 'q-a2-the-reluctant-servants', questIds: ['RC_GY_RykersSpider'] },
+  { entryId: 'q-a2-the-reluctant-servants', questIds: ['RC_GY_KillRyker'] },
   { entryId: 'q-a2-heroes-rest', questIds: ['RC_GY_MemorialOfHeroes'] },
   { entryId: 'q-a2-an-existential-crisis', questIds: ['RC_GY_Crispin', 'RC_GY_ExistentialCrisis'] },
-  { entryId: 'q-a2-stranger-in-a-strange-land', questIds: ['RC_GY_BuriedLizard', 'RC_GY_LizardSpeakingLizard'] },
+  { entryId: 'q-a2-stranger-in-a-strange-land', questIds: ['RC_GY_BuriedLizard'] },
   { entryId: 'q-a2-a-danger-to-herself-and-others', questIds: ['RC_GY_PurgedDaughter'] },
   {
     entryId: 'q-a2-a-hunger-from-beyond',
     questIds: ['DevourerArmour'],
+    confirmedStates: ['DEV02_FoundArmourPiece2', 'DEV02_ExperiencedVision'],
     inferredStates: ['DEV02_FoundArmourPiece2'],
+    activeStates: ['DEV02_FoundNoteRC', 'DEV02_SpiritRequest2'],
   },
-  { entryId: 'q-a2-on-the-ropes', questIds: ['RC_BF_CorneredSourcerer'] },
-  { entryId: 'q-a2-window-of-opportunity', questIds: ['RC_BF_WindowOfOpportunity', 'RC_WC_TheDeadTrader'] },
+  { entryId: 'q-a2-on-the-ropes', questIds: ['RC_OIL_ThirdHouse'] },
+  { entryId: 'q-a2-window-of-opportunity', questIds: ['RC_BF_CorneredSourcerer'] },
   {
     entryId: 'q-a2-a-hunter-of-wicked-things',
     questIds: ['RC_BF_ThePresence'],
     inferredStates: ['ReportedToJahan', 'JahanComplete'],
+    activeStates: [
+      'FoundDemonHunter', 'GotTaskKillLizardDemon', 'KilledLizardDemon',
+      'ReportedKilledLizardDemon', 'GotTaskGetDemonsName', 'FoundOutDemonsName',
+    ],
   },
   { entryId: 'q-a2-eithne-the-trader', questIds: ['RC_DF_UndeadTrader'] },
-  { entryId: 'q-a2-the-three-altars', questIds: ['RC_WH_SeaGodStatue'] },
-  { entryId: 'q-a2-business-rivals', questIds: ['RC_GY_KillRyker'] },
   { entryId: 'q-a2-burial-rites', questIds: ['RC_MIL_ElvenBurial'] },
   {
     entryId: 'q-a2-seed-of-power',
     questIds: ['ContaminationArmour'],
-    inferredStates: ['CON02_Complete'],
+    inferredStates: ['CON02_Complete', 'CON02_PickedUpSproutedArmour'],
+    activeStates: ['CON02_MagisterBlackpits', 'CON02_ScionInCamp_HasntMet'],
   },
   {
     entryId: 'q-a2-origin-lohse',
     questIds: ['FTJ_OriginLohse', 'FTJ_COM_Lohse'],
     inferredStates: ['JahanQuestPart1Done', 'JahanToldSameDemon'],
   },
-  { entryId: 'q-a2-dark-dealings-in-the-blackpits', questIds: ['RC_OIL_FourthHouse', 'RC_OIL_ThirdHouse'] },
+  { entryId: 'q-a2-dark-dealings-in-the-blackpits', questIds: ['RC_DF_PaladinCheckpoint'] },
   { entryId: 'q-a2-the-midnight-oil', questIds: ['RC_OIL_Main'] },
   {
     entryId: 'q-a2-origin-fane',
@@ -167,9 +183,7 @@ export const QUEST_MAPPING_RULES: QuestMappingRule[] = [
   { entryId: 'q-a2-almiras-request', questIds: ['RC_FL_TabletForAlmira'] },
   { entryId: 'q-a2-burying-the-past', questIds: ['RC_FL_GarethFarm'] },
   { entryId: 'q-a2-the-elven-seer', questIds: ['RC_MIL_RescuingSaheila'] },
-  { entryId: 'q-a2-press-ganged', questIds: ['RC_DU_HeroicRescue'] },
   { entryId: 'q-a2-finders-fee', questIds: ['RC_MIL_SelenHead'] },
-  { entryId: 'q-a2-the-barks-bite', questIds: ['RC_MIL_AvengingSaheila', 'RC_MIL_ElfTest'] },
   {
     entryId: 'q-a2-origin-red-prince',
     questIds: ['FTJ_COM_RedPrince_Princess', 'FTJ_COM_RedPrince_HouseOfShadows'],
@@ -177,20 +191,20 @@ export const QUEST_MAPPING_RULES: QuestMappingRule[] = [
   },
   {
     entryId: 'q-a2-origin-sebille',
-    questIds: ['FTJ_OriginSebille', 'FTJ_OriginSebille_SUBC', 'FTJ_COM_Sebille'],
+    questIds: ['FTJ_OriginSebille', 'FTJ_OriginSebille_SUBC', 'FTJ_COM_Sebille', 'FTJ_COM_Sebille_SUBC'],
     inferredStates: ['RoostDead'],
   },
   {
     entryId: 'q-a2-origin-ifan',
-    questIds: ['FTJ_Ifan_DarkFaction', 'FTJ_Ifan_DarkFaction_SUBB'],
+    questIds: ['FTJ_Ifan_DarkFaction', 'FTJ_Ifan_DarkFaction_SUBA', 'FTJ_COM_Ifan_SUBA'],
     inferredStates: ['RoostDead'],
   },
   { entryId: 'q-a2-the-secrets-of-bloodmoon-island', questIds: ['RC_BI_TheTruth'] },
   { entryId: 'q-a2-the-advocate', questIds: ['RC_BI_ThePresence'] },
-  { entryId: 'q-a2-the-forgotten-and-the-damned', questIds: ['RC_BI_TheVaults', 'RC_BI_Druid'] },
-  { entryId: 'q-a2-bound-by-pain', questIds: ['RC_BI_TheVaults_SUBB'] },
-  { entryId: 'q-a2-silent-as-the-grave', questIds: ['RC_BI_TheVaults_SUBA'] },
-  { entryId: 'q-a2-delusions-of-grandeur', questIds: ['RC_BI_TheVaults_SUBC'] },
+  { entryId: 'q-a2-the-forgotten-and-the-damned', questIds: ['RC_BI_TheVaults'] },
+  { entryId: 'q-a2-bound-by-pain', questIds: ['RC_BI_TheVaults_SUBC'] },
+  { entryId: 'q-a2-silent-as-the-grave', questIds: ['RC_BI_TheVaults_SUBB'] },
+  { entryId: 'q-a2-delusions-of-grandeur', questIds: ['RC_BI_TheVaults_SUBA'] },
 
   // =========================================================================
   // ACT III — THE NAMELESS ISLE

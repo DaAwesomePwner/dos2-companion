@@ -80,6 +80,16 @@ describe('journal evidence', () => {
     expect(plan.unknown[0]).not.toHaveProperty('to');
   });
 
+  it('keeps contradictory outcomes uncertain even with a champion tag or an exact success state', () => {
+    const plan = preview([
+      journalQuest('RC_DW_Arena', { ...completed, activatedStates: ['ArenaChampion'] }),
+      journalQuest('RC_DW_Arena', { closed: true, objectiveId: 'FAILED' }),
+      journalQuest('FTJ_Elodi', { closed: true, objectiveId: 'FAILED', activatedStates: ['ElodiThanks'] }),
+    ], { partyTags: ['CHAMPION_DW'] });
+    expectNoChanges(plan);
+    expect(plan.unknown).toHaveLength(2);
+  });
+
   it('requires individual opt-in for chapter clues and explicit past-act failures', () => {
     const plan = preview([
       journalQuest('DevourerArmour', { activatedStates: ['DEV02_FoundArmourPiece2'] }),
