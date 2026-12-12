@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
-import type { EntryStatus, GrimoireEntry, SpoilerLevel } from '../types/grimoire';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
+import type { EntryStatus, SpoilerLevel } from '../types/grimoire';
 import type { ProfileDraft } from './profile/model';
 import {
   createProfileInState,
@@ -37,11 +37,7 @@ export * from './profile/backup';
 export * from './profile/storage';
 export { applySaveSyncInState, type SaveSyncApplyPayload, type SaveResult } from './profile/sync';
 
-export function useGrimoireStore(allEntries: GrimoireEntry[]) {
-  const achievementIds = useMemo(
-    () => new Set(allEntries.filter((e) => e.category === 'achievement').map((e) => e.id)),
-    [allEntries],
-  );
+export function useGrimoireStore(achievementIds: ReadonlySet<string>) {
   const [session] = useState(() => createProfileSession(achievementIds));
   const view = useSyncExternalStore(session.subscribe, session.getSnapshot, session.getSnapshot);
   const { state } = view;

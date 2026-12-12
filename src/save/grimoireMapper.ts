@@ -1,4 +1,5 @@
-import type { ActId, GrimoireEntry, SaveProfile } from '../types/grimoire';
+import type { CatalogEntry } from '../data/catalogEntry';
+import type { ActId, SaveProfile } from '../types/grimoire';
 import type { ParsedDos2Save } from './extractSaveData';
 import { ITEM_STATS_TO_ENTRY_ID, SKILL_KEY_TO_ENTRY_ID } from './dos2Mappings';
 import { indexJournal, type Evidence } from './mapping/journal';
@@ -6,7 +7,7 @@ import { profilePatch, type SaveProfilePatch } from './mapping/metadata';
 
 export { buildSaveSyncMetadata, type SaveProfilePatch } from './mapping/metadata';
 
-interface EntryEvidence extends Pick<GrimoireEntry, 'title' | 'act' | 'category'> {
+interface EntryEvidence extends Pick<CatalogEntry, 'title' | 'act' | 'category'> {
   entryId: string;
   reason: string;
 }
@@ -49,7 +50,7 @@ const acts: ActId[] = ['act1', 'act2', 'act3', 'act4'];
 const skillMappings = Object.entries(SKILL_KEY_TO_ENTRY_ID);
 const elementalSkins = skillMappings.filter(([, id]) => id === 'sk-a2-elemental-skins');
 
-function eligible(entry: GrimoireEntry, save: ParsedDos2Save) {
+function eligible(entry: CatalogEntry, save: ParsedDos2Save) {
   if (save.currentAct && acts.indexOf(entry.act) > acts.indexOf(save.currentAct)) return false;
   if (!entry.originLock?.length) return true;
   return entry.originMainOnly
@@ -92,7 +93,7 @@ function directEvidence(save: ParsedDos2Save) {
 export function computeSaveSyncPlan(
   save: ParsedDos2Save,
   profile: SaveProfile,
-  allEntries: readonly GrimoireEntry[],
+  allEntries: readonly CatalogEntry[],
 ): SaveSyncPlan {
   const journal = indexJournal(save);
   const direct = directEvidence(save);

@@ -23,7 +23,7 @@ export interface MapControlsBarProps {
   actMap: ActMapData;
   filters: MapFilterState;
   spoilerMode: SpoilerLevel;
-  visibleCount: number;
+  visibleCount: number | null;
   totalCount: number;
   onChangeFilters: (next: MapFilterState) => void;
   onResetFilters: () => void;
@@ -188,7 +188,7 @@ export function MapControlsBar(props: MapControlsBarProps) {
         )}
 
         <span className="map-controls__count" aria-live="polite">
-          <strong>{props.visibleCount}</strong> of {props.totalCount} pins
+          <strong>{props.visibleCount ?? '…'}</strong> of {props.totalCount} pins
         </span>
 
         {hasActiveMapFilters(filters) && (

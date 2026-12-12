@@ -1,13 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, Download, Upload } from 'lucide-react';
-import { ALL_ENTRIES } from '../data';
+import { ACHIEVEMENT_IDS } from '../data/catalog';
 import { createBackupReview, type BackupPreview } from '../state/profile/review';
 import type { ImportResult, ProfileDraft } from '../state/profileStore';
 import type { GrimoireAccountState } from '../types/grimoire';
-
-const achievementIds = new Set(
-  ALL_ENTRIES.filter((e) => e.category === 'achievement').map((e) => e.id),
-);
 
 export function downloadJson(json: string, label = 'backup') {
   const blob = new Blob([json], { type: 'application/json' });
@@ -69,7 +65,7 @@ export function RestorePreview({ preview, onConfirm, onCancel }: {
 }
 
 export function BackupSection({ onExportJson, onImportJson, draft, onImported }: BackupSectionProps) {
-  const [review] = useState(() => createBackupReview(achievementIds));
+  const [review] = useState(() => createBackupReview(ACHIEVEMENT_IDS));
   const [preview, setPreview] = useState<BackupPreview | null>(null);
   useEffect(() => {
     setPreview(null);

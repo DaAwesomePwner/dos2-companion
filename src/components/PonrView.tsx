@@ -1,3 +1,4 @@
+import type { CatalogEntry } from '../data/catalogEntry';
 import { useState } from 'react';
 import {
   AlertOctagon,
@@ -8,7 +9,6 @@ import {
 } from 'lucide-react';
 import type {
   EntryStatus,
-  GrimoireEntry,
   SaveProfile,
   SpoilerLevel,
 } from '../types/grimoire';
@@ -21,7 +21,7 @@ interface PonrViewProps {
   profile: SaveProfile;
   globalSpoilerMode: SpoilerLevel;
   accountAchievements: Record<string, boolean>;
-  entriesById: ReadonlyMap<string, GrimoireEntry>;
+  entriesById: ReadonlyMap<string, CatalogEntry>;
   onToggleDone: (entryId: string) => void;
   onSetStatus: (entryId: string, status: EntryStatus) => void;
   onSetRevealed: (entryId: string, level: SpoilerLevel) => void;
