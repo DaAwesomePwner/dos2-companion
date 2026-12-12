@@ -46,11 +46,12 @@ import { EntryCard } from './components/EntryCard';
 import { PonrView } from './components/PonrView';
 import { RelicsView } from './components/RelicsView';
 import { StorageNotice } from './components/StorageNotice';
+import { SyncDialog } from './components/saveSync/SyncDialog';
 import { ProfileModal } from './components/ProfileModal';
 // Type-only: erased at build time, so the guide's code and data stay out of the main chunk.
 import type { TacticianSection } from './components/tactician/TacticianView';
 
-// The Tactician Guide and the Act Maps (components + data) ship in their own lazily loaded chunks.
+const SaveSyncModal = lazy(() => import('./components/SaveSyncModal'));
 const TacticianView = lazy(() => import('./components/tactician/TacticianView'));
 const ActMapView = lazy(() => import('./components/map/ActMapView'));
 
@@ -104,6 +105,14 @@ interface LazyPageCopy {
   failedTitle: string;
   failedText: string;
 }
+
+const SYNC_COPY: LazyPageCopy = {
+  icon: RotateCcw,
+  loadingTitle: 'Opening save sync…',
+  loadingText: 'Loading the local save reader.',
+  failedTitle: 'Could not open save sync',
+  failedText: 'Close this dialog to keep using the Grimoire, or reload to try again.',
+};
 
 const GUIDE_PAGE_COPY: LazyPageCopy = {
   icon: BookOpenCheck,
@@ -182,6 +191,7 @@ export default function App() {
   const [selectedAct, setSelectedAct] = useState<ActId>(activeProfile.currentAct);
   const [activeTab, setActiveTab] = useState<GrimoireViewTab>('quest-book');
   const [filters, setFilters] = useState<EntryFilterState>(DEFAULT_FILTERS);
+  const [saveSyncModalOpen, setSaveSyncModalOpen] = useState(false);
   const [profileModalOpen, setProfileModalOpen] = useState(false);
   const [highlightedEntryId, setHighlightedEntryId] = useState<string | null>(null);
   const highlightTimerRef = useRef<number | null>(null);
@@ -386,6 +396,7 @@ export default function App() {
           onChangeSpoilerMode={store.setGlobalSpoilerMode}
           density={density}
           onChangeDensity={setDensity}
+          onOpenSaveSyncModal={() => setSaveSyncModalOpen(true)}
           onOpenProfileModal={() => setProfileModalOpen(true)}
           onAcknowledgeScriptExtender={handleAcknowledgeScriptExtender}
         />
@@ -568,6 +579,20 @@ export default function App() {
           <span>{store.storageIssue ? 'Check browser storage' : 'Local browser storage'} · Export JSON backups anytime</span>
         </footer>
       </div>
+
+      {saveSyncModalOpen && (
+        <SyncDialog onClose={() => setSaveSyncModalOpen(false)}>
+          <LazyPage copy={SYNC_COPY}>
+            <SaveSyncModal
+              activeProfile={activeProfile}
+              allEntries={ALL_ENTRIES}
+              storageWarning={store.storageIssue?.message}
+              onApplySync={store.applySaveSync}
+              onClose={() => setSaveSyncModalOpen(false)}
+            />
+          </LazyPage>
+        </SyncDialog>
+      )}
 
       <ProfileModal
         isOpen={profileModalOpen}
